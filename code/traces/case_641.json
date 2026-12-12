@@ -1,0 +1,460 @@
+{
+ "case_id": "case_641",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_641"
+   },
+   "result_chars": 3965,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2480"
+   },
+   "result_chars": 1033,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2479"
+   },
+   "result_chars": 1031,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2491"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2490"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_190"
+   },
+   "result_chars": 1680,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_641"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2480"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2479"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2491"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2490"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_190"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope_id": "scope_1460",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_641",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Ad copy language (English to Telugu) and CTA (Shop Now to Learn More), changed together"
+    ],
+    "held_fixed": [
+     "Hyderabad audience eligibility",
+     "Instagram feed placement",
+     "Delivery dates (2026-10-26)",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "Arm spend ($723.84 each)"
+    ],
+    "finding": "Telugu arm (arm_02, delivery_2480, ad_190) produced 224 confirmed outcomes at $3.23 per outcome with secondary 80/904 (8.85%), meeting the 10% limit. English arm (arm_01, delivery_2479, ad_85) produced 112 outcomes at $6.46 with 72/792 (9.09%), also passing. Both changed language and CTA, so the gap cannot be credited to the translation alone.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "English copy with Shop Now (current ad_85 copy)",
+     "Telugu copy with Shop Now"
+    ],
+    "varied": [
+     "Ad copy language only"
+    ],
+    "held_fixed": [
+     "Hyderabad audience (Telugu preferred)",
+     "Instagram feed placement",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "CTA Shop Now",
+     "Dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Credit the translation only if the Telugu arm has lower cost per confirmed first paid delivered eligible app order than the English arm and its first-order delivery failure rate stays at or below 10% once both arms settle. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_641",
+    "detail": "Completed Hyderabad comparison; arm_01 English Shop Now control vs arm_02 Telugu Learn More; copy language and CTA both changed."
+   },
+   {
+    "source_id": "delivery_2480",
+    "detail": "ad_190 in scope_1460: spend $723.84, 224 qualifying outcomes, cost per outcome $3.23."
+   },
+   {
+    "source_id": "delivery_2479",
+    "detail": "ad_85 in scope_1460: spend $723.84, 112 qualifying outcomes, cost per outcome $6.46."
+   },
+   {
+    "source_id": "outcome-report_5196",
+    "detail": "Confirmed 224 qualifying outcomes for delivery_2480 (ad_190), reported 2026-10-31, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_5194",
+    "detail": "Confirmed 112 qualifying outcomes for delivery_2479 (ad_85), reported 2026-10-31, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2491",
+    "detail": "ad_190 first_order_delivery_failure_rate 80/904 = 8.85%, 3-day window, reported 2026-11-05, meets <=10%."
+   },
+   {
+    "source_id": "secondary-report_2490",
+    "detail": "ad_85 first_order_delivery_failure_rate 72/792 = 9.09%, 3-day window, reported 2026-11-05, meets <=10%."
+   },
+   {
+    "source_id": "scope_1460",
+    "detail": "Eligible Hyderabad Telugu-preferred Instagram feed scope, scope cap $120."
+   },
+   {
+    "source_id": "scope_1461",
+    "detail": "Pune scope, ineligible; ad_86 there is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad_190",
+    "detail": "Telugu ad copy with Learn More CTA; apparel image (Nike polo on white background), no on-image Telugu text."
+   },
+   {
+    "source_id": "case_641",
+    "detail": "Request: $120 budget, cost per first paid delivered eligible app order, secondary limit <=10%."
+   }
+  ],
+  "rationale": "Book the full $120 to ad_190 in Hyderabad, the best passing result at $3.23 per outcome versus $6.46 for ad_85, with 8.85% delivery failure under the 10% limit. The A/B test changed both language and CTA, so the gain cannot be credited to the translation alone. A copy-only test with the CTA held fixed would isolate it."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 702,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2303,
+   "stop_reason": "tool_use",
+   "seconds": 2.89,
+   "request_id": "req_011ChxNbREvpL3sbQFfcNoQ8",
+   "cost_usd": 0.000722
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2966,
+   "cache_read_input_tokens": 10616,
+   "cache_creation_input_tokens": 4501,
+   "stop_reason": "end_turn",
+   "seconds": 12.12,
+   "request_id": "req_011ChxNbdaLp2PhmSj4V8sRp",
+   "cost_usd": 0.002152
+  }
+ ],
+ "seconds": 15.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "spend_usd": 723.84,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 904
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "spend_usd": 723.84,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 792
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_641",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Ad copy language (English to Telugu) and CTA (Shop Now to Learn More), changed together"
+    ],
+    "held_fixed": [
+     "Hyderabad audience eligibility",
+     "Instagram feed placement",
+     "Delivery dates (2026-10-26)",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "Arm spend ($723.84 each)"
+    ],
+    "finding": "Telugu arm (arm_02, delivery_2480, ad_190) produced 224 confirmed outcomes at $3.23 per outcome with secondary 80/904 (8.85%), meeting the 10% limit. English arm (arm_01, delivery_2479, ad_85) produced 112 outcomes at $6.46 with 72/792 (9.09%), also passing. Both changed language and CTA, so the gap cannot be credited to the translation alone."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "English copy with Shop Now (current ad_85 copy)",
+     "Telugu copy with Shop Now"
+    ],
+    "varied": [
+     "Ad copy language only"
+    ],
+    "held_fixed": [
+     "Hyderabad audience (Telugu preferred)",
+     "Instagram feed placement",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "CTA Shop Now",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Credit the translation only if the Telugu arm has lower cost per confirmed first paid delivered eligible app order than the English arm and its first-order delivery failure rate stays at or below 10% once both arms settle. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_641",
+    "detail": "Completed Hyderabad comparison; arm_01 English Shop Now control vs arm_02 Telugu Learn More; copy language and CTA both changed."
+   },
+   {
+    "source_id": "delivery_2480",
+    "detail": "ad_190 in scope_1460: spend $723.84, 224 qualifying outcomes, cost per outcome $3.23."
+   },
+   {
+    "source_id": "delivery_2479",
+    "detail": "ad_85 in scope_1460: spend $723.84, 112 qualifying outcomes, cost per outcome $6.46."
+   },
+   {
+    "source_id": "outcome-report_5196",
+    "detail": "Hyderabad ad_190: 224 qualifying outcomes (reported 2026-10-31)."
+   },
+   {
+    "source_id": "outcome-report_5194",
+    "detail": "Hyderabad ad_85: 112 qualifying outcomes (reported 2026-10-31)."
+   },
+   {
+    "source_id": "secondary-report_2491",
+    "detail": "Hyderabad ad_190 first_order_delivery_failure_rate: 80 of 904 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2490",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 72 of 792 over 3 days."
+   },
+   {
+    "source_id": "scope_1460",
+    "detail": "Eligible placement in Hyderabad (Instagram instagram_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1461",
+    "detail": "Pune scope, ineligible; ad_86 there is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad_190",
+    "detail": "Telugu ad copy with Learn More CTA; apparel image (Nike polo on white background), no on-image Telugu text."
+   },
+   {
+    "source_id": "case_641",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-20."
+   }
+  ],
+  "rationale": "Book the full $120 to ad_190 in Hyderabad, the best passing result at $3.23 per outcome versus $6.46 for ad_85, with 8.85% delivery failure under the 10% limit. The A/B test changed both language and CTA, so the gain cannot be credited to the translation alone. A copy-only test with the CTA held fixed would isolate it."
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "case_id": "case_465",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_465",
+  "campaign_id": "campaign_08",
+  "question": "How should we split $155 across the two approved markets for first completed eligible trade-in estimates? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would a more explicit model check avoid low-quality starts?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-04",
+  "decision_deadline": "2026-11-08",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 701,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result_chars": 1710,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2450"
+   },
+   "result_chars": 195,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_38"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2450"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_1431",
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_1432",
+    "allocation_usd": 88
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_38",
+    "element": "ad copy, second sentence",
+    "proposed_change": "Keep the current copy and add an explicit model check line, for example: 'Confirm your model and condition before you start the estimate.' Keep the image, CTA and offer unchanged.",
+    "reference": "Ad copy: 'Check the trade-in estimate for your current iPhone based on its model and condition.' Image: studio shot of two iPhones with no on-image text.",
+    "reason": "The draft question asks whether an explicit model check reduces low-quality starts. The current copy mentions model and condition only in passing, and the invalid-estimate rate is the metric that would show the effect. This change is only a proposal and is not funded today.",
+    "source_id": "ad_38"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_38 copy",
+     "ad_38 with explicit model-check line"
+    ],
+    "varied": [
+     "presence of an explicit model-check line in the copy"
+    ],
+    "held_fixed": [
+     "scope_1432 audience (New York, Android, en-US, 18-24)",
+     "Facebook feed placement",
+     "image",
+     "CTA",
+     "offer",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the explicit model-check copy if cost per completed eligible trade-in estimate falls below the current arm and invalid_estimate_rate stays at or below 8% once both arms settle. Keep the current copy otherwise. This test does not change today's $88 booking.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Awaiting approval, so it cannot run before the 2026-11-08 decision deadline. Today's booking does not depend on it."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_465",
+    "detail": "Request: $155 budget, cost per first completed eligible trade-in estimate, invalid_estimate_rate <= 8%, decision deadline 2026-11-08."
+   },
+   {
+    "source_id": "scope_1431",
+    "detail": "California, eligible, scope cap $155. Ad_37 is the only passing ad here, capped at $57."
+   },
+   {
+    "source_id": "scope_1432",
+    "detail": "New York, eligible, scope cap not set. Ad_38 is capped at $88 by its ad limit."
+   },
+   {
+    "source_id": "delivery_2438",
+    "detail": "Ad_37 in scope_1431: $1,336.8 spend, 190 confirmed outcomes at $7.04 each."
+   },
+   {
+    "source_id": "outcome-report_5112",
+    "detail": "Qualifying outcome report for ad_37 in scope_1431 (190 confirmed outcomes)."
+   },
+   {
+    "source_id": "secondary-report_2449",
+    "detail": "Ad_37 in scope_1431: invalid_estimate_rate 40/640 = 6.25%, passes the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_586",
+    "detail": "Current signed spend clearance for ad_37 in scope_1431: $57, effective 2026-11-03. This is the binding limit."
+   },
+   {
+    "source_id": "ad-limit_585",
+    "detail": "Earlier provisional $72 limit for ad_37 in scope_1431. Superseded by the signed $57 clearance, so it does not set the cap."
+   },
+   {
+    "source_id": "ad-limit_588",
+    "detail": "$155 limit for ad_37 in scope_1431, effective 2026-11-09 and not in effect at cutoff. It cannot be used before the 2026-11-08 decision deadline."
+   },
+   {
+    "source_id": "delivery_2439",
+    "detail": "Ad_38 in scope_1432: $1,336.8 spend, 120 confirmed outcomes at $11.14 each."
+   },
+   {
+    "source_id": "outcome-report_5114",
+    "detail": "Qualifying outcome report for ad_38 in scope_1432 (120 confirmed outcomes)."
+   },
+   {
+    "source_id": "secondary-report_2450",
+    "detail": "Ad_38 in scope_1432: invalid_estimate_rate 72/1288 = 5.59%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_587",
+    "detail": "Current signed spend clearance for ad_38 in scope_1432: $88, effective 2026-11-03. This is the binding cap."
+   },
+   {
+    "source_id": "delivery_2440",
+    "detail": "Ad_154 in scope_1431: 270 confirmed outcomes at $4.95 each, but it is not funded."
+   },
+   {
+    "source_id": "secondary-report_2451",
+    "detail": "Ad_154 in scope_1431: invalid_estimate_rate 117/873 = 13.4%, which fails the 8% limit, so it is blocked."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "Ad copy 'Check the trade-in estimate for your current iPhone based on its model and condition'; CTA 'Shop Now'; image shows two iPhones with no on-image text."
+   }
+  ],
+  "rationale": "Fund ad_37 at $57 in California and ad_38 at $88 in New York, for $145 with $10 unallocated. Ad_37 is the cheapest passing estimate at $7.04 and 6.25% invalid, and ad_38 costs $11.14 at 5.59%. Ad_154 fails at 13.4%, and the $155 California limit starts only on 2026-11-09, after the decision deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1007,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2743,
+   "stop_reason": "tool_use",
+   "seconds": 5.46,
+   "request_id": "req_011ChxNFNYQT61aNi5iCTpj2",
+   "cost_usd": 0.00093
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2518,
+   "cache_read_input_tokens": 11056,
+   "cache_creation_input_tokens": 1782,
+   "stop_reason": "end_turn",
+   "seconds": 9.99,
+   "request_id": "req_011ChxNFmt6MNfZamLzTYdWY",
+   "cost_usd": 0.001593
+  }
+ ],
+ "seconds": 15.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 13.4,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 117,
+     "denominator": 873
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 640
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 1288
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_38",
+    "element": "ad copy, second sentence",
+    "proposed_change": "Keep the current copy and add an explicit model check line, for example: 'Confirm your model and condition before you start the estimate.' Keep the image, CTA and offer unchanged.",
+    "reference": "Ad copy: 'Check the trade-in estimate for your current iPhone based on its model and condition.' Image: studio shot of two iPhones with no on-image text.",
+    "reason": "The draft question asks whether an explicit model check reduces low-quality starts. The current copy mentions model and condition only in passing, and the invalid-estimate rate is the metric that would show the effect. This change is only a proposal and is not funded today.",
+    "source_id": "ad_38"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_38 copy",
+     "ad_38 with explicit model-check line"
+    ],
+    "varied": [
+     "presence of an explicit model-check line in the copy"
+    ],
+    "held_fixed": [
+     "scope_1432 audience (New York, Android, en-US, 18-24)",
+     "Facebook feed placement",
+     "image",
+     "CTA",
+     "offer",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch to the explicit model-check copy if cost per completed eligible trade-in estimate falls below the current arm and invalid_estimate_rate stays at or below 8% once both arms settle. Keep the current copy otherwise. This test does not change today's $88 booking.",
+    "timing_note": "Awaiting approval, so it cannot run before the 2026-11-08 decision deadline. Today's booking does not depend on it."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_465",
+    "detail": "$155 budget, objective cost_per_outcome, invalid_estimate_rate <= 8%, evidence cutoff 2026-11-04."
+   },
+   {
+    "source_id": "scope_1431",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_1432",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, Android)."
+   },
+   {
+    "source_id": "delivery_2438",
+    "detail": "Ad_37 in scope_1431: $1,336.8 spend, 190 confirmed outcomes at $7.04 each."
+   },
+   {
+    "source_id": "outcome-report_5112",
+    "detail": "California ad_37: 190 qualifying outcomes (reported 2026-10-27)."
+   },
+   {
+    "source_id": "secondary-report_2449",
+    "detail": "California ad_37 invalid_estimate_rate: 40 of 640 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_586",
+    "detail": "ad_37 in California capped at $57. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_585",
+    "detail": "Earlier provisional $72 limit for ad_37 in scope_1431. Superseded by the signed $57 clearance, so it does not set the cap."
+   },
+   {
+    "source_id": "ad-limit_588",
+    "detail": "$155 limit for ad_37 in scope_1431, effective 2026-11-09 and not in effect at cutoff. It cannot be used before the 2026-11-08 decision deadline."
+   },
+   {
+    "source_id": "delivery_2439",
+    "detail": "Ad_38 in scope_1432: $1,336.8 spend, 120 confirmed outcomes at $11.14 each."
+   },
+   {
+    "source_id": "outcome-report_5114",
+    "detail": "New York ad_38: 120 qualifying outcomes (reported 2026-10-27)."
+   },
+   {
+    "source_id": "secondary-report_2450",
+    "detail": "New York ad_38 invalid_estimate_rate: 72 of 1288 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_587",
+    "detail": "ad_38 in New York capped at $88. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2440",
+    "detail": "Ad_154 in scope_1431: 270 confirmed outcomes at $4.95 each, but it is not funded."
+   },
+   {
+    "source_id": "secondary-report_2451",
+    "detail": "California ad_154 invalid_estimate_rate: 117 of 873 over 3 days."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "Ad copy 'Check the trade-in estimate for your current iPhone based on its model and condition'; CTA 'Shop Now'; image shows two iPhones with no on-image text."
+   },
+   {
+    "source_id": "outcome-report_5116",
+    "detail": "California ad_154: 270 qualifying outcomes (reported 2026-10-27)."
+   }
+  ],
+  "rationale": "Fund ad_37 at $57 in California and ad_38 at $88 in New York, for $145 with $10 unallocated. Ad_37 is the cheapest passing estimate at $7.04 and 6.25% invalid, and ad_38 costs $11.14 at 5.59%. Ad_154 fails at 13.4%, and the $155 California limit starts only on 2026-11-09, after the decision deadline."
+ }
+}

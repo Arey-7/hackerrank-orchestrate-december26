@@ -1,0 +1,402 @@
+{
+ "case_id": "case_43",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_889"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_890"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1643"
+   },
+   "result_chars": 269,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1641"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_820"
+   },
+   "result_chars": 1045,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "source_id": "delivery_821"
+   },
+   "result_chars": 98,
+   "error": "bad arguments: CaseTools.get_delivery() got an unexpected keyword argument 'source_id'"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_821"
+   },
+   "result_chars": 993,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_889"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_890"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1643"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1641"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_820"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "source_id": "delivery_821"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_821"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_333",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_43",
+    "detail": "Request: commit $160 today, cost per retained eligible Fold8 switcher order, return rate limit 10%, at least 9 confirmed outcomes before funding an unproven option."
+   },
+   {
+    "source_id": "scope_333",
+    "detail": "Only eligible scope in the case (California, Instagram feed, scope cap $160)."
+   },
+   {
+    "source_id": "delivery_820",
+    "detail": "ad_41 delivery: $82.98 spend, 20 qualifying outcomes, $4.15 per outcome, 4 of 56 returns (7.14%)."
+   },
+   {
+    "source_id": "outcome-report_1643",
+    "detail": "ad_41 qualifying count 20, reported 2026-03-24, final after reconciliation, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_889",
+    "detail": "ad_41 return rate 4/56 = 7.14%, 7-day window, reported 2026-03-21, settled; passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_821",
+    "detail": "ad_42 delivery: $82.98 spend, 11 qualifying outcomes, $7.54 per outcome, 6 of 81 returns (7.41%); its ad cap is $80."
+   },
+   {
+    "source_id": "outcome-report_1641",
+    "detail": "ad_42 qualifying count 11, reported 2026-03-21, confirmed, no measurement definition stated."
+   },
+   {
+    "source_id": "secondary-report_890",
+    "detail": "ad_42 return rate 6/81 = 7.41%, 7-day window, reported 2026-03-22, settled; passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_71",
+    "detail": "ad_42 spend ceiling $80 effective 2026-03-23, in effect at cutoff. No ad limit applies to ad_41."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Peer ad, evidence only; not funded and not used as a benchmark."
+   }
+  ],
+  "rationale": "Fund ad_41 with the full $160. It has 20 confirmed retained outcomes at $4.15 each, versus $7.54 for ad_42 with 11, and both pass the 10% return limit at 7.14% and 7.41%. Ad_41 has more than 9 confirmed outcomes, so no unproven funding is needed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 760,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1828,
+   "stop_reason": "tool_use",
+   "seconds": 3.94,
+   "request_id": "req_011ChxMLasLa148ZyMWLhZRu",
+   "cost_usd": 0.000692
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 208,
+   "cache_read_input_tokens": 10141,
+   "cache_creation_input_tokens": 1243,
+   "stop_reason": "tool_use",
+   "seconds": 1.05,
+   "request_id": "req_011ChxMLrrmATgE4xN2RYMQE",
+   "cost_usd": 0.000361
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 57,
+   "cache_read_input_tokens": 11384,
+   "cache_creation_input_tokens": 780,
+   "stop_reason": "tool_use",
+   "seconds": 1.17,
+   "request_id": "req_011ChxMLwLPnuEZrkGNaKp85",
+   "cost_usd": 0.00024
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1614,
+   "cache_read_input_tokens": 12164,
+   "cache_creation_input_tokens": 513,
+   "stop_reason": "end_turn",
+   "seconds": 6.79,
+   "request_id": "req_011ChxMM2LXNp4PwMQ2PEfu3",
+   "cost_usd": 0.000993
+  }
+ ],
+ "seconds": 13.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "spend_usd": 82.98,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 56
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "spend_usd": 82.98,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 81
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_43",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-24."
+   },
+   {
+    "source_id": "scope_333",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_820",
+    "detail": "ad_41 delivery: $82.98 spend, 20 qualifying outcomes, $4.15 per outcome, 4 of 56 returns (7.14%)."
+   },
+   {
+    "source_id": "outcome-report_1643",
+    "detail": "California ad_41: 20 qualifying outcomes (reported 2026-03-24)."
+   },
+   {
+    "source_id": "secondary-report_889",
+    "detail": "California ad_41 eligible_fold8_return_rate: 4 of 56 over 7 days."
+   },
+   {
+    "source_id": "delivery_821",
+    "detail": "ad_42 delivery: $82.98 spend, 11 qualifying outcomes, $7.54 per outcome, 6 of 81 returns (7.41%); its ad cap is $80."
+   },
+   {
+    "source_id": "outcome-report_1641",
+    "detail": "California ad_42: 11 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "secondary-report_890",
+    "detail": "California ad_42 eligible_fold8_return_rate: 6 of 81 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_71",
+    "detail": "ad_42 in California capped at $80. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Peer ad, evidence only; not funded and not used as a benchmark."
+   }
+  ],
+  "rationale": "Fund ad_41 with the full $160. It has 20 confirmed retained outcomes at $4.15 each, versus $7.54 for ad_42 with 11, and both pass the 10% return limit at 7.14% and 7.41%. Ad_41 has more than 9 confirmed outcomes, so no unproven funding is needed."
+ }
+}

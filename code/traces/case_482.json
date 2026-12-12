@@ -1,0 +1,423 @@
+{
+ "case_id": "case_482",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2484"
+   },
+   "result_chars": 275,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1187"
+   },
+   "result_chars": 1157,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2482"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1257"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2484"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1187"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2482"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1257"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_574",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "call to action and pickup instruction",
+    "proposed_change": "Build a revised ad on the same Da Hong Pao and matcha tiramisu images, adding an explicit pickup CTA such as 'Order for pickup at a participating CHAGEE shop' and naming the featured drink in the headline. Keep the audience, scope and spend per arm fixed.",
+    "reference": "ad_102 copy asks 'Which tiramisu tea are you picking up?' but the card shows cta_visible 'None' and no pickup instruction; the headline reads 'tea'ramisu Da Hong Pao Milk tea with Cap'.",
+    "reason": "The current cohort has a settled final count of 0 fulfilled paid featured orders on $454.72 spend (outcome-report_2484), which meets the account condition for a follow-up creative test. The image carries no pickup action, so a CTA-led variant is the first change to test.",
+    "source_id": "outcome-report_2484"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_102 tiramisu still",
+     "Revised ad_102 with pickup CTA"
+    ],
+    "varied": [
+     "Ad copy CTA and pickup instruction"
+    ],
+    "held_fixed": [
+     "Los Angeles audience (scope_574)",
+     "Google display placement",
+     "mobile iOS device",
+     "featured tiramisu offer",
+     "delivery dates",
+     "arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the revised ad only if cost per fulfilled paid featured order is lower than the current ad at the same spend and paid pickup cancellation stays at or below 8% after both arms settle. Otherwise keep ad_101 and do not fund ad_102.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": 68,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The test cannot reach settled outcome and cancellation reports by the 2026-07-24 decision deadline, so the deadline decision commits only ad_101 and leaves the $68 unallocated. Ad_102 gets no further funding while the test runs."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_482",
+    "detail": "Request: fulfilled paid featured tiramisu drink orders, cost_per_outcome objective, paid pickup cancellation limit at or below 8%, budget 135, decision deadline 2026-07-24."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible Los Angeles scope with scope cap 135; the only eligible scope in the case."
+   },
+   {
+    "source_id": "scope_575",
+    "detail": "Orange County scope marked ineligible; its ad_102 result (8 outcomes at $28.42 each, delivery_1189, outcome-report_2486) is evidence only and not funded."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "Ad limit of $67 for ad_101 in scope_574, effective 2026-07-21 and in effect at cutoff; caps the allocation at $67."
+   },
+   {
+    "source_id": "delivery_1188",
+    "detail": "ad_101 delivery in scope_574 with $540 spend, pooled as 48 qualifying orders at $11.25 each."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "Latest qualifying outcome report for ad_101 delivery_1188: 48 fulfilled paid featured orders, reported 2026-07-14, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "ad_101 delivery_1188 paid pickup cancellations 18 of 303 (5.94%), reported 2026-07-14, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_1187",
+    "detail": "ad_102 delivery in scope_574 with $454.72 spend and no qualifying orders; ad_102 has no ad limit in effect and is not fundable."
+   },
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "Final unique qualifying outcomes for ad_102 delivery_1187: count 0, reported 2026-07-21, settles_on null. This is the settled zero count that meets the test condition."
+   },
+   {
+    "source_id": "secondary-report_1256",
+    "detail": "ad_102 delivery_1187 paid pickup cancellations 18 of 324 (5.56%), reported 2026-07-14; passes the limit but has no qualifying orders to fund."
+   },
+   {
+    "source_id": "outcome-report_2480",
+    "detail": "Funnel step only: 324 featured_drink_order_placed on delivery_1187; not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_2487",
+    "detail": "Operational dashboard display count of 0 on delivery_1187; excluded as a qualifying count."
+   }
+  ],
+  "rationale": "Fund ad_101 in Los Angeles at $67, its ad limit, with 48 fulfilled orders at $11.25 each and 5.94% cancellations under the 8% limit. Ad_102 has a settled zero count on $454.72 spend, so it gets no funding and a CTA-led revision is the test. The $68 remainder stays unallocated because no other eligible passing candidate exists."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 771,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2235,
+   "stop_reason": "tool_use",
+   "seconds": 3.5,
+   "request_id": "req_011ChxNHNXU7Q5EyJu537Qxb",
+   "cost_usd": 0.000748
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4331,
+   "cache_read_input_tokens": 10548,
+   "cache_creation_input_tokens": 2585,
+   "stop_reason": "end_turn",
+   "seconds": 18.79,
+   "request_id": "req_011ChxNHdWcyuTusPEwpuaLf",
+   "cost_usd": 0.002594
+  }
+ ],
+ "seconds": 22.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 540,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 303
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 454.72,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 324
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "call to action and pickup instruction",
+    "proposed_change": "Build a revised ad on the same Da Hong Pao and matcha tiramisu images, adding an explicit pickup CTA such as 'Order for pickup at a participating CHAGEE shop' and naming the featured drink in the headline. Keep the audience, scope and spend per arm fixed.",
+    "reference": "ad_102 copy asks 'Which tiramisu tea are you picking up?' but the card shows cta_visible 'None' and no pickup instruction; the headline reads 'tea'ramisu Da Hong Pao Milk tea with Cap'.",
+    "reason": "The current cohort has a settled final count of 0 fulfilled paid featured orders on $454.72 spend (outcome-report_2484), which meets the account condition for a follow-up creative test. The image carries no pickup action, so a CTA-led variant is the first change to test.",
+    "source_id": "outcome-report_2484"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_102 tiramisu still",
+     "Revised ad_102 with pickup CTA"
+    ],
+    "varied": [
+     "Ad copy CTA and pickup instruction"
+    ],
+    "held_fixed": [
+     "Los Angeles audience (scope_574)",
+     "Google display placement",
+     "mobile iOS device",
+     "featured tiramisu offer",
+     "delivery dates",
+     "arm spend"
+    ],
+    "decision_rule": "Switch to the revised ad only if cost per fulfilled paid featured order is lower than the current ad at the same spend and paid pickup cancellation stays at or below 8% after both arms settle. Otherwise keep ad_101 and do not fund ad_102.",
+    "available_for_test_usd": 68,
+    "fits_deadline": false,
+    "timing_note": "The test cannot reach settled outcome and cancellation reports by the 2026-07-24 decision deadline, so the deadline decision commits only ad_101 and leaves the $68 unallocated. Ad_102 gets no further funding while the test runs."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_482",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-22."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible placement in Los Angeles (Google Ads google_display, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_575",
+    "detail": "Orange County scope marked ineligible; its ad_102 result (8 outcomes at $28.42 each, delivery_1189, outcome-report_2486) is evidence only and not funded."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "ad_101 in Los Angeles capped at $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1188",
+    "detail": "ad_101 delivery in scope_574 with $540 spend, pooled as 48 qualifying orders at $11.25 each."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "Los Angeles ad_101: 48 qualifying outcomes (reported 2026-07-14)."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 18 of 303 over 3 days."
+   },
+   {
+    "source_id": "delivery_1187",
+    "detail": "ad_102 delivery in scope_574 with $454.72 spend and no qualifying orders; ad_102 has no ad limit in effect and is not fundable."
+   },
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "Los Angeles ad_102: 0 qualifying outcomes (reported 2026-07-21)."
+   },
+   {
+    "source_id": "secondary-report_1256",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 18 of 324 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2480",
+    "detail": "Funnel step only: 324 featured_drink_order_placed on delivery_1187; not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_2487",
+    "detail": "Operational dashboard display count of 0 on delivery_1187; excluded as a qualifying count."
+   }
+  ],
+  "rationale": "Fund ad_101 in Los Angeles at $67, its ad limit, with 48 fulfilled orders at $11.25 each and 5.94% cancellations under the 8% limit. Ad_102 has a settled zero count on $454.72 spend, so it gets no funding and a CTA-led revision is the test. The $68 remainder stays unallocated because no other eligible passing candidate exists."
+ }
+}

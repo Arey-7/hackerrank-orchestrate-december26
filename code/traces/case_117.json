@@ -1,0 +1,462 @@
+{
+ "case_id": "case_117",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_707"
+   },
+   "result_chars": 299,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_706"
+   },
+   "result_chars": 300,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2936"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2940"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2934"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1396"
+   },
+   "result_chars": 1005,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_707"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_706"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2936"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2940"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2934"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1396"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_706",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_117",
+    "detail": "Request: confirmed_eligible_gift_claim, cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, budget $135 at the 2026-12-12 cutoff."
+   },
+   {
+    "source_id": "scope_706",
+    "detail": "Greater London, Facebook feed, iOS mobile, eligible, scope cap $135. Only eligible scope with room to spend."
+   },
+   {
+    "source_id": "scope_707",
+    "detail": "Greater London, desktop, eligible, but max_spend_usd is 0.0, so it cannot be funded. It has the lowest eligible cost per claim (ad_23 at $3.32) but is blocked by its cap."
+   },
+   {
+    "source_id": "scope_708",
+    "detail": "West Midlands, ineligible. Its ad_21 ($9.30) and ad_23 ($4.54) are evidence only and are not funded."
+   },
+   {
+    "source_id": "delivery_1393",
+    "detail": "ad_21 in scope_706: spend $627.75, 153 confirmed claims, $4.10 per claim."
+   },
+   {
+    "source_id": "outcome-report_2934",
+    "detail": "Confirmed count of 153 claims for delivery_1393, reported 2026-11-25, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1462",
+    "detail": "ad_21 in scope_706: 24/488 rejected eligible-area claims = 4.92%, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_1394",
+    "detail": "ad_23 in scope_706: spend $627.75, 81 confirmed claims, $7.75 per claim. Not the best passing option."
+   },
+   {
+    "source_id": "outcome-report_2936",
+    "detail": "Confirmed count of 81 claims for delivery_1394, reported 2026-11-25."
+   },
+   {
+    "source_id": "delivery_1396",
+    "detail": "ad_23 in scope_707: spend $627.75, 189 confirmed claims, $3.32 per claim, but the scope cap is $0."
+   },
+   {
+    "source_id": "outcome-report_2940",
+    "detail": "Confirmed count of 189 claims for delivery_1396, reported 2026-11-25."
+   },
+   {
+    "source_id": "secondary-report_1465",
+    "detail": "ad_23 in scope_707: 18/513 = 3.51%, passes the limit, but the scope is blocked."
+   },
+   {
+    "source_id": "outcome-report_2942",
+    "detail": "ad_21 in scope_708 (ineligible): 180 confirmed claims on $1,673.82, $9.30 per claim. Evidence only."
+   },
+   {
+    "source_id": "outcome-report_2944",
+    "detail": "ad_23 in scope_708 (ineligible): 261 confirmed claims on $1,185.57, $4.54 per claim. Evidence only."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Cadbury Secret Santa 6s video, Learn More CTA. Used in the allocation."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Cadbury Secret Santa 10s video, same copy and CTA as ad_21. Not funded in an eligible scope with room."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London iOS mobile (scope_706) at the full $135. It has $4.10 per confirmed claim and a 4.92% rejected-claim rate, within the 8% limit. The cheaper ad_23 in scope_707 ($3.32) is blocked by its $0 cap, so the plan uses the best passing eligible scope."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1166,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3054,
+   "stop_reason": "tool_use",
+   "seconds": 5.07,
+   "request_id": "req_011ChxMVDcQWYAkW6aiefntf",
+   "cost_usd": 0.001048
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2073,
+   "cache_read_input_tokens": 11367,
+   "cache_creation_input_tokens": 2312,
+   "stop_reason": "end_turn",
+   "seconds": 8.37,
+   "request_id": "req_011ChxMVbMMgyYQBtzWiuFaJ",
+   "cost_usd": 0.001439
+  }
+ ],
+ "seconds": 13.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 488
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 261
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 534
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 513
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_117",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-12."
+   },
+   {
+    "source_id": "scope_706",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_707",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, web). Spend cap $0."
+   },
+   {
+    "source_id": "scope_708",
+    "detail": "West Midlands, ineligible. Its ad_21 ($9.30) and ad_23 ($4.54) are evidence only and are not funded."
+   },
+   {
+    "source_id": "delivery_1393",
+    "detail": "ad_21 in scope_706: spend $627.75, 153 confirmed claims, $4.10 per claim."
+   },
+   {
+    "source_id": "outcome-report_2934",
+    "detail": "Greater London ad_21: 153 qualifying outcomes (reported 2026-11-25)."
+   },
+   {
+    "source_id": "secondary-report_1462",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 24 of 488 over 3 days."
+   },
+   {
+    "source_id": "delivery_1394",
+    "detail": "ad_23 in scope_706: spend $627.75, 81 confirmed claims, $7.75 per claim. Not the best passing option."
+   },
+   {
+    "source_id": "outcome-report_2936",
+    "detail": "Greater London ad_23: 81 qualifying outcomes (reported 2026-11-25)."
+   },
+   {
+    "source_id": "delivery_1396",
+    "detail": "ad_23 in scope_707: spend $627.75, 189 confirmed claims, $3.32 per claim, but the scope cap is $0."
+   },
+   {
+    "source_id": "outcome-report_2940",
+    "detail": "Greater London ad_23: 189 qualifying outcomes (reported 2026-11-25)."
+   },
+   {
+    "source_id": "secondary-report_1465",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 18 of 513 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2942",
+    "detail": "ad_21 in scope_708 (ineligible): 180 confirmed claims on $1,673.82, $9.30 per claim. Evidence only."
+   },
+   {
+    "source_id": "outcome-report_2944",
+    "detail": "ad_23 in scope_708 (ineligible): 261 confirmed claims on $1,185.57, $4.54 per claim. Evidence only."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Cadbury Secret Santa 6s video, Learn More CTA. Used in the allocation."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Cadbury Secret Santa 10s video, same copy and CTA as ad_21. Not funded in an eligible scope with room."
+   },
+   {
+    "source_id": "secondary-report_1463",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 9 of 261 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2938",
+    "detail": "Greater London ad_21: 72 qualifying outcomes (reported 2026-11-25)."
+   },
+   {
+    "source_id": "secondary-report_1464",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 30 of 534 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London iOS mobile (scope_706) at the full $135. It has $4.10 per confirmed claim and a 4.92% rejected-claim rate, within the 8% limit. The cheaper ad_23 in scope_707 ($3.32) is blocked by its $0 cap, so the plan uses the best passing eligible scope."
+ }
+}

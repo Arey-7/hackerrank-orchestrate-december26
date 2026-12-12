@@ -1,0 +1,414 @@
+{
+ "case_id": "case_283",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-28",
+  "decision_deadline": "2026-03-31",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2143"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2185"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4494"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3283,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2140"
+   },
+   "result_chars": 1126,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 1953,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2143"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2185"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4494"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2140"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_44"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1210",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "opening line and named apps in copy",
+    "proposed_change": "Test an opener that names the apps carrying the group chat, such as Google Messages and WhatsApp, before the Fold8 appears. Keep the video and CTA fixed.",
+    "reference": "Peer ad_44 copy: 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp'; in ad_41 the product first appears at 00:07.0 and the opening scene runs 00:00.0 to 00:03.5 with the 'SAMSUNG presents' and 'switchers' text.",
+    "reason": "The peer leads with specific named messaging apps in its first line. Ad_41 shows no product until 00:07.0. Fund a change only if it lowers cost per retained order with returns at or below 10%.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_283",
+    "detail": "Request: budget 160 USD, cost_per_outcome objective, retained eligible Fold8 switcher order, return rate <= 10% over 7 days, decision deadline 2026-03-31."
+   },
+   {
+    "source_id": "scope_1210",
+    "detail": "Eligible California Facebook feed iOS scope, scope cap 160 USD; funded at the full cap for ad_41."
+   },
+   {
+    "source_id": "scope_1211",
+    "detail": "Texas Android scope, eligible = 0; not fundable and used as no evidence for the plan."
+   },
+   {
+    "source_id": "delivery_2140",
+    "detail": "ad_41 in scope_1210: spend 1349.4 USD, 195 qualifying outcomes, 6.92 USD per outcome, 507 featured Fold8 orders placed (outcome-report_4493), 2574 outbound clicks."
+   },
+   {
+    "source_id": "outcome-report_4494",
+    "detail": "ad_41 qualifying count 195, reported 2026-03-25, settled (no pending date), measurement_definition null, so no signed revision applies."
+   },
+   {
+    "source_id": "secondary-report_2185",
+    "detail": "ad_41 eligible_fold8_return_rate 39/507 = 7.69% over 7 days, reported 2026-03-25, settled; denominator equals the 507 featured Fold8 orders, so it passes the <= 10% limit."
+   },
+   {
+    "source_id": "delivery_2141",
+    "detail": "ad_42 in scope_1210: 143 qualifying outcomes at 9.44 USD each, secondary 45/567 = 7.94% passing (outcome-report_4496, secondary-report_2186). Costs more per outcome than ad_41, and scope room is already filled."
+   },
+   {
+    "source_id": "delivery_2142",
+    "detail": "ad_42 in ineligible scope_1211, 325 outcomes at 4.89 USD. Excluded because the scope is not eligible for this case."
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Peer Google Pixel ad_44 in scope_1209, a Fold8 California iOS audience; 5300 interactions and 4140 outbound clicks, with no qualifying outcome and an outbound-click event. Not comparable to the retained-order metric, so it cannot set an engagement target."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Peer Google Pixel copy: 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp.' Used only as the source of one creative idea."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Samsung video: product first visible at 00:07.0; the opening scene 00:00.0 to 00:03.5 shows the presenter and the 'SAMSUNG presents' and 'switchers' text."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1210 at the full 160 USD scope cap. It has 195 retained orders at 6.92 USD each, the best passing cost per outcome, and 7.69% returns under the 10% limit. Google Pixel data cannot set an engagement target because its delivery_2143 has no qualifying outcome and uses a different event and audience."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 556,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2095,
+   "stop_reason": "tool_use",
+   "seconds": 2.41,
+   "request_id": "req_011ChxMqDggS8sCPH423wbjV",
+   "cost_usd": 0.000623
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1574,
+   "cache_read_input_tokens": 10408,
+   "cache_creation_input_tokens": 2895,
+   "stop_reason": "tool_use",
+   "seconds": 7.48,
+   "request_id": "req_011ChxMqQ32adoz7sj7sc1SM",
+   "cost_usd": 0.001253
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3028,
+   "cache_read_input_tokens": 13303,
+   "cache_creation_input_tokens": 4666,
+   "stop_reason": "end_turn",
+   "seconds": 13.31,
+   "request_id": "req_011ChxMqx18g8TGGpBpbNucf",
+   "cost_usd": 0.00223
+  }
+ ],
+ "seconds": 23.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "spend_usd": 1349.4,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 507
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "spend_usd": 1349.4,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 567
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "opening line and named apps in copy",
+    "proposed_change": "Test an opener that names the apps carrying the group chat, such as Google Messages and WhatsApp, before the Fold8 appears. Keep the video and CTA fixed.",
+    "reference": "Peer ad_44 copy: 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp'; in ad_41 the product first appears at 00:07.0 and the opening scene runs 00:00.0 to 00:03.5 with the 'SAMSUNG presents' and 'switchers' text.",
+    "reason": "The peer leads with specific named messaging apps in its first line. Ad_41 shows no product until 00:07.0. Fund a change only if it lowers cost per retained order with returns at or below 10%.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_283",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-28."
+   },
+   {
+    "source_id": "scope_1210",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1211",
+    "detail": "Texas Android scope, eligible = 0; not fundable and used as no evidence for the plan."
+   },
+   {
+    "source_id": "delivery_2140",
+    "detail": "ad_41 in scope_1210: spend 1349.4 USD, 195 qualifying outcomes, 6.92 USD per outcome, 507 featured Fold8 orders placed (outcome-report_4493), 2574 outbound clicks."
+   },
+   {
+    "source_id": "outcome-report_4494",
+    "detail": "California ad_41: 195 qualifying outcomes (reported 2026-03-25)."
+   },
+   {
+    "source_id": "secondary-report_2185",
+    "detail": "California ad_41 eligible_fold8_return_rate: 39 of 507 over 7 days."
+   },
+   {
+    "source_id": "delivery_2141",
+    "detail": "ad_42 in scope_1210: 143 qualifying outcomes at 9.44 USD each, secondary 45/567 = 7.94% passing (outcome-report_4496, secondary-report_2186). Costs more per outcome than ad_41, and scope room is already filled."
+   },
+   {
+    "source_id": "delivery_2142",
+    "detail": "ad_42 in ineligible scope_1211, 325 outcomes at 4.89 USD. Excluded because the scope is not eligible for this case."
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Peer Google Pixel ad_44 in scope_1209, a Fold8 California iOS audience; 5300 interactions and 4140 outbound clicks, with no qualifying outcome and an outbound-click event. Not comparable to the retained-order metric, so it cannot set an engagement target."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Peer Google Pixel copy: 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp.' Used only as the source of one creative idea."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Samsung video: product first visible at 00:07.0; the opening scene 00:00.0 to 00:03.5 shows the presenter and the 'SAMSUNG presents' and 'switchers' text."
+   },
+   {
+    "source_id": "outcome-report_4496",
+    "detail": "California ad_42: 143 qualifying outcomes (reported 2026-03-25)."
+   },
+   {
+    "source_id": "secondary-report_2186",
+    "detail": "California ad_42 eligible_fold8_return_rate: 45 of 567 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1210 at the full 160 USD scope cap. It has 195 retained orders at 6.92 USD each, the best passing cost per outcome, and 7.69% returns under the 10% limit. Google Pixel data cannot set an engagement target because its delivery_2143 has no qualifying outcome and uses a different event and audience."
+ }
+}

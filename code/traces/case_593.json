@@ -1,0 +1,316 @@
+{
+ "case_id": "case_593",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install? Explain which breakdown matters. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-14",
+  "decision_deadline": "2026-11-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3982"
+   },
+   "result_chars": 226,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1962"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1893"
+   },
+   "result_chars": 1023,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1041"
+   },
+   "result_chars": 298,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3982"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1962"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1893"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1041"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_1041",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_593",
+    "detail": "Request: budget $130, cost_per_outcome objective, verification failure rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1041",
+    "detail": "Only eligible scope (US Northeast, Facebook, iOS, app_acquisition), scope cap $130."
+   },
+   {
+    "source_id": "delivery_1893",
+    "detail": "ad_139 in scope_1041: spend $248.28, 66 qualifying outcomes, $3.76 per outcome, 411 attributed installs as denominator."
+   },
+   {
+    "source_id": "outcome-report_3982",
+    "detail": "ad_139 qualifying count 66 for delivery_1893, reported 2026-10-30, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1962",
+    "detail": "ad_139 verification failures 42/411 = 10.22%, reported 2026-10-30, confirmed, passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_1894",
+    "detail": "ad_140 in scope_1041: $248.28 spend, 42 outcomes, $5.91 per outcome, 9.7% failure rate (outcome-report_3984, secondary-report_1963). Passes but costs more per outcome."
+   },
+   {
+    "source_id": "scope_1042",
+    "detail": "Android Northeast scope is ineligible. ad_139 there costs $6.37 per outcome; evidence only."
+   },
+   {
+    "source_id": "scope_1043",
+    "detail": "West Coast Android scope is ineligible. ad_139 there costs $8.83 per outcome; evidence only."
+   }
+  ],
+  "rationale": "Fund ad_139 in the eligible Northeast iOS scope with the full $130. It has the lowest passing cost per verified workflow at $3.76, against $5.91 for ad_140. Its verification failure rate is 10.22% (42/411), within the 12% limit. The scope cap and budget are both $130, so nothing is left unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 758,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2898,
+   "stop_reason": "tool_use",
+   "seconds": 3.81,
+   "request_id": "req_011ChxNVGj3qBLJRfUpHn95s",
+   "cost_usd": 0.000825
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1270,
+   "cache_read_input_tokens": 11211,
+   "cache_creation_input_tokens": 1636,
+   "stop_reason": "end_turn",
+   "seconds": 5.65,
+   "request_id": "req_011ChxNVZ1LPUD9XinLM2V4m",
+   "cost_usd": 0.000952
+  }
+ ],
+ "seconds": 9.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "spend_usd": 248.28,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 411
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "spend_usd": 248.28,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 402
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_593",
+    "detail": "$130 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-14."
+   },
+   {
+    "source_id": "scope_1041",
+    "detail": "Eligible placement in Northeast (Facebook app_acquisition, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1893",
+    "detail": "ad_139 in scope_1041: spend $248.28, 66 qualifying outcomes, $3.76 per outcome, 411 attributed installs as denominator."
+   },
+   {
+    "source_id": "outcome-report_3982",
+    "detail": "Northeast ad_139: 66 qualifying outcomes (reported 2026-10-30)."
+   },
+   {
+    "source_id": "secondary-report_1962",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 42 of 411 over 3 days."
+   },
+   {
+    "source_id": "delivery_1894",
+    "detail": "ad_140 in scope_1041: $248.28 spend, 42 outcomes, $5.91 per outcome, 9.7% failure rate (outcome-report_3984, secondary-report_1963). Passes but costs more per outcome."
+   },
+   {
+    "source_id": "scope_1042",
+    "detail": "Android Northeast scope is ineligible. ad_139 there costs $6.37 per outcome; evidence only."
+   },
+   {
+    "source_id": "scope_1043",
+    "detail": "West Coast Android scope is ineligible. ad_139 there costs $8.83 per outcome; evidence only."
+   },
+   {
+    "source_id": "outcome-report_3984",
+    "detail": "Northeast ad_140: 42 qualifying outcomes (reported 2026-10-30)."
+   },
+   {
+    "source_id": "secondary-report_1963",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 39 of 402 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_139 in the eligible Northeast iOS scope with the full $130. It has the lowest passing cost per verified workflow at $3.76, against $5.91 for ad_140. Its verification failure rate is 10.22% (42/411), within the 12% limit. The scope cap and budget are both $130, so nothing is left unallocated."
+ }
+}

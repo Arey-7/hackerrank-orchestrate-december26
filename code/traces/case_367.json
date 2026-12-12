@@ -1,0 +1,340 @@
+{
+ "case_id": "case_367",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-03",
+  "decision_deadline": "2026-06-05",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3501"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1734"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_302"
+   },
+   "result_chars": 231,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3499"
+   },
+   "result_chars": 217,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3501"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1734"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_302"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3499"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_880",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_367",
+    "detail": "Request as_of 2026-06-03, decision deadline 2026-06-05, budget $130, objective cost_per_outcome, secondary limit seven_day_uninstall_rate <= 10%."
+   },
+   {
+    "source_id": "scope_880",
+    "detail": "Boston eligible scope, scope cap $130; ad_12 is funded here up to its $65 ad limit."
+   },
+   {
+    "source_id": "scope_879",
+    "detail": "Seattle eligible scope, scope cap $130; no passing ad can be funded because ad_13's only in-effect limit is $0."
+   },
+   {
+    "source_id": "delivery_1665",
+    "detail": "ad_12 in scope_880: spend $742.91, 91 confirmed first fulfilled attributed app orders ($8.16 each), 14/217 seven-day uninstalls (6.45%, passes)."
+   },
+   {
+    "source_id": "outcome-report_3501",
+    "detail": "ad_12 / delivery_1665 outcome count 91, reported 2026-05-19, settled, no pending date."
+   },
+   {
+    "source_id": "secondary-report_1734",
+    "detail": "ad_12 / delivery_1665 seven-day uninstalls 14 of 217 (6.45%), reported 2026-05-23, settled."
+   },
+   {
+    "source_id": "secondary-report_1733",
+    "detail": "ad_13 / delivery_1664 seven-day uninstalls 42 of 567 (7.41%), passes the limit, but the ad cannot be funded at cutoff."
+   },
+   {
+    "source_id": "delivery_1664",
+    "detail": "ad_13 in scope_879: spend $742.91, 133 confirmed outcomes at $5.59 each, the lowest cost per outcome among candidates, but blocked by the limit below."
+   },
+   {
+    "source_id": "outcome-report_3499",
+    "detail": "ad_13 / delivery_1664 outcome count 133, reported 2026-05-19, settled."
+   },
+   {
+    "source_id": "ad-limit_301",
+    "detail": "ad_13 in scope_879 max spend $0, in effect at 2026-06-03 (effective 2026-06-02); pickup-slot capacity is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_302",
+    "detail": "ad_13 in scope_879 max spend $130, effective 2026-06-06, after the 2026-06-05 decision deadline, so it cannot be used for today's booking."
+   },
+   {
+    "source_id": "ad-limit_303",
+    "detail": "ad_12 in scope_880 max spend $65, in effect at cutoff (effective 2026-06-02), approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund ad_12 in Boston for $65, its full in-effect limit, at $8.16 per first fulfilled order with 6.45% seven-day uninstalls, which passes the 10% limit. Seattle's cheaper ad_13 ($5.59 per order) is blocked by a $0 limit in effect until the new $130 limit takes effect on June 6, after the June 5 deadline. The remaining $65 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 674,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2361,
+   "stop_reason": "tool_use",
+   "seconds": 3.48,
+   "request_id": "req_011ChxN1JSTEK6GmnixCTjKS",
+   "cost_usd": 0.000716
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1508,
+   "cache_read_input_tokens": 10674,
+   "cache_creation_input_tokens": 1160,
+   "stop_reason": "end_turn",
+   "seconds": 6.44,
+   "request_id": "req_011ChxN1ZKQZybaCTvgH7YNt",
+   "cost_usd": 0.001006
+  }
+ ],
+ "seconds": 9.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_879"
+    },
+    "spend_usd": 742.91,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 567
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "spend_usd": 742.91,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 217
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_367",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-03."
+   },
+   {
+    "source_id": "scope_880",
+    "detail": "Eligible placement in Boston (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_879",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1665",
+    "detail": "ad_12 in scope_880: spend $742.91, 91 confirmed first fulfilled attributed app orders ($8.16 each), 14/217 seven-day uninstalls (6.45%, passes)."
+   },
+   {
+    "source_id": "outcome-report_3501",
+    "detail": "Boston ad_12: 91 qualifying outcomes (reported 2026-05-19)."
+   },
+   {
+    "source_id": "secondary-report_1734",
+    "detail": "Boston ad_12 seven_day_uninstall_rate: 14 of 217 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1733",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 42 of 567 over 7 days."
+   },
+   {
+    "source_id": "delivery_1664",
+    "detail": "ad_13 in scope_879: spend $742.91, 133 confirmed outcomes at $5.59 each, the lowest cost per outcome among candidates, but blocked by the limit below."
+   },
+   {
+    "source_id": "outcome-report_3499",
+    "detail": "Seattle ad_13: 133 qualifying outcomes (reported 2026-05-19)."
+   },
+   {
+    "source_id": "ad-limit_301",
+    "detail": "ad_13 in Seattle capped at $0. Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_302",
+    "detail": "ad_13 in scope_879 max spend $130, effective 2026-06-06, after the 2026-06-05 decision deadline, so it cannot be used for today's booking."
+   },
+   {
+    "source_id": "ad-limit_303",
+    "detail": "ad_12 in Boston capped at $65. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund ad_12 in Boston for $65, its full in-effect limit, at $8.16 per first fulfilled order with 6.45% seven-day uninstalls, which passes the 10% limit. Seattle's cheaper ad_13 ($5.59 per order) is blocked by a $0 limit in effect until the new $130 limit takes effect on June 6, after the June 5 deadline. The remaining $65 stays unallocated."
+ }
+}

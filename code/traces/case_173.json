@@ -1,0 +1,344 @@
+{
+ "case_id": "case_173",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1437"
+   },
+   "result_chars": 1012,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1436"
+   },
+   "result_chars": 1012,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1506"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1505"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3025"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3023"
+   },
+   "result_chars": 214,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1437"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1436"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1506"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1505"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3025"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3023"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_736",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_173",
+    "detail": "Request budget $145, objective cost_per_outcome, success event fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%."
+   },
+   {
+    "source_id": "scope_736",
+    "detail": "Only eligible Greater London scope in this case, scope cap $145. Scopes scope_735 and scope_737 are ineligible and used as evidence only."
+   },
+   {
+    "source_id": "delivery_1437",
+    "detail": "ad_68 in scope_736: spend $929.6, 210 fulfilled featured multipack orders, $4.43 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3025",
+    "detail": "ad_68 qualifying count 210 fulfilled_featured_multipack_order, reported 2026-12-08, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1506",
+    "detail": "ad_68 in scope_736: 40/744 stock-related cancellations = 5.38%, passes <= 8%, reported 2026-12-09."
+   },
+   {
+    "source_id": "delivery_1436",
+    "detail": "ad_67 in scope_736: spend $929.6, 80 fulfilled orders, $11.62 per outcome, confirmed. Passing but less efficient than ad_68."
+   },
+   {
+    "source_id": "outcome-report_3023",
+    "detail": "ad_67 qualifying count 80 fulfilled_featured_multipack_order, reported 2026-12-08."
+   },
+   {
+    "source_id": "secondary-report_1505",
+    "detail": "ad_67 in scope_736: 34/612 = 5.56%, passes the limit."
+   },
+   {
+    "source_id": "scope_737",
+    "detail": "Ineligible West Midlands scope; ad_68 there shows $6.06 per outcome but cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_68 in the eligible Greater London desktop scope for the full $145. It delivered 210 fulfilled orders at $4.43 each, the best passing cost per outcome in an eligible scope, with a 5.38% cancellation rate under the 8% limit. The ad_67 alternative cost $11.62 per order, and the cheaper West Midlands result is ineligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 828,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2876,
+   "stop_reason": "tool_use",
+   "seconds": 3.91,
+   "request_id": "req_011ChxMcL5Ha6GW7kxQWx5j7",
+   "cost_usd": 0.000857
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1399,
+   "cache_read_input_tokens": 11189,
+   "cache_creation_input_tokens": 2252,
+   "stop_reason": "end_turn",
+   "seconds": 6.3,
+   "request_id": "req_011ChxMccp7VNussb3FiSYmP",
+   "cost_usd": 0.001093
+  }
+ ],
+ "seconds": 10.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 612
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 744
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_173",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_736",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, web). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1437",
+    "detail": "ad_68 in scope_736: spend $929.6, 210 fulfilled featured multipack orders, $4.43 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3025",
+    "detail": "Greater London ad_68: 210 qualifying outcomes (reported 2026-12-08)."
+   },
+   {
+    "source_id": "secondary-report_1506",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 40 of 744 over 3 days."
+   },
+   {
+    "source_id": "delivery_1436",
+    "detail": "ad_67 in scope_736: spend $929.6, 80 fulfilled orders, $11.62 per outcome, confirmed. Passing but less efficient than ad_68."
+   },
+   {
+    "source_id": "outcome-report_3023",
+    "detail": "Greater London ad_67: 80 qualifying outcomes (reported 2026-12-08)."
+   },
+   {
+    "source_id": "secondary-report_1505",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 34 of 612 over 3 days."
+   },
+   {
+    "source_id": "scope_737",
+    "detail": "Ineligible West Midlands scope; ad_68 there shows $6.06 per outcome but cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_68 in the eligible Greater London desktop scope for the full $145. It delivered 210 fulfilled orders at $4.43 each, the best passing cost per outcome in an eligible scope, with a 5.38% cancellation rate under the 8% limit. The ad_67 alternative cost $11.62 per order, and the cheaper West Midlands result is ineligible."
+ }
+}

@@ -1,0 +1,544 @@
+{
+ "case_id": "case_409",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 644,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_409"
+   },
+   "result_chars": 3826,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1800,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1955,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5261"
+   },
+   "result_chars": 368,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5260"
+   },
+   "result_chars": 368,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2267"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2266"
+   },
+   "result_chars": 203,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_409"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_212"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_213"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5261"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5260"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2267"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2266"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope_id": "scope_1281",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "hero image",
+    "proposed_change": "Keep the live ad_213 still: woman with a cordless drill, child with wooden blocks, headline 'Anchoring furniture keeps homes safer', copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.', CTA Learn More. Do not add the tilted, open-drawer demonstration visual.",
+    "reference": "Creative card for ad_213: headline 'Anchoring furniture keeps homes safer' in the upper frame; no tilted dresser or open drawers shown; no product clearly identifiable.",
+    "reason": "It is the arm with the lower cost per confirmed kit request ($14.07 vs $19.15) and it passes the 12% rejection limit (8.82%). It matches the model-check slot requirement of a written anchoring safety headline and model-check caption, and it avoids the demonstration tilt visual.",
+    "source_id": "ad_213"
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "product visual (follow-up test only)",
+    "proposed_change": "Test arm B: keep the headline, model-check caption, Learn More CTA and copy identical, but replace the drill-and-child still with an upright, untilted front view of the same white chest of drawers with closed drawers and a visible model-label area.",
+    "reference": "Current ad_213 still shows a drill and child with the dresser only in the background; the clearance requires the headline and model-check caption and excludes tilted demonstration visuals unless the image shows tilt.",
+    "reason": "Tests whether showing the dresser the viewer must check improves kit requests without introducing the tilt or open-drawer visual that the trafficking note restricts.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01 (ad_213, delivery_2238)",
+     "arm_02 (ad_212, delivery_2239)"
+    ],
+    "varied": [
+     "Hero image: drill-and-child family-context still (arm_01) versus tilted, open-drawer dresser demonstration still (arm_02)"
+    ],
+    "held_fixed": [
+     "Audience (scope_1281 NYC dresser owners, 45-54, Google display mobile iOS)",
+     "Placement",
+     "Delivery dates (2026-01-02)",
+     "Ad copy",
+     "CTA Learn More",
+     "Offer and destination",
+     "Spend $689.43 per arm"
+    ],
+    "finding": "Both arms spent $689.43. arm_01 (ad_213, delivery_2238) produced 49 confirmed kit requests (outcome-report_5260) at $14.07 each, with rejection 42/476 = 8.82% (secondary-report_2266), within the 12% limit. arm_02 (ad_212, delivery_2239) produced 36 at $19.15 each (outcome-report_5261), with rejection 35/357 = 9.8% (secondary-report_2267), also within the limit. Both results are final with no pending settlement. The test changed the image only, so the difference is attributable to the presentation, not to the headline or copy, which were identical; it does not isolate headline from image.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_213 drill-and-child still",
+     "B: upright untilted dresser model-check still"
+    ],
+    "varied": [
+     "Hero image only"
+    ],
+    "held_fixed": [
+     "Headline 'Anchoring furniture keeps homes safer'",
+     "Copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+     "Learn More CTA",
+     "Offer and destination",
+     "NYC scope_1281 audience, placement, device and dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if its cost per confirmed eligible kit request is below A's $14.07 on equal spend AND its rejection rate stays at or below 12%, with both arms' outcome and secondary reports final. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_409",
+    "detail": "Request: IKEA NYC wall-anchoring kit, budget $120, cost per confirmed eligible kit request, rejection rate <= 12%, as_of 2026-01-29."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible NYC scope, scope cap $120; allocation of $120 to ad_213 here."
+   },
+   {
+    "source_id": "scope_1282",
+    "detail": "Chicago scope is ineligible (eligible = 0); not funded, and ad_02 there is evidence only."
+   },
+   {
+    "source_id": "ab-test_409",
+    "detail": "Completed comparison of ad_213 (arm_01) against ad_212 (arm_02), reported 2026-01-28."
+   },
+   {
+    "source_id": "delivery_2238",
+    "detail": "arm_01 delivery for ad_213 in scope_1281, spend $689.43, 49 confirmed outcomes."
+   },
+   {
+    "source_id": "delivery_2239",
+    "detail": "arm_02 delivery for ad_212 in scope_1281, spend $689.43, 36 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_5260",
+    "detail": "Final confirmed_eligible_kit_request count 49 for delivery_2238 (ad_213), reported 2026-01-29, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "Final confirmed_eligible_kit_request count 36 for delivery_2239 (ad_212), reported 2026-01-29, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2266",
+    "detail": "ad_213 rejection 42/476 = 8.82% over 3-day window, reported 2026-01-05, meets <=12%."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "ad_212 rejection 35/357 = 9.8% over 3-day window, reported 2026-01-06, meets <=12%."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "detail": "Signed trafficking handoff effective 2026-01-28 for ad_213 at $120; demonstration inventory only if the image shows the tilted dresser and open drawers; the delivered ad's asset, caption and CTA are the approved package."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "detail": "Signed trafficking handoff effective 2026-01-28 for ad_212 at $120; the preview master is for production reference, and the headline-only comparison asset is outside this slot."
+   },
+   {
+    "source_id": "ad-limit_893",
+    "detail": "Superseded preliminary slot spec for ad_213: model-check slot needs the written anchoring safety headline and model-check caption; no demonstration-only tilt visual."
+   },
+   {
+    "source_id": "ad-limit_895",
+    "detail": "Superseded preliminary slot spec for ad_212 with the same model-check slot rule."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Creative card: drill-and-child still with headline 'Anchoring furniture keeps homes safer'; no tilted dresser; copy 'Check your dresser model...' and Learn More CTA."
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "Creative card: tilted white chest with open drawers and spilled items; headline 'Anchoring furniture keeps homes safer'; media file is the preview master."
+   }
+  ],
+  "rationale": "Fund ad_213 at $120 in scope_1281, the best passing candidate at $14.07 per confirmed kit request with 8.82% rejection, within the 12% limit. Its image meets the model-check slot clearance and avoids the tilted demonstration visual. ad_212 passes at $19.15 but is the costlier, tilted demonstration asset."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 555,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3095,
+   "stop_reason": "tool_use",
+   "seconds": 2.29,
+   "request_id": "req_011ChxN7NPzgMfK48NQXo2wP",
+   "cost_usd": 0.000748
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 7575,
+   "cache_read_input_tokens": 11408,
+   "cache_creation_input_tokens": 4167,
+   "stop_reason": "end_turn",
+   "seconds": 31.58,
+   "request_id": "req_011ChxN7YAsJ7Sh7Eu1AWFfq",
+   "cost_usd": 0.004423
+  }
+ ],
+ "seconds": 33.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 357
+    }
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 476
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "hero image",
+    "proposed_change": "Keep the live ad_213 still: woman with a cordless drill, child with wooden blocks, headline 'Anchoring furniture keeps homes safer', copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.', CTA Learn More. Do not add the tilted, open-drawer demonstration visual.",
+    "reference": "Creative card for ad_213: headline 'Anchoring furniture keeps homes safer' in the upper frame; no tilted dresser or open drawers shown; no product clearly identifiable.",
+    "reason": "It is the arm with the lower cost per confirmed kit request ($14.07 vs $19.15) and it passes the 12% rejection limit (8.82%). It matches the model-check slot requirement of a written anchoring safety headline and model-check caption, and it avoids the demonstration tilt visual.",
+    "source_id": "ad_213"
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "product visual (follow-up test only)",
+    "proposed_change": "Test arm B: keep the headline, model-check caption, Learn More CTA and copy identical, but replace the drill-and-child still with an upright, untilted front view of the same white chest of drawers with closed drawers and a visible model-label area.",
+    "reference": "Current ad_213 still shows a drill and child with the dresser only in the background; the clearance requires the headline and model-check caption and excludes tilted demonstration visuals unless the image shows tilt.",
+    "reason": "Tests whether showing the dresser the viewer must check improves kit requests without introducing the tilt or open-drawer visual that the trafficking note restricts.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01 (ad_213, delivery_2238)",
+     "arm_02 (ad_212, delivery_2239)"
+    ],
+    "varied": [
+     "Hero image: drill-and-child family-context still (arm_01) versus tilted, open-drawer dresser demonstration still (arm_02)"
+    ],
+    "held_fixed": [
+     "Audience (scope_1281 NYC dresser owners, 45-54, Google display mobile iOS)",
+     "Placement",
+     "Delivery dates (2026-01-02)",
+     "Ad copy",
+     "CTA Learn More",
+     "Offer and destination",
+     "Spend $689.43 per arm"
+    ],
+    "finding": "Both arms spent $689.43. arm_01 (ad_213, delivery_2238) produced 49 confirmed kit requests (outcome-report_5260) at $14.07 each, with rejection 42/476 = 8.82% (secondary-report_2266), within the 12% limit. arm_02 (ad_212, delivery_2239) produced 36 at $19.15 each (outcome-report_5261), with rejection 35/357 = 9.8% (secondary-report_2267), also within the limit. Both results are final with no pending settlement. The test changed the image only, so the difference is attributable to the presentation, not to the headline or copy, which were identical; it does not isolate headline from image."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_213 drill-and-child still",
+     "B: upright untilted dresser model-check still"
+    ],
+    "varied": [
+     "Hero image only"
+    ],
+    "held_fixed": [
+     "Headline 'Anchoring furniture keeps homes safer'",
+     "Copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+     "Learn More CTA",
+     "Offer and destination",
+     "NYC scope_1281 audience, placement, device and dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B only if its cost per confirmed eligible kit request is below A's $14.07 on equal spend AND its rejection rate stays at or below 12%, with both arms' outcome and secondary reports final. Otherwise keep A."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_409",
+    "detail": "$120 budget, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-29."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible placement in New York City (Google Ads google_display, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1282",
+    "detail": "Chicago scope is ineligible (eligible = 0); not funded, and ad_02 there is evidence only."
+   },
+   {
+    "source_id": "ab-test_409",
+    "detail": "Completed comparison of ad_213 (arm_01) against ad_212 (arm_02), reported 2026-01-28."
+   },
+   {
+    "source_id": "delivery_2238",
+    "detail": "arm_01 delivery for ad_213 in scope_1281, spend $689.43, 49 confirmed outcomes."
+   },
+   {
+    "source_id": "delivery_2239",
+    "detail": "arm_02 delivery for ad_212 in scope_1281, spend $689.43, 36 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_5260",
+    "detail": "New York City ad_213: 49 qualifying outcomes (reported 2026-01-29)."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "New York City ad_212: 36 qualifying outcomes (reported 2026-01-29)."
+   },
+   {
+    "source_id": "secondary-report_2266",
+    "detail": "New York City ad_213 kit_eligibility_rejection_rate: 42 of 476 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "New York City ad_212 kit_eligibility_rejection_rate: 35 of 357 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "detail": "ad_213 in New York City capped at $120. Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "detail": "ad_212 in New York City capped at $120. Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_893",
+    "detail": "Superseded preliminary slot spec for ad_213: model-check slot needs the written anchoring safety headline and model-check caption; no demonstration-only tilt visual."
+   },
+   {
+    "source_id": "ad-limit_895",
+    "detail": "Superseded preliminary slot spec for ad_212 with the same model-check slot rule."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Creative card: drill-and-child still with headline 'Anchoring furniture keeps homes safer'; no tilted dresser; copy 'Check your dresser model...' and Learn More CTA."
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "Creative card: tilted white chest with open drawers and spilled items; headline 'Anchoring furniture keeps homes safer'; media file is the preview master."
+   }
+  ],
+  "rationale": "Fund ad_213 at $120 in scope_1281, the best passing candidate at $14.07 per confirmed kit request with 8.82% rejection, within the 12% limit. Its image meets the model-check slot clearance and avoids the tilted demonstration visual. ad_212 passes at $19.15 but is the costlier, tilted demonstration asset."
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "case_id": "case_209",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "question": "Ramp’s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "target_company_share_of_booked_demos",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 80
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2508"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2506"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1968"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_962"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2153,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2508"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2506"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1968"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_962"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_55"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_425",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_209",
+    "detail": "Request: $130 budget, cost_per_outcome objective, audited target-company share must be at least 80%, one attended demo per eligible company."
+   },
+   {
+    "source_id": "scope_425",
+    "detail": "US Northeast LinkedIn feed scope, eligible, scope cap $130; the only eligible scope with a passing candidate."
+   },
+   {
+    "source_id": "scope_426",
+    "detail": "Singapore scope, ineligible; ad_54 there (delivery_963) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_962",
+    "detail": "ad_55 delivery in scope_425: spend $425.46, 114 attended qualifying demos, $3.73 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1968",
+    "detail": "ad_55 attended-demo count of 114, reported 2026-01-09, confirmed with no settlement pending and no measurement-definition revision."
+   },
+   {
+    "source_id": "secondary-report_2508",
+    "detail": "ad_55 audited share 99/120 = 82.5%, reported 2026-01-14, settled, meets the 80% limit."
+   },
+   {
+    "source_id": "delivery_961",
+    "detail": "ad_54 delivery in scope_425: 150 attended demos at $2.84 per outcome, the cheapest per outcome but not eligible to fund."
+   },
+   {
+    "source_id": "secondary-report_2506",
+    "detail": "ad_54 audited share 93/120 = 77.5%, reported 2026-01-14, settled, fails the 80% limit, so ad_54 is blocked."
+   }
+  ],
+  "rationale": "Reserve ad_55 for $130 in scope_425, the full budget and scope cap. Its audited share is 82.5% (99/120), which passes the 80% limit. Its cost is $3.73 per attended demo. The cheaper ad_54 at $2.84 fails at 77.5%, so it cannot be booked."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 545,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2095,
+   "stop_reason": "tool_use",
+   "seconds": 2.72,
+   "request_id": "req_011ChxMgBwW1ynZum9yVovD2",
+   "cost_usd": 0.000618
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1636,
+   "cache_read_input_tokens": 10408,
+   "cache_creation_input_tokens": 2239,
+   "stop_reason": "end_turn",
+   "seconds": 7.28,
+   "request_id": "req_011ChxMgPZkXmebpHdJrZDSQ",
+   "cost_usd": 0.001202
+  }
+ ],
+ "seconds": 10.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false,
+     "numerator": 93,
+     "denominator": 120
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 82.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true,
+     "numerator": 99,
+     "denominator": 120
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_209",
+    "detail": "$130 budget, objective cost_per_outcome, target_company_share_of_booked_demos >= 80%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_425",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, Windows). Spend cap $130."
+   },
+   {
+    "source_id": "scope_426",
+    "detail": "Singapore scope, ineligible; ad_54 there (delivery_963) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_962",
+    "detail": "ad_55 delivery in scope_425: spend $425.46, 114 attended qualifying demos, $3.73 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1968",
+    "detail": "Northeast ad_55: 114 qualifying outcomes (reported 2026-01-09)."
+   },
+   {
+    "source_id": "secondary-report_2508",
+    "detail": "Northeast ad_55 target_company_share_of_booked_demos: 99 of 120 over 7 days."
+   },
+   {
+    "source_id": "delivery_961",
+    "detail": "ad_54 delivery in scope_425: 150 attended demos at $2.84 per outcome, the cheapest per outcome but not eligible to fund."
+   },
+   {
+    "source_id": "secondary-report_2506",
+    "detail": "Northeast ad_54 target_company_share_of_booked_demos: 93 of 120 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1966",
+    "detail": "Northeast ad_54: 150 qualifying outcomes (reported 2026-01-09)."
+   }
+  ],
+  "rationale": "Reserve ad_55 for $130 in scope_425, the full budget and scope cap. Its audited share is 82.5% (99/120), which passes the 80% limit. Its cost is $3.73 per attended demo. The cheaper ad_54 at $2.84 fails at 77.5%, so it cannot be booked."
+ }
+}

@@ -1,0 +1,517 @@
+{
+ "case_id": "case_533",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2462"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2463"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5138"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5140"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 5294,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2462"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2463"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5138"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5140"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_42"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1442",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1443",
+    "allocation_usd": 90
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "opening scene",
+    "proposed_change": "Open on the exact group-chat workflow (a phone showing a group chat carrying over to the Fold8) instead of the seated-talk opening, and keep the same copy, CTA and offer for the comparison arm.",
+    "reference": "ad_41 00:00.0–00:01.0 shows a woman talking with 'SAMSUNG presents'; the product is first visible at 00:07.0 and no workflow appears before that.",
+    "reason": "The draft question asks whether showing the workflow earlier changes qualified orders. ad_41 shows no workflow until 00:07.0, so an earlier-workflow arm isolates that question.",
+    "source_id": "outcome-report_5138"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 current opening (product first visible 00:07.0)",
+     "B: ad_41 with exact group-chat workflow shown in the first 3 seconds"
+    ],
+    "varied": [
+     "Timing of the exact workflow in the opening scene"
+    ],
+    "held_fixed": [
+     "California Instagram Stories audience (scope_1442)",
+     "Copy",
+     "CTA",
+     "Offer",
+     "Placement",
+     "Dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to arm B only if cost per retained eligible Fold8 switcher order is lower and eligible_fold8_return_rate stays at or below 10% after both arms settle. Otherwise keep arm A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test is awaiting approval and is not funded in today's allocation. It cannot settle by the 2026-03-27 decision deadline, so today's $150 booking does not depend on it. Re-check after it settles."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_533",
+    "detail": "Request: split $160 across approved markets for retained Fold8 switcher orders; cost_per_outcome; return rate <= 10%; decision deadline 2026-03-27."
+   },
+   {
+    "source_id": "scope_1442",
+    "detail": "California Instagram Stories, eligible, no scope cap; ad_41 capped at $60 by ad-limit_606 and ad_45 fails the limit at 15.0%."
+   },
+   {
+    "source_id": "scope_1443",
+    "detail": "Texas Instagram Stories, eligible, scope cap $135; ad_42 capped at $90 by ad-limit_607, leaving $45 scope room with no other passing ad."
+   },
+   {
+    "source_id": "delivery_2451",
+    "detail": "ad_41 in scope_1442: 242 retained orders, $1121.01 spend, $4.63 per outcome, 20/360 return rate (5.56%), confirmed."
+   },
+   {
+    "source_id": "delivery_2452",
+    "detail": "ad_42 in scope_1443: 165 retained orders, $1121.01 spend, $6.79 per outcome, 39/585 return rate (6.67%), confirmed."
+   },
+   {
+    "source_id": "delivery_2453",
+    "detail": "ad_45 in scope_1442: 330 outcomes at $3.40 but 105/700 return rate (15.0%), which fails the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5138",
+    "detail": "Confirmed count of 242 retained eligible Fold8 switcher orders for delivery_2451 (ad_41), reported 2026-03-21, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_5140",
+    "detail": "Confirmed count of 165 retained eligible Fold8 switcher orders for delivery_2452 (ad_42), reported 2026-03-21, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2462",
+    "detail": "ad_41 eligible_fold8_return_rate 20/360 over 7 days, reported 2026-03-22, confirmed, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_2463",
+    "detail": "ad_42 eligible_fold8_return_rate 39/585 over 7 days, reported 2026-03-20, confirmed, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_2464",
+    "detail": "ad_45 return rate 105/700 (15.0%) in delivery_2453, fails the limit."
+   },
+   {
+    "source_id": "ad-limit_606",
+    "detail": "Signed clearance capping ad_41 in scope_1442 at $60, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_607",
+    "detail": "Signed clearance capping ad_42 in scope_1443 at $90, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_608",
+    "detail": "Raises ad_41 to $160 effective 2026-03-28, after the 2026-03-24 cutoff and the 2026-03-27 deadline, so it is not used."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Creative card: 15s video; product first visible at 00:07.0; no workflow shown before that."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Creative card: Quick Share workflow shown 00:07.8–00:10.8, which is the exact workflow in this ad."
+   }
+  ],
+  "rationale": "Keep the baseline: $60 to ad_41 in California and $90 to ad_42 in Texas, with $10 unallocated. ad_41 is the cheapest passing ad at $4.63 per retained order, and ad_42 is at $6.79 and passes the 10% return limit. ad_45 is cheaper at $3.40 but fails with 15.0% returns. The creative test is awaiting approval and cannot settle before the 2026-03-27 deadline, so it does not change today's spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 895,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2811,
+   "stop_reason": "tool_use",
+   "seconds": 4.05,
+   "request_id": "req_011ChxNNHbSX6V4PV1YRqHNy",
+   "cost_usd": 0.000882
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3380,
+   "cache_read_input_tokens": 11124,
+   "cache_creation_input_tokens": 5924,
+   "stop_reason": "end_turn",
+   "seconds": 12.94,
+   "request_id": "req_011ChxNNavjLYbViyAuoiwRU",
+   "cost_usd": 0.002542
+  }
+ ],
+ "seconds": 17.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 242,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 330,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 105,
+     "denominator": 700
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 585
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "opening scene",
+    "proposed_change": "Open on the exact group-chat workflow (a phone showing a group chat carrying over to the Fold8) instead of the seated-talk opening, and keep the same copy, CTA and offer for the comparison arm.",
+    "reference": "ad_41 00:00.0–00:01.0 shows a woman talking with 'SAMSUNG presents'; the product is first visible at 00:07.0 and no workflow appears before that.",
+    "reason": "The draft question asks whether showing the workflow earlier changes qualified orders. ad_41 shows no workflow until 00:07.0, so an earlier-workflow arm isolates that question.",
+    "source_id": "outcome-report_5138"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 current opening (product first visible 00:07.0)",
+     "B: ad_41 with exact group-chat workflow shown in the first 3 seconds"
+    ],
+    "varied": [
+     "Timing of the exact workflow in the opening scene"
+    ],
+    "held_fixed": [
+     "California Instagram Stories audience (scope_1442)",
+     "Copy",
+     "CTA",
+     "Offer",
+     "Placement",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to arm B only if cost per retained eligible Fold8 switcher order is lower and eligible_fold8_return_rate stays at or below 10% after both arms settle. Otherwise keep arm A.",
+    "timing_note": "The test is awaiting approval and is not funded in today's allocation. It cannot settle by the 2026-03-27 decision deadline, so today's $150 booking does not depend on it. Re-check after it settles."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_533",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-24."
+   },
+   {
+    "source_id": "scope_1442",
+    "detail": "Eligible placement in California (Instagram instagram_stories, iOS)."
+   },
+   {
+    "source_id": "scope_1443",
+    "detail": "Eligible placement in Texas (Instagram instagram_stories, Android). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2451",
+    "detail": "ad_41 in scope_1442: 242 retained orders, $1121.01 spend, $4.63 per outcome, 20/360 return rate (5.56%), confirmed."
+   },
+   {
+    "source_id": "delivery_2452",
+    "detail": "ad_42 in scope_1443: 165 retained orders, $1121.01 spend, $6.79 per outcome, 39/585 return rate (6.67%), confirmed."
+   },
+   {
+    "source_id": "delivery_2453",
+    "detail": "ad_45 in scope_1442: 330 outcomes at $3.40 but 105/700 return rate (15.0%), which fails the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5138",
+    "detail": "California ad_41: 242 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "outcome-report_5140",
+    "detail": "Texas ad_42: 165 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "secondary-report_2462",
+    "detail": "California ad_41 eligible_fold8_return_rate: 20 of 360 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2463",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 39 of 585 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2464",
+    "detail": "California ad_45 eligible_fold8_return_rate: 105 of 700 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_606",
+    "detail": "ad_41 in California capped at $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_607",
+    "detail": "ad_42 in Texas capped at $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_608",
+    "detail": "Raises ad_41 to $160 effective 2026-03-28, after the 2026-03-24 cutoff and the 2026-03-27 deadline, so it is not used."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Creative card: 15s video; product first visible at 00:07.0; no workflow shown before that."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Creative card: Quick Share workflow shown 00:07.8–00:10.8, which is the exact workflow in this ad."
+   },
+   {
+    "source_id": "outcome-report_5142",
+    "detail": "California ad_45: 330 qualifying outcomes (reported 2026-03-21)."
+   }
+  ],
+  "rationale": "Keep the baseline: $60 to ad_41 in California and $90 to ad_42 in Texas, with $10 unallocated. ad_41 is the cheapest passing ad at $4.63 per retained order, and ad_42 is at $6.79 and passes the 10% return limit. ad_45 is cheaper at $3.40 but fails with 15.0% returns. The creative test is awaiting approval and cannot settle before the 2026-03-27 deadline, so it does not change today's spend."
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "case_id": "case_161",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 3,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_161"
+   },
+   "result_chars": 4695,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_742"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2500"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5217"
+   },
+   "result_chars": 344,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result_chars": 1642,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_161"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_742"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2500"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5217"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_173"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_208",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_173",
+    "element": "first line of ad copy",
+    "proposed_change": "Keep the size-check line but add the fit guide: \"Check available Air Monarch IV sizes and fit before ordering.\" Keep the image, body copy, CTA and audience fixed.",
+    "reference": "Copy line \"Check available Air Monarch IV sizes before ordering.\" (ad_173 caption) in ab-test_161 arm_02; delivery_649 return rate 12.56% (27/215).",
+    "reason": "The size-check caption lowered cost per retained order to $5.65 but pushed the pooled return rate to 10.46%, above the 10% limit. Naming fit should set expectations before purchase and may reduce returns, but this must be tested before it can ship.",
+    "source_id": "ab-test_161"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added caption line \"Check available Air Monarch IV sizes before ordering.\" before the original first sentence (arm_02 only)"
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Body copy and media",
+     "Market (California, Instagram feed, iOS, 18-24)",
+     "Delivery dates",
+     "Assignment roster",
+     "Audit window"
+    ],
+    "finding": "arm_01 (ad_92, delivery_647): $638.85 spend, 65 retained orders, $9.83 per order, return rate 9.35% (50/535), passes. arm_02 (ad_173, deliveries 648 and 649): $638.85 spend, 113 retained orders, $5.65 per order, return rate 10.46% (57/545), fails the 10% limit. Delivery_649 was revised by a signed return reconciliation from 90 to 83 orders (outcome-report_5217) and its return rate is 12.56%, failing. Delivery_648 alone passed at 9.09% (30/330). The better sales result cannot ship because the pooled return rate fails; the test supports only that the caption lowers cost per order and raises returns. All reports are settled, so no pending result affects today's booking.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_92 copy",
+     "ad_173 copy with fit guide in first line"
+    ],
+    "varied": [
+     "First copy line: size check plus fit guide"
+    ],
+    "held_fixed": [
+     "Image",
+     "CTA",
+     "Offer",
+     "California Instagram feed iOS audience aged 18-24",
+     "Delivery dates",
+     "Per-arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the fit-guide arm only if its cost per retained Air Monarch IV order is below $9.83 and its settled 7-day eligible return rate is at or below 10%. Otherwise keep ad_92.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The 7-day return window must close after delivery and the returns must settle before the result is usable, so the test cannot settle by the 2026-09-29 decision deadline. Run it after the deadline; ad_92 stays live until then."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_161",
+    "detail": "Request: Air Monarch IV, cost per retained order, return rate limit 10%, budget $125, decision deadline 2026-09-29."
+   },
+   {
+    "source_id": "scope_208",
+    "detail": "California Instagram feed iOS audience, eligible, scope cap $125."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Passing candidate: $125 allocated in scope_208; pooled 65 retained orders at $9.83 each; return rate 50/535 = 9.35% (secondary-report_741, reported 2026-09-17)."
+   },
+   {
+    "source_id": "delivery_647",
+    "detail": "ad_92 delivery in scope_208; outcome-report_1350 (65 orders, no revision); secondary-report_741 (9.35%)."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "Fails the limit: pooled 113 orders at $5.65 each but return rate 57/545 = 10.46%, so not allocated."
+   },
+   {
+    "source_id": "delivery_648",
+    "detail": "ad_173 delivery in scope_208; outcome-report_1352 (30 orders); secondary-report_742 (30/330 = 9.09%, passes alone)."
+   },
+   {
+    "source_id": "delivery_649",
+    "detail": "ad_173 delivery in scope_208; signed return reconciliation outcome-report_5217 revised 90 to 83 orders; secondary-report_2500 gives 27/215 = 12.56%, fails."
+   },
+   {
+    "source_id": "outcome-report_5217",
+    "detail": "Signed return reconciliation for delivery_649: 7 of 90 credited orders returned, leaving 83 retained orders, reported 2026-09-25."
+   },
+   {
+    "source_id": "secondary-report_2500",
+    "detail": "Latest return-rate report for delivery_649: 27/215 = 12.56%, reported 2026-09-25, settles_on null."
+   },
+   {
+    "source_id": "ab-test_161",
+    "detail": "Completed comparison: arm_01 ad_92 vs arm_02 ad_173 with the added caption line; arm_02 fails the return limit on pooled results."
+   }
+  ],
+  "rationale": "Fund ad_92 at $125 in California. It is the best passing ad: $9.83 per retained order with a 9.35% return rate under the 10% limit. ad_173 costs less per order at $5.65, but its pooled 10.46% return rate fails, so it cannot ship."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/nike/air-monarch-on-and-off-field-1362780035846833.jpg]: unknown source_id media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 371,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2338,
+   "stop_reason": "tool_use",
+   "seconds": 2.13,
+   "request_id": "req_011ChxMaMKPxzHraa4cY6A5r",
+   "cost_usd": 0.000561
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4186,
+   "cache_read_input_tokens": 10651,
+   "cache_creation_input_tokens": 3424,
+   "stop_reason": "end_turn",
+   "seconds": 17.72,
+   "request_id": "req_011ChxMaWSKkiSYL39eGKjjf",
+   "cost_usd": 0.002628
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2296,
+   "cache_read_input_tokens": 14075,
+   "cache_creation_input_tokens": 4303,
+   "stop_reason": "end_turn",
+   "seconds": 6.98,
+   "request_id": "req_011ChxMbpADDrWLyV8HjCRZK",
+   "cost_usd": 0.001827
+  }
+ ],
+ "seconds": 26.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 113,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 10.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 57,
+     "denominator": 545
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 9.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 535
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_173",
+    "element": "first line of ad copy",
+    "proposed_change": "Keep the size-check line but add the fit guide: \"Check available Air Monarch IV sizes and fit before ordering.\" Keep the image, body copy, CTA and audience fixed.",
+    "reference": "Copy line \"Check available Air Monarch IV sizes before ordering.\" (ad_173 caption) in ab-test_161 arm_02; delivery_649 return rate 12.56% (27/215).",
+    "reason": "The size-check caption lowered cost per retained order to $5.65 but pushed the pooled return rate to 10.46%, above the 10% limit. Naming fit should set expectations before purchase and may reduce returns, but this must be tested before it can ship.",
+    "source_id": "ab-test_161"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added caption line \"Check available Air Monarch IV sizes before ordering.\" before the original first sentence (arm_02 only)"
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Body copy and media",
+     "Market (California, Instagram feed, iOS, 18-24)",
+     "Delivery dates",
+     "Assignment roster",
+     "Audit window"
+    ],
+    "finding": "arm_01 (ad_92, delivery_647): $638.85 spend, 65 retained orders, $9.83 per order, return rate 9.35% (50/535), passes. arm_02 (ad_173, deliveries 648 and 649): $638.85 spend, 113 retained orders, $5.65 per order, return rate 10.46% (57/545), fails the 10% limit. Delivery_649 was revised by a signed return reconciliation from 90 to 83 orders (outcome-report_5217) and its return rate is 12.56%, failing. Delivery_648 alone passed at 9.09% (30/330). The better sales result cannot ship because the pooled return rate fails; the test supports only that the caption lowers cost per order and raises returns. All reports are settled, so no pending result affects today's booking."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_92 copy",
+     "ad_173 copy with fit guide in first line"
+    ],
+    "varied": [
+     "First copy line: size check plus fit guide"
+    ],
+    "held_fixed": [
+     "Image",
+     "CTA",
+     "Offer",
+     "California Instagram feed iOS audience aged 18-24",
+     "Delivery dates",
+     "Per-arm spend"
+    ],
+    "decision_rule": "Switch to the fit-guide arm only if its cost per retained Air Monarch IV order is below $9.83 and its settled 7-day eligible return rate is at or below 10%. Otherwise keep ad_92.",
+    "fits_deadline": false,
+    "timing_note": "The 7-day return window must close after delivery and the returns must settle before the result is usable, so the test cannot settle by the 2026-09-29 decision deadline. Run it after the deadline; ad_92 stays live until then."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_161",
+    "detail": "$125 budget, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-26."
+   },
+   {
+    "source_id": "scope_208",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Passing candidate: $125 allocated in scope_208; pooled 65 retained orders at $9.83 each; return rate 50/535 = 9.35% (secondary-report_741, reported 2026-09-17)."
+   },
+   {
+    "source_id": "delivery_647",
+    "detail": "ad_92 delivery in scope_208; outcome-report_1350 (65 orders, no revision); secondary-report_741 (9.35%)."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "Fails the limit: pooled 113 orders at $5.65 each but return rate 57/545 = 10.46%, so not allocated."
+   },
+   {
+    "source_id": "delivery_648",
+    "detail": "ad_173 delivery in scope_208; outcome-report_1352 (30 orders); secondary-report_742 (30/330 = 9.09%, passes alone)."
+   },
+   {
+    "source_id": "delivery_649",
+    "detail": "ad_173 delivery in scope_208; signed return reconciliation outcome-report_5217 revised 90 to 83 orders; secondary-report_2500 gives 27/215 = 12.56%, fails."
+   },
+   {
+    "source_id": "outcome-report_5217",
+    "detail": "California ad_173: 83 qualifying outcomes (reported 2026-09-25)."
+   },
+   {
+    "source_id": "secondary-report_2500",
+    "detail": "California ad_173 eligible_air_monarch_iv_return_rate: 27 of 215 over 7 days."
+   },
+   {
+    "source_id": "ab-test_161",
+    "detail": "Completed comparison: arm_01 ad_92 vs arm_02 ad_173 with the added caption line; arm_02 fails the return limit on pooled results."
+   },
+   {
+    "source_id": "outcome-report_1352",
+    "detail": "California ad_173: 30 qualifying outcomes (reported 2026-09-14)."
+   },
+   {
+    "source_id": "secondary-report_742",
+    "detail": "California ad_173 eligible_air_monarch_iv_return_rate: 30 of 330 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1350",
+    "detail": "California ad_92: 65 qualifying outcomes (reported 2026-09-14)."
+   },
+   {
+    "source_id": "secondary-report_741",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 50 of 535 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_92 at $125 in California. It is the best passing ad: $9.83 per retained order with a 9.35% return rate under the 10% limit. ad_173 costs less per order at $5.65, but its pooled 10.46% return rate fails, so it cannot ship."
+ }
+}

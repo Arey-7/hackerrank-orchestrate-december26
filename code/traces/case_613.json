@@ -1,0 +1,452 @@
+{
+ "case_id": "case_613",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_180",
+    "scope": {
+     "scope_id": "scope_225"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_613"
+   },
+   "result_chars": 3848,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 3748,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 3675,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_613"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_180"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_113"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_180",
+    "scope_id": "scope_225",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "opening line of ad copy",
+    "proposed_change": "Test the opening line alone: put \"Run the required workflow before publishing your first project.\" first in the ad_113 copy, keep the CTA blank, and change nothing else.",
+    "reference": "ab-test_613 arm_02 changed the opening line and added the Learn More CTA together; the copy line is \"Run the required workflow before publishing your first project.\"",
+    "reason": "The completed test changed two elements at once, so it cannot credit the opening line alone. Isolating the line shows whether it drives the lift.",
+    "source_id": "ab-test_613"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_613",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the copy",
+     "CTA changed from no label to Learn More"
+    ],
+    "held_fixed": [
+     "Northeast audience (scope_225)",
+     "YouTube in-feed mobile iOS placement",
+     "Delivery date 2025-12-11",
+     "Video asset",
+     "Original body copy",
+     "Offer",
+     "Arm spend $783.37"
+    ],
+    "finding": "At equal spend of $783.37 per arm, arm_01 (ad_113, delivery_672) had 77 confirmed verified projects at $10.17 each. Arm_02 (ad_180, delivery_673) had 175 at $4.48 each. Both arms passed the 10% limit: 8.8% (77/875) and 9.38% (84/896). The result is one bundled edit, so it cannot be credited to the opening line alone.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_113 copy with no CTA (current)",
+     "ad_113 copy with opening line added and no CTA"
+    ],
+    "varied": [
+     "Opening line only"
+    ],
+    "held_fixed": [
+     "CTA (none)",
+     "Body copy",
+     "Video asset",
+     "Northeast audience",
+     "YouTube in-feed mobile iOS placement",
+     "Dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the opening-line version if cost per verified first published project is lower than the control and post-publish verification failure stays at or below 10% after both arms settle. Keep the current copy otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_613",
+    "detail": "Completed Northeast test. arm_01 is ad_113 with delivery_672 at $783.37 spend, 77 outcomes, $10.17 each. arm_02 is ad_180 with delivery_673 at $783.37 spend, 175 outcomes, $4.48 each. Both arms changed the opening line and CTA together."
+   },
+   {
+    "source_id": "delivery_672",
+    "detail": "ad_113 in scope_225: $783.37 spend, 77 outcomes, reported 2025-12-15."
+   },
+   {
+    "source_id": "delivery_673",
+    "detail": "ad_180 in scope_225: $783.37 spend, 175 outcomes, reported 2025-12-15."
+   },
+   {
+    "source_id": "outcome-report_1400",
+    "detail": "ad_113 qualifying count 77, confirmed, settles_on null, measurement_definition null."
+   },
+   {
+    "source_id": "outcome-report_1402",
+    "detail": "ad_180 qualifying count 175, confirmed, settles_on null, measurement_definition null."
+   },
+   {
+    "source_id": "secondary-report_767",
+    "detail": "ad_113 verification failure 77/875 = 8.8%, meets the <=10% limit, confirmed."
+   },
+   {
+    "source_id": "secondary-report_768",
+    "detail": "ad_180 verification failure 84/896 = 9.38%, meets the <=10% limit, confirmed."
+   },
+   {
+    "source_id": "scope_225",
+    "detail": "Only eligible scope (Northeast, YouTube in-feed, mobile iOS). Scope cap $145, which equals the budget."
+   },
+   {
+    "source_id": "scope_226",
+    "detail": "West Coast Android scope, eligible = 0. Its ad_114 result (210 outcomes, $3.17, 8.62%) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_674",
+    "detail": "ad_114 in scope_226 (ineligible), $665.84 spend, 210 outcomes. Peer evidence only."
+   },
+   {
+    "source_id": "ad_180",
+    "detail": "Copy: \"Run the required workflow before publishing your first project.\" plus the verify-and-publish line, CTA Learn More. Video shows the prompt from 00:01.0 and the schedule dashboard from 00:06.0."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Copy: verify-and-publish line only, no CTA. Same video asset as ad_180."
+   },
+   {
+    "source_id": "case_613",
+    "detail": "Request: budget $145, cost per verified first published project, secondary limit <=10%."
+   }
+  ],
+  "rationale": "Fund ad_180 at $145 in Northeast (scope_225), the only eligible scope. It delivered 175 verified projects at $4.48 each and passed the 10% limit at 9.38%. The lift came from the opening line and CTA together, so repeat it only after the single-edit test in scope_225."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 269,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2120,
+   "stop_reason": "tool_use",
+   "seconds": 1.73,
+   "request_id": "req_011ChxNYBXqcd1DdGiFpDaZ3",
+   "cost_usd": 0.000483
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4042,
+   "cache_read_input_tokens": 10433,
+   "cache_creation_input_tokens": 4871,
+   "stop_reason": "end_turn",
+   "seconds": 16.99,
+   "request_id": "req_011ChxNYJx5cdSNVTNDKgwE1",
+   "cost_usd": 0.002734
+  }
+ ],
+ "seconds": 18.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_180",
+    "scope": {
+     "scope_id": "scope_225"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_225"
+    },
+    "spend_usd": 783.37,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 77,
+     "denominator": 875
+    }
+   },
+   {
+    "ad_variant_id": "ad_180",
+    "scope": {
+     "scope_id": "scope_225"
+    },
+    "spend_usd": 783.37,
+    "qualifying_outcomes": 175,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 84,
+     "denominator": 896
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "opening line of ad copy",
+    "proposed_change": "Test the opening line alone: put \"Run the required workflow before publishing your first project.\" first in the ad_113 copy, keep the CTA blank, and change nothing else.",
+    "reference": "ab-test_613 arm_02 changed the opening line and added the Learn More CTA together; the copy line is \"Run the required workflow before publishing your first project.\"",
+    "reason": "The completed test changed two elements at once, so it cannot credit the opening line alone. Isolating the line shows whether it drives the lift.",
+    "source_id": "ab-test_613"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_613",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the copy",
+     "CTA changed from no label to Learn More"
+    ],
+    "held_fixed": [
+     "Northeast audience (scope_225)",
+     "YouTube in-feed mobile iOS placement",
+     "Delivery date 2025-12-11",
+     "Video asset",
+     "Original body copy",
+     "Offer",
+     "Arm spend $783.37"
+    ],
+    "finding": "At equal spend of $783.37 per arm, arm_01 (ad_113, delivery_672) had 77 confirmed verified projects at $10.17 each. Arm_02 (ad_180, delivery_673) had 175 at $4.48 each. Both arms passed the 10% limit: 8.8% (77/875) and 9.38% (84/896). The result is one bundled edit, so it cannot be credited to the opening line alone."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_113 copy with no CTA (current)",
+     "ad_113 copy with opening line added and no CTA"
+    ],
+    "varied": [
+     "Opening line only"
+    ],
+    "held_fixed": [
+     "CTA (none)",
+     "Body copy",
+     "Video asset",
+     "Northeast audience",
+     "YouTube in-feed mobile iOS placement",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the opening-line version if cost per verified first published project is lower than the control and post-publish verification failure stays at or below 10% after both arms settle. Keep the current copy otherwise."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_613",
+    "detail": "Completed Northeast test. arm_01 is ad_113 with delivery_672 at $783.37 spend, 77 outcomes, $10.17 each. arm_02 is ad_180 with delivery_673 at $783.37 spend, 175 outcomes, $4.48 each. Both arms changed the opening line and CTA together."
+   },
+   {
+    "source_id": "delivery_672",
+    "detail": "ad_113 in scope_225: $783.37 spend, 77 outcomes, reported 2025-12-15."
+   },
+   {
+    "source_id": "delivery_673",
+    "detail": "ad_180 in scope_225: $783.37 spend, 175 outcomes, reported 2025-12-15."
+   },
+   {
+    "source_id": "outcome-report_1400",
+    "detail": "Northeast ad_113: 77 qualifying outcomes (reported 2025-12-15)."
+   },
+   {
+    "source_id": "outcome-report_1402",
+    "detail": "Northeast ad_180: 175 qualifying outcomes (reported 2025-12-15)."
+   },
+   {
+    "source_id": "secondary-report_767",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 77 of 875 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_768",
+    "detail": "Northeast ad_180 post_publish_verification_failure_rate: 84 of 896 over 3 days."
+   },
+   {
+    "source_id": "scope_225",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_226",
+    "detail": "West Coast Android scope, eligible = 0. Its ad_114 result (210 outcomes, $3.17, 8.62%) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_674",
+    "detail": "ad_114 in scope_226 (ineligible), $665.84 spend, 210 outcomes. Peer evidence only."
+   },
+   {
+    "source_id": "ad_180",
+    "detail": "Copy: \"Run the required workflow before publishing your first project.\" plus the verify-and-publish line, CTA Learn More. Video shows the prompt from 00:01.0 and the schedule dashboard from 00:06.0."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Copy: verify-and-publish line only, no CTA. Same video asset as ad_180."
+   },
+   {
+    "source_id": "case_613",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-07."
+   }
+  ],
+  "rationale": "Fund ad_180 at $145 in Northeast (scope_225), the only eligible scope. It delivered 175 verified projects at $4.48 each and passed the 10% limit at 9.38%. The lift came from the opening line and CTA together, so repeat it only after the single-edit test in scope_225."
+ }
+}

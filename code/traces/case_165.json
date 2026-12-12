@@ -1,0 +1,430 @@
+{
+ "case_id": "case_165",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $125. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_504"
+   },
+   "result_chars": 239,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_501"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 3134,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_504"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_501"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_136"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1388",
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_1389",
+    "allocation_usd": 53
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "opening scene",
+    "proposed_change": "Put on-screen text reading 'Assigned change passes the tests' over the opening desk shot, before the demo preview begins, and keep the rest of the video and copy unchanged.",
+    "reference": "00:00.0–00:03.7 wide shot of the man behind a closed laptop, with no on-screen text; product first visible at 00:24.0",
+    "reason": "The ad copy names the passing test, but the video does not show it until the product appears at 00:24. The test checks whether showing that result first changes review conversions and the failure rate.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_136 current opening",
+     "B: ad_136 with passing-test line in opening"
+    ],
+    "varied": [
+     "On-screen passing-test line in the opening seconds, before the demo preview"
+    ],
+    "held_fixed": [
+     "Developer audience in US West Coast scope_1389",
+     "LinkedIn feed desktop macOS placement",
+     "Ad copy",
+     "Sign Up CTA",
+     "Remainder of the video",
+     "Spend per arm",
+     "Dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if its cost per first submitted review of a passing agent change is lower than A's and its first_exercise_test_failure_rate is at or below 12%. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test is awaiting approval, so it cannot start before the decision deadline of 2026-10-09. It cannot affect today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_165",
+    "detail": "Request: $125 left, primary cost per first submitted review of a passing agent change, secondary first_exercise_test_failure_rate <= 12%."
+   },
+   {
+    "source_id": "ad-limit_502",
+    "detail": "Ad_135 in scope_1388 capped at $72, effective 2026-10-05, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "Ad_136 in scope_1389 capped at $53, effective 2026-10-05, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_504",
+    "detail": "Ad_135 in scope_1388 at $125, effective 2026-10-10, not in effect at cutoff, so it cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_501",
+    "detail": "Superseded provisional $84 limit for ad_135 in scope_1388, effective 2026-09-29; replaced by ad-limit_502."
+   },
+   {
+    "source_id": "scope_1388",
+    "detail": "Eligible US Northeast LinkedIn scope, scope cap $125."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Eligible US West Coast LinkedIn scope, scope cap $125."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "Ad_135 in scope_1388: $438.06 spend, 96 qualifying outcomes, $4.56 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "Confirmed qualifying outcome count of 96 for ad_135 in scope_1388."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "Ad_135 in scope_1388 first_exercise_test_failure_rate 46/506 = 9.09%, passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "Ad_136 in scope_1389: $438.06 spend, 60 qualifying outcomes, $7.30 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_5008",
+    "detail": "Confirmed qualifying outcome count of 60 for ad_136 in scope_1389."
+   },
+   {
+    "source_id": "secondary-report_2397",
+    "detail": "Ad_136 in scope_1389 first_exercise_test_failure_rate 27/258 = 10.47%, passes the 12% limit."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Copy says to check the change passes tests before the first review; video shows the product from 00:24.0 with no on-screen test claim in the opening."
+   }
+  ],
+  "rationale": "Fund ad_135 at $72 in the Northeast and ad_136 at $53 on the West Coast, $125 in total. That uses the shared $125 cap effective 2026-10-05, which supersedes the $133 cap. Both pass the 12% failure limit, and ad_135 is cheaper at $4.56 per review versus $7.30. The $125 limit effective 2026-10-10 cannot change today's booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 914,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2458,
+   "stop_reason": "tool_use",
+   "seconds": 4.19,
+   "request_id": "req_011ChxMbAvLzJo5DRWwEZ5vc",
+   "cost_usd": 0.000848
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3676,
+   "cache_read_input_tokens": 10771,
+   "cache_creation_input_tokens": 2426,
+   "stop_reason": "end_turn",
+   "seconds": 15.58,
+   "request_id": "req_011ChxMbUuagnsYPNaXPqoVo",
+   "cost_usd": 0.002249
+  }
+ ],
+ "seconds": 19.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 506
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 258
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "opening scene",
+    "proposed_change": "Put on-screen text reading 'Assigned change passes the tests' over the opening desk shot, before the demo preview begins, and keep the rest of the video and copy unchanged.",
+    "reference": "00:00.0–00:03.7 wide shot of the man behind a closed laptop, with no on-screen text; product first visible at 00:24.0",
+    "reason": "The ad copy names the passing test, but the video does not show it until the product appears at 00:24. The test checks whether showing that result first changes review conversions and the failure rate.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_136 current opening",
+     "B: ad_136 with passing-test line in opening"
+    ],
+    "varied": [
+     "On-screen passing-test line in the opening seconds, before the demo preview"
+    ],
+    "held_fixed": [
+     "Developer audience in US West Coast scope_1389",
+     "LinkedIn feed desktop macOS placement",
+     "Ad copy",
+     "Sign Up CTA",
+     "Remainder of the video",
+     "Spend per arm",
+     "Dates"
+    ],
+    "decision_rule": "Switch to B if its cost per first submitted review of a passing agent change is lower than A's and its first_exercise_test_failure_rate is at or below 12%. Otherwise keep A.",
+    "timing_note": "The test is awaiting approval, so it cannot start before the decision deadline of 2026-10-09. It cannot affect today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_165",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-06."
+   },
+   {
+    "source_id": "ad-limit_502",
+    "detail": "ad_135 in Northeast capped at $72. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "ad_136 in West Coast capped at $53. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_504",
+    "detail": "Ad_135 in scope_1388 at $125, effective 2026-10-10, not in effect at cutoff, so it cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_501",
+    "detail": "Superseded provisional $84 limit for ad_135 in scope_1388, effective 2026-09-29; replaced by ad-limit_502."
+   },
+   {
+    "source_id": "scope_1388",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, macOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Eligible placement in West Coast (LinkedIn linkedin_feed, macOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "Ad_135 in scope_1388: $438.06 spend, 96 qualifying outcomes, $4.56 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "Northeast ad_135: 96 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 46 of 506 over 3 days."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "Ad_136 in scope_1389: $438.06 spend, 60 qualifying outcomes, $7.30 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_5008",
+    "detail": "West Coast ad_136: 60 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "secondary-report_2397",
+    "detail": "West Coast ad_136 first_exercise_test_failure_rate: 27 of 258 over 3 days."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Copy says to check the change passes tests before the first review; video shows the product from 00:24.0 with no on-screen test claim in the opening."
+   }
+  ],
+  "rationale": "Fund ad_135 at $72 in the Northeast and ad_136 at $53 on the West Coast, $125 in total. That uses the shared $125 cap effective 2026-10-05, which supersedes the $133 cap. Both pass the 12% failure limit, and ad_135 is cheaper at $4.56 per review versus $7.30. The $125 limit effective 2026-10-10 cannot change today's booking."
+ }
+}

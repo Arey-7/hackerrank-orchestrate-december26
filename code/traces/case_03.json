@@ -1,0 +1,708 @@
+{
+ "case_id": "case_03",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_03",
+  "campaign_id": "campaign_02",
+  "question": "Target has a Chicago holiday pickup slot open. The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit. Then book the slot and account for the Twin Cities balance. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 185,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 4,
+  "candidates": 20,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 5,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 112
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_39"
+   },
+   "result_chars": 193,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_70"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_35"
+   },
+   "result_chars": 959,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1580,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_40"
+   },
+   "result_chars": 193,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_72"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_41"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_115"
+   },
+   "result_chars": 272,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(0.06*23,2)"
+   },
+   "result_chars": 47,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_39"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_70"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_35"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_08"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_40"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_72"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_41"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_115"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(0.06*23,2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope_id": "scope_76",
+    "allocation_usd": 73
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_03",
+    "detail": "Request: $185 budget, maximize confirmed net fulfilled featured Apple units, late_gift_fulfillment_rate <= 6%."
+   },
+   {
+    "source_id": "scope_76",
+    "detail": "Only eligible Chicago scope (Facebook feed, Android); scope cap $73, so room is $73."
+   },
+   {
+    "source_id": "scope_115",
+    "detail": "Twin Cities eligible Facebook scope with max_spend_usd 0.0; no Twin Cities funding is possible, so the Twin Cities balance is not spendable."
+   },
+   {
+    "source_id": "scope_50",
+    "detail": "Twin Cities Instagram scope is ineligible; not funded."
+   },
+   {
+    "source_id": "ad_08",
+    "detail": "Chicago ad with the most eligible fulfilled units (19 via outcome-report_70 on delivery_35, scope_76) but secondary-report_39 shows 4/23 late = 17.39%, above the 6% limit; cannot be funded. Largest late count that passes on 23 orders is 1 (1.38 limit, 1/23 = 4.35%)."
+   },
+   {
+    "source_id": "delivery_36",
+    "detail": "ad_06 in scope_76: 15 confirmed net fulfilled featured Apple units (outcome-report_72), 1/24 = 4.17% late (secondary-report_40); passes limit, best passing candidate in Chicago."
+   },
+   {
+    "source_id": "delivery_37",
+    "detail": "ad_11 in scope_76: 13 confirmed units, but secondary-report_41 is pending with numerator null, denominator 14, settles 2026-12-12; cannot be booked at the 2026-12-11 cutoff. Even if it passes later, 13 units at the same $64 spend ranks below ad_06's 15."
+   },
+   {
+    "source_id": "ad_07",
+    "detail": "ad_07 in scope_76 with 5 units, secondary-report_44 1/6 = 16.67%, fails limit."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "ad_09 in scope_76 with 9 units, secondary 1/10 = 10.0%, fails limit."
+   },
+   {
+    "source_id": "scope_111",
+    "detail": "Chicago Instagram scope is ineligible; ad_08 there (22 outcomes) is not fundable."
+   }
+  ],
+  "rationale": "Fund ad_06 in Chicago (scope_76) at the $73 scope cap: 15 confirmed units with 1/24 (4.17%) late, within the 6% limit. Ad_08 has the most Chicago units (19) but its late rate is 4/23 (17.39%), so the largest passing late count for its 23-order cohort is 1. Twin Cities has a $0 cap, so $112 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 866,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 15295,
+   "stop_reason": "tool_use",
+   "seconds": 4.59,
+   "request_id": "req_011ChxMBfKjBrDja1eSftvBk",
+   "cost_usd": 0.002345
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1584,
+   "cache_read_input_tokens": 15295,
+   "cache_creation_input_tokens": 2226,
+   "stop_reason": "tool_use",
+   "seconds": 7.38,
+   "request_id": "req_011ChxMBxuttQeHs1Mr62ixE",
+   "cost_usd": 0.001223
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 467,
+   "cache_read_input_tokens": 17521,
+   "cache_creation_input_tokens": 2084,
+   "stop_reason": "tool_use",
+   "seconds": 2.37,
+   "request_id": "req_011ChxMCWTwp8B8srtbDJHU3",
+   "cost_usd": 0.000669
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1000,
+   "cache_read_input_tokens": 19605,
+   "cache_creation_input_tokens": 495,
+   "stop_reason": "end_turn",
+   "seconds": 4.13,
+   "request_id": "req_011ChxMCgZAiooAP8wThqEp1",
+   "cost_usd": 0.000758
+  }
+ ],
+ "seconds": 18.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 112,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 15,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 24
+    }
+   },
+   {
+    "ad_variant_id": "ad_07",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 5,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 5,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 6
+    }
+   },
+   {
+    "ad_variant_id": "ad_08",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 19,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 9,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 10
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 13,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "settles_on": "2026-12-12"
+    }
+   },
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 14,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 15
+    }
+   },
+   {
+    "ad_variant_id": "ad_07",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 6,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 7
+    }
+   },
+   {
+    "ad_variant_id": "ad_08",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 17,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 8,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 9
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 11,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "settles_on": "2026-12-12"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_03",
+    "detail": "$185 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_76",
+    "detail": "Eligible placement in Chicago (Facebook facebook_feed, Android). Spend cap $73."
+   },
+   {
+    "source_id": "scope_115",
+    "detail": "Eligible placement in Twin Cities (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_50",
+    "detail": "Twin Cities Instagram scope is ineligible; not funded."
+   },
+   {
+    "source_id": "ad_08",
+    "detail": "Chicago ad with the most eligible fulfilled units (19 via outcome-report_70 on delivery_35, scope_76) but secondary-report_39 shows 4/23 late = 17.39%, above the 6% limit; cannot be funded. Largest late count that passes on 23 orders is 1 (1.38 limit, 1/23 = 4.35%)."
+   },
+   {
+    "source_id": "delivery_36",
+    "detail": "ad_06 in scope_76: 15 confirmed net fulfilled featured Apple units (outcome-report_72), 1/24 = 4.17% late (secondary-report_40); passes limit, best passing candidate in Chicago."
+   },
+   {
+    "source_id": "delivery_37",
+    "detail": "ad_11 in scope_76: 13 confirmed units, but secondary-report_41 is pending with numerator null, denominator 14, settles 2026-12-12; cannot be booked at the 2026-12-11 cutoff. Even if it passes later, 13 units at the same $64 spend ranks below ad_06's 15."
+   },
+   {
+    "source_id": "ad_07",
+    "detail": "ad_07 in scope_76 with 5 units, secondary-report_44 1/6 = 16.67%, fails limit."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "ad_09 in scope_76 with 9 units, secondary 1/10 = 10.0%, fails limit."
+   },
+   {
+    "source_id": "scope_111",
+    "detail": "Chicago Instagram scope is ineligible; ad_08 there (22 outcomes) is not fundable."
+   },
+   {
+    "source_id": "outcome-report_72",
+    "detail": "Chicago ad_06: 15 qualifying outcomes (reported 2026-12-04)."
+   },
+   {
+    "source_id": "secondary-report_40",
+    "detail": "Chicago ad_06 late_gift_fulfillment_rate: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_78",
+    "detail": "Chicago ad_07: 5 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "secondary-report_44",
+    "detail": "Chicago ad_07 late_gift_fulfillment_rate: 1 of 6 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_70",
+    "detail": "Chicago ad_08: 19 qualifying outcomes (reported 2026-12-05)."
+   },
+   {
+    "source_id": "secondary-report_39",
+    "detail": "Chicago ad_08 late_gift_fulfillment_rate: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_76",
+    "detail": "Chicago ad_09: 9 qualifying outcomes (reported 2026-12-04)."
+   },
+   {
+    "source_id": "secondary-report_43",
+    "detail": "Chicago ad_09 late_gift_fulfillment_rate: 1 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_74",
+    "detail": "Chicago ad_11: 13 qualifying outcomes (reported 2026-12-05)."
+   },
+   {
+    "source_id": "secondary-report_41",
+    "detail": "Chicago ad_11 late_gift_fulfillment_rate: pending until 2026-12-12."
+   },
+   {
+    "source_id": "outcome-report_52",
+    "detail": "Twin Cities ad_06: 14 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "secondary-report_29",
+    "detail": "Twin Cities ad_06 late_gift_fulfillment_rate: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_58",
+    "detail": "Twin Cities ad_07: 6 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "secondary-report_33",
+    "detail": "Twin Cities ad_07 late_gift_fulfillment_rate: 1 of 7 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_50",
+    "detail": "Twin Cities ad_08: 17 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "secondary-report_28",
+    "detail": "Twin Cities ad_08 late_gift_fulfillment_rate: 4 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_56",
+    "detail": "Twin Cities ad_09: 8 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "secondary-report_32",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_54",
+    "detail": "Twin Cities ad_11: 11 qualifying outcomes (reported 2026-12-04)."
+   },
+   {
+    "source_id": "secondary-report_30",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: pending until 2026-12-12."
+   }
+  ],
+  "rationale": "Fund ad_06 in Chicago (scope_76) at the $73 scope cap: 15 confirmed units with 1/24 (4.17%) late, within the 6% limit. Ad_08 has the most Chicago units (19) but its late rate is 4/23 (17.39%), so the largest passing late count for its 23-order cohort is 1. Twin Cities has a $0 cap, so $112 stays unallocated."
+ }
+}

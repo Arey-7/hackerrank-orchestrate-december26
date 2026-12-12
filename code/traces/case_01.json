@@ -1,0 +1,565 @@
+{
+ "case_id": "case_01",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 180,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 1,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_29"
+    },
+    "allocation_usd": 110
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_110"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 15
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_01"
+   },
+   "result_chars": 3472,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_03"
+   },
+   "result_chars": 1024,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_04"
+   },
+   "result_chars": 202,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_01"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_03"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_04"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_29",
+    "allocation_usd": 110
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_110",
+    "allocation_usd": 55
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening",
+    "proposed_change": "Open the Seattle video with the phone order-ahead shot and the on-screen line \"Order ahead in the app\" in the first 0–1 seconds, moving the woman-with-drink opener later, and keep the pickup-time picker and closing card unchanged.",
+    "reference": "00:03–00:04 (video-segment_02): 84.06% retention and 5.22 CTA clicks per 100 starts, versus 1.19 in 00:00–00:03 (video-segment_01).",
+    "reason": "The phone order-ahead shot draws the most CTA clicks per 100 starts in the video. Testing it as the opener checks whether moving it forward lifts qualifying outcomes; funding changes only follow qualifying outcomes.",
+    "source_id": "video-segment_02"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_01",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Boston attachment: video (ad_13) versus text only (ad_12)"
+    ],
+    "held_fixed": [
+     "copy",
+     "CTA label",
+     "offer",
+     "audience",
+     "placement",
+     "delivery dates",
+     "arm spend of $72"
+    ],
+    "finding": "Video arm (arm_01, delivery_01, ad_13) had 12 qualifying outcomes at $6.00 each, but 3/25 seven-day uninstalls (12%) failed the 10% limit (secondary-report_01). Text arm (arm_02, delivery_02, ad_12) had 8 outcomes at $9.00 each and 1/25 uninstalls (4%), which passed (secondary-report_02). Only the text ad can be booked in Boston.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening: woman with green drink (00:00)",
+     "Order-ahead phone shot opener (00:00)"
+    ],
+    "varied": [
+     "Opening scene of the Seattle video ad_13"
+    ],
+    "held_fixed": [
+     "Seattle new eligible iPhone audience (scope_29)",
+     "Facebook feed placement",
+     "copy",
+     "Install Now CTA",
+     "offer",
+     "pickup-time picker and closing card",
+     "arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the order-ahead opener if its cost per qualifying first fulfilled app order is lower than the current opener's and its seven-day uninstall rate stays at or below 10%. Keep the current opener otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Results should be read after the seven-day uninstall window settles, so this test cannot change the June 7 booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_01",
+    "detail": "Request: $180 budget, cost per first fulfilled attributed app order, seven-day uninstall rate at or below 10%, decision deadline 2026-06-07."
+   },
+   {
+    "source_id": "scope_29",
+    "detail": "Seattle eligible scope, scope cap $110."
+   },
+   {
+    "source_id": "scope_110",
+    "detail": "Boston eligible scope, scope cap $70."
+   },
+   {
+    "source_id": "delivery_03",
+    "detail": "Seattle delivery of ad_13 (video), 3/30 uninstalls at 10% limit: 1/30 (3.33%) passing; $90 spend, 15 outcomes at $6.00."
+   },
+   {
+    "source_id": "delivery_04",
+    "detail": "Seattle delivery of ad_12 (text), $90 spend, 9 confirmed outcomes at $10.00; seven-day uninstall report secondary-report_04 is pending (null numerator, denominator 28) and settles 2026-06-08, after the 2026-06-07 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "secondary-report_04",
+    "detail": "Pending Seattle text uninstall result for delivery_04: numerator null, denominator 28, settles 2026-06-08."
+   },
+   {
+    "source_id": "secondary-report_03",
+    "detail": "Seattle ad_13 seven-day uninstall 1/30 (3.33%), meets the limit."
+   },
+   {
+    "source_id": "ad-limit_01",
+    "detail": "Boston ad_12 spend limit $55 in effect at 2026-06-05, remaining capacity 12."
+   },
+   {
+    "source_id": "delivery_01",
+    "detail": "Boston control video ad_13: $72 spend, 12 outcomes, 3/25 uninstalls (12%), fails limit."
+   },
+   {
+    "source_id": "delivery_02",
+    "detail": "Boston text ad_12: $72 spend, 8 outcomes, 1/25 uninstalls (4%), passes limit; capped at $55 by ad-limit_01."
+   },
+   {
+    "source_id": "ab-test_01",
+    "detail": "Completed Boston comparison: video arm fails the uninstall limit, text arm passes."
+   },
+   {
+    "source_id": "video-segment_01",
+    "detail": "Window 00:00–00:03 on delivery_03: 1.19 CTA clicks per 100 starts, 58.47% retention."
+   },
+   {
+    "source_id": "video-segment_02",
+    "detail": "Window 00:03–00:04 on delivery_03: 5.22 CTA clicks per 100 starts, 84.06% retention, the highest of the four windows."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Video creative: woman with green drink opens 00:00–00:02.8; phone order-ahead shot 00:02.8–00:05.0 with 'Order ahead in the app'."
+   }
+  ],
+  "rationale": "Book Seattle video ad_13 at its $110 scope cap, the best passing Seattle option at $6.00 per outcome and 3.33% uninstalls. Book Boston text ad_12 at its $55 ad limit, since the Boston video fails the 10% uninstall limit at 12%. The $15 left over stays unallocated because the pending Seattle text uninstall result settles June 8, after the June 7 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 724,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 10952,
+   "stop_reason": "tool_use",
+   "seconds": 4.26,
+   "request_id": "req_011ChxMBfdaUYLNJJbxoXtJF",
+   "cost_usd": 0.001731
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3264,
+   "cache_read_input_tokens": 10952,
+   "cache_creation_input_tokens": 4634,
+   "stop_reason": "end_turn",
+   "seconds": 13.51,
+   "request_id": "req_011ChxMBwZnAVoSBcNmbNsbj",
+   "cost_usd": 0.002321
+  }
+ ],
+ "seconds": 17.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_29"
+    },
+    "allocation_usd": 110
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_110"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_29"
+    },
+    "spend_usd": 90,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "settles_on": "2026-06-08"
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_29"
+    },
+    "spend_usd": 90,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 3.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 30
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_110"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_110"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 12.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 3,
+     "denominator": 25
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening",
+    "proposed_change": "Open the Seattle video with the phone order-ahead shot and the on-screen line \"Order ahead in the app\" in the first 0–1 seconds, moving the woman-with-drink opener later, and keep the pickup-time picker and closing card unchanged.",
+    "reference": "00:03–00:04 (video-segment_02): 84.06% retention and 5.22 CTA clicks per 100 starts, versus 1.19 in 00:00–00:03 (video-segment_01).",
+    "reason": "The phone order-ahead shot draws the most CTA clicks per 100 starts in the video. Testing it as the opener checks whether moving it forward lifts qualifying outcomes; funding changes only follow qualifying outcomes.",
+    "source_id": "video-segment_02"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_01",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Boston attachment: video (ad_13) versus text only (ad_12)"
+    ],
+    "held_fixed": [
+     "copy",
+     "CTA label",
+     "offer",
+     "audience",
+     "placement",
+     "delivery dates",
+     "arm spend of $72"
+    ],
+    "finding": "Video arm (arm_01, delivery_01, ad_13) had 12 qualifying outcomes at $6.00 each, but 3/25 seven-day uninstalls (12%) failed the 10% limit (secondary-report_01). Text arm (arm_02, delivery_02, ad_12) had 8 outcomes at $9.00 each and 1/25 uninstalls (4%), which passed (secondary-report_02). Only the text ad can be booked in Boston."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening: woman with green drink (00:00)",
+     "Order-ahead phone shot opener (00:00)"
+    ],
+    "varied": [
+     "Opening scene of the Seattle video ad_13"
+    ],
+    "held_fixed": [
+     "Seattle new eligible iPhone audience (scope_29)",
+     "Facebook feed placement",
+     "copy",
+     "Install Now CTA",
+     "offer",
+     "pickup-time picker and closing card",
+     "arm spend"
+    ],
+    "decision_rule": "Switch to the order-ahead opener if its cost per qualifying first fulfilled app order is lower than the current opener's and its seven-day uninstall rate stays at or below 10%. Keep the current opener otherwise.",
+    "timing_note": "Results should be read after the seven-day uninstall window settles, so this test cannot change the June 7 booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_01",
+    "detail": "$180 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_29",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $110."
+   },
+   {
+    "source_id": "scope_110",
+    "detail": "Eligible placement in Boston (Facebook facebook_feed, iOS). Spend cap $70."
+   },
+   {
+    "source_id": "delivery_03",
+    "detail": "Seattle delivery of ad_13 (video), 3/30 uninstalls at 10% limit: 1/30 (3.33%) passing; $90 spend, 15 outcomes at $6.00."
+   },
+   {
+    "source_id": "delivery_04",
+    "detail": "Seattle delivery of ad_12 (text), $90 spend, 9 confirmed outcomes at $10.00; seven-day uninstall report secondary-report_04 is pending (null numerator, denominator 28) and settles 2026-06-08, after the 2026-06-07 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "secondary-report_04",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: pending until 2026-06-08."
+   },
+   {
+    "source_id": "secondary-report_03",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 1 of 30 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_01",
+    "detail": "ad_12 in Boston capped at $55. Boston operations cleared up to $55 of additional spend for this placement and variant."
+   },
+   {
+    "source_id": "delivery_01",
+    "detail": "Boston control video ad_13: $72 spend, 12 outcomes, 3/25 uninstalls (12%), fails limit."
+   },
+   {
+    "source_id": "delivery_02",
+    "detail": "Boston text ad_12: $72 spend, 8 outcomes, 1/25 uninstalls (4%), passes limit; capped at $55 by ad-limit_01."
+   },
+   {
+    "source_id": "ab-test_01",
+    "detail": "Completed Boston comparison: video arm fails the uninstall limit, text arm passes."
+   },
+   {
+    "source_id": "video-segment_01",
+    "detail": "Window 00:00–00:03 on delivery_03: 1.19 CTA clicks per 100 starts, 58.47% retention."
+   },
+   {
+    "source_id": "video-segment_02",
+    "detail": "Window 00:03–00:04 on delivery_03: 5.22 CTA clicks per 100 starts, 84.06% retention, the highest of the four windows."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Video creative: woman with green drink opens 00:00–00:02.8; phone order-ahead shot 00:02.8–00:05.0 with 'Order ahead in the app'."
+   },
+   {
+    "source_id": "outcome-report_08",
+    "detail": "Seattle ad_12: 9 qualifying outcomes (reported 2026-06-03)."
+   },
+   {
+    "source_id": "outcome-report_06",
+    "detail": "Seattle ad_13: 15 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "outcome-report_04",
+    "detail": "Boston ad_12: 8 qualifying outcomes (reported 2026-05-29)."
+   },
+   {
+    "source_id": "secondary-report_02",
+    "detail": "Boston ad_12 seven_day_uninstall_rate: 1 of 25 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_02",
+    "detail": "Boston ad_13: 12 qualifying outcomes (reported 2026-05-29)."
+   },
+   {
+    "source_id": "secondary-report_01",
+    "detail": "Boston ad_13 seven_day_uninstall_rate: 3 of 25 over 7 days."
+   }
+  ],
+  "rationale": "Book Seattle video ad_13 at its $110 scope cap, the best passing Seattle option at $6.00 per outcome and 3.33% uninstalls. Book Boston text ad_12 at its $55 ad limit, since the Boston video fails the 10% uninstall limit at 12%. The $15 left over stays unallocated because the pending Seattle text uninstall result settles June 8, after the June 7 deadline."
+ }
+}

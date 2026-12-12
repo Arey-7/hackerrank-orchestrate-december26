@@ -1,0 +1,292 @@
+{
+ "case_id": "case_60",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_904"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1675"
+   },
+   "result_chars": 214,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_904"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1675"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_343",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_60",
+    "detail": "Request: receipt-verified eligible in-store purchases, invalid campaign-code rate <= 10%, budget $150."
+   },
+   {
+    "source_id": "scope_343",
+    "detail": "Nashik Facebook feed, Android mobile, eligible, scope cap $150."
+   },
+   {
+    "source_id": "delivery_835",
+    "detail": "Delivery of ad_71 in scope_343, spend $373.48, 40 confirmed verified eligible in-store purchases, cost per outcome $9.34."
+   },
+   {
+    "source_id": "outcome-report_1675",
+    "detail": "ad_71 in scope_343: 40 verified_eligible_in_store_purchase, confirmed, no settlement pending, no measurement-definition revision."
+   },
+   {
+    "source_id": "secondary-report_904",
+    "detail": "ad_71 in scope_343: invalid campaign-code rate 32/400 = 8.0%, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "delivery_834",
+    "detail": "ad_72 in scope_342 (Parbhani): spend $373.48, 60 confirmed outcomes, cost per outcome $6.22, but not funded."
+   },
+   {
+    "source_id": "secondary-report_903",
+    "detail": "ad_72 in scope_342: invalid campaign-code rate 44/400 = 11.0%, fails the <=10% limit, so it cannot be funded despite the lower cost per outcome."
+   },
+   {
+    "source_id": "delivery_836",
+    "detail": "ad_72 in scope_344: ineligible scope, used as evidence only (84 outcomes, 9.0% invalid code rate)."
+   },
+   {
+    "source_id": "scope_342",
+    "detail": "Parbhani scope, eligible, no scope cap listed; excluded because ad_72 fails the limit."
+   }
+  ],
+  "rationale": "Fund ad_71 in Nashik (scope_343) for the full $150, since it is the only eligible passing candidate. It delivered 40 confirmed verified purchases at $9.34 each with an 8.0% invalid campaign-code rate, within the 10% limit. ad_72 in Parbhani is cheaper at $6.22 per purchase, but its 11.0% invalid-code rate fails the limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 354,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2090,
+   "stop_reason": "tool_use",
+   "seconds": 1.59,
+   "request_id": "req_011ChxMNSqwTZvxKhL2vUoVS",
+   "cost_usd": 0.000522
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1043,
+   "cache_read_input_tokens": 10403,
+   "cache_creation_input_tokens": 588,
+   "stop_reason": "end_turn",
+   "seconds": 4.7,
+   "request_id": "req_011ChxMNZeE2ySQxurFhAjYB",
+   "cost_usd": 0.000699
+  }
+ ],
+ "seconds": 6.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_342"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 44,
+     "denominator": 400
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_60",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-23."
+   },
+   {
+    "source_id": "scope_343",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_835",
+    "detail": "Delivery of ad_71 in scope_343, spend $373.48, 40 confirmed verified eligible in-store purchases, cost per outcome $9.34."
+   },
+   {
+    "source_id": "outcome-report_1675",
+    "detail": "Nashik ad_71: 40 qualifying outcomes (reported 2026-04-02)."
+   },
+   {
+    "source_id": "secondary-report_904",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 32 of 400 over 3 days."
+   },
+   {
+    "source_id": "delivery_834",
+    "detail": "ad_72 in scope_342 (Parbhani): spend $373.48, 60 confirmed outcomes, cost per outcome $6.22, but not funded."
+   },
+   {
+    "source_id": "secondary-report_903",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 44 of 400 over 3 days."
+   },
+   {
+    "source_id": "delivery_836",
+    "detail": "ad_72 in scope_344: ineligible scope, used as evidence only (84 outcomes, 9.0% invalid code rate)."
+   },
+   {
+    "source_id": "scope_342",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, iPadOS)."
+   },
+   {
+    "source_id": "outcome-report_1673",
+    "detail": "Parbhani ad_72: 60 qualifying outcomes (reported 2026-04-02)."
+   }
+  ],
+  "rationale": "Fund ad_71 in Nashik (scope_343) for the full $150, since it is the only eligible passing candidate. It delivered 40 confirmed verified purchases at $9.34 each with an 8.0% invalid campaign-code rate, within the 10% limit. ad_72 in Parbhani is cheaper at $6.22 per purchase, but its 11.0% invalid-code rate fails the limit."
+ }
+}

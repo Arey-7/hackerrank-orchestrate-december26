@@ -1,0 +1,548 @@
+{
+ "case_id": "case_375",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_375",
+  "campaign_id": "campaign_24",
+  "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_554"
+   },
+   "result_chars": 232,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_555"
+   },
+   "result_chars": 232,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_556"
+   },
+   "result_chars": 239,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5076"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5078"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2431"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2432"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 130,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 490,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 3675,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 3672,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_554"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_555"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_556"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5076"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5078"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2431"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2432"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 130,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_114"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1415",
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_1416",
+    "allocation_usd": 48
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides the baseline: the shared cap of $130 effective 2026-02-03 limits the total to $130 (baseline booked $145), so ad_114 is cut from $63 to $48.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_114 copy with the workflow check as the closing line",
+     "B: same copy with the workflow check moved to the opening line"
+    ],
+    "varied": [
+     "Position of the workflow-check line in the ad copy"
+    ],
+    "held_fixed": [
+     "Shared video media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+     "Audience and scope (scope_1415 and scope_1416)",
+     "Shared cap of $130",
+     "Delivery dates",
+     "Spend per arm",
+     "Offer and CTA"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per verified first published project is lower and post-publish verification failure rate stays at or below 10% after both arms settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test awaits approval and cannot produce settled results before the 2026-02-07 deadline, so it does not change this booking; the booking uses the existing ads."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_375",
+    "detail": "Request: $145 left, shared cap covers ad_113 and ad_114 together, objective cost per verified first published project, secondary failure rate <=10%, as_of 2026-02-04."
+   },
+   {
+    "source_id": "ad-limit_554",
+    "detail": "ad_113 in scope_1415: $82 signed spend clearance, effective and reported 2026-02-03, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_555",
+    "detail": "ad_114 in scope_1416: $63 signed spend clearance, effective and reported 2026-02-03, in effect at cutoff; the $48 booking is below this limit because of the shared cap."
+   },
+   {
+    "source_id": "ad-limit_553",
+    "detail": "ad_113 in scope_1415: earlier $94 provisional limit effective 2026-01-28, superseded by ad-limit_554; not used."
+   },
+   {
+    "source_id": "ad-limit_556",
+    "detail": "ad_113 in scope_1415: $145 limit effective 2026-02-08, reported 2026-02-04, not in effect at cutoff; not used."
+   },
+   {
+    "source_id": "scope_1415",
+    "detail": "US Northeast, YouTube in-feed iOS mobile, eligible, scope cap $110; ad_113 funded here at $82."
+   },
+   {
+    "source_id": "scope_1416",
+    "detail": "US West Coast, YouTube in-feed Android mobile, eligible, scope cap $90; ad_114 funded here at $48."
+   },
+   {
+    "source_id": "delivery_2420",
+    "detail": "ad_113 delivery: spend $664.2, 102 verified first published projects (outcome-report_5076), $6.51 per project."
+   },
+   {
+    "source_id": "delivery_2421",
+    "detail": "ad_114 delivery: spend $664.2, 66 verified first published projects (outcome-report_5078), $10.06 per project."
+   },
+   {
+    "source_id": "outcome-report_5076",
+    "detail": "ad_113 qualifying count 102 for delivery_2420, confirmed, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_5078",
+    "detail": "ad_114 qualifying count 66 for delivery_2421, confirmed, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_2431",
+    "detail": "ad_113 failure rate 42/546 = 7.69% for delivery_2420, 3-day window, confirmed; passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2432",
+    "detail": "ad_114 failure rate 42/564 = 7.45% for delivery_2421, 3-day window, confirmed; passes the 10% limit."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Ad copy: 'Verify that the required workflow works, then publish it and check the URL.' Video shows the Damson & Rye shift scheduler, with no workflow-check step on screen."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Ad copy: 'Check the starter workflow before you publish.' Shares the same 15-second video as ad_113."
+   }
+  ],
+  "rationale": "Book $130 under the 2026-02-03 shared cap, not the full $145: ad_113 gets $82 in scope_1415 ($6.51 per verified project, 7.69% failure) and ad_114 gets $48 in scope_1416 ($10.06 per project, 7.45% failure, under the 10% limit). The $15 left cannot be booked under the shared cap."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1093,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2396,
+   "stop_reason": "tool_use",
+   "seconds": 4.13,
+   "request_id": "req_011ChxN1ecQQN9PRRmgRcv2q",
+   "cost_usd": 0.00093
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1188,
+   "cache_read_input_tokens": 10709,
+   "cache_creation_input_tokens": 1952,
+   "stop_reason": "tool_use",
+   "seconds": 5.67,
+   "request_id": "req_011ChxN1xMFN7HctyRTWFwaC",
+   "cost_usd": 0.000945
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3002,
+   "cache_read_input_tokens": 12661,
+   "cache_creation_input_tokens": 4404,
+   "stop_reason": "end_turn",
+   "seconds": 12.91,
+   "request_id": "req_011ChxN2Na2PmDUWdVqXTEbj",
+   "cost_usd": 0.002178
+  }
+ ],
+ "seconds": 22.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 48
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "spend_usd": 664.2,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 546
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "spend_usd": 664.2,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 564
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_114 copy with the workflow check as the closing line",
+     "B: same copy with the workflow check moved to the opening line"
+    ],
+    "varied": [
+     "Position of the workflow-check line in the ad copy"
+    ],
+    "held_fixed": [
+     "Shared video media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+     "Audience and scope (scope_1415 and scope_1416)",
+     "Shared cap of $130",
+     "Delivery dates",
+     "Spend per arm",
+     "Offer and CTA"
+    ],
+    "decision_rule": "Switch to B if cost per verified first published project is lower and post-publish verification failure rate stays at or below 10% after both arms settle. Otherwise keep A.",
+    "timing_note": "The test awaits approval and cannot produce settled results before the 2026-02-07 deadline, so it does not change this booking; the booking uses the existing ads."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_375",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "ad-limit_554",
+    "detail": "ad_113 in Northeast capped at $82. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_555",
+    "detail": "ad_114 in West Coast capped at $63. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_553",
+    "detail": "ad_113 in scope_1415: earlier $94 provisional limit effective 2026-01-28, superseded by ad-limit_554; not used."
+   },
+   {
+    "source_id": "ad-limit_556",
+    "detail": "ad_113 in scope_1415: $145 limit effective 2026-02-08, reported 2026-02-04, not in effect at cutoff; not used."
+   },
+   {
+    "source_id": "scope_1415",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $110."
+   },
+   {
+    "source_id": "scope_1416",
+    "detail": "Eligible placement in West Coast (YouTube youtube_in_feed, Android). Spend cap $90."
+   },
+   {
+    "source_id": "delivery_2420",
+    "detail": "ad_113 delivery: spend $664.2, 102 verified first published projects (outcome-report_5076), $6.51 per project."
+   },
+   {
+    "source_id": "delivery_2421",
+    "detail": "ad_114 delivery: spend $664.2, 66 verified first published projects (outcome-report_5078), $10.06 per project."
+   },
+   {
+    "source_id": "outcome-report_5076",
+    "detail": "Northeast ad_113: 102 qualifying outcomes (reported 2025-10-04)."
+   },
+   {
+    "source_id": "outcome-report_5078",
+    "detail": "West Coast ad_114: 66 qualifying outcomes (reported 2025-10-04)."
+   },
+   {
+    "source_id": "secondary-report_2431",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 42 of 546 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2432",
+    "detail": "West Coast ad_114 post_publish_verification_failure_rate: 42 of 564 over 3 days."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Ad copy: 'Verify that the required workflow works, then publish it and check the URL.' Video shows the Damson & Rye shift scheduler, with no workflow-check step on screen."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Ad copy: 'Check the starter workflow before you publish.' Shares the same 15-second video as ad_113."
+   }
+  ],
+  "rationale": "Book $130 under the 2026-02-03 shared cap, not the full $145: ad_113 gets $82 in scope_1415 ($6.51 per verified project, 7.69% failure) and ad_114 gets $48 in scope_1416 ($10.06 per project, 7.45% failure, under the 10% limit). The $15 left cannot be booked under the shared cap."
+ }
+}

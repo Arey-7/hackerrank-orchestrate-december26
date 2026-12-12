@@ -1,0 +1,338 @@
+{
+ "case_id": "case_232",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2018"
+   },
+   "result_chars": 279,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2017"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1053"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_983"
+   },
+   "result_chars": 1161,
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_232"
+   },
+   "result_chars": 42,
+   "error": "unknown comparison ab-test_232"
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2018"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2017"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1053"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_983"
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_232"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_440",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_232",
+    "detail": "Request: fulfilled paid featured tiramisu drink orders, cost per outcome, budget $135, paid pickup cancellation rate limit <= 8%, decision deadline 2026-07-24."
+   },
+   {
+    "source_id": "scope_440",
+    "detail": "Eligible Los Angeles scope with a $135 scope cap; ad_101 is funded here at $67 with $68 of room left."
+   },
+   {
+    "source_id": "delivery_984",
+    "detail": "ad_101 delivery in scope_440, $480.52 spend, 48 confirmed fulfilled paid featured-drink orders, $10.01 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2017",
+    "detail": "ad_101 qualifying count of 48 fulfilled paid featured-drink orders, reported 2026-07-14, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1053",
+    "detail": "ad_101 paid pickup cancellations 12/202 = 5.94%, reported 2026-07-14, passes the <= 8% limit."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "ad_101 in scope_440 capped at $67, effective 2026-07-21 and in effect at the cutoff."
+   },
+   {
+    "source_id": "delivery_983",
+    "detail": "ad_102 delivery in scope_440, $404.64 spend, outcome count null and pending; it is not funded."
+   },
+   {
+    "source_id": "outcome-report_2018",
+    "detail": "ad_102 scope_440 qualifying count is null, reported 2026-07-19, settles 2026-07-25 after the 2026-07-24 deadline; cannot change today's booking and is not a settled zero."
+   },
+   {
+    "source_id": "secondary-report_1052",
+    "detail": "ad_102 scope_440 paid pickup cancellations 11/198 = 5.56%, which passes the limit but cannot fund a pending primary outcome."
+   },
+   {
+    "source_id": "delivery_985",
+    "detail": "ad_102 in ineligible scope_441 with 8 confirmed outcomes at $25.29 each and 10/230 cancellations; evidence only, not fundable."
+   }
+  ],
+  "rationale": "Commit $67 to ad_101 in Los Angeles, the only confirmed passing candidate: 48 orders at $10.01 each and 5.94% cancellations. ad_102's scope_440 count is pending until 2026-07-25, after the deadline, and it is not a settled zero, so no follow-up ad_102 test is recommended. Leave $68 unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 830,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2230,
+   "stop_reason": "tool_use",
+   "seconds": 4.0,
+   "request_id": "req_011ChxMiuJUDRNSJgedqB8nC",
+   "cost_usd": 0.000777
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1599,
+   "cache_read_input_tokens": 10543,
+   "cache_creation_input_tokens": 1800,
+   "stop_reason": "end_turn",
+   "seconds": 6.75,
+   "request_id": "req_011ChxMjCRrnQrSAANivZmsF",
+   "cost_usd": 0.00113
+  }
+ ],
+ "seconds": 10.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 480.52,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 202
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 404.64,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 198
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_232",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-22."
+   },
+   {
+    "source_id": "scope_440",
+    "detail": "Eligible placement in Los Angeles (Google Ads google_display, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_984",
+    "detail": "ad_101 delivery in scope_440, $480.52 spend, 48 confirmed fulfilled paid featured-drink orders, $10.01 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2017",
+    "detail": "Los Angeles ad_101: 48 qualifying outcomes (reported 2026-07-14)."
+   },
+   {
+    "source_id": "secondary-report_1053",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 12 of 202 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "ad_101 in Los Angeles capped at $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_983",
+    "detail": "ad_102 delivery in scope_440, $404.64 spend, outcome count null and pending; it is not funded."
+   },
+   {
+    "source_id": "outcome-report_2018",
+    "detail": "Los Angeles ad_102: qualifying outcomes pending until 2026-07-25 (reported 2026-07-19)."
+   },
+   {
+    "source_id": "secondary-report_1052",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 11 of 198 over 3 days."
+   },
+   {
+    "source_id": "delivery_985",
+    "detail": "ad_102 in ineligible scope_441 with 8 confirmed outcomes at $25.29 each and 10/230 cancellations; evidence only, not fundable."
+   }
+  ],
+  "rationale": "Commit $67 to ad_101 in Los Angeles, the only confirmed passing candidate: 48 orders at $10.01 each and 5.94% cancellations. ad_102's scope_440 count is pending until 2026-07-25, after the deadline, and it is not a settled zero, so no follow-up ad_102 test is recommended. Leave $68 unallocated."
+ }
+}

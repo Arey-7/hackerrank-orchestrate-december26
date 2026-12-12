@@ -1,0 +1,360 @@
+{
+ "case_id": "case_65",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_65",
+  "campaign_id": "campaign_13",
+  "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1686"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1688"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_909"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_910"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_840"
+   },
+   "result_chars": 1024,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_841"
+   },
+   "result_chars": 1024,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1686"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1688"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_909"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_910"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_840"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_841"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_347",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_65",
+    "detail": "Request: $135 to allocate, cost per outcome as the primary metric, two-channel publication failure rate at or below 12% as the secondary limit."
+   },
+   {
+    "source_id": "scope_347",
+    "detail": "Only eligible scope in the case (US Eastern, composer_setup_prompt), scope cap $135."
+   },
+   {
+    "source_id": "scope_348",
+    "detail": "Sydney scope is ineligible, so its confirmed result (ad_58, 84 outcomes) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_840",
+    "detail": "ad_58 in scope_347: $300.72 spend, 69 confirmed cross-posts, $4.36 per outcome, 27/288 failures (9.38%), meets the limit."
+   },
+   {
+    "source_id": "delivery_841",
+    "detail": "ad_61 in scope_347: $300.72 spend, 51 confirmed cross-posts, $5.90 per outcome, 24/258 failures (9.30%), meets the limit."
+   },
+   {
+    "source_id": "outcome-report_1686",
+    "detail": "delivery_840 confirmed cross-post count 69, reported 2026-04-01, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1688",
+    "detail": "delivery_841 confirmed cross-post count 51, reported 2026-04-01, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_909",
+    "detail": "delivery_840 failure rate 27/288 over a 3-day window, confirmed, reported 2026-04-01."
+   },
+   {
+    "source_id": "secondary-report_910",
+    "detail": "delivery_841 failure rate 24/258 over a 3-day window, confirmed, reported 2026-04-01."
+   },
+   {
+    "source_id": "outcome-report_1685",
+    "detail": "delivery_840 announcement_scheduled count 288 (funnel step, not the qualifying count); this is the scheduled figure the client sees."
+   },
+   {
+    "source_id": "outcome-report_1687",
+    "detail": "delivery_841 announcement_scheduled count 258 (funnel step, not the qualifying count)."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at the full $135, which is the cheapest cost per confirmed cross-post at $4.36 versus $5.90 for ad_61. Its failure rate is 9.38%, within the 12% limit. The disagreement is explained by scheduled posts (288 and 258) counting before both channels are confirmed live (69 and 51)."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 625,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1909,
+   "stop_reason": "tool_use",
+   "seconds": 2.95,
+   "request_id": "req_011ChxMP5jy9ybhsQ7TrgjwA",
+   "cost_usd": 0.000635
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1245,
+   "cache_read_input_tokens": 10222,
+   "cache_creation_input_tokens": 2049,
+   "stop_reason": "end_turn",
+   "seconds": 5.59,
+   "request_id": "req_011ChxMPJMVdot9yBYViUBkF",
+   "cost_usd": 0.000981
+  }
+ ],
+ "seconds": 8.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 288
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 258
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_65",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_347",
+    "detail": "Eligible placement in US Eastern (Fanout composer_setup_prompt, macOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_348",
+    "detail": "Sydney scope is ineligible, so its confirmed result (ad_58, 84 outcomes) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_840",
+    "detail": "ad_58 in scope_347: $300.72 spend, 69 confirmed cross-posts, $4.36 per outcome, 27/288 failures (9.38%), meets the limit."
+   },
+   {
+    "source_id": "delivery_841",
+    "detail": "ad_61 in scope_347: $300.72 spend, 51 confirmed cross-posts, $5.90 per outcome, 24/258 failures (9.30%), meets the limit."
+   },
+   {
+    "source_id": "outcome-report_1686",
+    "detail": "US Eastern ad_58: 69 qualifying outcomes (reported 2026-04-01)."
+   },
+   {
+    "source_id": "outcome-report_1688",
+    "detail": "US Eastern ad_61: 51 qualifying outcomes (reported 2026-04-01)."
+   },
+   {
+    "source_id": "secondary-report_909",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 27 of 288 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_910",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 24 of 258 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1685",
+    "detail": "delivery_840 announcement_scheduled count 288 (funnel step, not the qualifying count); this is the scheduled figure the client sees."
+   },
+   {
+    "source_id": "outcome-report_1687",
+    "detail": "delivery_841 announcement_scheduled count 258 (funnel step, not the qualifying count)."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at the full $135, which is the cheapest cost per confirmed cross-post at $4.36 versus $5.90 for ad_61. Its failure rate is 9.38%, within the 12% limit. The disagreement is explained by scheduled posts (288 and 258) counting before both channels are confirmed live (69 and 51)."
+ }
+}

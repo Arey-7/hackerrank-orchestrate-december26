@@ -1,0 +1,575 @@
+{
+ "case_id": "case_31",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_31",
+  "campaign_id": "campaign_30",
+  "question": "The GitHub Copilot install chart is being used to justify the next rollout. Rebuild the comparison around first verified workflow completions for the two funded cohorts. Give their cost per verified workflow and show which current booking could still expand if a small amount of new money became available. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-26",
+  "decision_deadline": "2026-11-28",
+  "budget_usd": 151,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1020"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_570"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1004"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_561"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_510"
+   },
+   "result_chars": 986,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_502"
+   },
+   "result_chars": 979,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1020"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_570"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1004"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_561"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_510"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_502"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_82",
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_61",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_31",
+    "detail": "Request: first verified assigned workflow after install, cost per outcome as primary, workflow_verification_failure_rate <= 6%, budget $151, as of 2026-11-26."
+   },
+   {
+    "source_id": "scope_82",
+    "detail": "Northeast US, eligible, scope cap $79. ad_139 is at the cap with $79 allocated."
+   },
+   {
+    "source_id": "scope_61",
+    "detail": "West Coast US, eligible, scope cap $79. ad_139 receives $72, leaving $7 of scope room."
+   },
+   {
+    "source_id": "delivery_502",
+    "detail": "ad_139 in scope_82: $52 spend, 17 verified workflows, $3.06 per verified workflow."
+   },
+   {
+    "source_id": "outcome-report_1004",
+    "detail": "Confirmed count of 17 first verified assigned workflows for delivery_502, reported 2026-11-17, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_561",
+    "detail": "Verification failure 1/18 = 5.56% for delivery_502, reported 2026-11-21, meets the 6% limit."
+   },
+   {
+    "source_id": "delivery_510",
+    "detail": "ad_139 in scope_61: $60 spend, 16 verified workflows, $3.75 per verified workflow."
+   },
+   {
+    "source_id": "outcome-report_1020",
+    "detail": "Confirmed count of 16 first verified assigned workflows for delivery_510, reported 2026-11-17, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_570",
+    "detail": "Verification failure 1/17 = 5.88% for delivery_510, reported 2026-11-21, meets the 6% limit."
+   },
+   {
+    "source_id": "secondary-report_562",
+    "detail": "ad_142 in scope_82 secondary result pending, settles 2026-11-27. Not funded; cannot change today's booking."
+   },
+   {
+    "source_id": "secondary-report_571",
+    "detail": "ad_140 in scope_61 secondary result pending, settles 2026-11-27. Not funded; its $5.31 per workflow is worse than ad_139's $3.75."
+   },
+   {
+    "source_id": "outcome-report_1019",
+    "detail": "Funnel only: 50 attributed new installs for delivery_510. Not a qualifying count."
+   }
+  ],
+  "rationale": "Cost per verified workflow is $3.06 in Northeast (scope_82, ad_139, 17 workflows on $52) and $3.75 in West Coast (scope_61, ad_139, 16 on $60), both passing the 6% failure limit at 5.56% and 5.88%. The $151 is fully booked: $79 Northeast and $72 West Coast. Only the West Coast booking can expand, by $7 to its $79 scope cap."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1583,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5912,
+   "stop_reason": "tool_use",
+   "seconds": 7.14,
+   "request_id": "req_011ChxMFX8xws1a7ekxv7Z4q",
+   "cost_usd": 0.001614
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2211,
+   "cache_read_input_tokens": 14225,
+   "cache_creation_input_tokens": 2986,
+   "stop_reason": "end_turn",
+   "seconds": 9.38,
+   "request_id": "req_011ChxMG3fG1RV2Yg4CpcyFR",
+   "cost_usd": 0.001621
+  }
+ ],
+ "seconds": 16.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 60,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 69,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "settles_on": "2026-11-27"
+    }
+   },
+   {
+    "ad_variant_id": "ad_141",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 74,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 10
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 74,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 11
+    }
+   },
+   {
+    "ad_variant_id": "ad_141",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "settles_on": "2026-11-27"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_31",
+    "detail": "$151 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 6%, evidence cutoff 2026-11-26."
+   },
+   {
+    "source_id": "scope_82",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $79."
+   },
+   {
+    "source_id": "scope_61",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, Android). Spend cap $79."
+   },
+   {
+    "source_id": "delivery_502",
+    "detail": "ad_139 in scope_82: $52 spend, 17 verified workflows, $3.06 per verified workflow."
+   },
+   {
+    "source_id": "outcome-report_1004",
+    "detail": "Northeast ad_139: 17 qualifying outcomes (reported 2026-11-17)."
+   },
+   {
+    "source_id": "secondary-report_561",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 1 of 18 over 3 days."
+   },
+   {
+    "source_id": "delivery_510",
+    "detail": "ad_139 in scope_61: $60 spend, 16 verified workflows, $3.75 per verified workflow."
+   },
+   {
+    "source_id": "outcome-report_1020",
+    "detail": "West Coast ad_139: 16 qualifying outcomes (reported 2026-11-17)."
+   },
+   {
+    "source_id": "secondary-report_570",
+    "detail": "West Coast ad_139 workflow_verification_failure_rate: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_562",
+    "detail": "Northeast ad_142 workflow_verification_failure_rate: pending until 2026-11-27."
+   },
+   {
+    "source_id": "secondary-report_571",
+    "detail": "West Coast ad_140 workflow_verification_failure_rate: pending until 2026-11-27."
+   },
+   {
+    "source_id": "outcome-report_1019",
+    "detail": "Funnel only: 50 attributed new installs for delivery_510. Not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_1022",
+    "detail": "West Coast ad_140: 13 qualifying outcomes (reported 2026-11-18)."
+   },
+   {
+    "source_id": "outcome-report_1018",
+    "detail": "West Coast ad_141: 20 qualifying outcomes (reported 2026-11-17)."
+   },
+   {
+    "source_id": "secondary-report_569",
+    "detail": "West Coast ad_141 workflow_verification_failure_rate: 5 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1024",
+    "detail": "West Coast ad_142: 9 qualifying outcomes (reported 2026-11-18)."
+   },
+   {
+    "source_id": "secondary-report_573",
+    "detail": "West Coast ad_142 workflow_verification_failure_rate: 1 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1008",
+    "detail": "Northeast ad_140: 10 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_564",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 1 of 11 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1002",
+    "detail": "Northeast ad_141: 19 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_560",
+    "detail": "Northeast ad_141 workflow_verification_failure_rate: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1006",
+    "detail": "Northeast ad_142: 12 qualifying outcomes (reported 2026-11-17)."
+   }
+  ],
+  "rationale": "Cost per verified workflow is $3.06 in Northeast (scope_82, ad_139, 17 workflows on $52) and $3.75 in West Coast (scope_61, ad_139, 16 on $60), both passing the 6% failure limit at 5.56% and 5.88%. The $151 is fully booked: $79 Northeast and $72 West Coast. Only the West Coast booking can expand, by $7 to its $79 scope cap."
+ }
+}

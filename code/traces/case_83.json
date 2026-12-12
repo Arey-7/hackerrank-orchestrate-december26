@@ -1,0 +1,296 @@
+{
+ "case_id": "case_83",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1724"
+   },
+   "result_chars": 277,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_76"
+   },
+   "result_chars": 227,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1724"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_76"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_356",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_83",
+    "detail": "Request: attended eligible Kangoo E-Tech test drive, cost per outcome, dealer_no_show_rate <= 18%, budget $155, decision deadline 2026-04-26."
+   },
+   {
+    "source_id": "scope_356",
+    "detail": "Eligible Greater London Instagram Stories scope with a $155 scope cap, equal to the total budget."
+   },
+   {
+    "source_id": "scope_357",
+    "detail": "West Midlands scope is ineligible (eligible = 0), so it is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad-limit_76",
+    "detail": "ad_76 in scope_356 is capped at $77 (effective 2026-04-21, in effect at cutoff)."
+   },
+   {
+    "source_id": "delivery_856",
+    "detail": "ad_76 in scope_356: $764.64 spend, 66 confirmed qualifying test drives, cost per outcome about $11.59."
+   },
+   {
+    "source_id": "outcome-report_1723",
+    "detail": "Confirmed qualifying outcome count of 66 for ad_76 in scope_356."
+   },
+   {
+    "source_id": "secondary-report_925",
+    "detail": "ad_76 in scope_356 dealer no-show rate 72/452 = 15.93%, which passes the 18% limit."
+   },
+   {
+    "source_id": "delivery_855",
+    "detail": "ad_75 in scope_356: $643.86 spend, outcome count still null, so it is not confirmed."
+   },
+   {
+    "source_id": "outcome-report_1724",
+    "detail": "ad_75 qualifying count is null and pending; reported 2026-04-19, settles 2026-04-27, one day after the 2026-04-26 decision deadline."
+   },
+   {
+    "source_id": "secondary-report_924",
+    "detail": "ad_75 in scope_356 no-show rate 19/122 = 15.57%, confirmed and passing, but the primary outcome is unconfirmed so it cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_76 in scope_356 at its $77 ad cap, the only confirmed passing candidate, with 66 test drives at about $11.59 each and 15.93% no-shows. The remaining $78 stays unallocated because ad_75's count is pending until 2026-04-27, after the deadline, and the West Midlands scope is ineligible. No ad_75 follow-up test is recommended, since the settled count is not zero."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 588,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2198,
+   "stop_reason": "tool_use",
+   "seconds": 3.03,
+   "request_id": "req_011ChxMRSkKicDm83LFWJJK6",
+   "cost_usd": 0.000652
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1119,
+   "cache_read_input_tokens": 10511,
+   "cache_creation_input_tokens": 869,
+   "stop_reason": "end_turn",
+   "seconds": 4.8,
+   "request_id": "req_011ChxMRfgCTTXxBV4LZoNcL",
+   "cost_usd": 0.000773
+  }
+ ],
+ "seconds": 7.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "spend_usd": 643.86,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 19,
+     "denominator": 122
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "spend_usd": 764.64,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 452
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_83",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_356",
+    "detail": "Eligible placement in Greater London (Instagram instagram_stories, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_357",
+    "detail": "West Midlands scope is ineligible (eligible = 0), so it is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad-limit_76",
+    "detail": "ad_76 in Greater London capped at $77. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_856",
+    "detail": "ad_76 in scope_356: $764.64 spend, 66 confirmed qualifying test drives, cost per outcome about $11.59."
+   },
+   {
+    "source_id": "outcome-report_1723",
+    "detail": "Greater London ad_76: 66 qualifying outcomes (reported 2026-04-17)."
+   },
+   {
+    "source_id": "secondary-report_925",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 72 of 452 over 3 days."
+   },
+   {
+    "source_id": "delivery_855",
+    "detail": "ad_75 in scope_356: $643.86 spend, outcome count still null, so it is not confirmed."
+   },
+   {
+    "source_id": "outcome-report_1724",
+    "detail": "Greater London ad_75: qualifying outcomes pending until 2026-04-27 (reported 2026-04-19)."
+   },
+   {
+    "source_id": "secondary-report_924",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 19 of 122 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_76 in scope_356 at its $77 ad cap, the only confirmed passing candidate, with 66 test drives at about $11.59 each and 15.93% no-shows. The remaining $78 stays unallocated because ad_75's count is pending until 2026-04-27, after the deadline, and the West Midlands scope is ineligible. No ad_75 follow-up test is recommended, since the settled count is not zero."
+ }
+}

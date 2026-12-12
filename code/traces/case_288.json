@@ -1,0 +1,334 @@
+{
+ "case_id": "case_288",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_2155 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2155"
+   },
+   "result_chars": 761,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2152"
+   },
+   "result_chars": 1120,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1219"
+   },
+   "result_chars": 297,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2155"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2152"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1219"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_1220",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_288",
+    "detail": "Request: $145 budget, cost_per_outcome objective, four-line and completed-port success event, transfer failure rate <= 10%."
+   },
+   {
+    "source_id": "delivery_2155",
+    "detail": "Reference extract for the review: ad_28 in scope_1219 (ineligible), $535.00 spend, qualifying_outcome null, secondary null, funnel only (3,710 landing sessions, 145 engaged sessions). It has no qualifying count, so it cannot serve as a cost-per-outcome benchmark."
+   },
+   {
+    "source_id": "scope_1219",
+    "detail": "Ineligible scope (eligible = 0), so delivery_2155 is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4526",
+    "detail": "delivery_2155 landing_engaged_session count 145, reported 2026-02-12, settles_on null. Funnel step, not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_4527",
+    "detail": "delivery_2155 landing_page_session count 3,710, reported 2026-02-12. Funnel step, not a qualifying outcome."
+   },
+   {
+    "source_id": "delivery_2152",
+    "detail": "ad_28 in scope_1220 (eligible), delivery dated 2026-03-04, spend $566.50, 105 qualifying outcomes, cost per outcome $5.40, household_switch_started 225."
+   },
+   {
+    "source_id": "outcome-report_4520",
+    "detail": "delivery_2152 qualifying count 105, reported 2026-03-12, confirmed, no measurement definition published."
+   },
+   {
+    "source_id": "secondary-report_2194",
+    "detail": "delivery_2152 transfer failure 15/225 = 6.67%, 3-day window, reported 2026-03-10, confirmed, meets <= 10% limit."
+   },
+   {
+    "source_id": "delivery_2153",
+    "detail": "ad_29 in scope_1220 (eligible), spend $566.50, 85 qualifying outcomes, cost per outcome $6.66."
+   },
+   {
+    "source_id": "outcome-report_4522",
+    "detail": "delivery_2153 qualifying count 85, confirmed, used for ad_29 pooled result."
+   },
+   {
+    "source_id": "secondary-report_2195",
+    "detail": "delivery_2153 transfer failure 20/300 = 6.67%, confirmed, meets the limit."
+   },
+   {
+    "source_id": "scope_1220",
+    "detail": "Eligible Dallas–Fort Worth scope with max spend $145, so the scope room equals the request budget."
+   },
+   {
+    "source_id": "delivery_2154",
+    "detail": "ad_29 in scope_1221 (ineligible Houston scope), 155 outcomes at $4.30, evidence only and not fundable."
+   }
+  ],
+  "rationale": "The past report is not a usable benchmark: delivery_2155 sits in an ineligible scope and has no qualifying count, only funnel steps. Fund ad_28 in scope_1220 for $145, the best passing candidate at $5.40 per outcome versus $6.66 for ad_29. Its transfer failure rate is 6.67%, within the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 367,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2499,
+   "stop_reason": "tool_use",
+   "seconds": 2.28,
+   "request_id": "req_011ChxMrFph57A2Af6TGwaf4",
+   "cost_usd": 0.000579
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2139,
+   "cache_read_input_tokens": 10812,
+   "cache_creation_input_tokens": 1427,
+   "stop_reason": "end_turn",
+   "seconds": 8.29,
+   "request_id": "req_011ChxMrRZ5e6JLaPxs2Jqi5",
+   "cost_usd": 0.001356
+  }
+ ],
+ "seconds": 10.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 225
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 300
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_288",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-15."
+   },
+   {
+    "source_id": "delivery_2155",
+    "detail": "Reference extract for the review: ad_28 in scope_1219 (ineligible), $535.00 spend, qualifying_outcome null, secondary null, funnel only (3,710 landing sessions, 145 engaged sessions). It has no qualifying count, so it cannot serve as a cost-per-outcome benchmark."
+   },
+   {
+    "source_id": "scope_1219",
+    "detail": "Ineligible scope (eligible = 0), so delivery_2155 is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4526",
+    "detail": "delivery_2155 landing_engaged_session count 145, reported 2026-02-12, settles_on null. Funnel step, not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_4527",
+    "detail": "delivery_2155 landing_page_session count 3,710, reported 2026-02-12. Funnel step, not a qualifying outcome."
+   },
+   {
+    "source_id": "delivery_2152",
+    "detail": "ad_28 in scope_1220 (eligible), delivery dated 2026-03-04, spend $566.50, 105 qualifying outcomes, cost per outcome $5.40, household_switch_started 225."
+   },
+   {
+    "source_id": "outcome-report_4520",
+    "detail": "Dallas–Fort Worth ad_28: 105 qualifying outcomes (reported 2026-03-12)."
+   },
+   {
+    "source_id": "secondary-report_2194",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 15 of 225 over 3 days."
+   },
+   {
+    "source_id": "delivery_2153",
+    "detail": "ad_29 in scope_1220 (eligible), spend $566.50, 85 qualifying outcomes, cost per outcome $6.66."
+   },
+   {
+    "source_id": "outcome-report_4522",
+    "detail": "Dallas–Fort Worth ad_29: 85 qualifying outcomes (reported 2026-03-12)."
+   },
+   {
+    "source_id": "secondary-report_2195",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 20 of 300 over 3 days."
+   },
+   {
+    "source_id": "scope_1220",
+    "detail": "Eligible placement in Dallas–Fort Worth (Facebook facebook_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2154",
+    "detail": "ad_29 in scope_1221 (ineligible Houston scope), 155 outcomes at $4.30, evidence only and not fundable."
+   }
+  ],
+  "rationale": "The past report is not a usable benchmark: delivery_2155 sits in an ineligible scope and has no qualifying count, only funnel steps. Fund ad_28 in scope_1220 for $145, the best passing candidate at $5.40 per outcome versus $6.66 for ad_29. Its transfer failure rate is 6.67%, within the 10% limit."
+ }
+}

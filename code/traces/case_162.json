@@ -1,0 +1,471 @@
+{
+ "case_id": "case_162",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "question": "The Renault client is opening a Greater London consideration slot. Use its signed creative and destination conditions to decide which existing unit to reserve. Say what the caption and button need to retain. Credit an eligible business once it attends a Kangoo E-Tech drive in the featured trim.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1553,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1820,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_686"
+   },
+   "result_chars": 401,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_689"
+   },
+   "result_chars": 460,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4310"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4312"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2107"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2108"
+   },
+   "result_chars": 192,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_686"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_689"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4310"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4312"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2107"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2108"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_1146",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "caption and button",
+    "proposed_change": "Keep the Learn More button and the route-fit question. Revise the caption to ask how the exact electric trim fits a route, for example: Could the Kangoo E-Tech electric trim fit your next route? Get a closer look before you book a test drive.",
+    "reference": "ad-limit_686 reason: the consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture carries the generic RENAULT KANGOO VAN title.",
+    "reason": "The signed condition ties ad_75 to the Learn More consideration page and requires the caption to name the exact electric trim fit. The current caption asks about the electric van generally, and the image title is generic.",
+    "source_id": "ad-limit_686"
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "button and destination",
+    "proposed_change": "Do not reserve this unit for the consideration slot. Its Book Now button belongs to direct dealer-calendar bookings, which the sign-off treats as a separate placement.",
+    "reference": "ad-limit_689 reason: Direct dealer-calendar bookings are a separate placement; the consideration page uses Learn More.",
+    "reason": "Book Now sends a viewer to booking, not the consideration page, so it breaks the signed destination condition even though its cost per outcome matches ad_75.",
+    "source_id": "ad-limit_689"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_162",
+    "detail": "Request: Greater London consideration slot, $155 budget, cost per attended eligible Kangoo E-Tech test drive, dealer_no_show_rate <= 18."
+   },
+   {
+    "source_id": "scope_1146",
+    "detail": "Greater London, eligible, scope cap $155; the only eligible scope with a passing candidate."
+   },
+   {
+    "source_id": "scope_1147",
+    "detail": "West Midlands scope is ineligible, so ad_169 there (85/530 no-show, 16.04%, 108 outcomes) is evidence only and not funded."
+   },
+   {
+    "source_id": "ad-limit_686",
+    "detail": "ad_75 in scope_1146: $155 limit in effect 2026-04-23; Learn More consideration page; caption must ask how the exact electric trim fits a route."
+   },
+   {
+    "source_id": "ad-limit_689",
+    "detail": "ad_76 in scope_1146: $155 limit in effect 2026-04-23; same sign-off; Book Now is a direct dealer-calendar placement, separate from the consideration page."
+   },
+   {
+    "source_id": "ad-limit_685",
+    "detail": "Superseded provisional ad_75 limit of $155 from 2026-04-20 for the direct dealer calendar; the 2026-04-23 limit governs."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Copy: Could the Kangoo E-Tech electric work for your next route?; CTA Learn More; image card shows headline RENAULT KANGOO VAN, the generic title flagged in the sign-off."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Copy: Run a small fleet? Book a Kangoo E-Tech electric test drive...; CTA Book Now."
+   },
+   {
+    "source_id": "delivery_2051",
+    "detail": "ad_75 delivery: $455.64 spend, 72 attended eligible test drives, 42/300 dealer no-shows (14.0%)."
+   },
+   {
+    "source_id": "delivery_2052",
+    "detail": "ad_76 delivery: $455.64 spend, 72 attended eligible test drives, 39/273 dealer no-shows (14.29%)."
+   },
+   {
+    "source_id": "outcome-report_4310",
+    "detail": "ad_75 qualifying count 72, confirmed, reported 2026-03-03, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_4312",
+    "detail": "ad_76 qualifying count 72, confirmed, reported 2026-03-03, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2107",
+    "detail": "ad_75 dealer_no_show_rate 42/300 over 3 days, confirmed, reported 2026-03-02."
+   },
+   {
+    "source_id": "secondary-report_2108",
+    "detail": "ad_76 dealer_no_show_rate 39/273 over 3 days, confirmed, reported 2026-03-01."
+   }
+  ],
+  "rationale": "Reserve ad_75 at $155, the full scope cap, for Greater London. It matches ad_76's $6.33 per attended test drive and passes the 18% no-show limit at 14.0% (42/300), and its Learn More button fits the consideration page. Ad_76's Book Now belongs to a separate direct-booking placement, so it is not reserved."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/renault/discover-kangoo-28046608111677272.jpg]: unknown source_id media/renault/discover-kangoo-28046608111677272.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1129,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2851,
+   "stop_reason": "tool_use",
+   "seconds": 4.29,
+   "request_id": "req_011ChxMarudWn2YZ6NR7MHAS",
+   "cost_usd": 0.001004
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2724,
+   "cache_read_input_tokens": 11164,
+   "cache_creation_input_tokens": 3348,
+   "stop_reason": "end_turn",
+   "seconds": 10.91,
+   "request_id": "req_011ChxMbBCiLcDy4e4cBdhC4",
+   "cost_usd": 0.001892
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1720,
+   "cache_read_input_tokens": 14512,
+   "cache_creation_input_tokens": 2829,
+   "stop_reason": "end_turn",
+   "seconds": 5.05,
+   "request_id": "req_011ChxMbyqNdeKEDghspN6GR",
+   "cost_usd": 0.001359
+  }
+ ],
+ "seconds": 20.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "spend_usd": 455.64,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 300
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "spend_usd": 455.64,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 273
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "caption and button",
+    "proposed_change": "Keep the Learn More button and the route-fit question. Revise the caption to ask how the exact electric trim fits a route, for example: Could the Kangoo E-Tech electric trim fit your next route? Get a closer look before you book a test drive.",
+    "reference": "ad-limit_686 reason: the consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture carries the generic RENAULT KANGOO VAN title.",
+    "reason": "The signed condition ties ad_75 to the Learn More consideration page and requires the caption to name the exact electric trim fit. The current caption asks about the electric van generally, and the image title is generic.",
+    "source_id": "ad-limit_686"
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "button and destination",
+    "proposed_change": "Do not reserve this unit for the consideration slot. Its Book Now button belongs to direct dealer-calendar bookings, which the sign-off treats as a separate placement.",
+    "reference": "ad-limit_689 reason: Direct dealer-calendar bookings are a separate placement; the consideration page uses Learn More.",
+    "reason": "Book Now sends a viewer to booking, not the consideration page, so it breaks the signed destination condition even though its cost per outcome matches ad_75.",
+    "source_id": "ad-limit_689"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_162",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-24."
+   },
+   {
+    "source_id": "scope_1146",
+    "detail": "Eligible placement in Greater London (Google Ads google_display, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_1147",
+    "detail": "West Midlands scope is ineligible, so ad_169 there (85/530 no-show, 16.04%, 108 outcomes) is evidence only and not funded."
+   },
+   {
+    "source_id": "ad-limit_686",
+    "detail": "ad_75 in Greater London capped at $155. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+   },
+   {
+    "source_id": "ad-limit_689",
+    "detail": "ad_76 in Greater London capped at $155. Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+   },
+   {
+    "source_id": "ad-limit_685",
+    "detail": "Superseded provisional ad_75 limit of $155 from 2026-04-20 for the direct dealer calendar; the 2026-04-23 limit governs."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Copy: Could the Kangoo E-Tech electric work for your next route?; CTA Learn More; image card shows headline RENAULT KANGOO VAN, the generic title flagged in the sign-off."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Copy: Run a small fleet? Book a Kangoo E-Tech electric test drive...; CTA Book Now."
+   },
+   {
+    "source_id": "delivery_2051",
+    "detail": "ad_75 delivery: $455.64 spend, 72 attended eligible test drives, 42/300 dealer no-shows (14.0%)."
+   },
+   {
+    "source_id": "delivery_2052",
+    "detail": "ad_76 delivery: $455.64 spend, 72 attended eligible test drives, 39/273 dealer no-shows (14.29%)."
+   },
+   {
+    "source_id": "outcome-report_4310",
+    "detail": "Greater London ad_75: 72 qualifying outcomes (reported 2026-03-03)."
+   },
+   {
+    "source_id": "outcome-report_4312",
+    "detail": "Greater London ad_76: 72 qualifying outcomes (reported 2026-03-03)."
+   },
+   {
+    "source_id": "secondary-report_2107",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 42 of 300 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2108",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 39 of 273 over 3 days."
+   }
+  ],
+  "rationale": "Reserve ad_75 at $155, the full scope cap, for Greater London. It matches ad_76's $6.33 per attended test drive and passes the 18% no-show limit at 14.0% (42/300), and its Learn More button fits the consideration page. Ad_76's Book Now belongs to a separate direct-booking placement, so it is not reserved."
+ }
+}

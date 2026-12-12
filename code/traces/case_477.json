@@ -1,0 +1,525 @@
+{
+ "case_id": "case_477",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling. Count the first paid app order per new customer after an attributed install once a participating store fulfills it. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 3,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1248"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1247"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2464"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2462"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1179"
+   },
+   "result_chars": 979,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1178"
+   },
+   "result_chars": 982,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(116/1183.49*187)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(57/1183.49*253)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "116/1183.49*187"
+   },
+   "result_chars": 51,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "57/1183.49*253"
+   },
+   "result_chars": 50,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_12",
+      "value_usd": 0
+     },
+     {
+      "ad_id": "ad_13",
+      "value_usd": 0
+     }
+    ],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_568",
+      "ad_id": "ad_13"
+     }
+    ],
+    "budget_usd": 130,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 413,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1248"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1247"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2464"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2462"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1179"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1178"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(116/1183.49*187)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(57/1183.49*253)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "116/1183.49*187"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "57/1183.49*253"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_12",
+        "value_usd": 0
+       },
+       {
+        "ad_id": "ad_13",
+        "value_usd": 0
+       }
+      ],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_568",
+        "ad_id": "ad_13"
+       }
+      ],
+      "budget_usd": 130,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_568",
+    "allocation_usd": 116
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override to the baseline: the ad_13 $57 block is dropped in favour of the ad_12 $116 block, because only one block can be reserved and ad_12 projects more fulfilled first app orders.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_477",
+    "detail": "Request: Seattle has two fixed bookings, one may be reserved, $130 budget, uninstall ceiling of 10% at or below, count the first paid app order per new customer after an attributed install."
+   },
+   {
+    "source_id": "scope_568",
+    "detail": "Seattle US, Facebook feed, iOS, eligible. Only eligible scope in the case; scope_569 (Vancouver) is ineligible and was not funded."
+   },
+   {
+    "source_id": "ad-limit_719",
+    "detail": "ad_12 signed indivisible booking of $116 for the next flight, effective 2026-06-03, in effect at cutoff. Supersedes the provisional $122 quote in ad-limit_720 (effective 2026-06-01)."
+   },
+   {
+    "source_id": "ad-limit_721",
+    "detail": "ad_13 signed indivisible booking of $57, effective 2026-06-03. Not funded: a single block only can be reserved, and ad_12 projects more orders."
+   },
+   {
+    "source_id": "delivery_1179",
+    "detail": "ad_12 historical spend $1183.49, 187 qualifying first fulfilled attributed app orders (outcome-report_2464, settled), 770 attributed installs, 55/770 = 7.14% seven-day uninstall (secondary-report_1248, settled, passes the 10% limit)."
+   },
+   {
+    "source_id": "delivery_1178",
+    "detail": "ad_13 historical spend $1183.49, 253 qualifying orders (outcome-report_2462, settled), 1254 attributed installs, 99/1254 = 7.89% seven-day uninstall (secondary-report_1247, settled, passes the 10% limit)."
+   },
+   {
+    "source_id": "outcome-report_2464",
+    "detail": "ad_12 qualifying count 187 for first fulfilled attributed app order, settled, no pending date."
+   },
+   {
+    "source_id": "outcome-report_2462",
+    "detail": "ad_13 qualifying count 253 for first fulfilled attributed app order, settled, no pending date."
+   },
+   {
+    "source_id": "ad-limit_720",
+    "detail": "Earlier provisional $122 quote for ad_12, superseded by the signed $116 booking; not used."
+   }
+  ],
+  "rationale": "Projected fulfilled first app orders: ad_12 $116 block = 116/1183.49 × 187 ≈ 18.33, so 18; ad_13 $57 block = 57/1183.49 × 253 ≈ 12.19, so 12. Both pass the 10% uninstall ceiling at 7.14% and 7.89%. Book the ad_12 block at $116; $14 of the $130 budget stays unallocated because no other block fits."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 791,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2733,
+   "stop_reason": "tool_use",
+   "seconds": 3.68,
+   "request_id": "req_011ChxNGWcrTNeutfijn8pGF",
+   "cost_usd": 0.000821
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 135,
+   "cache_read_input_tokens": 11046,
+   "cache_creation_input_tokens": 2199,
+   "stop_reason": "tool_use",
+   "seconds": 1.34,
+   "request_id": "req_011ChxNGnLfEDhtRu8heu1q7",
+   "cost_usd": 0.000453
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 105,
+   "cache_read_input_tokens": 13245,
+   "cache_creation_input_tokens": 259,
+   "stop_reason": "tool_use",
+   "seconds": 1.23,
+   "request_id": "req_011ChxNGt4CZPn1qRTebJxy2",
+   "cost_usd": 0.000218
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 509,
+   "cache_read_input_tokens": 13504,
+   "cache_creation_input_tokens": 203,
+   "stop_reason": "tool_use",
+   "seconds": 3.17,
+   "request_id": "req_011ChxNGyJiM74wiZE9JAtAC",
+   "cost_usd": 0.000415
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1028,
+   "cache_read_input_tokens": 13707,
+   "cache_creation_input_tokens": 727,
+   "stop_reason": "end_turn",
+   "seconds": 4.59,
+   "request_id": "req_011ChxNHCtHKaKCb8MQjjCmY",
+   "cost_usd": 0.000742
+  }
+ ],
+ "seconds": 14.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 116
+   }
+  ],
+  "unallocated_budget_usd": 14,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "spend_usd": 1183.49,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 187,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 770
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "spend_usd": 1183.49,
+    "qualifying_outcomes": 253,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 253,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 99,
+     "denominator": 1254
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_477",
+    "detail": "$130 budget, objective max_confirmed_outcomes, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_568",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS)."
+   },
+   {
+    "source_id": "ad-limit_719",
+    "detail": "ad_12 in Seattle capped at $116. Signed indivisible booking for the next flight: $116 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_721",
+    "detail": "ad_13 in Seattle capped at $57. Signed indivisible booking for the next flight: $57 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "delivery_1179",
+    "detail": "ad_12 historical spend $1183.49, 187 qualifying first fulfilled attributed app orders (outcome-report_2464, settled), 770 attributed installs, 55/770 = 7.14% seven-day uninstall (secondary-report_1248, settled, passes the 10% limit)."
+   },
+   {
+    "source_id": "delivery_1178",
+    "detail": "ad_13 historical spend $1183.49, 253 qualifying orders (outcome-report_2462, settled), 1254 attributed installs, 99/1254 = 7.89% seven-day uninstall (secondary-report_1247, settled, passes the 10% limit)."
+   },
+   {
+    "source_id": "outcome-report_2464",
+    "detail": "Seattle ad_12: 187 qualifying outcomes (reported 2026-05-28)."
+   },
+   {
+    "source_id": "outcome-report_2462",
+    "detail": "Seattle ad_13: 253 qualifying outcomes (reported 2026-05-28)."
+   },
+   {
+    "source_id": "ad-limit_720",
+    "detail": "Earlier provisional $122 quote for ad_12, superseded by the signed $116 booking; not used."
+   },
+   {
+    "source_id": "secondary-report_1248",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 55 of 770 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1247",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 99 of 1254 over 7 days."
+   }
+  ],
+  "rationale": "Projected fulfilled first app orders: ad_12 $116 block = 116/1183.49 × 187 ≈ 18.33, so 18; ad_13 $57 block = 57/1183.49 × 253 ≈ 12.19, so 12. Both pass the 10% uninstall ceiling at 7.14% and 7.89%. Book the ad_12 block at $116; $14 of the $130 budget stays unallocated because no other block fits."
+ }
+}

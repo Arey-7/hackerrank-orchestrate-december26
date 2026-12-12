@@ -1,0 +1,366 @@
+{
+ "case_id": "case_199",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1947"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1948"
+   },
+   "result_chars": 317,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1950"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1021"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1022"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_953"
+   },
+   "result_chars": 1001,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_952"
+   },
+   "result_chars": 1107,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1947"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1948"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1950"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1021"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1022"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_953"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_952"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_419",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_199",
+    "detail": "Request: fund eligible playset orders retained through the return window, net value at $26 per outcome, late gift delivery at or below 8%, $125 budget, deadline 2026-12-21."
+   },
+   {
+    "source_id": "scope_419",
+    "detail": "Eligible US Northeast Instagram feed scope, scope cap $125; the only eligible scope with candidates."
+   },
+   {
+    "source_id": "scope_420",
+    "detail": "Toronto scope is ineligible (eligible = 0), so its strong numbers are evidence only and it is not funded."
+   },
+   {
+    "source_id": "delivery_953",
+    "detail": "ad_51 Country Home delivery in scope_419: $909.5 spend, 675 playset_order_placed (funnel), 200 retained outcomes, $4.55 per outcome, 36/675 late deliveries (5.33%)."
+   },
+   {
+    "source_id": "outcome-report_1947",
+    "detail": "ad_51 retained playset orders: 200, reported 2026-12-12, confirmed, no pending settlement, no revision definition, so it stands as the qualifying count."
+   },
+   {
+    "source_id": "secondary-report_1022",
+    "detail": "ad_51 late gift delivery: 36 of 675 = 5.33%, reported 2026-12-09, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_952",
+    "detail": "ad_50 Cozy Cottage delivery in scope_419: $909.5 spend, 786 orders placed, 160 retained outcomes after signed review, $5.68 per outcome, 42/786 late deliveries (5.34%)."
+   },
+   {
+    "source_id": "outcome-report_1948",
+    "detail": "ad_50 signed review replacing the cumulative snapshot; exclusions include returned playsets and wrong SKU fulfilled; 160 retained outcomes, reported 2026-12-15."
+   },
+   {
+    "source_id": "secondary-report_1021",
+    "detail": "ad_50 late gift delivery: 42 of 786 = 5.34%, reported 2026-12-09, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1950",
+    "detail": "Toronto delivery_954 retained count of 310 is in an ineligible scope; evidence only."
+   }
+  ],
+  "rationale": "Put the full $125 on ad_51 in scope_419. Its 200 retained orders give $4,290.50 net value on $909.50 spend, or $4.72 per dollar, versus $3.57 for ad_50 after its signed review cut it to 160. Both pass the 5% late-delivery limit at 5.33% and 5.34%, and the gap between placed orders (675 and 786) and retained orders reflects returns and wrong SKUs."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 551,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2134,
+   "stop_reason": "tool_use",
+   "seconds": 2.42,
+   "request_id": "req_011ChxMf3UEiactRdSaXwgzZ",
+   "cost_usd": 0.000626
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2067,
+   "cache_read_input_tokens": 10447,
+   "cache_creation_input_tokens": 2147,
+   "stop_reason": "end_turn",
+   "seconds": 8.84,
+   "request_id": "req_011ChxMfDqaSvR3eb9Yh8skz",
+   "cost_usd": 0.001407
+  }
+ ],
+ "seconds": 11.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "spend_usd": 909.5,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 3250.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 786
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "spend_usd": 909.5,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "value": 4290.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 675
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_199",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_419",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_420",
+    "detail": "Toronto scope is ineligible (eligible = 0), so its strong numbers are evidence only and it is not funded."
+   },
+   {
+    "source_id": "delivery_953",
+    "detail": "ad_51 Country Home delivery in scope_419: $909.5 spend, 675 playset_order_placed (funnel), 200 retained outcomes, $4.55 per outcome, 36/675 late deliveries (5.33%)."
+   },
+   {
+    "source_id": "outcome-report_1947",
+    "detail": "Northeast ad_51: 200 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_1022",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 36 of 675 over 3 days."
+   },
+   {
+    "source_id": "delivery_952",
+    "detail": "ad_50 Cozy Cottage delivery in scope_419: $909.5 spend, 786 orders placed, 160 retained outcomes after signed review, $5.68 per outcome, 42/786 late deliveries (5.34%)."
+   },
+   {
+    "source_id": "outcome-report_1948",
+    "detail": "Northeast ad_50: 160 qualifying outcomes (reported 2026-12-15)."
+   },
+   {
+    "source_id": "secondary-report_1021",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 42 of 786 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1950",
+    "detail": "Toronto delivery_954 retained count of 310 is in an ineligible scope; evidence only."
+   }
+  ],
+  "rationale": "Put the full $125 on ad_51 in scope_419. Its 200 retained orders give $4,290.50 net value on $909.50 spend, or $4.72 per dollar, versus $3.57 for ad_50 after its signed review cut it to 160. Both pass the 5% late-delivery limit at 5.33% and 5.34%, and the gap between placed orders (675 and 786) and retained orders reflects returns and wrong SKUs."
+ }
+}

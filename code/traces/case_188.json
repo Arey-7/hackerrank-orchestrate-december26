@@ -1,0 +1,460 @@
+{
+ "case_id": "case_188",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption are shared. Check the signed render and say what should stay if design creates a new still. Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1594,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 11261,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_665"
+   },
+   "result_chars": 425,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_662"
+   },
+   "result_chars": 366,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_33",
+      "value_usd": 0
+     },
+     {
+      "ad_id": "ad_34",
+      "value_usd": 0
+     }
+    ],
+    "exclude_scope_ids": [
+     "scope_1157"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1156",
+      "ad_id": "ad_33"
+     }
+    ],
+    "budget_usd": 150,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 288,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_34"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_33"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_665"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_662"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_33",
+        "value_usd": 0
+       },
+       {
+        "ad_id": "ad_34",
+        "value_usd": 0
+       }
+      ],
+      "exclude_scope_ids": [
+       "scope_1157"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1156",
+        "ad_id": "ad_33"
+       }
+      ],
+      "budget_usd": 150,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_1156",
+    "allocation_usd": 118
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Departs from baseline: ad_33 is excluded because its eight-image gallery, including the multi-colorway cover, does not match the signed one-image render, so ad_34 at its $118 cap (limit ad-limit_662) is funded instead of ad_33 at $150.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_34",
+    "element": "hero image (signed render)",
+    "proposed_change": "Keep the single image: a real hand holding the dark-red case with the visible camera cutout row. Any new still should match this framing and must not show multiple colorways.",
+    "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg: woman in black blazer holding dark red case, four circular cutouts on left edge visible; ad-limit_662 says the paid unit accepts exactly one image.",
+    "reason": "ad-limit_662 (effective 2026-05-14) names this as the accepted render. It is the only image on ad_34, and ad_34 is the only ad whose media matches the signed sign-off.",
+    "source_id": "ad-limit_662"
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "media gallery",
+    "proposed_change": "Do not traffic the eight-image swipe gallery. Re-cut as one image matching the signed render (real hand holding dark-red case with camera cutout) before any spend is booked.",
+    "reference": "ad_33 media -01 shows multiple colorways on the cover; ad-limit_665 says the cover showing multiple colorways is not the accepted render.",
+    "reason": "The gallery does not match the one-image signed render. Its limit still shows $150, but the render conflicts with the sign-off.",
+    "source_id": "ad-limit_665"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_188",
+    "detail": "Request: Mumbai mobile placement, $150 budget, cost per retained eligible case order, return rate <= 10%, as of 2026-05-15."
+   },
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible Mumbai Instagram iOS scope, scope cap $150."
+   },
+   {
+    "source_id": "scope_1157",
+    "detail": "Delhi NCR scope, ineligible; ad_153 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad-limit_662",
+    "detail": "ad_34 cap $118, effective 2026-05-14; states the paid unit accepts exactly one image showing a real hand holding the dark-red case with the camera cutout visible."
+   },
+   {
+    "source_id": "ad-limit_661",
+    "detail": "Superseded ad_34 cap of $150 (effective 2026-05-11); replaced by ad-limit_662 at $118."
+   },
+   {
+    "source_id": "ad-limit_665",
+    "detail": "ad_33 cap $150, effective 2026-05-14, with the same one-image render note; the multi-colorway cover is not accepted."
+   },
+   {
+    "source_id": "ad-limit_664",
+    "detail": "Earlier ad_33 cap of $150 (effective 2026-05-11), superseded by ad-limit_665."
+   },
+   {
+    "source_id": "outcome-report_4342",
+    "detail": "ad_34 in scope_1156 via delivery_2066: 128 qualifying outcomes, confirmed; $4.21 per outcome at $539.52 spend."
+   },
+   {
+    "source_id": "outcome-report_4340",
+    "detail": "ad_33 in scope_1156 via delivery_2065: 128 qualifying outcomes, confirmed; $4.21 per outcome at $539.52 spend. Tied with ad_34 on primary."
+   },
+   {
+    "source_id": "secondary-report_2120",
+    "detail": "ad_34 return rate 32/424 = 7.55%, confirmed, passes <= 10%."
+   },
+   {
+    "source_id": "secondary-report_2119",
+    "detail": "ad_33 return rate 32/400 = 8.0%, confirmed, passes <= 10%."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Creative card for media -03 (dark-red case in hand, camera cutout visible); the only media item for ad_34."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Eight-image gallery; media -01 shows the multi-colorway cover that the signed render rejects."
+   }
+  ],
+  "rationale": "Fund ad_34 at its $118 signed-render cap. It ties ad_33 at $4.21 per outcome on the same 128 outcomes, but its 7.55% return rate passes the 10% limit and its single image matches the sign-off. $32 remains unallocated because no other passing ad in the eligible scope can take it."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 893,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3368,
+   "stop_reason": "tool_use",
+   "seconds": 4.56,
+   "request_id": "req_011ChxMdhfM2YhnKmyk5x6Cb",
+   "cost_usd": 0.000951
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1284,
+   "cache_read_input_tokens": 11681,
+   "cache_creation_input_tokens": 6011,
+   "stop_reason": "tool_use",
+   "seconds": 6.09,
+   "request_id": "req_011ChxMe3B6ZqyaaWLwaWwiN",
+   "cost_usd": 0.00151
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1786,
+   "cache_read_input_tokens": 17692,
+   "cache_creation_input_tokens": 1441,
+   "stop_reason": "end_turn",
+   "seconds": 7.54,
+   "request_id": "req_011ChxMeVEG9op2yYuioH2WM",
+   "cost_usd": 0.00125
+  }
+ ],
+ "seconds": 18.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 118
+   }
+  ],
+  "unallocated_budget_usd": 32,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 424
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_34",
+    "element": "hero image (signed render)",
+    "proposed_change": "Keep the single image: a real hand holding the dark-red case with the visible camera cutout row. Any new still should match this framing and must not show multiple colorways.",
+    "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg: woman in black blazer holding dark red case, four circular cutouts on left edge visible; ad-limit_662 says the paid unit accepts exactly one image.",
+    "reason": "ad-limit_662 (effective 2026-05-14) names this as the accepted render. It is the only image on ad_34, and ad_34 is the only ad whose media matches the signed sign-off.",
+    "source_id": "ad-limit_662"
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "media gallery",
+    "proposed_change": "Do not traffic the eight-image swipe gallery. Re-cut as one image matching the signed render (real hand holding dark-red case with camera cutout) before any spend is booked.",
+    "reference": "ad_33 media -01 shows multiple colorways on the cover; ad-limit_665 says the cover showing multiple colorways is not the accepted render.",
+    "reason": "The gallery does not match the one-image signed render. Its limit still shows $150, but the render conflicts with the sign-off.",
+    "source_id": "ad-limit_665"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_188",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible placement in Mumbai (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1157",
+    "detail": "Delhi NCR scope, ineligible; ad_153 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad-limit_662",
+    "detail": "ad_34 in Mumbai capped at $118. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+   },
+   {
+    "source_id": "ad-limit_661",
+    "detail": "Superseded ad_34 cap of $150 (effective 2026-05-11); replaced by ad-limit_662 at $118."
+   },
+   {
+    "source_id": "ad-limit_665",
+    "detail": "ad_33 in Mumbai capped at $150. Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+   },
+   {
+    "source_id": "ad-limit_664",
+    "detail": "Earlier ad_33 cap of $150 (effective 2026-05-11), superseded by ad-limit_665."
+   },
+   {
+    "source_id": "outcome-report_4342",
+    "detail": "Mumbai ad_34: 128 qualifying outcomes (reported 2026-01-06)."
+   },
+   {
+    "source_id": "outcome-report_4340",
+    "detail": "Mumbai ad_33: 128 qualifying outcomes (reported 2026-01-06)."
+   },
+   {
+    "source_id": "secondary-report_2120",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 32 of 424 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2119",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 32 of 400 over 7 days."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Creative card for media -03 (dark-red case in hand, camera cutout visible); the only media item for ad_34."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Eight-image gallery; media -01 shows the multi-colorway cover that the signed render rejects."
+   }
+  ],
+  "rationale": "Fund ad_34 at its $118 signed-render cap. It ties ad_33 at $4.21 per outcome on the same 128 outcomes, but its 7.55% return rate passes the 10% limit and its single image matches the sign-off. $32 remains unallocated because no other passing ad in the eligible scope can take it."
+ }
+}

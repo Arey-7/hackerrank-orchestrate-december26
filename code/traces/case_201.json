@@ -1,0 +1,486 @@
+{
+ "case_id": "case_201",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1545"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1546"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1547"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3105"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3107"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3109"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1476"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1477"
+   },
+   "result_chars": 1140,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1478"
+   },
+   "result_chars": 1002,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3110"
+   },
+   "result_chars": 397,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1545"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1546"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1547"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3105"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3107"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3109"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1476"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1477"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1478"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3110"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_760",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_761",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_201",
+    "detail": "Request: retained eligible Fold8 switcher order as the outcome, cost_per_outcome objective, eligible_fold8_return_rate <= 10%, budget $160, account note to use available room where delivery-level results support it."
+   },
+   {
+    "source_id": "scope_760",
+    "detail": "California Instagram feed, eligible, scope cap $80; ad_41 and ad_42 both compete for this room."
+   },
+   {
+    "source_id": "scope_761",
+    "detail": "Texas Instagram feed, eligible, scope cap $35; only ad_42 has a passing candidate here."
+   },
+   {
+    "source_id": "delivery_1476",
+    "detail": "ad_41 in scope_760: spend $1242.56, outcome-report_3105 confirmed 224 retained orders (cost $5.55 each), secondary-report_1545 at 84/1190 = 7.06%, passes."
+   },
+   {
+    "source_id": "delivery_1477",
+    "detail": "ad_42 in scope_760: spend $1242.56, outcome-report_3107 confirmed 128 retained orders (cost $9.71 each), secondary-report_1546 at 64/1024 = 6.25%, passes. Not funded because scope_760 room goes to ad_41, which is cheaper per outcome."
+   },
+   {
+    "source_id": "delivery_1478",
+    "detail": "ad_42 in scope_761: spend $1320.16, outcome-report_3109 confirmed 80 retained orders (cost $16.50 each), secondary-report_1547 at 75/1035 = 7.25%, passes."
+   },
+   {
+    "source_id": "outcome-report_3110",
+    "detail": "Planning deck count of 224 is labeled as ad_42 on delivery_1477, but it equals ad_41's qualifying count on delivery_1476 (outcome-report_3105). It is a planning attribution, not a qualifying count, so ad_42 is credited with 128 in scope_760."
+   },
+   {
+    "source_id": "ad-limit_208",
+    "detail": "ad_41 in scope_760 limit $80, in effect at cutoff (effective 2026-03-24), equal to the scope cap."
+   },
+   {
+    "source_id": "ad-limit_209",
+    "detail": "ad_42 in scope_760 limit $80, in effect at cutoff; scope_760 room is already used by ad_41, so ad_42 gets no further room there."
+   }
+  ],
+  "rationale": "Fund ad_41 in California at $80, its cap, at $5.55 per retained order with 7.06% returns. Fund ad_42 in Texas at $35, its scope cap, at $16.50 per order with 7.25% returns. The deck's 224 credit for ad_42 belongs to ad_41; ad_42 has 128 confirmed in California at $9.71, which cannot exceed the $80 room already used. $45 stays unallocated because no other passing room exists."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 912,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2396,
+   "stop_reason": "tool_use",
+   "seconds": 3.88,
+   "request_id": "req_011ChxMfjMqm2dWVbMWNKwsv",
+   "cost_usd": 0.000839
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1389,
+   "cache_read_input_tokens": 10709,
+   "cache_creation_input_tokens": 3127,
+   "stop_reason": "tool_use",
+   "seconds": 6.43,
+   "request_id": "req_011ChxMg1yiiib9wveE613Bp",
+   "cost_usd": 0.001193
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1649,
+   "cache_read_input_tokens": 13836,
+   "cache_creation_input_tokens": 1541,
+   "stop_reason": "end_turn",
+   "seconds": 6.3,
+   "request_id": "req_011ChxMgVVCBW6v9v1isk3R3",
+   "cost_usd": 0.001156
+  }
+ ],
+ "seconds": 16.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 84,
+     "denominator": 1190
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 1024
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "spend_usd": 1320.16,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 16.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 75,
+     "denominator": 1035
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_201",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-25."
+   },
+   {
+    "source_id": "scope_760",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $80."
+   },
+   {
+    "source_id": "scope_761",
+    "detail": "Eligible placement in Texas (Instagram instagram_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1476",
+    "detail": "ad_41 in scope_760: spend $1242.56, outcome-report_3105 confirmed 224 retained orders (cost $5.55 each), secondary-report_1545 at 84/1190 = 7.06%, passes."
+   },
+   {
+    "source_id": "delivery_1477",
+    "detail": "ad_42 in scope_760: spend $1242.56, outcome-report_3107 confirmed 128 retained orders (cost $9.71 each), secondary-report_1546 at 64/1024 = 6.25%, passes. Not funded because scope_760 room goes to ad_41, which is cheaper per outcome."
+   },
+   {
+    "source_id": "delivery_1478",
+    "detail": "ad_42 in scope_761: spend $1320.16, outcome-report_3109 confirmed 80 retained orders (cost $16.50 each), secondary-report_1547 at 75/1035 = 7.25%, passes."
+   },
+   {
+    "source_id": "outcome-report_3110",
+    "detail": "Planning deck count of 224 is labeled as ad_42 on delivery_1477, but it equals ad_41's qualifying count on delivery_1476 (outcome-report_3105). It is a planning attribution, not a qualifying count, so ad_42 is credited with 128 in scope_760."
+   },
+   {
+    "source_id": "ad-limit_208",
+    "detail": "ad_41 in California capped at $80. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_209",
+    "detail": "ad_42 in California capped at $80. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3105",
+    "detail": "California ad_41: 224 qualifying outcomes (reported 2026-03-19)."
+   },
+   {
+    "source_id": "secondary-report_1545",
+    "detail": "California ad_41 eligible_fold8_return_rate: 84 of 1190 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3107",
+    "detail": "California ad_42: 128 qualifying outcomes (reported 2026-03-19)."
+   },
+   {
+    "source_id": "secondary-report_1546",
+    "detail": "California ad_42 eligible_fold8_return_rate: 64 of 1024 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3109",
+    "detail": "Texas ad_42: 80 qualifying outcomes (reported 2026-03-19)."
+   },
+   {
+    "source_id": "secondary-report_1547",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 75 of 1035 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_41 in California at $80, its cap, at $5.55 per retained order with 7.06% returns. Fund ad_42 in Texas at $35, its scope cap, at $16.50 per order with 7.25% returns. The deck's 224 credit for ad_42 belongs to ad_41; ad_42 has 128 confirmed in California at $9.71, which cannot exceed the $80 room already used. $45 stays unallocated because no other passing room exists."
+ }
+}

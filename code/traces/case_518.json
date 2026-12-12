@@ -1,0 +1,567 @@
+{
+ "case_id": "case_518",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_518",
+  "campaign_id": "campaign_27",
+  "question": "Which Northeast Creme Bar placement offers the larger positive contribution on retained baskets? Finance signed the economics for both options. Use the published offer credit and media cost, and apply the substitution ceiling before ranking. Count one paid and fulfilled order when it still contains an eligible featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.7,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1287"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1288"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2551"
+   },
+   "result_chars": 358,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2550"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4995,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 3840,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(160*126/630.14)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(160*154/630.14)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_127",
+      "value_usd": 0
+     },
+     {
+      "ad_id": "ad_128",
+      "value_usd": 0
+     }
+    ],
+    "exclude_scope_ids": [
+     "scope_595"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_594",
+      "ad_id": "ad_128"
+     }
+    ],
+    "budget_usd": 160,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 287,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "160*126//630.14"
+   },
+   "result_chars": 46,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "160*154//630.14"
+   },
+   "result_chars": 46,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "31*(8.15-0.7)-160"
+   },
+   "result_chars": 49,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "39*(6.10-0.7)-160"
+   },
+   "result_chars": 48,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1287"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1288"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2551"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2550"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_128"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(160*126/630.14)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(160*154/630.14)"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_127",
+        "value_usd": 0
+       },
+       {
+        "ad_id": "ad_128",
+        "value_usd": 0
+       }
+      ],
+      "exclude_scope_ids": [
+       "scope_595"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_594",
+        "ad_id": "ad_128"
+       }
+      ],
+      "budget_usd": 160,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "160*126//630.14"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "160*154//630.14"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "31*(8.15-0.7)-160"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "39*(6.10-0.7)-160"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_594",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: the request makes the two Creme Bar reservations full-budget alternatives, so ad_127 at $160 replaces the baseline ad_128 booking because its projected net is $70.95 versus $50.60.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_518",
+    "detail": "Request: one full-budget reservation, $0.70 per-order incentive, substitution rate must be at most 10%, net-value ranking on retained orders with a featured Creme Bar."
+   },
+   {
+    "source_id": "scope_594",
+    "detail": "Eligible US Northeast YouTube in-feed scope, scope cap $160."
+   },
+   {
+    "source_id": "scope_595",
+    "detail": "Toronto scope marked ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "ad-limit_764",
+    "detail": "ad_127 in scope_594: signed $160 full-booking terms, $8.15 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_766",
+    "detail": "ad_128 in scope_594: signed $160 full-booking terms, $6.10 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "delivery_1218",
+    "detail": "ad_127 history: 126 qualifying orders on $630.14 spend."
+   },
+   {
+    "source_id": "delivery_1219",
+    "detail": "ad_128 history: 154 qualifying orders on $630.14 spend."
+   },
+   {
+    "source_id": "outcome-report_2551",
+    "detail": "ad_127 count 126, signed review replacing the cumulative snapshot; exclusions for substitutions removing the last featured bar and returns. Applies to this delivery only."
+   },
+   {
+    "source_id": "outcome-report_2550",
+    "detail": "ad_128 count 154, confirmed, no measurement definition recorded; used as its latest qualifying count."
+   },
+   {
+    "source_id": "secondary-report_1287",
+    "detail": "ad_127 substitution rate 44/572 = 7.69%, settled, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1288",
+    "detail": "ad_128 substitution rate 35/469 = 7.46%, settled, passes the 10% limit."
+   }
+  ],
+  "rationale": "Book ad_127 for the full $160 in scope_594. It projects 31 retained orders at $7.45 net per order, a net of $70.95. The alternative ad_128 projects 39 orders at $5.40 net, a net of $50.60. Both pass the 10% substitution limit at 7.69% and 7.46%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[what_if]: unknown source_id what_if"
+   ],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 820,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2693,
+   "stop_reason": "tool_use",
+   "seconds": 4.29,
+   "request_id": "req_011ChxNLpcSiDEffPb7dbqmH",
+   "cost_usd": 0.00083
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1170,
+   "cache_read_input_tokens": 11006,
+   "cache_creation_input_tokens": 5043,
+   "stop_reason": "tool_use",
+   "seconds": 5.98,
+   "request_id": "req_011ChxNM8xkZYCwwdvfzWidV",
+   "cost_usd": 0.001326
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 215,
+   "cache_read_input_tokens": 16049,
+   "cache_creation_input_tokens": 1469,
+   "stop_reason": "tool_use",
+   "seconds": 2.01,
+   "request_id": "req_011ChxNMaWQ6vwZYQj1tUU7E",
+   "cost_usd": 0.000452
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1267,
+   "cache_read_input_tokens": 17518,
+   "cache_creation_input_tokens": 409,
+   "stop_reason": "end_turn",
+   "seconds": 5.84,
+   "request_id": "req_011ChxNMj8KXykN7dviwX7yj",
+   "cost_usd": 0.00086
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 978,
+   "cache_read_input_tokens": 17927,
+   "cache_creation_input_tokens": 1332,
+   "stop_reason": "end_turn",
+   "seconds": 4.06,
+   "request_id": "req_011ChxNNA7ywrGcJrAXSkYVk",
+   "cost_usd": 0.000835
+  }
+ ],
+ "seconds": 22.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "net_value",
+     "value": 5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 572
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 4.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_518",
+    "detail": "$160 budget, objective net_value, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-07."
+   },
+   {
+    "source_id": "scope_594",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_595",
+    "detail": "Toronto scope marked ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "ad-limit_764",
+    "detail": "ad_127 in Northeast capped at $160. Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "ad-limit_766",
+    "detail": "ad_128 in Northeast capped at $160. Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "delivery_1218",
+    "detail": "ad_127 history: 126 qualifying orders on $630.14 spend."
+   },
+   {
+    "source_id": "delivery_1219",
+    "detail": "ad_128 history: 154 qualifying orders on $630.14 spend."
+   },
+   {
+    "source_id": "outcome-report_2551",
+    "detail": "Northeast ad_127: 126 qualifying outcomes (reported 2026-05-06)."
+   },
+   {
+    "source_id": "outcome-report_2550",
+    "detail": "Northeast ad_128: 154 qualifying outcomes (reported 2026-05-01)."
+   },
+   {
+    "source_id": "secondary-report_1287",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 44 of 572 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1288",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 35 of 469 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_127 for the full $160 in scope_594. It projects 31 retained orders at $7.45 net per order, a net of $70.95. The alternative ad_128 projects 39 orders at $5.40 net, a net of $50.60. Both pass the 10% substitution limit at 7.69% and 7.46%."
+ }
+}

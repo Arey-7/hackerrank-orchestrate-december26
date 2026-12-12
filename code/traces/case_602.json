@@ -1,0 +1,366 @@
+{
+ "case_id": "case_602",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_602",
+  "campaign_id": "campaign_28",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published? Explain which breakdown matters. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4006"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1974"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4008"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1975"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1905"
+   },
+   "result_chars": 1023,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1906"
+   },
+   "result_chars": 1022,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1047"
+   },
+   "result_chars": 304,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4006"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1974"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4008"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1975"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1905"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1906"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1047"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1047",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_602",
+    "detail": "Request: cost per verified first sandbox campaign published, $120 budget, publish failure rate must be at or below 10%, decision by 2026-08-31."
+   },
+   {
+    "source_id": "scope_1047",
+    "detail": "Texas, mobile iOS Facebook Feed, eligible, scope cap $120. The only eligible scope in this case."
+   },
+   {
+    "source_id": "delivery_1905",
+    "detail": "ad_131 in scope_1047: $384.10 spend, 110 qualifying outcomes, $3.49 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_4006",
+    "detail": "Confirmed count of 110 verified first sandbox campaigns published for delivery_1905, reported 2026-04-20, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1974",
+    "detail": "ad_131 in scope_1047: publish failures 10 of 205 drafts = 4.88%, passes the 10% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_1906",
+    "detail": "ad_132 in scope_1047: $384.10 spend, 70 outcomes, $5.49 per outcome, passes the limit at 7.53%. Costlier than ad_131, so it is the second choice in this scope."
+   },
+   {
+    "source_id": "outcome-report_4008",
+    "detail": "Confirmed count of 70 outcomes for delivery_1906."
+   },
+   {
+    "source_id": "secondary-report_1975",
+    "detail": "ad_132 in scope_1047: 44 of 584 = 7.53%, passes the limit."
+   },
+   {
+    "source_id": "scope_1048",
+    "detail": "Texas desktop web scope, ineligible. ad_132 there had $2.95 per outcome (delivery_1908), the lowest figure in the pack, but it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_1049",
+    "detail": "New York desktop web scope, ineligible. Evidence only; not funded and no New York scope is eligible."
+   }
+  ],
+  "rationale": "Fund ad_131 with the full $120 in Texas mobile iOS, the only eligible scope. It has the lowest cost per confirmed verified first publish that is eligible, $3.49 across 110 outcomes, and a 4.88% publish failure rate within the 10% limit. The desktop scopes are cheaper but ineligible, so they are not funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 915,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2916,
+   "stop_reason": "tool_use",
+   "seconds": 4.02,
+   "request_id": "req_011ChxNWVndvYGjrgpia1vmt",
+   "cost_usd": 0.000906
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1645,
+   "cache_read_input_tokens": 11229,
+   "cache_creation_input_tokens": 2524,
+   "stop_reason": "end_turn",
+   "seconds": 7.16,
+   "request_id": "req_011ChxNWnx1MZVgkzD2WzHx1",
+   "cost_usd": 0.00125
+  }
+ ],
+ "seconds": 11.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "spend_usd": 384.1,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 205
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "spend_usd": 384.1,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 584
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_602",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_1047",
+    "detail": "Eligible placement in Texas (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1905",
+    "detail": "ad_131 in scope_1047: $384.10 spend, 110 qualifying outcomes, $3.49 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_4006",
+    "detail": "Texas ad_131: 110 qualifying outcomes (reported 2026-04-20)."
+   },
+   {
+    "source_id": "secondary-report_1974",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 10 of 205 over 3 days."
+   },
+   {
+    "source_id": "delivery_1906",
+    "detail": "ad_132 in scope_1047: $384.10 spend, 70 outcomes, $5.49 per outcome, passes the limit at 7.53%. Costlier than ad_131, so it is the second choice in this scope."
+   },
+   {
+    "source_id": "outcome-report_4008",
+    "detail": "Texas ad_132: 70 qualifying outcomes (reported 2026-04-20)."
+   },
+   {
+    "source_id": "secondary-report_1975",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 44 of 584 over 3 days."
+   },
+   {
+    "source_id": "scope_1048",
+    "detail": "Texas desktop web scope, ineligible. ad_132 there had $2.95 per outcome (delivery_1908), the lowest figure in the pack, but it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_1049",
+    "detail": "New York desktop web scope, ineligible. Evidence only; not funded and no New York scope is eligible."
+   }
+  ],
+  "rationale": "Fund ad_131 with the full $120 in Texas mobile iOS, the only eligible scope. It has the lowest cost per confirmed verified first publish that is eligible, $3.49 across 110 outcomes, and a 4.88% publish failure rate within the 10% limit. The desktop scopes are cheaper but ineligible, so they are not funded."
+ }
+}

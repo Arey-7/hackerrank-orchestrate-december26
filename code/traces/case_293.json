@@ -1,0 +1,348 @@
+{
+ "case_id": "case_293",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_293",
+  "campaign_id": "campaign_03",
+  "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "budget_usd": 120,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 1,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(1+1+1+1)/(20+20)*100"
+   },
+   "result_chars": 52,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(1+1)/(12+18)*100"
+   },
+   "result_chars": 52,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "3/20*100"
+   },
+   "result_chars": 39,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "60+60"
+   },
+   "result_chars": 35,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(1+1+1+1)/(20+20)*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(1+1)/(12+18)*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "3/20*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "60+60"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_291",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_292",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides the baseline: books the Seattle video and Boston text standalone options together, replacing the historical greedy split, because the question's fixed options drive the plan.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_293",
+    "detail": "Booking options: Seattle video $60 for 12 orders from 20 installs with 3 uninstalls; Boston text $60 for 8 orders from 20 installs with 1 uninstall; bundle $100 for 17 orders from 30 installs with 2 uninstalls. Combined standalone rollout: 20 orders, 4 uninstalls, 40 installs, 10.0%, which passes the inclusive 10% limit."
+   },
+   {
+    "source_id": "ad-limit_16",
+    "detail": "Signed Seattle cap for ad_13 at $62 in effect at as_of; the $60 Seattle booking fits under it."
+   },
+   {
+    "source_id": "scope_291",
+    "detail": "Seattle scope cap $80; the $60 ad_13 booking fits."
+   },
+   {
+    "source_id": "scope_292",
+    "detail": "Boston scope cap $64; the $60 ad_12 booking fits."
+   }
+  ],
+  "rationale": "Book the Seattle video and Boston text standalone options, $120 total. Together they project 20 first fulfilled orders with 4 uninstalls from 40 installs, a 10.0% rate that passes the inclusive 10% limit. The two-market bundle projects 17 orders at $100, which is fewer orders, and it overlaps both standalone buys."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2970,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2703,
+   "stop_reason": "tool_use",
+   "seconds": 13.21,
+   "request_id": "req_011ChxMrN4jgdbks9NbLyyga",
+   "cost_usd": 0.001906
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 906,
+   "cache_read_input_tokens": 11016,
+   "cache_creation_input_tokens": 3163,
+   "stop_reason": "end_turn",
+   "seconds": 3.98,
+   "request_id": "req_011ChxMsLXFMnuRhi2pWUFQj",
+   "cost_usd": 0.000959
+  }
+ ],
+ "seconds": 17.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 30,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 12.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 7,
+     "denominator": 58
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 23,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 50
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "spend_usd": 105,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 18,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 48
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_293",
+    "detail": "$120 budget, objective max_confirmed_outcomes, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-02."
+   },
+   {
+    "source_id": "ad-limit_16",
+    "detail": "ad_13 in Seattle capped at $62. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "scope_291",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $80."
+   },
+   {
+    "source_id": "scope_292",
+    "detail": "Eligible placement in Boston (Facebook facebook_feed, iOS). Spend cap $64."
+   },
+   {
+    "source_id": "outcome-report_1515",
+    "detail": "Seattle ad_12: 30 qualifying outcomes (reported 2026-05-26)."
+   },
+   {
+    "source_id": "secondary-report_827",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 7 of 58 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1511",
+    "detail": "Seattle ad_13: 23 qualifying outcomes (reported 2026-05-26)."
+   },
+   {
+    "source_id": "secondary-report_825",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 4 of 50 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1513",
+    "detail": "Boston ad_12: 18 qualifying outcomes (reported 2026-05-26)."
+   },
+   {
+    "source_id": "secondary-report_826",
+    "detail": "Boston ad_12 seven_day_uninstall_rate: 4 of 48 over 7 days."
+   }
+  ],
+  "rationale": "Book the Seattle video and Boston text standalone options, $120 total. Together they project 20 first fulfilled orders with 4 uninstalls from 40 installs, a 10.0% rate that passes the inclusive 10% limit. The two-market bundle projects 17 orders at $100, which is fewer orders, and it overlaps both standalone buys."
+ }
+}

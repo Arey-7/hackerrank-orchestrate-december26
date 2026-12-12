@@ -1,0 +1,506 @@
+{
+ "case_id": "case_388",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result_chars": 1677,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result_chars": 1678,
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_388"
+   },
+   "result_chars": 3954,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_916"
+   },
+   "result_chars": 541,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_915"
+   },
+   "result_chars": 541,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_216"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_217"
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_388"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_916"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_915"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope_id": "scope_1273",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body copy language",
+    "proposed_change": "Hold ad_217 (Telugu body copy) out of trafficking in scope_1273 until the placement partner signs off Telugu body copy in writing.",
+    "reference": "Served ad copy opens with the Telugu line; ad-limit_916 says the partner signed off only the English body copy for this booking.",
+    "reason": "The Telugu variant measured $7.38 per outcome, but it is not the signed-off package, so it cannot go live today.",
+    "source_id": "ad-limit_916"
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body copy, second sentence",
+    "proposed_change": "Keep the approved opener and offer cue. Change the second sentence to: Shop styles confirmed to deliver to your PIN code. Keep the Shop Now CTA and the same image.",
+    "reference": "Current copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' Image: man in black Nike Futura polo on plain white studio backdrop.",
+    "reason": "The follow-up tests a delivery-confirmation cue in English, the only body-copy language the partner has signed off, while the offer cue and CTA stay fixed. The edit needs partner sign-off before it runs.",
+    "source_id": "ad-limit_915"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_01 (ad_217, delivery_2227, Telugu caption)",
+     "arm_02 (ad_216, delivery_2226, English caption)"
+    ],
+    "varied": [
+     "caption language: Telugu versus English"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "Hyderabad Facebook feed placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "spend $509.04 per arm"
+    ],
+    "finding": "English ad_216 had 93 qualifying outcomes at $5.47 each, with 35/469 (7.46%) first-order delivery failures, passing the 10% limit. Telugu ad_217 had 69 outcomes at $7.38 each, with 35/448 (7.81%) failures, also passing. The Telugu variant is not signed off for body copy in this placement, so only ad_216 can go live.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Both outcome reports were final on 2026-11-19 and both secondary reports are confirmed, so the arm results are settled for today's booking."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current English body copy (ad_216)",
+     "English body copy with delivery-confirmation second sentence"
+    ],
+    "varied": [
+     "second sentence of the English body copy"
+    ],
+    "held_fixed": [
+     "first-order offer cue",
+     "image",
+     "Shop Now CTA",
+     "Hyderabad audience",
+     "Hyderabad Facebook feed placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the variant only if its cost per paid, delivered, eligible first app order is below the current $5.47 and first-order delivery failure stays at or below 10%, after partner sign-off on the new English line and both arms settle. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Requires partner sign-off on the new English line before trafficking. Results should settle before the app offer changes."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_915",
+    "detail": "ad_216 in scope_1273: max $120, effective 2026-11-18; signed trafficking handoff allows only English body copy; approved package is the delivered ad with its asset, caption and CTA."
+   },
+   {
+    "source_id": "ad-limit_916",
+    "detail": "ad_217 in scope_1273: max $120, effective 2026-11-18; same handoff; partner signed off only the English body copy, so Telugu body copy is not approved."
+   },
+   {
+    "source_id": "ad-limit_911",
+    "detail": "Superseded preliminary slot spec for ad_216 (2026-11-16) requiring Telugu body copy for Hyderabad inventory; the later signed handoff ad-limit_915 replaces it."
+   },
+   {
+    "source_id": "ad-limit_913",
+    "detail": "Superseded preliminary slot spec for ad_217 (2026-11-16) requiring Telugu body copy; replaced by the signed handoff ad-limit_916."
+   },
+   {
+    "source_id": "ab-test_388",
+    "detail": "Completed two-arm caption-language test: arm_01 ad_217 Telugu at $7.38 per outcome, arm_02 ad_216 English at $5.47 per outcome, same audience, placement, dates and offer."
+   },
+   {
+    "source_id": "delivery_2226",
+    "detail": "ad_216 delivery in scope_1273, spend $509.04, 93 qualifying outcomes, 83940 impressions."
+   },
+   {
+    "source_id": "delivery_2227",
+    "detail": "ad_217 delivery in scope_1273, spend $509.04, 69 qualifying outcomes, 65278 impressions."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "Final qualifying outcome count of 93 for ad_216 delivery_2226, reported 2026-11-19, settles_on null."
+   },
+   {
+    "source_id": "outcome-report_5267",
+    "detail": "Final qualifying outcome count of 69 for ad_217 delivery_2227, reported 2026-11-19, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "ad_216 first_order_delivery_failure_rate 35/469 = 7.46%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2255",
+    "detail": "ad_217 first_order_delivery_failure_rate 35/448 = 7.81%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "scope_1273",
+    "detail": "Hyderabad eligible scope, max spend $120; funded scope."
+   },
+   {
+    "source_id": "scope_1274",
+    "detail": "Pune scope is ineligible; ad_90 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "case_388",
+    "detail": "Request: $120 budget, cost per first paid delivered eligible app order, 10% delivery failure limit, decision deadline 2026-11-22."
+   }
+  ],
+  "rationale": "Fund ad_216 at $120 in Hyderabad. It is the English copy the placement partner signed off, at $5.47 per outcome on 93 orders, with 7.46% delivery failures (35/469) against the 10% limit. The Telugu ad_217 cost $7.38 but is not approved for body copy here, so it stays off."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 590,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3196,
+   "stop_reason": "tool_use",
+   "seconds": 2.73,
+   "request_id": "req_011ChxN44pyvZksHF5E7HnLu",
+   "cost_usd": 0.000778
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5519,
+   "cache_read_input_tokens": 11509,
+   "cache_creation_input_tokens": 4078,
+   "stop_reason": "end_turn",
+   "seconds": 23.34,
+   "request_id": "req_011ChxN4GUULr1Gy8K9iMwip",
+   "cost_usd": 0.003385
+  }
+ ],
+ "seconds": 26.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body copy language",
+    "proposed_change": "Hold ad_217 (Telugu body copy) out of trafficking in scope_1273 until the placement partner signs off Telugu body copy in writing.",
+    "reference": "Served ad copy opens with the Telugu line; ad-limit_916 says the partner signed off only the English body copy for this booking.",
+    "reason": "The Telugu variant measured $7.38 per outcome, but it is not the signed-off package, so it cannot go live today.",
+    "source_id": "ad-limit_916"
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body copy, second sentence",
+    "proposed_change": "Keep the approved opener and offer cue. Change the second sentence to: Shop styles confirmed to deliver to your PIN code. Keep the Shop Now CTA and the same image.",
+    "reference": "Current copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' Image: man in black Nike Futura polo on plain white studio backdrop.",
+    "reason": "The follow-up tests a delivery-confirmation cue in English, the only body-copy language the partner has signed off, while the offer cue and CTA stay fixed. The edit needs partner sign-off before it runs.",
+    "source_id": "ad-limit_915"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_01 (ad_217, delivery_2227, Telugu caption)",
+     "arm_02 (ad_216, delivery_2226, English caption)"
+    ],
+    "varied": [
+     "caption language: Telugu versus English"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "Hyderabad Facebook feed placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "spend $509.04 per arm"
+    ],
+    "finding": "English ad_216 had 93 qualifying outcomes at $5.47 each, with 35/469 (7.46%) first-order delivery failures, passing the 10% limit. Telugu ad_217 had 69 outcomes at $7.38 each, with 35/448 (7.81%) failures, also passing. The Telugu variant is not signed off for body copy in this placement, so only ad_216 can go live.",
+    "timing_note": "Both outcome reports were final on 2026-11-19 and both secondary reports are confirmed, so the arm results are settled for today's booking."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current English body copy (ad_216)",
+     "English body copy with delivery-confirmation second sentence"
+    ],
+    "varied": [
+     "second sentence of the English body copy"
+    ],
+    "held_fixed": [
+     "first-order offer cue",
+     "image",
+     "Shop Now CTA",
+     "Hyderabad audience",
+     "Hyderabad Facebook feed placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the variant only if its cost per paid, delivered, eligible first app order is below the current $5.47 and first-order delivery failure stays at or below 10%, after partner sign-off on the new English line and both arms settle. Otherwise keep the current copy.",
+    "timing_note": "Requires partner sign-off on the new English line before trafficking. Results should settle before the app offer changes."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_915",
+    "detail": "ad_216 in Hyderabad capped at $120. Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_916",
+    "detail": "ad_217 in Hyderabad capped at $120. Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_911",
+    "detail": "Superseded preliminary slot spec for ad_216 (2026-11-16) requiring Telugu body copy for Hyderabad inventory; the later signed handoff ad-limit_915 replaces it."
+   },
+   {
+    "source_id": "ad-limit_913",
+    "detail": "Superseded preliminary slot spec for ad_217 (2026-11-16) requiring Telugu body copy; replaced by the signed handoff ad-limit_916."
+   },
+   {
+    "source_id": "ab-test_388",
+    "detail": "Completed two-arm caption-language test: arm_01 ad_217 Telugu at $7.38 per outcome, arm_02 ad_216 English at $5.47 per outcome, same audience, placement, dates and offer."
+   },
+   {
+    "source_id": "delivery_2226",
+    "detail": "ad_216 delivery in scope_1273, spend $509.04, 93 qualifying outcomes, 83940 impressions."
+   },
+   {
+    "source_id": "delivery_2227",
+    "detail": "ad_217 delivery in scope_1273, spend $509.04, 69 qualifying outcomes, 65278 impressions."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "Hyderabad ad_216: 93 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "outcome-report_5267",
+    "detail": "Hyderabad ad_217: 69 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "Hyderabad ad_216 first_order_delivery_failure_rate: 35 of 469 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2255",
+    "detail": "Hyderabad ad_217 first_order_delivery_failure_rate: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "scope_1273",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1274",
+    "detail": "Pune scope is ineligible; ad_90 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "case_388",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-19."
+   }
+  ],
+  "rationale": "Fund ad_216 at $120 in Hyderabad. It is the English copy the placement partner signed off, at $5.47 per outcome on 93 orders, with 7.46% delivery failures (35/469) against the 10% limit. The Telugu ad_217 cost $7.38 but is not approved for body copy here, so it stays off."
+ }
+}

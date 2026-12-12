@@ -1,0 +1,436 @@
+{
+ "case_id": "case_526",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1822"
+   },
+   "result_chars": 995,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1821"
+   },
+   "result_chars": 1130,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1823"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3828"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3826"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3830"
+   },
+   "result_chars": 222,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1822"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1821"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1823"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3828"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3826"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3830"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_990",
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_991",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_526",
+    "detail": "Request: fund the best passing ad per approved market, $130 budget, cost per fulfilled first app order, seven-day uninstall rate <= 10%."
+   },
+   {
+    "source_id": "scope_990",
+    "detail": "Colorado Facebook feed iOS scope, eligible, scope cap $65. Room filled by ad_97."
+   },
+   {
+    "source_id": "scope_991",
+    "detail": "Texas Facebook feed Android scope, eligible, scope cap $35. Room filled by ad_98."
+   },
+   {
+    "source_id": "delivery_1822",
+    "detail": "ad_97 in scope_990: $903.87 spend, 154 confirmed outcomes, $5.87 per outcome, 33/561 uninstalls (5.88%)."
+   },
+   {
+    "source_id": "delivery_1821",
+    "detail": "ad_98 in scope_990: $903.87 spend, 88 confirmed outcomes, $10.27 per outcome, 66/834 uninstalls (7.91%). Passes but costs more per outcome than ad_97 in the same scope."
+   },
+   {
+    "source_id": "delivery_1823",
+    "detail": "ad_98 in scope_991: $960.41 spend, 55 confirmed outcomes, $17.46 per outcome, 22/352 uninstalls (6.25%)."
+   },
+   {
+    "source_id": "outcome-report_3828",
+    "detail": "Confirmed 154 fulfilled first app orders for delivery_1822 (ad_97), reported 2026-09-21."
+   },
+   {
+    "source_id": "outcome-report_3826",
+    "detail": "Confirmed 88 fulfilled first app orders for delivery_1821 (ad_98 in scope_990), reported 2026-09-21."
+   },
+   {
+    "source_id": "outcome-report_3830",
+    "detail": "Confirmed 55 fulfilled first app orders for delivery_1823 (ad_98 in scope_991), reported 2026-09-21."
+   },
+   {
+    "source_id": "secondary-report_1891",
+    "detail": "ad_97 seven-day uninstall 33/561 = 5.88%, settled, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1890",
+    "detail": "ad_98 in scope_990 seven-day uninstall 66/834 = 7.91%, settled, passes the limit."
+   },
+   {
+    "source_id": "secondary-report_1892",
+    "detail": "ad_98 in scope_991 seven-day uninstall 22/352 = 6.25%, settled, passes the limit."
+   },
+   {
+    "source_id": "outcome-report_3831",
+    "detail": "Operational planning-deck credit of 154 outcomes on delivery_1821 (ad_98 in scope_990). Not a qualifying count; it matches ad_97's confirmed 154, not ad_98's 88, so the deck's creative credit is unreliable."
+   },
+   {
+    "source_id": "ad-limit_407",
+    "detail": "ad_97 in scope_990 limit $65, in effect at cutoff. Not binding beyond the scope cap."
+   },
+   {
+    "source_id": "ad-limit_406",
+    "detail": "ad_98 in scope_990 limit $65, in effect at cutoff. Scope_990 room is already used by ad_97."
+   }
+  ],
+  "rationale": "Fund ad_97 at $65 in Colorado, where it has the lowest passing cost per fulfilled first order at $5.87 with 5.88% uninstalls. Fund ad_98 at $35 in Texas, filling that scope's room at $17.46 with 6.25% uninstalls. Total is $100 of the $130 budget; the remaining $30 has no passing room in an approved market."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1205,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2323,
+   "stop_reason": "tool_use",
+   "seconds": 5.05,
+   "request_id": "req_011ChxNN3oUFYcEw7h9t5UvJ",
+   "cost_usd": 0.000976
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1776,
+   "cache_read_input_tokens": 10636,
+   "cache_creation_input_tokens": 3060,
+   "stop_reason": "end_turn",
+   "seconds": 6.67,
+   "request_id": "req_011ChxNNRNkwtsLfLppVBgdz",
+   "cost_usd": 0.001377
+  }
+ ],
+ "seconds": 11.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "spend_usd": 903.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 561
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "spend_usd": 903.87,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 834
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "spend_usd": 960.41,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 17.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 352
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_526",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-15."
+   },
+   {
+    "source_id": "scope_990",
+    "detail": "Eligible placement in Colorado (Facebook facebook_feed, iOS). Spend cap $65."
+   },
+   {
+    "source_id": "scope_991",
+    "detail": "Eligible placement in Texas (Facebook facebook_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1822",
+    "detail": "ad_97 in scope_990: $903.87 spend, 154 confirmed outcomes, $5.87 per outcome, 33/561 uninstalls (5.88%)."
+   },
+   {
+    "source_id": "delivery_1821",
+    "detail": "ad_98 in scope_990: $903.87 spend, 88 confirmed outcomes, $10.27 per outcome, 66/834 uninstalls (7.91%). Passes but costs more per outcome than ad_97 in the same scope."
+   },
+   {
+    "source_id": "delivery_1823",
+    "detail": "ad_98 in scope_991: $960.41 spend, 55 confirmed outcomes, $17.46 per outcome, 22/352 uninstalls (6.25%)."
+   },
+   {
+    "source_id": "outcome-report_3828",
+    "detail": "Colorado ad_97: 154 qualifying outcomes (reported 2026-09-21)."
+   },
+   {
+    "source_id": "outcome-report_3826",
+    "detail": "Colorado ad_98: 88 qualifying outcomes (reported 2026-09-21)."
+   },
+   {
+    "source_id": "outcome-report_3830",
+    "detail": "Texas ad_98: 55 qualifying outcomes (reported 2026-09-21)."
+   },
+   {
+    "source_id": "secondary-report_1891",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 33 of 561 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1890",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 66 of 834 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1892",
+    "detail": "Texas ad_98 seven_day_uninstall_rate: 22 of 352 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3831",
+    "detail": "Operational planning-deck credit of 154 outcomes on delivery_1821 (ad_98 in scope_990). Not a qualifying count; it matches ad_97's confirmed 154, not ad_98's 88, so the deck's creative credit is unreliable."
+   },
+   {
+    "source_id": "ad-limit_407",
+    "detail": "ad_97 in Colorado capped at $65. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_406",
+    "detail": "ad_98 in Colorado capped at $65. Placement approval for this variant and segment."
+   }
+  ],
+  "rationale": "Fund ad_97 at $65 in Colorado, where it has the lowest passing cost per fulfilled first order at $5.87 with 5.88% uninstalls. Fund ad_98 at $35 in Texas, filling that scope's room at $17.46 with 6.25% uninstalls. Total is $100 of the $130 budget; the remaining $30 has no passing room in an approved market."
+ }
+}

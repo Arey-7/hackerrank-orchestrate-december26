@@ -1,0 +1,356 @@
+{
+ "case_id": "case_329",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_329",
+  "campaign_id": "campaign_16",
+  "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1066"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2209"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1135"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1067"
+   },
+   "result_chars": 984,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2211"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1136"
+   },
+   "result_chars": 199,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1066"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2209"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1135"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1067"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2211"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1136"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_493",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_329",
+    "detail": "Request: $150 budget, cost per verified eligible in-store purchase, invalid_campaign_code_rate must be <= 10%, as of 2026-05-21."
+   },
+   {
+    "source_id": "scope_493",
+    "detail": "Eligible Parbhani Instagram feed scope with $150 scope cap; receives the full $150."
+   },
+   {
+    "source_id": "delivery_1066",
+    "detail": "ad_72 in scope_493: $335.76 spend, 325 parlour directions taps (outcome-report_2208), 120 qualifying verified purchases, $2.80 per purchase."
+   },
+   {
+    "source_id": "outcome-report_2209",
+    "detail": "Confirmed count of 120 verified_eligible_in_store_purchase for delivery_1066, reported 2026-05-13, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_2208",
+    "detail": "parlour_directions_tap count of 325 for delivery_1066; a funnel step, not a qualifying outcome, which explains why taps (325) and final purchases (120) disagree."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "ad_72 in scope_493 invalid_campaign_code_rate 26/325 = 8.0%, meets the <=10% limit, reported 2026-05-13, confirmed."
+   },
+   {
+    "source_id": "delivery_1067",
+    "detail": "ad_71 in scope_494 (eligible Nashik): $335.76 spend, 450 taps, 84 qualifying purchases, $4.00 per purchase; not chosen because it costs more per purchase than ad_72 in scope_493."
+   },
+   {
+    "source_id": "outcome-report_2211",
+    "detail": "Confirmed count of 84 verified purchases for delivery_1067 (ad_71, scope_494), reported 2026-05-13."
+   },
+   {
+    "source_id": "secondary-report_1136",
+    "detail": "ad_71 in scope_494 invalid_campaign_code_rate 30/450 = 6.67%, meets the limit, confirmed."
+   },
+   {
+    "source_id": "scope_495",
+    "detail": "Nonparticipating parlour catchment, ineligible; delivery_1068 (ad_72, 150 confirmed purchases at $2.24) is evidence only and was not funded."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani at $150, the full scope cap and budget. It delivered $2.80 per verified purchase on $335.76 spend, with an 8.0% invalid campaign code rate that passes the 10% limit. The taps-versus-purchases gap is a funnel step (325 taps vs 120 purchases), not a qualifying outcome."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 794,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2083,
+   "stop_reason": "tool_use",
+   "seconds": 3.07,
+   "request_id": "req_011ChxMvXGjuA2YDH31igcoo",
+   "cost_usd": 0.000741
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1543,
+   "cache_read_input_tokens": 10396,
+   "cache_creation_input_tokens": 2201,
+   "stop_reason": "end_turn",
+   "seconds": 6.56,
+   "request_id": "req_011ChxMvkPmqK9Uwz9UmYVhZ",
+   "cost_usd": 0.001151
+  }
+ ],
+ "seconds": 9.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 325
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_494"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 450
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_329",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-21."
+   },
+   {
+    "source_id": "scope_493",
+    "detail": "Eligible placement in Parbhani (Instagram instagram_feed, iPadOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1066",
+    "detail": "ad_72 in scope_493: $335.76 spend, 325 parlour directions taps (outcome-report_2208), 120 qualifying verified purchases, $2.80 per purchase."
+   },
+   {
+    "source_id": "outcome-report_2209",
+    "detail": "Parbhani ad_72: 120 qualifying outcomes (reported 2026-05-13)."
+   },
+   {
+    "source_id": "outcome-report_2208",
+    "detail": "parlour_directions_tap count of 325 for delivery_1066; a funnel step, not a qualifying outcome, which explains why taps (325) and final purchases (120) disagree."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 26 of 325 over 3 days."
+   },
+   {
+    "source_id": "delivery_1067",
+    "detail": "ad_71 in scope_494 (eligible Nashik): $335.76 spend, 450 taps, 84 qualifying purchases, $4.00 per purchase; not chosen because it costs more per purchase than ad_72 in scope_493."
+   },
+   {
+    "source_id": "outcome-report_2211",
+    "detail": "Nashik ad_71: 84 qualifying outcomes (reported 2026-05-13)."
+   },
+   {
+    "source_id": "secondary-report_1136",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 30 of 450 over 3 days."
+   },
+   {
+    "source_id": "scope_495",
+    "detail": "Nonparticipating parlour catchment, ineligible; delivery_1068 (ad_72, 150 confirmed purchases at $2.24) is evidence only and was not funded."
+   },
+   {
+    "source_id": "scope_494",
+    "detail": "Eligible placement in Nashik (Instagram instagram_feed, Android)."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani at $150, the full scope cap and budget. It delivered $2.80 per verified purchase on $335.76 spend, with an 8.0% invalid campaign code rate that passes the 10% limit. The taps-versus-purchases gap is a funnel step (325 taps vs 120 purchases), not a qualifying outcome."
+ }
+}

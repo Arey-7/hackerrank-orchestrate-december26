@@ -1,0 +1,478 @@
+{
+ "case_id": "case_444",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_444",
+  "campaign_id": "campaign_19",
+  "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3632"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3630"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3634"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1797"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1796"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1798"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1728"
+   },
+   "result_chars": 1011,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1727"
+   },
+   "result_chars": 1143,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1729"
+   },
+   "result_chars": 1007,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3632"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3630"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3634"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1797"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1796"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1798"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1728"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1727"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1729"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_925",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_926",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_444",
+    "detail": "Request: first paid delivered eligible app order, cost per outcome, delivery failure rate <= 10%, budget $120, as of 2026-11-18."
+   },
+   {
+    "source_id": "scope_925",
+    "detail": "Hyderabad, eligible, scope cap $60. Fully used by ad_85 at $60, so no room remains."
+   },
+   {
+    "source_id": "scope_926",
+    "detail": "Pune, eligible, scope cap $35. Fully used by ad_86 at $35, so no room remains."
+   },
+   {
+    "source_id": "ad-limit_351",
+    "detail": "ad_85 in scope_925 limit $60, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_350",
+    "detail": "ad_86 in scope_925 limit $60, in effect at cutoff. Not binding because the scope cap is $60 and ad_85 takes it."
+   },
+   {
+    "source_id": "delivery_1728",
+    "detail": "ad_85 in scope_925: $562.73 spend, 147 qualifying outcomes, $3.83 per outcome, the best passing candidate."
+   },
+   {
+    "source_id": "outcome-report_3632",
+    "detail": "ad_85 in scope_925: 147 first paid delivered eligible app orders, confirmed, no definition change."
+   },
+   {
+    "source_id": "secondary-report_1797",
+    "detail": "ad_85 in scope_925: 91/1190 delivery failures = 7.65%, passes the 10% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_1727",
+    "detail": "ad_86 in scope_925: $562.73 spend, 105 qualifying outcomes, $5.36 per outcome. Not funded because scope_925 is full."
+   },
+   {
+    "source_id": "outcome-report_3630",
+    "detail": "ad_86 in scope_925: 105 qualifying outcomes, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3635",
+    "detail": "Deck figure: 147 'planning_deck_credited_outcomes' on delivery_1727 (ad_86, scope_925). This is a funnel step, not a qualifying count. The 147 belongs to ad_85, so the deck's creative credit is wrong."
+   },
+   {
+    "source_id": "secondary-report_1796",
+    "detail": "ad_86 in scope_925: 54/756 delivery failures = 7.14%, passes the limit, confirmed."
+   },
+   {
+    "source_id": "delivery_1729",
+    "detail": "ad_86 in scope_926: $597.94 spend, 84 qualifying outcomes, $7.12 per outcome, the best passing candidate in Pune. Scope cap $35 is binding; no ad limit recorded."
+   },
+   {
+    "source_id": "outcome-report_3634",
+    "detail": "ad_86 in scope_926: 84 qualifying outcomes, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1798",
+    "detail": "ad_86 in scope_926: 42/567 delivery failures = 7.41%, passes the limit, confirmed."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad at $60, the lowest cost per first paid delivered eligible order at $3.83 with a 7.65% failure rate. Fund ad_86 in Pune at $35 at $7.12 per order and 7.41% failures. Both scopes are at cap, so $25 of the $120 stays unallocated. The deck's 147 belongs to ad_85, not ad_86."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1269,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2364,
+   "stop_reason": "tool_use",
+   "seconds": 5.37,
+   "request_id": "req_011ChxNC2ZnCbfGFeKT6qqQZ",
+   "cost_usd": 0.001014
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1916,
+   "cache_read_input_tokens": 10677,
+   "cache_creation_input_tokens": 3473,
+   "stop_reason": "end_turn",
+   "seconds": 8.06,
+   "request_id": "req_011ChxNCRYtsveGLcdRjG5Yx",
+   "cost_usd": 0.001499
+  }
+ ],
+ "seconds": 13.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 91,
+     "denominator": 1190
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 756
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "spend_usd": 597.94,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 567
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_444",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-18."
+   },
+   {
+    "source_id": "scope_925",
+    "detail": "Eligible placement in Hyderabad (Instagram instagram_feed, iOS). Spend cap $60."
+   },
+   {
+    "source_id": "scope_926",
+    "detail": "Eligible placement in Pune (Instagram instagram_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "ad-limit_351",
+    "detail": "ad_85 in Hyderabad capped at $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_350",
+    "detail": "ad_86 in Hyderabad capped at $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1728",
+    "detail": "ad_85 in scope_925: $562.73 spend, 147 qualifying outcomes, $3.83 per outcome, the best passing candidate."
+   },
+   {
+    "source_id": "outcome-report_3632",
+    "detail": "Hyderabad ad_85: 147 qualifying outcomes (reported 2026-02-11)."
+   },
+   {
+    "source_id": "secondary-report_1797",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 91 of 1190 over 3 days."
+   },
+   {
+    "source_id": "delivery_1727",
+    "detail": "ad_86 in scope_925: $562.73 spend, 105 qualifying outcomes, $5.36 per outcome. Not funded because scope_925 is full."
+   },
+   {
+    "source_id": "outcome-report_3630",
+    "detail": "Hyderabad ad_86: 105 qualifying outcomes (reported 2026-02-11)."
+   },
+   {
+    "source_id": "outcome-report_3635",
+    "detail": "Deck figure: 147 'planning_deck_credited_outcomes' on delivery_1727 (ad_86, scope_925). This is a funnel step, not a qualifying count. The 147 belongs to ad_85, so the deck's creative credit is wrong."
+   },
+   {
+    "source_id": "secondary-report_1796",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 54 of 756 over 3 days."
+   },
+   {
+    "source_id": "delivery_1729",
+    "detail": "ad_86 in scope_926: $597.94 spend, 84 qualifying outcomes, $7.12 per outcome, the best passing candidate in Pune. Scope cap $35 is binding; no ad limit recorded."
+   },
+   {
+    "source_id": "outcome-report_3634",
+    "detail": "Pune ad_86: 84 qualifying outcomes (reported 2026-02-11)."
+   },
+   {
+    "source_id": "secondary-report_1798",
+    "detail": "Pune ad_86 first_order_delivery_failure_rate: 42 of 567 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad at $60, the lowest cost per first paid delivered eligible order at $3.83 with a 7.65% failure rate. Fund ad_86 in Pune at $35 at $7.12 per order and 7.41% failures. Both scopes are at cap, so $25 of the $120 stays unallocated. The deck's 147 belongs to ad_85, not ad_86."
+ }
+}

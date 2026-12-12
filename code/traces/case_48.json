@@ -1,0 +1,434 @@
+{
+ "case_id": "case_48",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_48",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_48"
+   },
+   "result_chars": 3695,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_686"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_685"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1244"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1242"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result_chars": 1880,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_48"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_686"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_685"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1244"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1242"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_160"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope_id": "scope_173",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_48",
+    "arms": [
+     "arm_01 (ad_54, control)",
+     "arm_02 (ad_160, opening line added)"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: 'See which team owns a charge before your next AI-spend review.'"
+    ],
+    "held_fixed": [
+     "Northeast scope_173 audience",
+     "LinkedIn feed placement",
+     "delivery date 2025-10-13",
+     "media asset",
+     "offer",
+     "original body copy",
+     "Learn More CTA",
+     "total arm spend $342.36"
+    ],
+    "finding": "Control ad_54 (delivery_593) had 44 confirmed attended qualified demos at $7.78 each, with no-show 33/176 = 18.75%, passing the 20% limit. Treatment ad_160 (delivery_594) had 100 confirmed attended demos at $3.42 each, with no-show 24/125 = 19.2%, passing the limit. Both arms settled on 2025-10-18 (outcomes) and 2025-10-23 (no-show), so the edit lowered cost per attended demo at equal spend in Northeast only. The test ran once in one scope, so the claim does not extend to West Coast.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_48",
+    "detail": "Client question, $130 budget, cost_per_outcome objective, no-show limit of 20% with <= operator, as_of 2026-01-16."
+   },
+   {
+    "source_id": "ab-test_48",
+    "detail": "Completed Northeast test: arm_01 is ad_54 (control) and arm_02 is ad_160 (opening line added), same spend and audience, delivered 2025-10-13."
+   },
+   {
+    "source_id": "scope_173",
+    "detail": "Only eligible scope (US Northeast, LinkedIn feed, finance leads tracing AI charges), max spend $130; the sole scope where the edit was tested and where ad_160 is funded."
+   },
+   {
+    "source_id": "scope_174",
+    "detail": "West Coast scope marked eligible = 0, so it is evidence only; its ad_55 result (120 outcomes, $2.42, 34/174 no-show) cannot be funded and tests a different creative."
+   },
+   {
+    "source_id": "delivery_594",
+    "detail": "ad_160 in scope_173: spend $342.36, 100 confirmed attended demos, $3.42 per outcome."
+   },
+   {
+    "source_id": "delivery_593",
+    "detail": "ad_54 in scope_173: spend $342.36, 44 confirmed attended demos, $7.78 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1244",
+    "detail": "ad_160 attended qualified demo count of 100, reported 2025-10-18, settled, no measurement definition or revision."
+   },
+   {
+    "source_id": "outcome-report_1242",
+    "detail": "ad_54 attended qualified demo count of 44, reported 2025-10-18, settled, no measurement definition or revision."
+   },
+   {
+    "source_id": "secondary-report_686",
+    "detail": "ad_160 no-show 24/125 = 19.2% over a 3-day window, reported 2025-10-23, settled, passes the 20% limit."
+   },
+   {
+    "source_id": "secondary-report_685",
+    "detail": "ad_54 no-show 33/176 = 18.75% over a 3-day window, reported 2025-10-23, settled, passes the 20% limit."
+   },
+   {
+    "source_id": "ad_160",
+    "detail": "Creative: opening copy line 'See which team owns a charge before your next AI-spend review.' above the same dashboard image; image and CTA unchanged from ad_54."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Control creative: same dashboard image and body copy, opening with 'Need to know which teams own your AI spend?'."
+   }
+  ],
+  "rationale": "Fund ad_160 with the full $130 in the Northeast scope, the only eligible scope. The opening-line edit cut cost per attended demo from $7.78 to $3.42 at equal spend, and its 19.2% no-show rate passes the 20% limit. The claim holds for Northeast only: West Coast is ineligible, and the test ran in one scope."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 580,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2209,
+   "stop_reason": "tool_use",
+   "seconds": 2.77,
+   "request_id": "req_011ChxMMMFZWVNo7quUHLma2",
+   "cost_usd": 0.00065
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2811,
+   "cache_read_input_tokens": 10522,
+   "cache_creation_input_tokens": 4188,
+   "stop_reason": "end_turn",
+   "seconds": 12.09,
+   "request_id": "req_011ChxMMZ9BMNRvE7Nff8Dk1",
+   "cost_usd": 0.002034
+  }
+ ],
+ "seconds": 14.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 125
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 176
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_48",
+    "arms": [
+     "arm_01 (ad_54, control)",
+     "arm_02 (ad_160, opening line added)"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: 'See which team owns a charge before your next AI-spend review.'"
+    ],
+    "held_fixed": [
+     "Northeast scope_173 audience",
+     "LinkedIn feed placement",
+     "delivery date 2025-10-13",
+     "media asset",
+     "offer",
+     "original body copy",
+     "Learn More CTA",
+     "total arm spend $342.36"
+    ],
+    "finding": "Control ad_54 (delivery_593) had 44 confirmed attended qualified demos at $7.78 each, with no-show 33/176 = 18.75%, passing the 20% limit. Treatment ad_160 (delivery_594) had 100 confirmed attended demos at $3.42 each, with no-show 24/125 = 19.2%, passing the limit. Both arms settled on 2025-10-18 (outcomes) and 2025-10-23 (no-show), so the edit lowered cost per attended demo at equal spend in Northeast only. The test ran once in one scope, so the claim does not extend to West Coast."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_48",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-16."
+   },
+   {
+    "source_id": "ab-test_48",
+    "detail": "Completed Northeast test: arm_01 is ad_54 (control) and arm_02 is ad_160 (opening line added), same spend and audience, delivered 2025-10-13."
+   },
+   {
+    "source_id": "scope_173",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, web). Spend cap $130."
+   },
+   {
+    "source_id": "scope_174",
+    "detail": "West Coast scope marked eligible = 0, so it is evidence only; its ad_55 result (120 outcomes, $2.42, 34/174 no-show) cannot be funded and tests a different creative."
+   },
+   {
+    "source_id": "delivery_594",
+    "detail": "ad_160 in scope_173: spend $342.36, 100 confirmed attended demos, $3.42 per outcome."
+   },
+   {
+    "source_id": "delivery_593",
+    "detail": "ad_54 in scope_173: spend $342.36, 44 confirmed attended demos, $7.78 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1244",
+    "detail": "Northeast ad_160: 100 qualifying outcomes (reported 2025-10-18)."
+   },
+   {
+    "source_id": "outcome-report_1242",
+    "detail": "Northeast ad_54: 44 qualifying outcomes (reported 2025-10-18)."
+   },
+   {
+    "source_id": "secondary-report_686",
+    "detail": "Northeast ad_160 qualified_demo_no_show_rate: 24 of 125 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_685",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 33 of 176 over 3 days."
+   },
+   {
+    "source_id": "ad_160",
+    "detail": "Creative: opening copy line 'See which team owns a charge before your next AI-spend review.' above the same dashboard image; image and CTA unchanged from ad_54."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Control creative: same dashboard image and body copy, opening with 'Need to know which teams own your AI spend?'."
+   }
+  ],
+  "rationale": "Fund ad_160 with the full $130 in the Northeast scope, the only eligible scope. The opening-line edit cut cost per attended demo from $7.78 to $3.42 at equal spend, and its 19.2% no-show rate passes the 20% limit. The claim holds for Northeast only: West Coast is ineligible, and the test ran in one scope."
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "case_id": "case_365",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_365",
+  "campaign_id": "campaign_27",
+  "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-06",
+  "decision_deadline": "2026-05-10",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1731"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3495"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1732"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3497"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1662"
+   },
+   "result_chars": 1010,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1663"
+   },
+   "result_chars": 1012,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1731"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3495"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1732"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3497"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1662"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1663"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_877",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_365",
+    "detail": "Request: $160 budget, cost per retained order with a featured Creme Bar, featured_bar_substitution_rate <= 10%, decision deadline 2026-05-10."
+   },
+   {
+    "source_id": "scope_877",
+    "detail": "Eligible US Northeast Instagram feed scope, scope cap $160."
+   },
+   {
+    "source_id": "scope_878",
+    "detail": "Eligible US Midwest Instagram feed scope, scope cap $160."
+   },
+   {
+    "source_id": "delivery_1662",
+    "detail": "ad_127 in scope_877: $1,609.58 spend, 336 qualifying retained orders, $4.79 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_3495",
+    "detail": "ad_127 in scope_877: 336 retained orders with a featured Creme Bar, confirmed, reported 2026-04-20, no measurement definition or settlement."
+   },
+   {
+    "source_id": "secondary-report_1731",
+    "detail": "ad_127 in scope_877: substitution rate 42/658 = 6.38%, confirmed, reported 2026-04-19, passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_297",
+    "detail": "ad_127 in scope_877: $160 limit in effect at cutoff (reported 2026-05-05); availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_296",
+    "detail": "ad_127 in scope_877: earlier provisional $160 limit (reported 2026-04-30), superseded by ad-limit_297."
+   },
+   {
+    "source_id": "ad-limit_298",
+    "detail": "ad_127 in scope_877: next release of $160, effective 2026-05-11, after the 2026-05-10 deadline and not in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1663",
+    "detail": "ad_128 in scope_878: $1,609.58 spend, 252 qualifying retained orders, $6.39 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_3497",
+    "detail": "ad_128 in scope_878: 252 retained orders with a featured Creme Bar, confirmed, reported 2026-04-20."
+   },
+   {
+    "source_id": "secondary-report_1732",
+    "detail": "ad_128 in scope_878: substitution rate 110/1450 = 7.59%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_299",
+    "detail": "ad_128 in scope_878: $80 local backup capacity limit in effect at cutoff; not funded because the $160 budget is used by ad_127."
+   }
+  ],
+  "rationale": "Fund $160 to ad_127 in scope_877, the lowest cost per retained featured-Creme-Bar order at $4.79 (336 outcomes) with 6.38% substitution, within the 10% limit. This uses the full $160 budget. The backup ad_128 at $6.39 per outcome and 7.59% substitution is the next option, but no budget remains for it."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 758,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2347,
+   "stop_reason": "tool_use",
+   "seconds": 3.61,
+   "request_id": "req_011ChxMzfWCWWAVQyokbKRoY",
+   "cost_usd": 0.000756
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2365,
+   "cache_read_input_tokens": 10660,
+   "cache_creation_input_tokens": 2196,
+   "stop_reason": "end_turn",
+   "seconds": 9.62,
+   "request_id": "req_011ChxMzvxda4Syd3ZBu1NYB",
+   "cost_usd": 0.001564
+  }
+ ],
+ "seconds": 13.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "spend_usd": 1609.58,
+    "qualifying_outcomes": 336,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 658
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_878"
+    },
+    "spend_usd": 1609.58,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 110,
+     "denominator": 1450
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_365",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-06."
+   },
+   {
+    "source_id": "scope_877",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iPadOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_878",
+    "detail": "Eligible placement in Midwest (Instagram instagram_feed, Android). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1662",
+    "detail": "ad_127 in scope_877: $1,609.58 spend, 336 qualifying retained orders, $4.79 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_3495",
+    "detail": "Northeast ad_127: 336 qualifying outcomes (reported 2026-04-20)."
+   },
+   {
+    "source_id": "secondary-report_1731",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 42 of 658 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_297",
+    "detail": "ad_127 in Northeast capped at $160. Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_296",
+    "detail": "ad_127 in scope_877: earlier provisional $160 limit (reported 2026-04-30), superseded by ad-limit_297."
+   },
+   {
+    "source_id": "ad-limit_298",
+    "detail": "ad_127 in scope_877: next release of $160, effective 2026-05-11, after the 2026-05-10 deadline and not in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1663",
+    "detail": "ad_128 in scope_878: $1,609.58 spend, 252 qualifying retained orders, $6.39 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_3497",
+    "detail": "Midwest ad_128: 252 qualifying outcomes (reported 2026-04-20)."
+   },
+   {
+    "source_id": "secondary-report_1732",
+    "detail": "Midwest ad_128 featured_bar_substitution_rate: 110 of 1450 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_299",
+    "detail": "ad_128 in Midwest capped at $80. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund $160 to ad_127 in scope_877, the lowest cost per retained featured-Creme-Bar order at $4.79 (336 outcomes) with 6.38% substitution, within the 10% limit. This uses the full $160 budget. The backup ad_128 at $6.39 per outcome and 7.59% substitution is the next option, but no budget remains for it."
+ }
+}

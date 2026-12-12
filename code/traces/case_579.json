@@ -1,0 +1,598 @@
+{
+ "case_id": "case_579",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_579"
+   },
+   "result_chars": 4023,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 1810,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 1977,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2323"
+   },
+   "result_chars": 1161,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2322"
+   },
+   "result_chars": 1162,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2339"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2338"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5257"
+   },
+   "result_chars": 378,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5256"
+   },
+   "result_chars": 378,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_579"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_210"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_211"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2323"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2322"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2339"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2338"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5257"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5256"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope_id": "scope_1342",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_211",
+    "element": "guide cover (edition)",
+    "proposed_change": "Do not book ad_211 again until its artwork shows the cleared financial-services PDF and matching cover, as the signed handoff requires.",
+    "reference": "Served cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no financial-services edition label; ad-limit_885 says only the financial-services PDF is cleared.",
+    "reason": "The served general-edition cover is not the asset the sponsor cleared. Its lower-scoring result cannot be used for booking, and its $8.21 cost per download is not a passing outcome.",
+    "source_id": "ad-limit_885"
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "headline (copy line on the cover ad)",
+    "proposed_change": "Test the headline 'Short-term efficiency leads to long-term API debt.' against the current headline 'A faster way to tame API sprawl.', keeping the finserv cover, button, CTA, destination and audience fixed.",
+    "reference": "On-image headline 'A faster way to tame API sprawl.' and subhead 'Platform engineering tips for a growing API footprint.' ; alternate line from ad_26 copy: 'Short-term efficiency leads to long-term API debt.'",
+    "reason": "The approved cover and cue are cleared and rolling out. Only the headline message varies, so the test isolates the audience message. Fund the change only on confirmed downloads and the 8% failed-delivery limit.",
+    "source_id": "ad_210"
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "button text versus ad copy CTA",
+    "proposed_change": "Flag to the client: the ad copy CTA reads 'Download' but the visible button reads 'Read the guide'. Confirm the approved CTA before the next flight. Do not edit the served CTA during this flight.",
+    "reference": "Creative card for ad_210: visible CTA 'Read the guide'; ad copy and CTA field 'Download'.",
+    "reason": "The signed handoff approves the delivered ad's CTA as served, so changing it now would alter the cleared package. The mismatch needs a client decision.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised PDF edition and cover (ad_211 general engineering cover versus ad_210 financial-services cover)",
+     "Destination for the advertised edition"
+    ],
+    "held_fixed": [
+     "US engineering audience (scope_1342)",
+     "LinkedIn feed placement",
+     "Delivery dates",
+     "Qualifying cohort and dedup roster",
+     "Spend of $558.46 per arm"
+    ],
+    "finding": "arm_01 (ad_211, delivery_2322) had 68 unique confirmed downloads at $8.21 each, 20/360 (5.56%) failed deliveries, and met the limit, but served the general cover the handoff did not clear. arm_02 (ad_210, delivery_2323) had 92 at $6.07 each, 17/289 (5.88%), and met the limit with the cleared finserv cover. The result compares whole ads, so the gain cannot be credited to copy alone. Both secondary reports settle null and do not change today's booking.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_210 with headline 'A faster way to tame API sprawl.'",
+     "B: ad_210 with headline 'Short-term efficiency leads to long-term API debt.'"
+    ],
+    "varied": [
+     "Headline message line on the finserv cover ad"
+    ],
+    "held_fixed": [
+     "Financial-services cover and visible edition name",
+     "Read the guide button and Download CTA as served",
+     "Destination",
+     "US engineering audience (scope_1342)",
+     "LinkedIn feed placement",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per unique confirmed guide download is lower and failed_guide_delivery_rate stays at or below 8% after both arms settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_579",
+    "detail": "Request: US engineering guide, $140 budget, cost per unique confirmed intended guide download, failed guide delivery rate <= 8%."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible US LinkedIn feed scope, iOS, en-US, cap $140; funded scope."
+   },
+   {
+    "source_id": "scope_1343",
+    "detail": "Canada scope, ineligible; excluded from funding and from the rollout decision."
+   },
+   {
+    "source_id": "delivery_2323",
+    "detail": "ad_210 delivery in scope_1342: $558.46 spend, 92 confirmed downloads, $6.07 per download, 17/289 failed deliveries."
+   },
+   {
+    "source_id": "delivery_2322",
+    "detail": "ad_211 delivery in scope_1342: $558.46 spend, 68 confirmed downloads, $8.21 per download, 20/360 failed deliveries; general-edition cover served."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "ad_210 (delivery_2323) confirmed download count 92, reported 2026-02-20, settles null."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "ad_211 (delivery_2322) confirmed download count 68, reported 2026-02-20, settles null."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "ad_210 (delivery_2323) failed guide delivery 17/289 = 5.88%, reported 2025-11-25, settles null, meets limit."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "ad_211 (delivery_2322) failed guide delivery 20/360 = 5.56%, reported 2025-11-25, settles null, meets limit."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "Signed handoff effective 2026-02-19 for ad_210 in scope_1342: only the financial-services PDF and matching cover are cleared; max $140; keep the edition name visible."
+   },
+   {
+    "source_id": "ad-limit_885",
+    "detail": "Signed handoff effective 2026-02-19 for ad_211 in scope_1342: only the financial-services PDF is cleared; ad_211 served the general cover, so it is not cleared as served; max $140."
+   },
+   {
+    "source_id": "ad-limit_883",
+    "detail": "Superseded preliminary spec for ad_210 (general engineering PDF). Still listed but replaced by ad-limit_886."
+   },
+   {
+    "source_id": "ad-limit_881",
+    "detail": "Superseded preliminary spec for ad_211 (general engineering PDF). Still listed but replaced by ad-limit_885."
+   },
+   {
+    "source_id": "ab-test_579",
+    "detail": "Completed comparison: arm_01 = ad_211 (delivery_2322), arm_02 = ad_210 (delivery_2323); both arms $558.46 spend; ad_210 cheaper per confirmed download and both met the limit."
+   },
+   {
+    "source_id": "ad_210",
+    "detail": "Creative card: finserv guide cover with 'Platform Engineering for Financial Services' visible; headline 'A faster way to tame API sprawl.'; visible button 'Read the guide' versus ad-copy CTA 'Download'."
+   },
+   {
+    "source_id": "ad_211",
+    "detail": "Creative card: general 'API Platform Engineering' cover with no financial-services label; visible button 'Read the guide'; not the cleared edition under ad-limit_885."
+   },
+   {
+    "source_id": "ad_26",
+    "detail": "Ineligible Canada scope ad with the 'Short-term efficiency leads to long-term API debt' copy; used only as the source of the proposed headline line, not as funded evidence."
+   }
+  ],
+  "rationale": "Fund ad_210 in the eligible US scope at $140, matching baseline. It has 92 confirmed downloads at $6.07 each and 5.88% failed deliveries, within the 8% limit. ad_211 served the general cover that the signed handoff did not clear, so its $8.21 result cannot be booked."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 947,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3171,
+   "stop_reason": "tool_use",
+   "seconds": 3.91,
+   "request_id": "req_011ChxNTQa2a38ExAsXGjAYF",
+   "cost_usd": 0.000953
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 6956,
+   "cache_read_input_tokens": 11484,
+   "cache_creation_input_tokens": 5698,
+   "stop_reason": "end_turn",
+   "seconds": 28.29,
+   "request_id": "req_011ChxNThJqvHyVaWYXfWb61",
+   "cost_usd": 0.004305
+  }
+ ],
+ "seconds": 32.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 17,
+     "denominator": 289
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 360
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_211",
+    "element": "guide cover (edition)",
+    "proposed_change": "Do not book ad_211 again until its artwork shows the cleared financial-services PDF and matching cover, as the signed handoff requires.",
+    "reference": "Served cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no financial-services edition label; ad-limit_885 says only the financial-services PDF is cleared.",
+    "reason": "The served general-edition cover is not the asset the sponsor cleared. Its lower-scoring result cannot be used for booking, and its $8.21 cost per download is not a passing outcome.",
+    "source_id": "ad-limit_885"
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "headline (copy line on the cover ad)",
+    "proposed_change": "Test the headline 'Short-term efficiency leads to long-term API debt.' against the current headline 'A faster way to tame API sprawl.', keeping the finserv cover, button, CTA, destination and audience fixed.",
+    "reference": "On-image headline 'A faster way to tame API sprawl.' and subhead 'Platform engineering tips for a growing API footprint.' ; alternate line from ad_26 copy: 'Short-term efficiency leads to long-term API debt.'",
+    "reason": "The approved cover and cue are cleared and rolling out. Only the headline message varies, so the test isolates the audience message. Fund the change only on confirmed downloads and the 8% failed-delivery limit.",
+    "source_id": "ad_210"
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "button text versus ad copy CTA",
+    "proposed_change": "Flag to the client: the ad copy CTA reads 'Download' but the visible button reads 'Read the guide'. Confirm the approved CTA before the next flight. Do not edit the served CTA during this flight.",
+    "reference": "Creative card for ad_210: visible CTA 'Read the guide'; ad copy and CTA field 'Download'.",
+    "reason": "The signed handoff approves the delivered ad's CTA as served, so changing it now would alter the cleared package. The mismatch needs a client decision.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised PDF edition and cover (ad_211 general engineering cover versus ad_210 financial-services cover)",
+     "Destination for the advertised edition"
+    ],
+    "held_fixed": [
+     "US engineering audience (scope_1342)",
+     "LinkedIn feed placement",
+     "Delivery dates",
+     "Qualifying cohort and dedup roster",
+     "Spend of $558.46 per arm"
+    ],
+    "finding": "arm_01 (ad_211, delivery_2322) had 68 unique confirmed downloads at $8.21 each, 20/360 (5.56%) failed deliveries, and met the limit, but served the general cover the handoff did not clear. arm_02 (ad_210, delivery_2323) had 92 at $6.07 each, 17/289 (5.88%), and met the limit with the cleared finserv cover. The result compares whole ads, so the gain cannot be credited to copy alone. Both secondary reports settle null and do not change today's booking."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_210 with headline 'A faster way to tame API sprawl.'",
+     "B: ad_210 with headline 'Short-term efficiency leads to long-term API debt.'"
+    ],
+    "varied": [
+     "Headline message line on the finserv cover ad"
+    ],
+    "held_fixed": [
+     "Financial-services cover and visible edition name",
+     "Read the guide button and Download CTA as served",
+     "Destination",
+     "US engineering audience (scope_1342)",
+     "LinkedIn feed placement",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per unique confirmed guide download is lower and failed_guide_delivery_rate stays at or below 8% after both arms settle. Otherwise keep A."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_579",
+    "detail": "$140 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible placement in United States (LinkedIn linkedin_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "scope_1343",
+    "detail": "Canada scope, ineligible; excluded from funding and from the rollout decision."
+   },
+   {
+    "source_id": "delivery_2323",
+    "detail": "ad_210 delivery in scope_1342: $558.46 spend, 92 confirmed downloads, $6.07 per download, 17/289 failed deliveries."
+   },
+   {
+    "source_id": "delivery_2322",
+    "detail": "ad_211 delivery in scope_1342: $558.46 spend, 68 confirmed downloads, $8.21 per download, 20/360 failed deliveries; general-edition cover served."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "United States ad_210: 92 qualifying outcomes (reported 2026-02-20)."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "United States ad_211: 68 qualifying outcomes (reported 2026-02-20)."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "United States ad_210 failed_guide_delivery_rate: 17 of 289 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "United States ad_211 failed_guide_delivery_rate: 20 of 360 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "ad_210 in United States capped at $140. Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_885",
+    "detail": "ad_211 in United States capped at $140. Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_883",
+    "detail": "Superseded preliminary spec for ad_210 (general engineering PDF). Still listed but replaced by ad-limit_886."
+   },
+   {
+    "source_id": "ad-limit_881",
+    "detail": "Superseded preliminary spec for ad_211 (general engineering PDF). Still listed but replaced by ad-limit_885."
+   },
+   {
+    "source_id": "ab-test_579",
+    "detail": "Completed comparison: arm_01 = ad_211 (delivery_2322), arm_02 = ad_210 (delivery_2323); both arms $558.46 spend; ad_210 cheaper per confirmed download and both met the limit."
+   },
+   {
+    "source_id": "ad_210",
+    "detail": "Creative card: finserv guide cover with 'Platform Engineering for Financial Services' visible; headline 'A faster way to tame API sprawl.'; visible button 'Read the guide' versus ad-copy CTA 'Download'."
+   },
+   {
+    "source_id": "ad_211",
+    "detail": "Creative card: general 'API Platform Engineering' cover with no financial-services label; visible button 'Read the guide'; not the cleared edition under ad-limit_885."
+   },
+   {
+    "source_id": "ad_26",
+    "detail": "Ineligible Canada scope ad with the 'Short-term efficiency leads to long-term API debt' copy; used only as the source of the proposed headline line, not as funded evidence."
+   }
+  ],
+  "rationale": "Fund ad_210 in the eligible US scope at $140, matching baseline. It has 92 confirmed downloads at $6.07 each and 5.88% failed deliveries, within the 8% limit. ad_211 served the general cover that the signed handoff did not clear, so its $8.21 result cannot be booked."
+ }
+}

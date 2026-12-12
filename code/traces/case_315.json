@@ -1,0 +1,344 @@
+{
+ "case_id": "case_315",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1125"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1126"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2189"
+   },
+   "result_chars": 271,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2187"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1056"
+   },
+   "result_chars": 1048,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1057"
+   },
+   "result_chars": 995,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1125"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1126"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2189"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2187"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1056"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1057"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_487",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_315",
+    "detail": "Request: commit the last $150, count retained eligible Soundgear Clips orders, cost per outcome as the objective, return rate must be at or below 10%, at least 9 confirmed outcomes."
+   },
+   {
+    "source_id": "scope_487",
+    "detail": "Only eligible scope in the case (California, Instagram feed, iOS, 18-24), scope cap $150."
+   },
+   {
+    "source_id": "delivery_1056",
+    "detail": "ad_117 delivery: $85.12 spend, 20 retained outcomes, $4.26 per outcome, 28 orders placed in the funnel."
+   },
+   {
+    "source_id": "outcome-report_2189",
+    "detail": "ad_117 retained outcome count 20, reported 2026-07-13, final reconciled count, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1125",
+    "detail": "ad_117 eligible return rate 2/28 = 7.14% over a 7-day window, reported 2026-07-10, settled, passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_1057",
+    "detail": "ad_118 delivery: $85.12 spend, 11 retained outcomes, $7.74 per outcome, 50 orders placed in the funnel."
+   },
+   {
+    "source_id": "outcome-report_2187",
+    "detail": "ad_118 retained outcome count 11, reported 2026-07-10, no measurement definition, so it is not a final reconciled count."
+   },
+   {
+    "source_id": "secondary-report_1126",
+    "detail": "ad_118 eligible return rate 4/50 = 8.0% over a 7-day window, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_103",
+    "detail": "ad_118 ceiling of $75 in effect at cutoff. It does not bind here because scope_487 room is filled by ad_117."
+   }
+  ],
+  "rationale": "Commit the full $150 to ad_117 in scope_487. It delivers 20 confirmed retained orders at $4.26 each, against $7.74 for ad_118, and its 7.14% return rate passes the 10% limit. Both ads clear the 9-outcome floor, so ad_118 is not needed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 679,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1806,
+   "stop_reason": "tool_use",
+   "seconds": 3.38,
+   "request_id": "req_011ChxMu1hxnjJVhyuk6zf9t",
+   "cost_usd": 0.000649
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1649,
+   "cache_read_input_tokens": 10119,
+   "cache_creation_input_tokens": 2151,
+   "stop_reason": "end_turn",
+   "seconds": 7.37,
+   "request_id": "req_011ChxMuGAN5pMy8YNnxGm2F",
+   "cost_usd": 0.001195
+  }
+ ],
+ "seconds": 10.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "spend_usd": 85.12,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 28
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "spend_usd": 85.12,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 50
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_315",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-14."
+   },
+   {
+    "source_id": "scope_487",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1056",
+    "detail": "ad_117 delivery: $85.12 spend, 20 retained outcomes, $4.26 per outcome, 28 orders placed in the funnel."
+   },
+   {
+    "source_id": "outcome-report_2189",
+    "detail": "California ad_117: 20 qualifying outcomes (reported 2026-07-13)."
+   },
+   {
+    "source_id": "secondary-report_1125",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 2 of 28 over 7 days."
+   },
+   {
+    "source_id": "delivery_1057",
+    "detail": "ad_118 delivery: $85.12 spend, 11 retained outcomes, $7.74 per outcome, 50 orders placed in the funnel."
+   },
+   {
+    "source_id": "outcome-report_2187",
+    "detail": "California ad_118: 11 qualifying outcomes (reported 2026-07-10)."
+   },
+   {
+    "source_id": "secondary-report_1126",
+    "detail": "California ad_118 eligible_soundgear_clips_return_rate: 4 of 50 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_103",
+    "detail": "ad_118 in California capped at $75. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Commit the full $150 to ad_117 in scope_487. It delivers 20 confirmed retained orders at $4.26 each, against $7.74 for ad_118, and its 7.14% return rate passes the 10% limit. Both ads clear the 9-outcome floor, so ad_118 is not needed."
+ }
+}

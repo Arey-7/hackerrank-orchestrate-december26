@@ -1,0 +1,478 @@
+{
+ "case_id": "case_625",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1553,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1820,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_695"
+   },
+   "result_chars": 432,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_692"
+   },
+   "result_chars": 373,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2377"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2378"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1375",
+      "ad_id": "ad_75"
+     }
+    ],
+    "budget_usd": 155,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 409,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_695"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_692"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2377"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2378"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1375",
+        "ad_id": "ad_75"
+       }
+      ],
+      "budget_usd": 155,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_1375",
+    "allocation_usd": 128
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override from baseline: excluded ad_75 in scope_1375 because its Learn More artwork does not show the E-Tech Electric trim required by the signed Book Now direct-booking condition (ad-limit_695); ad_76 is funded at its $128 limit (ad-limit_692).",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA and trim cue in artwork",
+    "proposed_change": "Do not reserve as is. Before any future booking, switch the CTA to Book Now and add the exact on-image text \"KANGOO E-TECH ELECTRIC\" to the still, keeping the participating-dealer invitation in the copy.",
+    "reference": "Artwork shows only RENAULT / KANGOO VAN text and no E-Tech trim; CTA is Learn More, not Book Now (ad-limit_695 reason).",
+    "reason": "The signed direct-booking condition requires the trim in the artwork itself, and a caption alone does not establish it. Ad_75 fails that test today.",
+    "source_id": "ad-limit_695"
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "trim cue in artwork",
+    "proposed_change": "Keep the on-image title \"RENAULT KANGOO\" / \"E-TECH ELECTRIC\" in every dealer-calendar still, and keep the Book Now CTA with the participating-dealer invitation in the copy.",
+    "reference": "Image text reads RENAULT KANGOO and E-TECH ELECTRIC in white at upper left; copy says book with a participating Renault dealer; CTA Book Now.",
+    "reason": "This is the exact trim cue the signed condition requires, placed in the artwork itself, and the unit is the only one that meets it.",
+    "source_id": "ad-limit_692"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_625",
+    "detail": "Request: Greater London dealer-calendar booking, $155 budget, cost per attended eligible test drive, dealer no-show rate <= 18%."
+   },
+   {
+    "source_id": "scope_1375",
+    "detail": "Greater London Google Ads mobile iOS scope, eligible, scope cap $155."
+   },
+   {
+    "source_id": "scope_1376",
+    "detail": "West Midlands scope, ineligible; ad_169 there is evidence only and not fundable."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Book Now, Kangoo E-Tech Electric panel van image with on-image text E-TECH ELECTRIC; copy invites booking with a participating Renault dealer."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Learn More CTA, Kangoo Van studio still with no E-Tech trim text; copy does not establish the trim."
+   },
+   {
+    "source_id": "ad-limit_692",
+    "detail": "ad_76 cap $128 effective 2026-04-23: direct-booking Book Now flight must show exact E-Tech Electric trim in artwork; caption alone insufficient."
+   },
+   {
+    "source_id": "ad-limit_695",
+    "detail": "ad_75 cap $155 effective 2026-04-23 with same sign-off cross-check: Book Now flight must show E-Tech Electric trim in artwork; ad_75 is Learn More and lacks trim."
+   },
+   {
+    "source_id": "ad-limit_691",
+    "detail": "Earlier ad_76 cap $155 assumed a Learn More unit; superseded by ad-limit_692 at $128."
+   },
+   {
+    "source_id": "ad-limit_694",
+    "detail": "Earlier ad_75 cap $155 assumed a Learn More unit; superseded by ad-limit_695 cross-check."
+   },
+   {
+    "source_id": "delivery_2367",
+    "detail": "ad_76 Greater London delivery: spend $376.3, 60 confirmed outcomes, $6.27 per outcome, dealer no-show 29/203 = 14.29%, passes <= 18%."
+   },
+   {
+    "source_id": "outcome-report_4970",
+    "detail": "ad_76 confirmed qualifying outcome count of 60 in scope_1375."
+   },
+   {
+    "source_id": "secondary-report_2378",
+    "detail": "ad_76 dealer no-show 29/203 reported 2026-03-01, confirmed, passes limit."
+   },
+   {
+    "source_id": "delivery_2366",
+    "detail": "ad_75 Greater London delivery: spend $376.3, 60 confirmed outcomes, $6.27 per outcome, dealer no-show 35/250 = 14.0%, passes the limit on its numbers but fails the artwork condition."
+   },
+   {
+    "source_id": "secondary-report_2377",
+    "detail": "ad_75 dealer no-show 35/250 reported 2026-03-04, confirmed, passes limit."
+   }
+  ],
+  "rationale": "Reserve ad_76 at its $128 cap: it is the only Greater London unit whose artwork shows E-TECH ELECTRIC, as the Book Now direct-booking condition requires. Ad_75 is tied on cost ($6.27 per attended test drive) but fails that condition. $27 stays unallocated because no other eligible unit remains."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 710,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2838,
+   "stop_reason": "tool_use",
+   "seconds": 3.47,
+   "request_id": "req_011ChxNZavHngTwELAkK4Unv",
+   "cost_usd": 0.000793
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1620,
+   "cache_read_input_tokens": 11151,
+   "cache_creation_input_tokens": 2669,
+   "stop_reason": "tool_use",
+   "seconds": 7.58,
+   "request_id": "req_011ChxNZqmkfJcuoe8SiJgvq",
+   "cost_usd": 0.001255
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1728,
+   "cache_read_input_tokens": 13820,
+   "cache_creation_input_tokens": 1832,
+   "stop_reason": "end_turn",
+   "seconds": 7.36,
+   "request_id": "req_011ChxNaQBexqEH6zo2s4aCh",
+   "cost_usd": 0.001231
+  }
+ ],
+ "seconds": 18.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 128
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 250
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 29,
+     "denominator": 203
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA and trim cue in artwork",
+    "proposed_change": "Do not reserve as is. Before any future booking, switch the CTA to Book Now and add the exact on-image text \"KANGOO E-TECH ELECTRIC\" to the still, keeping the participating-dealer invitation in the copy.",
+    "reference": "Artwork shows only RENAULT / KANGOO VAN text and no E-Tech trim; CTA is Learn More, not Book Now (ad-limit_695 reason).",
+    "reason": "The signed direct-booking condition requires the trim in the artwork itself, and a caption alone does not establish it. Ad_75 fails that test today.",
+    "source_id": "ad-limit_695"
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "trim cue in artwork",
+    "proposed_change": "Keep the on-image title \"RENAULT KANGOO\" / \"E-TECH ELECTRIC\" in every dealer-calendar still, and keep the Book Now CTA with the participating-dealer invitation in the copy.",
+    "reference": "Image text reads RENAULT KANGOO and E-TECH ELECTRIC in white at upper left; copy says book with a participating Renault dealer; CTA Book Now.",
+    "reason": "This is the exact trim cue the signed condition requires, placed in the artwork itself, and the unit is the only one that meets it.",
+    "source_id": "ad-limit_692"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_625",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-24."
+   },
+   {
+    "source_id": "scope_1375",
+    "detail": "Eligible placement in Greater London (Google Ads google_display, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_1376",
+    "detail": "West Midlands scope, ineligible; ad_169 there is evidence only and not fundable."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Book Now, Kangoo E-Tech Electric panel van image with on-image text E-TECH ELECTRIC; copy invites booking with a participating Renault dealer."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Learn More CTA, Kangoo Van studio still with no E-Tech trim text; copy does not establish the trim."
+   },
+   {
+    "source_id": "ad-limit_692",
+    "detail": "ad_76 in Greater London capped at $128. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation."
+   },
+   {
+    "source_id": "ad-limit_695",
+    "detail": "ad_75 in Greater London capped at $155. Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation."
+   },
+   {
+    "source_id": "ad-limit_691",
+    "detail": "Earlier ad_76 cap $155 assumed a Learn More unit; superseded by ad-limit_692 at $128."
+   },
+   {
+    "source_id": "ad-limit_694",
+    "detail": "Earlier ad_75 cap $155 assumed a Learn More unit; superseded by ad-limit_695 cross-check."
+   },
+   {
+    "source_id": "delivery_2367",
+    "detail": "ad_76 Greater London delivery: spend $376.3, 60 confirmed outcomes, $6.27 per outcome, dealer no-show 29/203 = 14.29%, passes <= 18%."
+   },
+   {
+    "source_id": "outcome-report_4970",
+    "detail": "Greater London ad_76: 60 qualifying outcomes (reported 2026-03-04)."
+   },
+   {
+    "source_id": "secondary-report_2378",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 29 of 203 over 3 days."
+   },
+   {
+    "source_id": "delivery_2366",
+    "detail": "ad_75 Greater London delivery: spend $376.3, 60 confirmed outcomes, $6.27 per outcome, dealer no-show 35/250 = 14.0%, passes the limit on its numbers but fails the artwork condition."
+   },
+   {
+    "source_id": "secondary-report_2377",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 35 of 250 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4968",
+    "detail": "Greater London ad_75: 60 qualifying outcomes (reported 2026-03-04)."
+   }
+  ],
+  "rationale": "Reserve ad_76 at its $128 cap: it is the only Greater London unit whose artwork shows E-TECH ELECTRIC, as the Book Now direct-booking condition requires. Ad_75 is tied on cost ($6.27 per attended test drive) but fails that condition. $27 stays unallocated because no other eligible unit remains."
+ }
+}

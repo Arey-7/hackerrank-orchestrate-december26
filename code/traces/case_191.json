@@ -1,0 +1,376 @@
+{
+ "case_id": "case_191",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_757"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3097"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3099"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1541"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1542"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1472"
+   },
+   "result_chars": 1010,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1473"
+   },
+   "result_chars": 990,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3097"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3099"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1541"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1542"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1472"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1473"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_757",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_191",
+    "detail": "Request: retained eligible Soundgear Clips orders, budget $150, return rate limit <=10%, decision deadline 2026-07-18."
+   },
+   {
+    "source_id": "ad-limit_201",
+    "detail": "ad_117 in scope_756 has a $0 limit, reported and effective 2026-07-14, in effect at the cutoff. Local stock cannot be transferred, so ad_117 is blocked."
+   },
+   {
+    "source_id": "ad-limit_200",
+    "detail": "Earlier provisional $150 limit for ad_117 in scope_756, superseded by ad-limit_201 on 2026-07-14."
+   },
+   {
+    "source_id": "ad-limit_202",
+    "detail": "Next ad_117 release of $150, effective 2026-07-19 and not in effect at the cutoff. It is after the 2026-07-18 decision deadline, so it cannot be used today."
+   },
+   {
+    "source_id": "ad-limit_203",
+    "detail": "ad_118 in scope_757 has a $75 limit, effective 2026-07-14, the local backup capacity in effect at the cutoff."
+   },
+   {
+    "source_id": "scope_756",
+    "detail": "California scope for ad_117, eligible, scope cap $35."
+   },
+   {
+    "source_id": "scope_757",
+    "detail": "Florida scope for ad_118, eligible, no scope cap below the budget."
+   },
+   {
+    "source_id": "delivery_1472",
+    "detail": "ad_117 in scope_756: spend $971.3, 231 qualifying outcomes ($4.20 each), 64/864 return rate (7.41%, passes). Blocked by ad-limit_201."
+   },
+   {
+    "source_id": "delivery_1473",
+    "detail": "ad_118 in scope_757: spend $971.3, 165 qualifying outcomes ($5.89 each), 21/441 return rate (4.76%, passes). Eligible at $75."
+   },
+   {
+    "source_id": "outcome-report_3097",
+    "detail": "Confirmed 231 retained eligible orders for delivery_1472 (ad_117, scope_756), reported 2026-07-09, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_3099",
+    "detail": "Confirmed 165 retained eligible orders for delivery_1473 (ad_118, scope_757), reported 2026-07-09, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1541",
+    "detail": "ad_117 eligible return rate 64/864 = 7.41% over a 7-day window, reported 2026-07-10, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_1542",
+    "detail": "ad_118 eligible return rate 21/441 = 4.76% over a 7-day window, reported 2026-07-09, confirmed, meets the <=10% limit."
+   }
+  ],
+  "rationale": "Fund ad_118 in Florida at $75, the ad limit and the only passing ad with usable capacity. Its $5.89 cost per retained order is higher than ad_117's $4.20, but ad_117 is blocked at $0 until the 07-19 release, which is after the deadline. The remaining $75 cannot be used before 07-18, and the 4.76% return rate passes the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 524,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2310,
+   "stop_reason": "tool_use",
+   "seconds": 2.2,
+   "request_id": "req_011ChxMdpHTacm2fu5RYvAXR",
+   "cost_usd": 0.000634
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3102,
+   "cache_read_input_tokens": 10623,
+   "cache_creation_input_tokens": 1956,
+   "stop_reason": "end_turn",
+   "seconds": 13.07,
+   "request_id": "req_011ChxMdyhk95rB4e1o2eWqo",
+   "cost_usd": 0.001902
+  }
+ ],
+ "seconds": 15.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_757"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_756"
+    },
+    "spend_usd": 971.3,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 864
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_757"
+    },
+    "spend_usd": 971.3,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 441
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_191",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-15."
+   },
+   {
+    "source_id": "ad-limit_201",
+    "detail": "ad_117 in California capped at $0. Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_200",
+    "detail": "Earlier provisional $150 limit for ad_117 in scope_756, superseded by ad-limit_201 on 2026-07-14."
+   },
+   {
+    "source_id": "ad-limit_202",
+    "detail": "Next ad_117 release of $150, effective 2026-07-19 and not in effect at the cutoff. It is after the 2026-07-18 decision deadline, so it cannot be used today."
+   },
+   {
+    "source_id": "ad-limit_203",
+    "detail": "ad_118 in Florida capped at $75. Approved local backup capacity."
+   },
+   {
+    "source_id": "scope_756",
+    "detail": "Eligible placement in California (Instagram instagram_reels, iOS). Spend cap $35."
+   },
+   {
+    "source_id": "scope_757",
+    "detail": "Eligible placement in Florida (Instagram instagram_reels, Android)."
+   },
+   {
+    "source_id": "delivery_1472",
+    "detail": "ad_117 in scope_756: spend $971.3, 231 qualifying outcomes ($4.20 each), 64/864 return rate (7.41%, passes). Blocked by ad-limit_201."
+   },
+   {
+    "source_id": "delivery_1473",
+    "detail": "ad_118 in scope_757: spend $971.3, 165 qualifying outcomes ($5.89 each), 21/441 return rate (4.76%, passes). Eligible at $75."
+   },
+   {
+    "source_id": "outcome-report_3097",
+    "detail": "California ad_117: 231 qualifying outcomes (reported 2026-07-09)."
+   },
+   {
+    "source_id": "outcome-report_3099",
+    "detail": "Florida ad_118: 165 qualifying outcomes (reported 2026-07-09)."
+   },
+   {
+    "source_id": "secondary-report_1541",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 64 of 864 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1542",
+    "detail": "Florida ad_118 eligible_soundgear_clips_return_rate: 21 of 441 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_118 in Florida at $75, the ad limit and the only passing ad with usable capacity. Its $5.89 cost per retained order is higher than ad_117's $4.20, but ad_117 is blocked at $0 until the 07-19 release, which is after the deadline. The remaining $75 cannot be used before 07-18, and the 4.76% return rate passes the 10% limit."
+ }
+}

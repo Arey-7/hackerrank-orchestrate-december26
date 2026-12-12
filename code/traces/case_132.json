@@ -1,0 +1,386 @@
+{
+ "case_id": "case_132",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use Apple Watch close-up. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2250,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1825,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4255"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2086"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2025"
+   },
+   "result_chars": 1014,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2325,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_09"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_11"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4255"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2086"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2025"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_145"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1127",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "hero image: Apple Watch Series 12 close-up and heart-rate claim",
+    "proposed_change": "Keep the image as shipped: two Apple Watch Series 12 units on the heart-rate screen, the red 'New' badge, the headline 'The most accurate heart rate sensing in a wearable.', and the Apple Watch Series 12 wordmark with its fine print.",
+    "reference": "Image card for media/target/apple-watch-series-12-1413050974101019.jpg: product visible in the frame, heart-rate screen showing 62, headline claim, wordmark at bottom.",
+    "reason": "This is the only candidate in an eligible scope whose shipped creative shows an Apple Watch close-up, which the placement review requires. Its 170 confirmed net units and 4.17% late-fulfillment rate pass.",
+    "source_id": "ad_09"
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "lead line of ad copy",
+    "proposed_change": "Keep the copy as shipped, opening with 'Apple Watch Series 12.' Do not move the holiday pickup line to the front of this ad.",
+    "reference": "ad_09 ad copy first line; ad_145 copy begins 'Check holiday pickup availability for this Apple Watch before you order.'",
+    "reason": "The only pickup-led ad (ad_145) sits in scope_1128, which is ineligible, so its results cannot support a funding decision here. Leading with pickup availability would change the ad that was reviewed and approved.",
+    "source_id": "ad_145"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_132",
+    "detail": "Request: placement review requires Apple Watch close-up in shipped creative; net fulfilled featured Apple units as success event; late_gift_fulfillment_rate <= 6%; budget $125; objective max confirmed outcomes."
+   },
+   {
+    "source_id": "scope_1127",
+    "detail": "Eligible Twin Cities scope, scope cap $125, equal to the budget; the only eligible scope in the evidence pack with a passing candidate."
+   },
+   {
+    "source_id": "scope_1128",
+    "detail": "Chicago scope marked eligible = 0. ad_145 (pickup-led Apple Watch copy) is evidence only here and cannot be funded."
+   },
+   {
+    "source_id": "delivery_2025",
+    "detail": "ad_09 in scope_1127: spend $790.8, 480 featured units ordered, 170 qualifying outcomes, cost per outcome 4.65, secondary 4.17% meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4255",
+    "detail": "ad_09 qualifying count 170 for net_fulfilled_featured_apple_unit, reported 2026-12-12, confirmed, settles_on null, no measurement definition revision."
+   },
+   {
+    "source_id": "secondary-report_2086",
+    "detail": "ad_09 late_gift_fulfillment_rate 20/480 = 4.17% over a 3-day window, reported 2026-12-11, confirmed; passes the <= 6% limit."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Creative card: Apple Watch Series 12 product still with two watch units visible and a heart-rate screen; meets the Apple Watch close-up requirement."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "Creative card: AirPods Max 2 still with no Apple Watch in frame; fails the placement review requirement even though it has 170 confirmed outcomes in scope_1127 at 2.94%."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Apple Watch ad with pickup-led copy in scope_1128 (ineligible); 230 outcomes and 3.7% in that scope are evidence only."
+   }
+  ],
+  "rationale": "Fund ad_09 at $125 in the Twin Cities scope. It is the only passing Apple Watch creative in an eligible scope, with 170 confirmed net units and a 4.17% late-fulfillment rate under the 6% limit. Keep the watch close-up and heart-rate claim visible, and do not lead with pickup availability."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 726,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2305,
+   "stop_reason": "tool_use",
+   "seconds": 3.36,
+   "request_id": "req_011ChxMXTg3j9QuPSZgaBC22",
+   "cost_usd": 0.000735
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2786,
+   "cache_read_input_tokens": 10618,
+   "cache_creation_input_tokens": 3967,
+   "stop_reason": "end_turn",
+   "seconds": 12.74,
+   "request_id": "req_011ChxMXi6UMo6VTZue4ir6y",
+   "cost_usd": 0.001995
+  }
+ ],
+ "seconds": 16.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "spend_usd": 790.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "spend_usd": 790.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 306
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "hero image: Apple Watch Series 12 close-up and heart-rate claim",
+    "proposed_change": "Keep the image as shipped: two Apple Watch Series 12 units on the heart-rate screen, the red 'New' badge, the headline 'The most accurate heart rate sensing in a wearable.', and the Apple Watch Series 12 wordmark with its fine print.",
+    "reference": "Image card for media/target/apple-watch-series-12-1413050974101019.jpg: product visible in the frame, heart-rate screen showing 62, headline claim, wordmark at bottom.",
+    "reason": "This is the only candidate in an eligible scope whose shipped creative shows an Apple Watch close-up, which the placement review requires. Its 170 confirmed net units and 4.17% late-fulfillment rate pass.",
+    "source_id": "ad_09"
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "lead line of ad copy",
+    "proposed_change": "Keep the copy as shipped, opening with 'Apple Watch Series 12.' Do not move the holiday pickup line to the front of this ad.",
+    "reference": "ad_09 ad copy first line; ad_145 copy begins 'Check holiday pickup availability for this Apple Watch before you order.'",
+    "reason": "The only pickup-led ad (ad_145) sits in scope_1128, which is ineligible, so its results cannot support a funding decision here. Leading with pickup availability would change the ad that was reviewed and approved.",
+    "source_id": "ad_145"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_132",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1127",
+    "detail": "Eligible placement in Twin Cities (Google Ads google_display, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1128",
+    "detail": "Chicago scope marked eligible = 0. ad_145 (pickup-led Apple Watch copy) is evidence only here and cannot be funded."
+   },
+   {
+    "source_id": "delivery_2025",
+    "detail": "ad_09 in scope_1127: spend $790.8, 480 featured units ordered, 170 qualifying outcomes, cost per outcome 4.65, secondary 4.17% meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4255",
+    "detail": "Twin Cities ad_09: 170 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_2086",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 20 of 480 over 3 days."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Creative card: Apple Watch Series 12 product still with two watch units visible and a heart-rate screen; meets the Apple Watch close-up requirement."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "Creative card: AirPods Max 2 still with no Apple Watch in frame; fails the placement review requirement even though it has 170 confirmed outcomes in scope_1127 at 2.94%."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Apple Watch ad with pickup-led copy in scope_1128 (ineligible); 230 outcomes and 3.7% in that scope are evidence only."
+   },
+   {
+    "source_id": "outcome-report_4257",
+    "detail": "Twin Cities ad_11: 170 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_2087",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 9 of 306 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_09 at $125 in the Twin Cities scope. It is the only passing Apple Watch creative in an eligible scope, with 170 confirmed net units and a 4.17% late-fulfillment rate under the 6% limit. Keep the watch close-up and heart-rate claim visible, and do not lead with pickup availability."
+ }
+}

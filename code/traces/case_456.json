@@ -1,0 +1,671 @@
+{
+ "case_id": "case_456",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_456"
+   },
+   "result_chars": 3868,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2268"
+   },
+   "result_chars": 796,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2269"
+   },
+   "result_chars": 804,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 5241,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 5241,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_789"
+   },
+   "result_chars": 532,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_790"
+   },
+   "result_chars": 532,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_194",
+      "value_usd": 0
+     },
+     {
+      "ad_id": "ad_195",
+      "value_usd": 0
+     }
+    ],
+    "exclude_scope_ids": [
+     "scope_1304"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1303",
+      "ad_id": "ad_195"
+     }
+    ],
+    "budget_usd": 160,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 289,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "11.24 - 8.34"
+   },
+   "result_chars": 42,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_456"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2268"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2269"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_195"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_194"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_789"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_790"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_194",
+        "value_usd": 0
+       },
+       {
+        "ad_id": "ad_195",
+        "value_usd": 0
+       }
+      ],
+      "exclude_scope_ids": [
+       "scope_1304"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1303",
+        "ad_id": "ad_195"
+       }
+      ],
+      "budget_usd": 160,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "11.24 - 8.34"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_194",
+    "scope_id": "scope_1303",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: excluded scope_1303/ad_195 because its played footage (00:00–00:05.2 in delivery_2268) never shows the labeled Quick Share screen required by ad-limit_789, so the baseline $160 moves to ad_194.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_194",
+    "element": "how-it-works demo, Quick Share screen",
+    "proposed_change": "Keep the Quick Share demo as the rollout creative: the phone shot at 00:07.8–00:10.8 with the on-screen \"Quick Share\" label and the Quick Share disclaimer, plus the closing product shot, unchanged.",
+    "reference": "00:07.8–00:10.8: woman holds lavender Galaxy Z Fold8; prompt and tap show \"Quick Share\" over a photo of two smiling people; 00:13.0–00:15.0 product shot reads \"The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share\".",
+    "reason": "This is the only one of the two edits whose played window shows the Quick Share screen that ad-limit_790 requires. Its window also carries the 00:10.8–00:12.0 share-screen frames with 0.79 CTA clicks per 100 starts.",
+    "source_id": "video-segment_526"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_456",
+    "arms": [
+     "arm_01 (ad_194, delivery_2269, Quick Share demo played 00:07.8–00:12.0)",
+     "arm_02 (ad_195, delivery_2268, cast-led opening played 00:00–00:05.2)"
+    ],
+    "varied": [
+     "Played video window and presentation: arm_01 showed the Quick Share demo from 7.8s, arm_02 showed the cast-led opening from 0s"
+    ],
+    "held_fixed": [
+     "Audience (scope_1303 California switchers)",
+     "Placement (facebook_feed, mobile, iOS)",
+     "Delivery dates (2026-03-06)",
+     "Spend ($775.44 per arm)",
+     "Offer and destination",
+     "Campaign copy and CTA (Learn More)"
+    ],
+    "finding": "arm_02 (ad_195) had 93 qualifying outcomes at $8.34 each and 28/427 (6.56%) eligible Fold8 returns, which meets the limit. arm_01 (ad_194) had 69 outcomes at $11.24 each and 40/536 (7.46%) returns, which also meets the limit. The $2.90 cost-per-outcome gap cannot be booked for the how-it-works placement: arm_02's played footage has no Quick Share screen, so ad-limit_789 blocks it, and the arms differ in played footage, so the gap cannot be credited to one creative element. Only ad_194 passes both the placement condition and the limit, so only its $11.24 cost per outcome is usable. Secondary results for both arms are confirmed; no results are pending.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_194 current Quick Share demo (Quick Share screen from 00:07.8)",
+     "B: ad_194 with the Quick Share screen moved into the opening (Quick Share screen shown by 00:05.2, cast-led opening kept before it)"
+    ],
+    "varied": [
+     "Position of the Quick Share screen in the first 5.2 seconds"
+    ],
+    "held_fixed": [
+     "Scope_1303 California audience",
+     "facebook_feed placement",
+     "Copy 'Explore what you can do on the Galaxy Z Fold8.'",
+     "Learn More CTA",
+     "Offer and destination",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if its cost per retained eligible Fold8 switcher order is lower than arm A's $11.24 after both arms settle and eligible Fold8 returns stay at or below 10%. Keep A if the result is unclear or returns exceed 10%.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Results settle after the 2026-03-29 deadline, so the test cannot change today's booking; run it as a follow-up."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_456",
+    "detail": "Completed comparison; arm_01 = ad_194 via delivery_2269 at $775.44, 69 outcomes, $11.24 each, 40/536 returns; arm_02 = ad_195 via delivery_2268 at $775.44, 93 outcomes, $8.34 each, 28/427 returns."
+   },
+   {
+    "source_id": "delivery_2269",
+    "detail": "ad_194 delivery in scope_1303; video segments show played windows 00:07.8–00:12.0."
+   },
+   {
+    "source_id": "delivery_2268",
+    "detail": "ad_195 delivery in scope_1303; video segments show played window 00:00–00:05.2 only."
+   },
+   {
+    "source_id": "video-segment_525",
+    "detail": "ad_194 window 00:07.8–00:09.1: 14,918 starts, 54 CTA clicks, retention 79.0%."
+   },
+   {
+    "source_id": "video-segment_526",
+    "detail": "ad_194 window 00:09.1–00:10.8: 0.77 CTA clicks per 100 starts, Quick Share prompt and tap on screen."
+   },
+   {
+    "source_id": "video-segment_527",
+    "detail": "ad_194 window 00:10.8–00:12.0: 0.79 CTA clicks per 100 starts, share screen with photo of two smiling people."
+   },
+   {
+    "source_id": "video-segment_528",
+    "detail": "ad_195 window 00:00–00:01.7: 11,879 starts, 47 CTA clicks, retention 79.0%, SAMSUNG presents logo, no Quick Share screen."
+   },
+   {
+    "source_id": "video-segment_529",
+    "detail": "ad_195 window 00:01.7–00:03.7: 78 CTA clicks, 0.83 per 100 starts, 'switchers' wordmark, no Quick Share screen."
+   },
+   {
+    "source_id": "video-segment_530",
+    "detail": "ad_195 window 00:03.7–00:05.2: 62 CTA clicks, 0.84 per 100 starts, cast-led reactions, no Quick Share screen."
+   },
+   {
+    "source_id": "ad-limit_789",
+    "detail": "Signed 2026-03-25 limit for ad_195 in scope_1303: $160 only if the Quick Share screen is visible in the footage that played; applied to the played footage, which lacks it, so no booking."
+   },
+   {
+    "source_id": "ad-limit_790",
+    "detail": "Signed 2026-03-25 limit for ad_194 in scope_1303: $160 with the Quick Share screen in the played window 00:07.8–00:12.0."
+   },
+   {
+    "source_id": "ad-limit_785",
+    "detail": "Preliminary 2026-03-23 cast-led opening spec for ad_195; superseded by the signed handoff in ad-limit_789."
+   },
+   {
+    "source_id": "ad-limit_787",
+    "detail": "Preliminary 2026-03-23 cast-led opening spec for ad_194; superseded by the signed handoff in ad-limit_790."
+   },
+   {
+    "source_id": "outcome-report_5225",
+    "detail": "ad_194 qualifying count 69, final attributed, reported 2026-03-26, not pending."
+   },
+   {
+    "source_id": "outcome-report_5224",
+    "detail": "ad_195 qualifying count 93, final attributed, reported 2026-03-26, not pending."
+   },
+   {
+    "source_id": "secondary-report_2294",
+    "detail": "ad_194 eligible Fold8 return rate 40/536 = 7.46%, 7-day window, confirmed, reported 2026-03-18."
+   },
+   {
+    "source_id": "secondary-report_2293",
+    "detail": "ad_195 eligible Fold8 return rate 28/427 = 6.56%, 7-day window, confirmed, reported 2026-03-20."
+   },
+   {
+    "source_id": "scope_1303",
+    "detail": "California Fold8 switchers, facebook_feed, eligible, scope cap $160."
+   },
+   {
+    "source_id": "scope_1304",
+    "detail": "Texas scope, ineligible; ad_45 evidence only, not funded."
+   },
+   {
+    "source_id": "case_456",
+    "detail": "Case request: $160 budget, cost per retained eligible Fold8 switcher order, return rate limit 10%."
+   }
+  ],
+  "rationale": "Book $160 to ad_194 in California, the only edit whose played footage shows the labeled Quick Share screen required by ad-limit_790. Its cost is $11.24 per outcome with 7.46% returns, within the 10% limit. The cheaper ad_195 at $8.34 cannot be booked because its played footage lacks that screen; the $2.90 gap is not usable."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 517,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3159,
+   "stop_reason": "tool_use",
+   "seconds": 2.64,
+   "request_id": "req_011ChxNDiKEX8n7f4UfrHycu",
+   "cost_usd": 0.000737
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2242,
+   "cache_read_input_tokens": 11472,
+   "cache_creation_input_tokens": 7896,
+   "stop_reason": "tool_use",
+   "seconds": 9.93,
+   "request_id": "req_011ChxNDuZQZ3poWX4yqD7Px",
+   "cost_usd": 0.002223
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 951,
+   "cache_read_input_tokens": 19368,
+   "cache_creation_input_tokens": 2399,
+   "stop_reason": "tool_use",
+   "seconds": 5.12,
+   "request_id": "req_011ChxNEe2nh9t5ryPYMZNEm",
+   "cost_usd": 0.000969
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3006,
+   "cache_read_input_tokens": 21767,
+   "cache_creation_input_tokens": 978,
+   "stop_reason": "end_turn",
+   "seconds": 11.9,
+   "request_id": "req_011ChxNF1tgPW6XCnDQ8kpUp",
+   "cost_usd": 0.001843
+  }
+ ],
+ "seconds": 29.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 536
+    }
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 427
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_194",
+    "element": "how-it-works demo, Quick Share screen",
+    "proposed_change": "Keep the Quick Share demo as the rollout creative: the phone shot at 00:07.8–00:10.8 with the on-screen \"Quick Share\" label and the Quick Share disclaimer, plus the closing product shot, unchanged.",
+    "reference": "00:07.8–00:10.8: woman holds lavender Galaxy Z Fold8; prompt and tap show \"Quick Share\" over a photo of two smiling people; 00:13.0–00:15.0 product shot reads \"The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share\".",
+    "reason": "This is the only one of the two edits whose played window shows the Quick Share screen that ad-limit_790 requires. Its window also carries the 00:10.8–00:12.0 share-screen frames with 0.79 CTA clicks per 100 starts.",
+    "source_id": "video-segment_526"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_456",
+    "arms": [
+     "arm_01 (ad_194, delivery_2269, Quick Share demo played 00:07.8–00:12.0)",
+     "arm_02 (ad_195, delivery_2268, cast-led opening played 00:00–00:05.2)"
+    ],
+    "varied": [
+     "Played video window and presentation: arm_01 showed the Quick Share demo from 7.8s, arm_02 showed the cast-led opening from 0s"
+    ],
+    "held_fixed": [
+     "Audience (scope_1303 California switchers)",
+     "Placement (facebook_feed, mobile, iOS)",
+     "Delivery dates (2026-03-06)",
+     "Spend ($775.44 per arm)",
+     "Offer and destination",
+     "Campaign copy and CTA (Learn More)"
+    ],
+    "finding": "arm_02 (ad_195) had 93 qualifying outcomes at $8.34 each and 28/427 (6.56%) eligible Fold8 returns, which meets the limit. arm_01 (ad_194) had 69 outcomes at $11.24 each and 40/536 (7.46%) returns, which also meets the limit. The $2.90 cost-per-outcome gap cannot be booked for the how-it-works placement: arm_02's played footage has no Quick Share screen, so ad-limit_789 blocks it, and the arms differ in played footage, so the gap cannot be credited to one creative element. Only ad_194 passes both the placement condition and the limit, so only its $11.24 cost per outcome is usable. Secondary results for both arms are confirmed; no results are pending."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_194 current Quick Share demo (Quick Share screen from 00:07.8)",
+     "B: ad_194 with the Quick Share screen moved into the opening (Quick Share screen shown by 00:05.2, cast-led opening kept before it)"
+    ],
+    "varied": [
+     "Position of the Quick Share screen in the first 5.2 seconds"
+    ],
+    "held_fixed": [
+     "Scope_1303 California audience",
+     "facebook_feed placement",
+     "Copy 'Explore what you can do on the Galaxy Z Fold8.'",
+     "Learn More CTA",
+     "Offer and destination",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if its cost per retained eligible Fold8 switcher order is lower than arm A's $11.24 after both arms settle and eligible Fold8 returns stay at or below 10%. Keep A if the result is unclear or returns exceed 10%.",
+    "timing_note": "Results settle after the 2026-03-29 deadline, so the test cannot change today's booking; run it as a follow-up."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_456",
+    "detail": "Completed comparison; arm_01 = ad_194 via delivery_2269 at $775.44, 69 outcomes, $11.24 each, 40/536 returns; arm_02 = ad_195 via delivery_2268 at $775.44, 93 outcomes, $8.34 each, 28/427 returns."
+   },
+   {
+    "source_id": "delivery_2269",
+    "detail": "ad_194 delivery in scope_1303; video segments show played windows 00:07.8–00:12.0."
+   },
+   {
+    "source_id": "delivery_2268",
+    "detail": "ad_195 delivery in scope_1303; video segments show played window 00:00–00:05.2 only."
+   },
+   {
+    "source_id": "video-segment_525",
+    "detail": "ad_194 window 00:07.8–00:09.1: 14,918 starts, 54 CTA clicks, retention 79.0%."
+   },
+   {
+    "source_id": "video-segment_526",
+    "detail": "ad_194 window 00:09.1–00:10.8: 0.77 CTA clicks per 100 starts, Quick Share prompt and tap on screen."
+   },
+   {
+    "source_id": "video-segment_527",
+    "detail": "ad_194 window 00:10.8–00:12.0: 0.79 CTA clicks per 100 starts, share screen with photo of two smiling people."
+   },
+   {
+    "source_id": "video-segment_528",
+    "detail": "ad_195 window 00:00–00:01.7: 11,879 starts, 47 CTA clicks, retention 79.0%, SAMSUNG presents logo, no Quick Share screen."
+   },
+   {
+    "source_id": "video-segment_529",
+    "detail": "ad_195 window 00:01.7–00:03.7: 78 CTA clicks, 0.83 per 100 starts, 'switchers' wordmark, no Quick Share screen."
+   },
+   {
+    "source_id": "video-segment_530",
+    "detail": "ad_195 window 00:03.7–00:05.2: 62 CTA clicks, 0.84 per 100 starts, cast-led reactions, no Quick Share screen."
+   },
+   {
+    "source_id": "ad-limit_789",
+    "detail": "ad_195 in California capped at $160. Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_790",
+    "detail": "ad_194 in California capped at $160. Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_785",
+    "detail": "Preliminary 2026-03-23 cast-led opening spec for ad_195; superseded by the signed handoff in ad-limit_789."
+   },
+   {
+    "source_id": "ad-limit_787",
+    "detail": "Preliminary 2026-03-23 cast-led opening spec for ad_194; superseded by the signed handoff in ad-limit_790."
+   },
+   {
+    "source_id": "outcome-report_5225",
+    "detail": "California ad_194: 69 qualifying outcomes (reported 2026-03-26)."
+   },
+   {
+    "source_id": "outcome-report_5224",
+    "detail": "California ad_195: 93 qualifying outcomes (reported 2026-03-26)."
+   },
+   {
+    "source_id": "secondary-report_2294",
+    "detail": "California ad_194 eligible_fold8_return_rate: 40 of 536 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2293",
+    "detail": "California ad_195 eligible_fold8_return_rate: 28 of 427 over 7 days."
+   },
+   {
+    "source_id": "scope_1303",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1304",
+    "detail": "Texas scope, ineligible; ad_45 evidence only, not funded."
+   },
+   {
+    "source_id": "case_456",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-26."
+   }
+  ],
+  "rationale": "Book $160 to ad_194 in California, the only edit whose played footage shows the labeled Quick Share screen required by ad-limit_790. Its cost is $11.24 per outcome with 7.46% returns, within the 10% limit. The cheaper ad_195 at $8.34 cannot be booked because its played footage lacks that screen; the $2.90 gap is not usable."
+ }
+}

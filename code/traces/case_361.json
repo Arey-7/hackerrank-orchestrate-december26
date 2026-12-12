@@ -1,0 +1,320 @@
+{
+ "case_id": "case_361",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_361",
+  "campaign_id": "campaign_19",
+  "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1164"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2276"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1165"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1095"
+   },
+   "result_chars": 1025,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1164"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2276"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1165"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1095"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_513",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_361",
+    "detail": "Request: fund the next $120 on first paid delivered eligible app orders with first-order delivery failure rate at or below 10%."
+   },
+   {
+    "source_id": "scope_513",
+    "detail": "Eligible Hyderabad scope, Facebook feed, iOS, scope cap $120, so the full $120 fits."
+   },
+   {
+    "source_id": "scope_514",
+    "detail": "Pune scope is ineligible (eligible = 0), so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "delivery_1095",
+    "detail": "ad_85 in scope_513: $708.62 spend, 187 confirmed qualifying outcomes, $3.79 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2276",
+    "detail": "ad_85 qualifying count 187, confirmed, reported 2026-10-04, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1164",
+    "detail": "ad_85 failure rate 87/870 = 10.0%, confirmed, reported 2026-10-03; passes the inclusive limit of 10% exactly."
+   },
+   {
+    "source_id": "delivery_1096",
+    "detail": "ad_86 in scope_513: $708.62 spend, 132 confirmed outcomes, $5.37 cost per outcome, so it is more expensive per order than ad_85."
+   },
+   {
+    "source_id": "secondary-report_1165",
+    "detail": "ad_86 failure rate 88/1100 = 8.0%, confirmed; passes the limit but has the higher cost per outcome."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Creative: apparel first-order offer copy with Shop Now CTA; the PIN-code delivery check matches the campaign's offer."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad for the full $120. It has the lowest confirmed cost per first paid delivered eligible order at $3.79, against $5.37 for ad_86. Its 10.0% delivery failure rate (87/870) meets the inclusive 10% limit, but with no margin, so watch it on the next read."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 501,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2027,
+   "stop_reason": "tool_use",
+   "seconds": 2.86,
+   "request_id": "req_011ChxMzGrBViR9PHSDm8Cpa",
+   "cost_usd": 0.000587
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1147,
+   "cache_read_input_tokens": 10340,
+   "cache_creation_input_tokens": 1339,
+   "stop_reason": "end_turn",
+   "seconds": 5.22,
+   "request_id": "req_011ChxMzV8NGenXmo2yY5z49",
+   "cost_usd": 0.000844
+  }
+ ],
+ "seconds": 8.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 87,
+     "denominator": 870
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_361",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_513",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_514",
+    "detail": "Pune scope is ineligible (eligible = 0), so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "delivery_1095",
+    "detail": "ad_85 in scope_513: $708.62 spend, 187 confirmed qualifying outcomes, $3.79 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2276",
+    "detail": "Hyderabad ad_85: 187 qualifying outcomes (reported 2026-10-04)."
+   },
+   {
+    "source_id": "secondary-report_1164",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 87 of 870 over 3 days."
+   },
+   {
+    "source_id": "delivery_1096",
+    "detail": "ad_86 in scope_513: $708.62 spend, 132 confirmed outcomes, $5.37 cost per outcome, so it is more expensive per order than ad_85."
+   },
+   {
+    "source_id": "secondary-report_1165",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 88 of 1100 over 3 days."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Creative: apparel first-order offer copy with Shop Now CTA; the PIN-code delivery check matches the campaign's offer."
+   },
+   {
+    "source_id": "outcome-report_2278",
+    "detail": "Hyderabad ad_86: 132 qualifying outcomes (reported 2026-10-04)."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad for the full $120. It has the lowest confirmed cost per first paid delivered eligible order at $3.79, against $5.37 for ad_86. Its 10.0% delivery failure rate (87/870) meets the inclusive 10% limit, but with no margin, so watch it on the next read."
+ }
+}

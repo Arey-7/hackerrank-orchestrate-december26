@@ -1,0 +1,457 @@
+{
+ "case_id": "case_437",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_437"
+   },
+   "result_chars": 3808,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_787"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1436"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_690"
+   },
+   "result_chars": 1011,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4995,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_788"
+   },
+   "result_chars": 211,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_437"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_787"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1436"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_690"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_127"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_788"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_237",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "opening line of ad copy",
+    "proposed_change": "Apply the opening line “Look for the Affogato Creme Bar in your retailer’s current stock.” to the Northeast ad only after secondary-report_788 settles and shows a substitution rate at or below 10%.",
+    "reference": "Opening line: “Look for the Affogato Creme Bar in your retailer’s current stock.” (Arm B of ab-test_437; the only changed element)",
+    "reason": "The edit lowered cost per retained featured-bar order to $3.55 from $5.83 with 184 versus 112 outcomes, but its substitution result settles on 2026-05-13, one day after the 2026-05-12 deadline, so it cannot be booked today.",
+    "source_id": "secondary-report_788"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to ad copy (Affogato stock line in arm_02 only)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement",
+     "Delivery dates (2026-04-25)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label Shop Now",
+     "Arm spend $652.88"
+    ],
+    "finding": "Arm A (ad_127, delivery_690) had 112 retained featured-bar orders at $5.83 each and a substitution rate of 64/728 = 8.79%, which passes the 10% limit. Arm B (ad_183, delivery_691) had 184 at $3.55 each, but its substitution numerator is null and the result settles 2026-05-13, so it fails the limit check today. Neither qualifying count has a measurement definition or signed revision. Arm B cannot be funded before the 2026-05-12 deadline.",
+    "decision_rule": "Switch Northeast to ad_183 once secondary-report_788 settles: switch if its substitution rate is at or below 10% and cost per retained featured-bar order stays below ad_127's $5.83. Otherwise keep ad_127.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The Arm B secondary result settles 2026-05-13, after the 2026-05-12 decision deadline, so it cannot change today’s booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_437",
+    "detail": "Request: retained orders with a featured Creme Bar, cost_per_outcome objective, substitution rate <= 10%, budget $160, deadline 2026-05-12."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Northeast Facebook feed iOS scope, eligible, scope cap $160; fully used by ad_127 allocation."
+   },
+   {
+    "source_id": "scope_238",
+    "detail": "Midwest Android scope, ineligible (eligible=0); not funded; ad_128 shown as evidence only."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "ad_127 delivery in scope_237: spend $652.88, 112 retained featured-bar orders, cost per outcome $5.83."
+   },
+   {
+    "source_id": "delivery_691",
+    "detail": "ad_183 delivery in scope_237: spend $652.88, 184 retained featured-bar orders, cost per outcome $3.55, substitution result pending."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "ad_127 qualifying count 112, reported 2026-05-02, no settlement pending, no measurement definition or signed revision."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "ad_183 qualifying count 184, reported 2026-05-02, no settlement pending, no measurement definition or signed revision."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "ad_127 substitution rate 64/728 = 8.79% over 3 days, reported 2026-05-07, confirmed, passes the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "ad_183 substitution numerator null, denominator 798, reported 2026-05-07, settles 2026-05-13 (after the 2026-05-12 deadline)."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "Completed Northeast A/B test: ad_127 control versus ad_183 with an added Affogato stock opening line; all other elements held fixed."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Pick-up copy and 15s subway video; product first visible at 00:00.0; the qualifying ad in this allocation."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "Same 15s video with the added opening line in the copy; the secondary result is pending, so it is not funded."
+   }
+  ],
+  "rationale": "Fund ad_127 with the full $160 Northeast scope cap. Its 8.79% substitution rate passes the 10% limit, and it returned 112 retained featured-bar orders at $5.83 each. The cheaper ad_183 ($3.55) has a substitution result that settles 2026-05-13, after the 2026-05-12 deadline, so the creative edit cannot be applied before the next flight."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 469,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2254,
+   "stop_reason": "tool_use",
+   "seconds": 2.44,
+   "request_id": "req_011ChxNB2qdEpoAx23vc9mby",
+   "cost_usd": 0.0006
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1259,
+   "cache_read_input_tokens": 10567,
+   "cache_creation_input_tokens": 4942,
+   "stop_reason": "tool_use",
+   "seconds": 6.39,
+   "request_id": "req_011ChxNBDFwMqVUkh18DMz4U",
+   "cost_usd": 0.001353
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2317,
+   "cache_read_input_tokens": 15509,
+   "cache_creation_input_tokens": 1357,
+   "stop_reason": "end_turn",
+   "seconds": 9.42,
+   "request_id": "req_011ChxNBgYm8DDFHxMAvRAid",
+   "cost_usd": 0.001483
+  }
+ ],
+ "seconds": 18.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 728
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "settles_on": "2026-05-13"
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "opening line of ad copy",
+    "proposed_change": "Apply the opening line “Look for the Affogato Creme Bar in your retailer’s current stock.” to the Northeast ad only after secondary-report_788 settles and shows a substitution rate at or below 10%.",
+    "reference": "Opening line: “Look for the Affogato Creme Bar in your retailer’s current stock.” (Arm B of ab-test_437; the only changed element)",
+    "reason": "The edit lowered cost per retained featured-bar order to $3.55 from $5.83 with 184 versus 112 outcomes, but its substitution result settles on 2026-05-13, one day after the 2026-05-12 deadline, so it cannot be booked today.",
+    "source_id": "secondary-report_788"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to ad copy (Affogato stock line in arm_02 only)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement",
+     "Delivery dates (2026-04-25)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label Shop Now",
+     "Arm spend $652.88"
+    ],
+    "finding": "Arm A (ad_127, delivery_690) had 112 retained featured-bar orders at $5.83 each and a substitution rate of 64/728 = 8.79%, which passes the 10% limit. Arm B (ad_183, delivery_691) had 184 at $3.55 each, but its substitution numerator is null and the result settles 2026-05-13, so it fails the limit check today. Neither qualifying count has a measurement definition or signed revision. Arm B cannot be funded before the 2026-05-12 deadline.",
+    "decision_rule": "Switch Northeast to ad_183 once secondary-report_788 settles: switch if its substitution rate is at or below 10% and cost per retained featured-bar order stays below ad_127's $5.83. Otherwise keep ad_127.",
+    "timing_note": "The Arm B secondary result settles 2026-05-13, after the 2026-05-12 decision deadline, so it cannot change today’s booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_437",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_238",
+    "detail": "Midwest Android scope, ineligible (eligible=0); not funded; ad_128 shown as evidence only."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "ad_127 delivery in scope_237: spend $652.88, 112 retained featured-bar orders, cost per outcome $5.83."
+   },
+   {
+    "source_id": "delivery_691",
+    "detail": "ad_183 delivery in scope_237: spend $652.88, 184 retained featured-bar orders, cost per outcome $3.55, substitution result pending."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "Northeast ad_127: 112 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "Northeast ad_183: 184 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 64 of 728 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "Northeast ad_183 featured_bar_substitution_rate: pending until 2026-05-13."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "Completed Northeast A/B test: ad_127 control versus ad_183 with an added Affogato stock opening line; all other elements held fixed."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Pick-up copy and 15s subway video; product first visible at 00:00.0; the qualifying ad in this allocation."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "Same 15s video with the added opening line in the copy; the secondary result is pending, so it is not funded."
+   }
+  ],
+  "rationale": "Fund ad_127 with the full $160 Northeast scope cap. Its 8.79% substitution rate passes the 10% limit, and it returned 112 retained featured-bar orders at $5.83 each. The cheaper ad_183 ($3.55) has a substitution result that settles 2026-05-13, after the 2026-05-12 deadline, so the creative edit cannot be applied before the next flight."
+ }
+}

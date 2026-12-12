@@ -1,0 +1,544 @@
+{
+ "case_id": "case_337",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_337"
+   },
+   "result_chars": 3759,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1156"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1154"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_640"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_639"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_550"
+   },
+   "result_chars": 998,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_549"
+   },
+   "result_chars": 995,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2110,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2047,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_337"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1156"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1154"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_640"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_639"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_550"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_549"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_149"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_24"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope_id": "scope_144",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead line in the US LinkedIn iOS scope, and reuse it as the only changed element in any new copy test.",
+    "reference": "Copy line: \"Find out who owns each API before your next platform review.\" Arm B added this line and was the only changed element.",
+    "reason": "At equal spend, the version with this line produced 156 unique confirmed downloads at $3.37 each, versus 72 at $7.30 for the control, and both passed the 8% failed-delivery limit.",
+    "source_id": "ab-test_337"
+   },
+   {
+    "ad_variant_id": "ad_149",
+    "element": "call to action",
+    "proposed_change": "In a new variant, align the on-image button with the ad's CTA field (for example, make the button read \"Download\" or change the CTA field to \"Read the guide\"), then test it against ad_149 before switching.",
+    "reference": "Image button reads \"Read the guide\"; ad copy CTA field reads \"Download\".",
+    "reason": "The visible button does not match the CTA the ad is set to. Fixing it is a separate change, so it needs its own test before it is credited with any result.",
+    "source_id": "ad_149"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to ad copy (arm_01 ad_24 control versus arm_02 ad_149 treatment)"
+    ],
+    "held_fixed": [
+     "audience",
+     "LinkedIn feed placement",
+     "delivery date 2026-01-12",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "arm spend $525.42"
+    ],
+    "finding": "Arm B (ad_149, delivery_550) produced 156 unique confirmed downloads at $3.37 each, with failed delivery 45/620 (7.26%, passes). Arm A (ad_24, delivery_549) produced 72 at $7.30 each, with failed delivery 35/470 (7.45%, passes). Both outcome and secondary reports are settled. The lift applies to the US LinkedIn iOS scope (scope_144) only; it was tested in one delivery per arm.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_25 FinServ copy",
+     "ad_25 FinServ copy with the opening line added"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "Canada audience",
+     "LinkedIn feed placement",
+     "FinServ media asset",
+     "offer",
+     "CTA",
+     "dates",
+     "arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Only run this after scope_145 is made eligible. Switch to the new opening line if cost per unique confirmed download is lower than the control and the failed delivery rate stays at or below 8% on both arms once results settle.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_337",
+    "detail": "Completed test. Arm B (ad_149) with the added opening line produced 156 confirmed downloads at $3.37; Arm A (ad_24) control produced 72 at $7.30. Equal spend $525.42 per arm."
+   },
+   {
+    "source_id": "delivery_549",
+    "detail": "ad_24 in scope_144, spend $525.42, 72 confirmed downloads (outcome-report_1154), 35/470 failed delivery (secondary-report_639)."
+   },
+   {
+    "source_id": "delivery_550",
+    "detail": "ad_149 in scope_144, spend $525.42, 156 confirmed downloads (outcome-report_1156), 45/620 failed delivery (secondary-report_640)."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "ad_24 event unique_confirmed_intended_guide_download, count 72, reported 2026-01-15, settles_on null."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "ad_149 event unique_confirmed_intended_guide_download, count 156, reported 2026-01-15, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "ad_24 failed_guide_delivery_rate 35/470 = 7.45%, 3-day window, settled, meets the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "ad_149 failed_guide_delivery_rate 45/620 = 7.26%, 3-day window, settled, meets the 8% limit."
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Only eligible scope with a US/LinkedIn iOS mobile placement; max spend $140 and the allocation is $140."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "Canada scope, eligible = 0. Not fundable and not a repeat site for this request until eligibility changes."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ edition in ineligible scope_145, confirmed 186 downloads at $2.40 in that scope. Evidence only; it is not in the same audience or the test."
+   },
+   {
+    "source_id": "ad_149",
+    "detail": "Creative: image reads \"Read the guide\" while the CTA field says \"Download\"; the opening line is the tested element."
+   },
+   {
+    "source_id": "case_337",
+    "detail": "Request: question, budget $140, success event unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%."
+   }
+  ],
+  "rationale": "Claim the opening line for US LinkedIn iOS only: $3.37 versus $7.30 per unique confirmed download at equal spend, both within the 8% failed-delivery limit. No other eligible scope exists, so the full $140 stays on ad_149 in scope_144, matching baseline with $0 unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 674,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2271,
+   "stop_reason": "tool_use",
+   "seconds": 2.75,
+   "request_id": "req_011ChxMwoHvgdNpUQhhpZGJj",
+   "cost_usd": 0.000704
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4437,
+   "cache_read_input_tokens": 10584,
+   "cache_creation_input_tokens": 5240,
+   "stop_reason": "end_turn",
+   "seconds": 19.34,
+   "request_id": "req_011ChxMx13cKbH8pxNa7j6fi",
+   "cost_usd": 0.00298
+  }
+ ],
+ "seconds": 22.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 620
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 470
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead line in the US LinkedIn iOS scope, and reuse it as the only changed element in any new copy test.",
+    "reference": "Copy line: \"Find out who owns each API before your next platform review.\" Arm B added this line and was the only changed element.",
+    "reason": "At equal spend, the version with this line produced 156 unique confirmed downloads at $3.37 each, versus 72 at $7.30 for the control, and both passed the 8% failed-delivery limit.",
+    "source_id": "ab-test_337"
+   },
+   {
+    "ad_variant_id": "ad_149",
+    "element": "call to action",
+    "proposed_change": "In a new variant, align the on-image button with the ad's CTA field (for example, make the button read \"Download\" or change the CTA field to \"Read the guide\"), then test it against ad_149 before switching.",
+    "reference": "Image button reads \"Read the guide\"; ad copy CTA field reads \"Download\".",
+    "reason": "The visible button does not match the CTA the ad is set to. Fixing it is a separate change, so it needs its own test before it is credited with any result.",
+    "source_id": "ad_149"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to ad copy (arm_01 ad_24 control versus arm_02 ad_149 treatment)"
+    ],
+    "held_fixed": [
+     "audience",
+     "LinkedIn feed placement",
+     "delivery date 2026-01-12",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "arm spend $525.42"
+    ],
+    "finding": "Arm B (ad_149, delivery_550) produced 156 unique confirmed downloads at $3.37 each, with failed delivery 45/620 (7.26%, passes). Arm A (ad_24, delivery_549) produced 72 at $7.30 each, with failed delivery 35/470 (7.45%, passes). Both outcome and secondary reports are settled. The lift applies to the US LinkedIn iOS scope (scope_144) only; it was tested in one delivery per arm."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_25 FinServ copy",
+     "ad_25 FinServ copy with the opening line added"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "Canada audience",
+     "LinkedIn feed placement",
+     "FinServ media asset",
+     "offer",
+     "CTA",
+     "dates",
+     "arm spend"
+    ],
+    "decision_rule": "Only run this after scope_145 is made eligible. Switch to the new opening line if cost per unique confirmed download is lower than the control and the failed delivery rate stays at or below 8% on both arms once results settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_337",
+    "detail": "Completed test. Arm B (ad_149) with the added opening line produced 156 confirmed downloads at $3.37; Arm A (ad_24) control produced 72 at $7.30. Equal spend $525.42 per arm."
+   },
+   {
+    "source_id": "delivery_549",
+    "detail": "ad_24 in scope_144, spend $525.42, 72 confirmed downloads (outcome-report_1154), 35/470 failed delivery (secondary-report_639)."
+   },
+   {
+    "source_id": "delivery_550",
+    "detail": "ad_149 in scope_144, spend $525.42, 156 confirmed downloads (outcome-report_1156), 45/620 failed delivery (secondary-report_640)."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "United States ad_24: 72 qualifying outcomes (reported 2026-01-15)."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "United States ad_149: 156 qualifying outcomes (reported 2026-01-15)."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 35 of 470 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "United States ad_149 failed_guide_delivery_rate: 45 of 620 over 3 days."
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Eligible placement in United States (LinkedIn linkedin_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "Canada scope, eligible = 0. Not fundable and not a repeat site for this request until eligibility changes."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ edition in ineligible scope_145, confirmed 186 downloads at $2.40 in that scope. Evidence only; it is not in the same audience or the test."
+   },
+   {
+    "source_id": "ad_149",
+    "detail": "Creative: image reads \"Read the guide\" while the CTA field says \"Download\"; the opening line is the tested element."
+   },
+   {
+    "source_id": "case_337",
+    "detail": "$140 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-21."
+   }
+  ],
+  "rationale": "Claim the opening line for US LinkedIn iOS only: $3.37 versus $7.30 per unique confirmed download at equal spend, both within the 8% failed-delivery limit. No other eligible scope exists, so the full $140 stays on ad_149 in scope_144, matching baseline with $0 unallocated."
+ }
+}

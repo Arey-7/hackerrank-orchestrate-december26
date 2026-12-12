@@ -1,0 +1,422 @@
+{
+ "case_id": "case_380",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "question": "One London Secret Santa cut brings in more confirmed gifts, but the retailer contract protects traffic from approved posters. Use the current source audit and pick the lowest-cost eligible cut, or leave the budget open if neither qualifies. Count an eligible gift claim once it is confirmed for dispatch. The audited rate must be at least 85%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "approved_poster_share_of_qr_entries",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 85
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2513"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2514"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2306"
+   },
+   "result_chars": 338,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2305"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1107"
+   },
+   "result_chars": 1157,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1108"
+   },
+   "result_chars": 1028,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3368,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "case_380"
+   },
+   "result_chars": 35,
+   "error": "unknown source case_380"
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2302"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 3977,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2513"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2514"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2306"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2305"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1107"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1108"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "case_380"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2302"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_21"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_521",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_380",
+    "detail": "Request as_of 2026-12-11, budget $135, objective cost_per_outcome, audited approved-poster share must be at least 85%."
+   },
+   {
+    "source_id": "scope_521",
+    "detail": "Eligible Greater London YouTube scope with a $135 scope cap; funded at the cap and budget."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "ad_21 delivery in scope_521: $538.79 spend, 56 confirmed claims, $9.62 per claim, 106/120 approved-poster share (88.33%)."
+   },
+   {
+    "source_id": "outcome-report_2306",
+    "detail": "Signed review (reported 2026-12-05, no pending settlement) confirming 56 confirmed eligible gift claims for delivery_1107."
+   },
+   {
+    "source_id": "secondary-report_2513",
+    "detail": "Approved-poster share for delivery_1107 reported 2026-12-10: 106/120 = 88.33%, settled, meets the 85% limit."
+   },
+   {
+    "source_id": "delivery_1108",
+    "detail": "ad_23 delivery in scope_521: $538.79 spend, 84 confirmed claims, $6.41 per claim, but the audited share fails the limit."
+   },
+   {
+    "source_id": "outcome-report_2305",
+    "detail": "ad_23 confirmed claim count of 84, reported 2026-11-28 with no measurement definition; this does not change the failing secondary result."
+   },
+   {
+    "source_id": "secondary-report_2514",
+    "detail": "ad_23 approved-poster share reported 2026-12-10: 98/120 = 81.67%, below the 85% limit, so ad_23 cannot be funded."
+   },
+   {
+    "source_id": "scope_522",
+    "detail": "Dublin scope is ineligible; ad_21 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer ad measures next-step starts and outbound clicks, not confirmed claims, so it is not a comparable benchmark."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London at $135, the full budget and scope cap. It is the only eligible cut that meets the audited 85% limit, at 88.33% (106/120) and $9.62 per confirmed claim. The cheaper ad_23 ($6.41) fails the limit at 81.67%, so it is not funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 561,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2233,
+   "stop_reason": "tool_use",
+   "seconds": 3.7,
+   "request_id": "req_011ChxN2YXZJcQDZNxVKN6VN",
+   "cost_usd": 0.000643
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 811,
+   "cache_read_input_tokens": 10546,
+   "cache_creation_input_tokens": 2097,
+   "stop_reason": "tool_use",
+   "seconds": 4.41,
+   "request_id": "req_011ChxN2pLa2svZaSL8rQWK8",
+   "cost_usd": 0.000773
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2801,
+   "cache_read_input_tokens": 12643,
+   "cache_creation_input_tokens": 4118,
+   "stop_reason": "end_turn",
+   "seconds": 12.49,
+   "request_id": "req_011ChxN39JqYFVdNatGVtfQj",
+   "cost_usd": 0.002042
+  }
+ ],
+ "seconds": 20.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 88.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85,
+     "meets_limit": true,
+     "numerator": 106,
+     "denominator": 120
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 81.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85,
+     "meets_limit": false,
+     "numerator": 98,
+     "denominator": 120
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_380",
+    "detail": "$135 budget, objective cost_per_outcome, approved_poster_share_of_qr_entries >= 85%, evidence cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_521",
+    "detail": "Eligible placement in Greater London (YouTube youtube_in_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "ad_21 delivery in scope_521: $538.79 spend, 56 confirmed claims, $9.62 per claim, 106/120 approved-poster share (88.33%)."
+   },
+   {
+    "source_id": "outcome-report_2306",
+    "detail": "Greater London ad_21: 56 qualifying outcomes (reported 2026-12-05)."
+   },
+   {
+    "source_id": "secondary-report_2513",
+    "detail": "Greater London ad_21 approved_poster_share_of_qr_entries: 106 of 120 over 7 days."
+   },
+   {
+    "source_id": "delivery_1108",
+    "detail": "ad_23 delivery in scope_521: $538.79 spend, 84 confirmed claims, $6.41 per claim, but the audited share fails the limit."
+   },
+   {
+    "source_id": "outcome-report_2305",
+    "detail": "Greater London ad_23: 84 qualifying outcomes (reported 2026-11-28)."
+   },
+   {
+    "source_id": "secondary-report_2514",
+    "detail": "Greater London ad_23 approved_poster_share_of_qr_entries: 98 of 120 over 7 days."
+   },
+   {
+    "source_id": "scope_522",
+    "detail": "Dublin scope is ineligible; ad_21 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer ad measures next-step starts and outbound clicks, not confirmed claims, so it is not a comparable benchmark."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London at $135, the full budget and scope cap. It is the only eligible cut that meets the audited 85% limit, at 88.33% (106/120) and $9.62 per confirmed claim. The cheaper ad_23 ($6.41) fails the limit at 81.67%, so it is not funded."
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "case_id": "case_425",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2248"
+   },
+   "result_chars": 763,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2245"
+   },
+   "result_chars": 1121,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1286"
+   },
+   "result_chars": 296,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2248"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2245"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1286"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1287",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_425",
+    "detail": "Request: fulfilled first app order from new install, cost per outcome objective, 7-day uninstall rate <= 10%, budget $130."
+   },
+   {
+    "source_id": "delivery_2248",
+    "detail": "Reference extract for ad_97 in scope_1286 (ineligible, Colorado iOS). Qualifying outcome is null. Only funnel counts exist: 216 landing_engaged_session (outcome-report_4724) and 8,388 landing_page_session (outcome-report_4725). Spend $898.44, no secondary result. Not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1286",
+    "detail": "Ineligible Colorado iOS scope with no max spend. Peer/evidence only, not fundable."
+   },
+   {
+    "source_id": "delivery_2245",
+    "detail": "ad_97 in scope_1287 (eligible, Colorado iOS): spend $951.36, 168 confirmed qualifying outcomes, cost per outcome $5.66, 564 attributed new installs."
+   },
+   {
+    "source_id": "outcome-report_4718",
+    "detail": "Confirmed qualifying count of 168 for delivery_2245 (reported 2026-10-11, no measurement definition or settlement pending)."
+   },
+   {
+    "source_id": "secondary-report_2272",
+    "detail": "ad_97 seven-day uninstall rate 48/564 = 8.51%, passes the <=10% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_2246",
+    "detail": "ad_98 in scope_1287: spend $951.36, 120 confirmed qualifying outcomes, cost per outcome $7.93."
+   },
+   {
+    "source_id": "secondary-report_2273",
+    "detail": "ad_98 seven-day uninstall rate 48/612 = 7.84%, passes the limit, confirmed."
+   },
+   {
+    "source_id": "scope_1287",
+    "detail": "Eligible scope with max spend $130, equal to the budget. Receives the full allocation to ad_97."
+   },
+   {
+    "source_id": "delivery_2247",
+    "detail": "ad_98 in scope_1288 (ineligible, Texas Android): cost per outcome $3.89 on 288 outcomes, but not fundable because the scope is ineligible."
+   }
+  ],
+  "rationale": "The past report is not a usable benchmark: its reference extract (delivery_2248) is in an ineligible scope and has no qualifying fulfilled-order count, only funnel sessions. Fund ad_97 in Colorado scope_1287 at the full $130, the best eligible passing option at $5.66 per outcome, with 8.51% seven-day uninstalls under the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 536,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2342,
+   "stop_reason": "tool_use",
+   "seconds": 2.25,
+   "request_id": "req_011ChxN9dGGC5V5TM858tAGy",
+   "cost_usd": 0.000644
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1616,
+   "cache_read_input_tokens": 10655,
+   "cache_creation_input_tokens": 1579,
+   "stop_reason": "end_turn",
+   "seconds": 8.57,
+   "request_id": "req_011ChxN9nsTohuDSypPvFHBj",
+   "cost_usd": 0.001112
+  }
+ ],
+ "seconds": 10.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "spend_usd": 951.36,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 564
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "spend_usd": 951.36,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 612
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_425",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-18."
+   },
+   {
+    "source_id": "delivery_2248",
+    "detail": "Reference extract for ad_97 in scope_1286 (ineligible, Colorado iOS). Qualifying outcome is null. Only funnel counts exist: 216 landing_engaged_session (outcome-report_4724) and 8,388 landing_page_session (outcome-report_4725). Spend $898.44, no secondary result. Not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1286",
+    "detail": "Ineligible Colorado iOS scope with no max spend. Peer/evidence only, not fundable."
+   },
+   {
+    "source_id": "delivery_2245",
+    "detail": "ad_97 in scope_1287 (eligible, Colorado iOS): spend $951.36, 168 confirmed qualifying outcomes, cost per outcome $5.66, 564 attributed new installs."
+   },
+   {
+    "source_id": "outcome-report_4718",
+    "detail": "Colorado ad_97: 168 qualifying outcomes (reported 2026-10-11)."
+   },
+   {
+    "source_id": "secondary-report_2272",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 48 of 564 over 7 days."
+   },
+   {
+    "source_id": "delivery_2246",
+    "detail": "ad_98 in scope_1287: spend $951.36, 120 confirmed qualifying outcomes, cost per outcome $7.93."
+   },
+   {
+    "source_id": "secondary-report_2273",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 48 of 612 over 7 days."
+   },
+   {
+    "source_id": "scope_1287",
+    "detail": "Eligible placement in Colorado (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2247",
+    "detail": "ad_98 in scope_1288 (ineligible, Texas Android): cost per outcome $3.89 on 288 outcomes, but not fundable because the scope is ineligible."
+   },
+   {
+    "source_id": "outcome-report_4720",
+    "detail": "Colorado ad_98: 120 qualifying outcomes (reported 2026-10-11)."
+   }
+  ],
+  "rationale": "The past report is not a usable benchmark: its reference extract (delivery_2248) is in an ineligible scope and has no qualifying fulfilled-order count, only funnel sessions. Fund ad_97 in Colorado scope_1287 at the full $130, the best eligible passing option at $5.66 per outcome, with 8.51% seven-day uninstalls under the 10% limit."
+ }
+}

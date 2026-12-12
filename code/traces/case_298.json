@@ -1,0 +1,314 @@
+{
+ "case_id": "case_298",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_298",
+  "campaign_id": "campaign_07",
+  "question": "Can we commit the last $150 today? The client needs retained eligible case orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1110"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2151"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2152"
+   },
+   "result_chars": 270,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1109"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_101"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1110"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2151"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2152"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1109"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_101"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_477",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_298",
+    "detail": "Request as of 2026-05-13 with a 2026-05-15 decision deadline, $150 available, and a retained eligible Stack case order objective with a return rate at or below 10%."
+   },
+   {
+    "source_id": "scope_477",
+    "detail": "Only eligible Mumbai Instagram feed scope in this case; the scope cap is null, so the ad limit governs."
+   },
+   {
+    "source_id": "ad-limit_101",
+    "detail": "ad_34 in scope_477 is capped at $75.00, effective 2026-05-12 and in effect at the cutoff."
+   },
+   {
+    "source_id": "outcome-report_2151",
+    "detail": "ad_34 (delivery_1041) has 13 confirmed retained eligible Stack case orders, reported 2026-05-09 with no pending settlement, so it clears the 11-outcome proof bar."
+   },
+   {
+    "source_id": "secondary-report_1110",
+    "detail": "ad_34 (delivery_1041) return rate is 8/100 = 8.0%, reported 2026-05-12 and confirmed, so it meets the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2152",
+    "detail": "ad_33 (delivery_1040) qualifying count is null and pending; the qualification review settles 2026-05-16, after the 2026-05-15 deadline, so ad_33 cannot be funded today."
+   },
+   {
+    "source_id": "secondary-report_1109",
+    "detail": "ad_33 (delivery_1040) return rate is 8/108 = 7.41%, which passes the limit, but the primary outcome is unconfirmed, so it is not fundable."
+   }
+  ],
+  "rationale": "Fund ad_34 in scope_477 at its $75 ceiling. It has 13 confirmed retained orders and an 8.0% return rate, which passes the 10% limit. The other $75 has no confirmed passing option, since ad_33's outcome settles 2026-05-16, after the deadline, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 682,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2061,
+   "stop_reason": "tool_use",
+   "seconds": 2.98,
+   "request_id": "req_011ChxMs2yobh7Yi2nGBEYCR",
+   "cost_usd": 0.000682
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 944,
+   "cache_read_input_tokens": 10374,
+   "cache_creation_input_tokens": 1293,
+   "stop_reason": "end_turn",
+   "seconds": 4.5,
+   "request_id": "req_011ChxMsFpigAgch25xnpw74",
+   "cost_usd": 0.000738
+  }
+ ],
+ "seconds": 7.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "spend_usd": 115.66,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 108
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "spend_usd": 115.66,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_298",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-13."
+   },
+   {
+    "source_id": "scope_477",
+    "detail": "Eligible placement in Mumbai (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "ad-limit_101",
+    "detail": "ad_34 in Mumbai capped at $75. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2151",
+    "detail": "Mumbai ad_34: 13 qualifying outcomes (reported 2026-05-09)."
+   },
+   {
+    "source_id": "secondary-report_1110",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 8 of 100 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2152",
+    "detail": "Mumbai ad_33: qualifying outcomes pending until 2026-05-16 (reported 2026-05-10)."
+   },
+   {
+    "source_id": "secondary-report_1109",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 8 of 108 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_34 in scope_477 at its $75 ceiling. It has 13 confirmed retained orders and an 8.0% return rate, which passes the 10% limit. The other $75 has no confirmed passing option, since ad_33's outcome settles 2026-05-16, after the deadline, so it stays unallocated."
+ }
+}

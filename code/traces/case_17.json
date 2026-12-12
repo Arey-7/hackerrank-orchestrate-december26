@@ -1,0 +1,753 @@
+{
+ "case_id": "case_17",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_17",
+  "campaign_id": "campaign_16",
+  "question": "One Amul market wants to lift the local creative straight into the other parlour's ad slot. Use the wording on the live ads and their current approval records to identify which message can travel and which placement has a hard stop. Give both city bookings using receipt-verified purchases. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-10",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 128,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "parlour_code_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 3,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "allocation_usd": 59
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_540"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_301"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_556"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_310"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_560"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_313"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_02"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_03"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_04"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result_chars": 1902,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2084,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_540"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_301"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_556"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_310"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_560"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_313"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_02"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_03"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_04"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_73"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_71"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_73",
+    "scope_id": "scope_114",
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_63",
+    "allocation_usd": 59
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "on-image address and location text",
+    "proposed_change": "Replace the Sambhajinagar address with the Panchvati, Nashik address, or change the copy to match the address shown on the image before scaling Nashik spend.",
+    "reference": "Image text reads PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ, SAMBHAJINAGAR, while the copy says Panchvati, Nashik.",
+    "reason": "The funded Nashik ad's image and copy name different cities, which is a claim-accuracy risk for a local parlour promotion.",
+    "source_id": "ad_71"
+   },
+   {
+    "ad_variant_id": "ad_73",
+    "element": "image",
+    "proposed_change": "Keep ad_73 in Parbhani. For any Nashik use, make a Nashik image; the copy travels, but the current image names the Parbhani parlour.",
+    "reference": "Image text reads AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI.",
+    "reason": "The ad copy is generic and can travel, but the image is Parbhani-specific and cannot be moved into the Nashik slot as-is.",
+    "source_id": "ad_73"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_17",
+    "detail": "Request: $128 budget, cost per verified eligible in-store purchase, parlour_code_rejection_rate <= 12%."
+   },
+   {
+    "source_id": "scope_114",
+    "detail": "Parbhani, eligible, scope cap $69; funds ad_73 at $69."
+   },
+   {
+    "source_id": "scope_63",
+    "detail": "Nashik, eligible, scope cap $71; funds ad_71 at $59 with the remaining budget."
+   },
+   {
+    "source_id": "delivery_270",
+    "detail": "ad_73 in scope_114: 18 verified purchases on $56 spend (outcome-report_540, reported 2026-05-02); cost $3.11 per purchase."
+   },
+   {
+    "source_id": "outcome-report_540",
+    "detail": "Verified eligible in-store purchase count 18 for delivery_270, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_301",
+    "detail": "ad_73 in scope_114: parlour_code_rejection 1/19 = 5.26%, confirmed, passes <= 12%."
+   },
+   {
+    "source_id": "delivery_278",
+    "detail": "ad_71 in scope_63: 20 verified purchases on $68 spend (outcome-report_556, reported 2026-05-01); cost $3.40 per purchase."
+   },
+   {
+    "source_id": "outcome-report_556",
+    "detail": "Verified eligible in-store purchase count 20 for delivery_278."
+   },
+   {
+    "source_id": "secondary-report_310",
+    "detail": "ad_71 in scope_63: parlour_code_rejection 1/21 = 4.76%, confirmed, passes <= 12%."
+   },
+   {
+    "source_id": "ad-limit_02",
+    "detail": "ad_71 in scope_114 capped at $0 from 2026-05-10 because the creative names the other market's parlour; blocks the Nashik message in Parbhani."
+   },
+   {
+    "source_id": "ad-limit_03",
+    "detail": "ad_74 in scope_114 capped at $0 from 2026-05-10 because the creative names the other market's parlour."
+   },
+   {
+    "source_id": "ad-limit_04",
+    "detail": "ad_72 in scope_63 capped at $0 from 2026-05-10 because the creative names the other market's parlour; also fails the limit at 5/28 (17.86%)."
+   },
+   {
+    "source_id": "delivery_280",
+    "detail": "ad_73 in scope_63: 13 purchases on $52, cost $4.00, 1/14 rejection passes, but not booked because the budget is used by the two funded rows."
+   },
+   {
+    "source_id": "delivery_279",
+    "detail": "ad_74 in scope_63: 16 purchases on $63, cost $3.94; rejection result pending and settles 2026-05-11 (secondary-report_311), so it cannot be booked today."
+   },
+   {
+    "source_id": "ad_73",
+    "detail": "Copy is generic (Have it all at Amul Parlour near you); image shows the Parbhani parlour opening."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Copy names Panchvati, Nashik; image address reads Sambhajinagar (mismatch)."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Copy names a Parbhani parlour; blocked from Nashik by ad-limit_04."
+   },
+   {
+    "source_id": "ad_74",
+    "detail": "Copy names Panchvati, Nashik; blocked from Parbhani by ad-limit_03."
+   }
+  ],
+  "rationale": "Book ad_73 in Parbhani at $69 ($3.11 per verified purchase, 5.26% rejections) and ad_71 in Nashik at $59 ($3.40, 4.76%), using the full $128. Ad_71, ad_72 and ad_74 cannot move to the other city because their $0 limits block them. Ad_74's pending Nashik rejection result settles May 11 and cannot change today's booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1415,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 6227,
+   "stop_reason": "tool_use",
+   "seconds": 5.85,
+   "request_id": "req_011ChxMDnnzV3LWCEh84mFtf",
+   "cost_usd": 0.001569
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1789,
+   "cache_read_input_tokens": 14540,
+   "cache_creation_input_tokens": 2488,
+   "stop_reason": "tool_use",
+   "seconds": 8.17,
+   "request_id": "req_011ChxMEDoeDYVQsPxDzGSWg",
+   "cost_usd": 0.001351
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3470,
+   "cache_read_input_tokens": 17028,
+   "cache_creation_input_tokens": 3517,
+   "stop_reason": "end_turn",
+   "seconds": 13.99,
+   "request_id": "req_011ChxMEpjbfLVFjYotjwvQ3",
+   "cost_usd": 0.002345
+  }
+ ],
+ "seconds": 28.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "allocation_usd": 59
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "spend_usd": 68,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "spend_usd": 69,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": 17.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 28
+    }
+   },
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_74",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "spend_usd": 63,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": null,
+     "settles_on": "2026-05-11"
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": null,
+     "settles_on": "2026-05-11"
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 27
+    }
+   },
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 19
+    }
+   },
+   {
+    "ad_variant_id": "ad_74",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "spend_usd": 66,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "parlour_code_rejection_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "on-image address and location text",
+    "proposed_change": "Replace the Sambhajinagar address with the Panchvati, Nashik address, or change the copy to match the address shown on the image before scaling Nashik spend.",
+    "reference": "Image text reads PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ, SAMBHAJINAGAR, while the copy says Panchvati, Nashik.",
+    "reason": "The funded Nashik ad's image and copy name different cities, which is a claim-accuracy risk for a local parlour promotion.",
+    "source_id": "ad_71"
+   },
+   {
+    "ad_variant_id": "ad_73",
+    "element": "image",
+    "proposed_change": "Keep ad_73 in Parbhani. For any Nashik use, make a Nashik image; the copy travels, but the current image names the Parbhani parlour.",
+    "reference": "Image text reads AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI.",
+    "reason": "The ad copy is generic and can travel, but the image is Parbhani-specific and cannot be moved into the Nashik slot as-is.",
+    "source_id": "ad_73"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_17",
+    "detail": "$128 budget, objective cost_per_outcome, parlour_code_rejection_rate <= 12%, evidence cutoff 2026-05-10."
+   },
+   {
+    "source_id": "scope_114",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, iOS). Spend cap $69."
+   },
+   {
+    "source_id": "scope_63",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $71."
+   },
+   {
+    "source_id": "delivery_270",
+    "detail": "ad_73 in scope_114: 18 verified purchases on $56 spend (outcome-report_540, reported 2026-05-02); cost $3.11 per purchase."
+   },
+   {
+    "source_id": "outcome-report_540",
+    "detail": "Parbhani ad_73: 18 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_301",
+    "detail": "Parbhani ad_73 parlour_code_rejection_rate: 1 of 19 over 3 days."
+   },
+   {
+    "source_id": "delivery_278",
+    "detail": "ad_71 in scope_63: 20 verified purchases on $68 spend (outcome-report_556, reported 2026-05-01); cost $3.40 per purchase."
+   },
+   {
+    "source_id": "outcome-report_556",
+    "detail": "Nashik ad_71: 20 qualifying outcomes (reported 2026-05-01)."
+   },
+   {
+    "source_id": "secondary-report_310",
+    "detail": "Nashik ad_71 parlour_code_rejection_rate: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_02",
+    "detail": "ad_71 in Parbhani capped at $0. The creative names the other market's parlour."
+   },
+   {
+    "source_id": "ad-limit_03",
+    "detail": "ad_74 in Parbhani capped at $0. The creative names the other market's parlour."
+   },
+   {
+    "source_id": "ad-limit_04",
+    "detail": "ad_72 in Nashik capped at $0. The creative names the other market's parlour."
+   },
+   {
+    "source_id": "delivery_280",
+    "detail": "ad_73 in scope_63: 13 purchases on $52, cost $4.00, 1/14 rejection passes, but not booked because the budget is used by the two funded rows."
+   },
+   {
+    "source_id": "delivery_279",
+    "detail": "ad_74 in scope_63: 16 purchases on $63, cost $3.94; rejection result pending and settles 2026-05-11 (secondary-report_311), so it cannot be booked today."
+   },
+   {
+    "source_id": "ad_73",
+    "detail": "Copy is generic (Have it all at Amul Parlour near you); image shows the Parbhani parlour opening."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Copy names Panchvati, Nashik; image address reads Sambhajinagar (mismatch)."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Copy names a Parbhani parlour; blocked from Nashik by ad-limit_04."
+   },
+   {
+    "source_id": "ad_74",
+    "detail": "Copy names Panchvati, Nashik; blocked from Parbhani by ad-limit_03."
+   },
+   {
+    "source_id": "outcome-report_554",
+    "detail": "Nashik ad_72: 23 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_309",
+    "detail": "Nashik ad_72 parlour_code_rejection_rate: 5 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_560",
+    "detail": "Nashik ad_73: 13 qualifying outcomes (reported 2026-04-30)."
+   },
+   {
+    "source_id": "secondary-report_313",
+    "detail": "Nashik ad_73 parlour_code_rejection_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_558",
+    "detail": "Nashik ad_74: 16 qualifying outcomes (reported 2026-05-01)."
+   },
+   {
+    "source_id": "secondary-report_311",
+    "detail": "Nashik ad_74 parlour_code_rejection_rate: pending until 2026-05-11."
+   },
+   {
+    "source_id": "outcome-report_542",
+    "detail": "Parbhani ad_71: 17 qualifying outcomes (reported 2026-04-30)."
+   },
+   {
+    "source_id": "secondary-report_302",
+    "detail": "Parbhani ad_71 parlour_code_rejection_rate: pending until 2026-05-11."
+   },
+   {
+    "source_id": "outcome-report_538",
+    "detail": "Parbhani ad_72: 22 qualifying outcomes (reported 2026-05-01)."
+   },
+   {
+    "source_id": "secondary-report_300",
+    "detail": "Parbhani ad_72 parlour_code_rejection_rate: 5 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_544",
+    "detail": "Parbhani ad_74: 13 qualifying outcomes (reported 2026-04-30)."
+   },
+   {
+    "source_id": "secondary-report_304",
+    "detail": "Parbhani ad_74 parlour_code_rejection_rate: 1 of 14 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_73 in Parbhani at $69 ($3.11 per verified purchase, 5.26% rejections) and ad_71 in Nashik at $59 ($3.40, 4.76%), using the full $128. Ad_71, ad_72 and ad_74 cannot move to the other city because their $0 limits block them. Ad_74's pending Nashik rejection result settles May 11 and cannot change today's booking."
+ }
+}

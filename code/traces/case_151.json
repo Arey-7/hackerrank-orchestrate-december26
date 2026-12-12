@@ -1,0 +1,344 @@
+{
+ "case_id": "case_151",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_984"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1861"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_983"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1859"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_915"
+   },
+   "result_chars": 997,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_914"
+   },
+   "result_chars": 999,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_984"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1861"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_983"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1859"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_915"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_914"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_394",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_151",
+    "detail": "Request: optimize net value from retained eligible Coastal Collection orders at $42 per outcome, with the Coastal Collection return rate at or below 8%, on a $155 budget."
+   },
+   {
+    "source_id": "scope_394",
+    "detail": "New York Instagram feed scope, eligible, scope cap $155; the only eligible scope in this case."
+   },
+   {
+    "source_id": "delivery_915",
+    "detail": "ad_124 delivery in scope_394: $541.24 spend, 77 retained eligible orders, $7.03 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1861",
+    "detail": "ad_124 retained_eligible_coastal_collection_order count 77, reported 2026-06-15, confirmed, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_984",
+    "detail": "ad_124 return rate 18/300 = 6.0% over 7 days, reported 2026-06-16, confirmed; passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_914",
+    "detail": "ad_123 delivery in scope_394: $541.24 spend, 112 retained eligible orders, $4.83 per outcome."
+   },
+   {
+    "source_id": "secondary-report_983",
+    "detail": "ad_123 return rate 36/400 = 9.0% over 7 days, reported 2026-06-15, confirmed; fails the 8% limit, so ad_123 cannot be funded in scope_394."
+   },
+   {
+    "source_id": "outcome-report_1859",
+    "detail": "ad_123 retained eligible order count 112, reported 2026-06-15, confirmed."
+   },
+   {
+    "source_id": "scope_395",
+    "detail": "Massachusetts scope, ineligible; ad_123 there (154 outcomes, 7/100 return rate, 42/600) is evidence only and was not funded."
+   }
+  ],
+  "rationale": "Fund ad_124 in New York with the full $155. It is the only passing candidate in the eligible scope: 77 retained orders at $42 each less $541.24 spend gives $2,692.76 net value, and its return rate is 6.0% against the 8% limit. ad_123 has the higher count (112 orders) but returns are 9.0%, so it is blocked."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 645,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2104,
+   "stop_reason": "tool_use",
+   "seconds": 3.17,
+   "request_id": "req_011ChxMZWbUF1Y1DP23UvK5j",
+   "cost_usd": 0.000669
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1394,
+   "cache_read_input_tokens": 10417,
+   "cache_creation_input_tokens": 2055,
+   "stop_reason": "end_turn",
+   "seconds": 6.37,
+   "request_id": "req_011ChxMZk8KAi5NjAuAy5Z8n",
+   "cost_usd": 0.001058
+  }
+ ],
+ "seconds": 9.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4162.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 36,
+     "denominator": 400
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 2692.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 300
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_151",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-21."
+   },
+   {
+    "source_id": "scope_394",
+    "detail": "Eligible placement in New York (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "delivery_915",
+    "detail": "ad_124 delivery in scope_394: $541.24 spend, 77 retained eligible orders, $7.03 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1861",
+    "detail": "New York ad_124: 77 qualifying outcomes (reported 2026-06-15)."
+   },
+   {
+    "source_id": "secondary-report_984",
+    "detail": "New York ad_124 coastal_collection_return_rate: 18 of 300 over 7 days."
+   },
+   {
+    "source_id": "delivery_914",
+    "detail": "ad_123 delivery in scope_394: $541.24 spend, 112 retained eligible orders, $4.83 per outcome."
+   },
+   {
+    "source_id": "secondary-report_983",
+    "detail": "New York ad_123 coastal_collection_return_rate: 36 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1859",
+    "detail": "New York ad_123: 112 qualifying outcomes (reported 2026-06-15)."
+   },
+   {
+    "source_id": "scope_395",
+    "detail": "Massachusetts scope, ineligible; ad_123 there (154 outcomes, 7/100 return rate, 42/600) is evidence only and was not funded."
+   }
+  ],
+  "rationale": "Fund ad_124 in New York with the full $155. It is the only passing candidate in the eligible scope: 77 retained orders at $42 each less $541.24 spend gives $2,692.76 net value, and its return rate is 6.0% against the 8% limit. ad_123 has the higher count (112 orders) but returns are 9.0%, so it is blocked."
+ }
+}

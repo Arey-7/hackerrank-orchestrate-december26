@@ -1,0 +1,457 @@
+{
+ "case_id": "case_532",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5134"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5136"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2460"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2461"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2449"
+   },
+   "result_chars": 1000,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2450"
+   },
+   "result_chars": 999,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_09",
+      "value_usd": 18
+     },
+     {
+      "ad_id": "ad_11",
+      "value_usd": 25
+     }
+    ],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 125,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 416,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(192*25/1261.56*0+0) "
+   },
+   "result_chars": 54,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5134"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5136"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2460"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2461"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2449"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2450"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_09",
+        "value_usd": 18
+       },
+       {
+        "ad_id": "ad_11",
+        "value_usd": 25
+       }
+      ],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 125,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(192*25/1261.56*0+0) "
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_1441",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [
+   {
+    "ad_id": "ad_09",
+    "value_usd": 18
+   },
+   {
+    "ad_id": "ad_11",
+    "value_usd": 25
+   }
+  ],
+  "allocation_note": "Overrides baseline: the signed contribution terms ($18 for ad_09, $25 for ad_11) change the ranking, so ad_11 replaces the baseline's ad_09.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_532",
+    "detail": "Request: $125 block, net_value objective, signed unit values effective 2026-12-15, late_gift_fulfillment_rate <= 6%."
+   },
+   {
+    "source_id": "scope_1441",
+    "detail": "Only eligible scope (Twin Cities, Instagram feed); scope cap $125, so the full block fits."
+   },
+   {
+    "source_id": "delivery_2450",
+    "detail": "ad_11 delivery: $1,261.56 spend, 192 confirmed net fulfilled featured units, net value 192 x $25 - $1,261.56 = $3,538.44 (3.8048 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_5136",
+    "detail": "ad_11 qualifying count 192, reported 2026-12-06, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2461",
+    "detail": "ad_11 late gift fulfillment 24/624 = 3.85%, reported 2026-12-05, passes the 6% limit."
+   },
+   {
+    "source_id": "delivery_2449",
+    "detail": "ad_09 delivery: $1,261.56 spend, 240 confirmed units, net value 240 x $18 - $1,261.56 = $3,058.44 (3.4243 per dollar); passes the limit at 3.61% (33/913)."
+   },
+   {
+    "source_id": "outcome-report_5134",
+    "detail": "ad_09 qualifying count 240, reported 2026-12-06, confirmed."
+   },
+   {
+    "source_id": "secondary-report_2460",
+    "detail": "ad_09 late gift fulfillment 33/913 = 3.61%, reported 2026-12-06, passes the limit."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "AirPods Max 2 Target Circle Card offer, Shop Now CTA."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Apple Watch Series 12 Target Circle Card offer, Shop Now CTA."
+   }
+  ],
+  "rationale": "Lead with ad_11 (AirPods Max 2). At the signed $25 per unit, it returns $3,538.44 net on $1,261.56 spend, versus $3,058.44 for ad_09 at $18. Both pass the 6% late-fulfillment limit, ad_11 at 3.85%, so the full $125 block goes to ad_11."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 739,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1895,
+   "stop_reason": "tool_use",
+   "seconds": 3.25,
+   "request_id": "req_011ChxNNGp4dByZ8WaSiL1GD",
+   "cost_usd": 0.00069
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 290,
+   "cache_read_input_tokens": 10208,
+   "cache_creation_input_tokens": 2181,
+   "stop_reason": "tool_use",
+   "seconds": 1.81,
+   "request_id": "req_011ChxNNWgzSFj97r6rpxsCE",
+   "cost_usd": 0.00052
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 61,
+   "cache_read_input_tokens": 12389,
+   "cache_creation_input_tokens": 514,
+   "stop_reason": "tool_use",
+   "seconds": 1.15,
+   "request_id": "req_011ChxNNeTJmtHYHcVjrsder",
+   "cost_usd": 0.000219
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1168,
+   "cache_read_input_tokens": 12903,
+   "cache_creation_input_tokens": 93,
+   "stop_reason": "end_turn",
+   "seconds": 4.85,
+   "request_id": "req_011ChxNNjL18FRG9hdc3PSf3",
+   "cost_usd": 0.000725
+  }
+ ],
+ "seconds": 11.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "net_value",
+     "value": 3058.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 913
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "value": 3538.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 624
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_532",
+    "detail": "$125 budget, objective net_value, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1441",
+    "detail": "Eligible placement in Twin Cities (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2450",
+    "detail": "ad_11 delivery: $1,261.56 spend, 192 confirmed net fulfilled featured units, net value 192 x $25 - $1,261.56 = $3,538.44 (3.8048 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_5136",
+    "detail": "Twin Cities ad_11: 192 qualifying outcomes (reported 2026-12-06)."
+   },
+   {
+    "source_id": "secondary-report_2461",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 24 of 624 over 3 days."
+   },
+   {
+    "source_id": "delivery_2449",
+    "detail": "ad_09 delivery: $1,261.56 spend, 240 confirmed units, net value 240 x $18 - $1,261.56 = $3,058.44 (3.4243 per dollar); passes the limit at 3.61% (33/913)."
+   },
+   {
+    "source_id": "outcome-report_5134",
+    "detail": "Twin Cities ad_09: 240 qualifying outcomes (reported 2026-12-06)."
+   },
+   {
+    "source_id": "secondary-report_2460",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 33 of 913 over 3 days."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "AirPods Max 2 Target Circle Card offer, Shop Now CTA."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Apple Watch Series 12 Target Circle Card offer, Shop Now CTA."
+   }
+  ],
+  "rationale": "Lead with ad_11 (AirPods Max 2). At the signed $25 per unit, it returns $3,538.44 net on $1,261.56 spend, versus $3,058.44 for ad_09 at $18. Both pass the 6% late-fulfillment limit, ad_11 at 3.85%, so the full $125 block goes to ad_11."
+ }
+}

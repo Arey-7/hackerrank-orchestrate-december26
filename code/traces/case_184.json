@@ -1,0 +1,484 @@
+{
+ "case_id": "case_184",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-25",
+  "decision_deadline": "2026-04-29",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_184"
+   },
+   "result_chars": 3834,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1314"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1312"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_629"
+   },
+   "result_chars": 986,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_628"
+   },
+   "result_chars": 983,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result_chars": 1628,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1553,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_184"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1314"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1312"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_629"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_628"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_169"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_75"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope_id": "scope_196",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_169",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' as the opening line in a single-edit test against the same ad without it, with CTA held at 'See Details'. Do not credit the opening line alone until that test settles.",
+    "reference": "Opening line of ad_169 copy: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'",
+    "reason": "The ab-test_184 arm B changed the opening line and the CTA together, so the observed lift cannot be credited to one edit. A one-variable test in scope_196 is needed to isolate the opening line.",
+    "source_id": "ab-test_184"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_184",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to ad copy and changed CTA from 'Learn More' to 'See Details' (two changes together)"
+    ],
+    "held_fixed": [
+     "Audience (Small fleet buyers planning a van replacement)",
+     "Instagram feed placement",
+     "Greater London scope_196",
+     "Delivery date 2025-07-19",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend $734.34"
+    ],
+    "finding": "Arm A (ad_75, delivery_628): $734.34 spend, 72 attended drives, $10.20 per drive, no-show 80/480 = 16.67% (passes 18%). Arm B (ad_169, delivery_629): $734.34 spend, 156 attended drives, $4.71 per drive, no-show 105/605 = 17.36% (passes 18%). Both arms pass the limit and the gain is real for the combined edit, but the test changed two elements, so it does not isolate the opening line or the CTA.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_169 with current opening line and 'See Details' CTA",
+     "B: ad_169 without the added opening line, 'See Details' CTA kept"
+    ],
+    "varied": [
+     "Presence of the opening line sentence"
+    ],
+    "held_fixed": [
+     "Audience (Small fleet buyers planning a van replacement)",
+     "Instagram feed mobile iOS placement in Greater London (scope_196)",
+     "Image",
+     "Body copy after the opening line",
+     "CTA",
+     "Dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the opening-line version only if cost per attended eligible test drive is lower in arm A and dealer no-show rate stays at or below 18% once both arms settle. Otherwise keep ad_169 as booked.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_184",
+    "detail": "Request: attended eligible Kangoo E-Tech test drive, cost per outcome, dealer no-show rate <= 18%, budget $155, cutoff 2026-04-25."
+   },
+   {
+    "source_id": "scope_196",
+    "detail": "Greater London, Instagram feed, eligible, scope cap $155; the only eligible scope in the pack."
+   },
+   {
+    "source_id": "scope_197",
+    "detail": "West Midlands, eligible = 0; ad_76 delivery_630 (156 of 186 confirmed outcomes at $3.36) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ab-test_184",
+    "detail": "Completed test: arm A ad_75 vs arm B ad_169 in scope_196; arm B changed both opening line and CTA."
+   },
+   {
+    "source_id": "delivery_629",
+    "detail": "ad_169 in scope_196: spend $734.34, 156 confirmed outcomes (outcome-report_1314), $4.71 per outcome."
+   },
+   {
+    "source_id": "delivery_628",
+    "detail": "ad_75 in scope_196: spend $734.34, 72 confirmed outcomes (outcome-report_1312), $10.20 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1314",
+    "detail": "Confirmed count 156 attended eligible Kangoo E-Tech test drives for delivery_629, reported 2025-07-25, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1312",
+    "detail": "Confirmed count 72 attended eligible Kangoo E-Tech test drives for delivery_628, reported 2025-07-25, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_722",
+    "detail": "ad_169 dealer no-show 105/605 = 17.36%, reported 2025-07-29, confirmed, passes the 18% limit."
+   },
+   {
+    "source_id": "secondary-report_721",
+    "detail": "ad_75 dealer no-show 80/480 = 16.67%, reported 2025-07-29, confirmed, passes the 18% limit; not funded because scope_196 room is used by ad_169."
+   }
+  ],
+  "rationale": "Fund ad_169 in scope_196 at $155, the best passing cost per attended test drive at $4.71 (156 drives, 17.36% no-show against the 18% limit). The A/B test changed both the opening line and CTA, so the lift cannot be credited to one edit. Repeat only through a one-variable test in scope_196; West Midlands is ineligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 857,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2205,
+   "stop_reason": "tool_use",
+   "seconds": 4.01,
+   "request_id": "req_011ChxMdhZtbh5CZJU8CWW3k",
+   "cost_usd": 0.000788
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3341,
+   "cache_read_input_tokens": 10518,
+   "cache_creation_input_tokens": 4994,
+   "stop_reason": "end_turn",
+   "seconds": 14.02,
+   "request_id": "req_011ChxMdzkVj7bTfew37KfeX",
+   "cost_usd": 0.0024
+  }
+ ],
+ "seconds": 18.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "spend_usd": 734.34,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 17.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 105,
+     "denominator": 605
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "spend_usd": 734.34,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 480
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_169",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' as the opening line in a single-edit test against the same ad without it, with CTA held at 'See Details'. Do not credit the opening line alone until that test settles.",
+    "reference": "Opening line of ad_169 copy: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'",
+    "reason": "The ab-test_184 arm B changed the opening line and the CTA together, so the observed lift cannot be credited to one edit. A one-variable test in scope_196 is needed to isolate the opening line.",
+    "source_id": "ab-test_184"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_184",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to ad copy and changed CTA from 'Learn More' to 'See Details' (two changes together)"
+    ],
+    "held_fixed": [
+     "Audience (Small fleet buyers planning a van replacement)",
+     "Instagram feed placement",
+     "Greater London scope_196",
+     "Delivery date 2025-07-19",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend $734.34"
+    ],
+    "finding": "Arm A (ad_75, delivery_628): $734.34 spend, 72 attended drives, $10.20 per drive, no-show 80/480 = 16.67% (passes 18%). Arm B (ad_169, delivery_629): $734.34 spend, 156 attended drives, $4.71 per drive, no-show 105/605 = 17.36% (passes 18%). Both arms pass the limit and the gain is real for the combined edit, but the test changed two elements, so it does not isolate the opening line or the CTA."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_169 with current opening line and 'See Details' CTA",
+     "B: ad_169 without the added opening line, 'See Details' CTA kept"
+    ],
+    "varied": [
+     "Presence of the opening line sentence"
+    ],
+    "held_fixed": [
+     "Audience (Small fleet buyers planning a van replacement)",
+     "Instagram feed mobile iOS placement in Greater London (scope_196)",
+     "Image",
+     "Body copy after the opening line",
+     "CTA",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the opening-line version only if cost per attended eligible test drive is lower in arm A and dealer no-show rate stays at or below 18% once both arms settle. Otherwise keep ad_169 as booked."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_184",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-25."
+   },
+   {
+    "source_id": "scope_196",
+    "detail": "Eligible placement in Greater London (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_197",
+    "detail": "West Midlands, eligible = 0; ad_76 delivery_630 (156 of 186 confirmed outcomes at $3.36) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ab-test_184",
+    "detail": "Completed test: arm A ad_75 vs arm B ad_169 in scope_196; arm B changed both opening line and CTA."
+   },
+   {
+    "source_id": "delivery_629",
+    "detail": "ad_169 in scope_196: spend $734.34, 156 confirmed outcomes (outcome-report_1314), $4.71 per outcome."
+   },
+   {
+    "source_id": "delivery_628",
+    "detail": "ad_75 in scope_196: spend $734.34, 72 confirmed outcomes (outcome-report_1312), $10.20 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1314",
+    "detail": "Greater London ad_169: 156 qualifying outcomes (reported 2025-07-25)."
+   },
+   {
+    "source_id": "outcome-report_1312",
+    "detail": "Greater London ad_75: 72 qualifying outcomes (reported 2025-07-25)."
+   },
+   {
+    "source_id": "secondary-report_722",
+    "detail": "Greater London ad_169 dealer_no_show_rate: 105 of 605 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_721",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 80 of 480 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_169 in scope_196 at $155, the best passing cost per attended test drive at $4.71 (156 drives, 17.36% no-show against the 18% limit). The A/B test changed both the opening line and CTA, so the lift cannot be credited to one edit. Repeat only through a one-variable test in scope_196; West Midlands is ineligible."
+ }
+}

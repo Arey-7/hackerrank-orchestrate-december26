@@ -1,0 +1,424 @@
+{
+ "case_id": "case_89",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_89"
+   },
+   "result_chars": 3723,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_655"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_654"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 11330,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 11261,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_89"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_655"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_654"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_153"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_33"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_154",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "opening line of ad copy",
+    "proposed_change": "Hold the edit (\"Check your iPhone model before choosing a Stack Leatherette color.\") out of the Mumbai flight until secondary-report_655 settles on 2026-05-19 and shows an eligible case return rate at or below 10%; then reconsider it for the next flight.",
+    "reference": "Ad copy line 1: \"Check your iPhone model before choosing a Stack Leatherette color.\"",
+    "reason": "ad_153 has the lower cost per retained order ($4.97 vs $8.17), but its return-rate numerator is null and settles after the 2026-05-18 decision deadline, so it cannot be booked today.",
+    "source_id": "secondary-report_655"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad copy (control: \"Find the Stack Leatherette case...\" vs treatment: \"Check your iPhone model before choosing...\")"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement in Mumbai (scope_154)",
+     "delivery dates 2026-05-04",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "arm spend $686.16"
+    ],
+    "finding": "arm_01 (ad_33, delivery_564) had 84 confirmed qualifying outcomes at $8.17 each and a 54/618 (8.74%) return rate that meets the 10% limit (secondary-report_654). arm_02 (ad_153, delivery_565) had 138 confirmed outcomes at $4.97 each, but its return-rate numerator is null and settles on 2026-05-19 (secondary-report_655), after the 2026-05-18 deadline. Only ad_33 is bookable today, so the allocation stays at $150 on ad_33.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The ad_153 return rate settles 2026-05-19, one day after the 2026-05-18 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_89",
+    "detail": "Request: Mumbai retained eligible Stack Leatherette order question, budget $150, cost_per_outcome objective, eligible_case_return_rate <= 10%, decision deadline 2026-05-18."
+   },
+   {
+    "source_id": "scope_154",
+    "detail": "Eligible Mumbai Instagram feed scope, scope cap $150."
+   },
+   {
+    "source_id": "scope_155",
+    "detail": "Delhi NCR scope, eligible = 0; evidence only, not funded."
+   },
+   {
+    "source_id": "ab-test_89",
+    "detail": "Completed Mumbai A/B test: arm_01 (ad_33) vs arm_02 (ad_153), copy opening line varied, all else held fixed."
+   },
+   {
+    "source_id": "delivery_564",
+    "detail": "ad_33 delivery in scope_154: spend $686.16, 84 qualifying outcomes, $8.17 per outcome."
+   },
+   {
+    "source_id": "delivery_565",
+    "detail": "ad_153 delivery in scope_154: spend $686.16, 138 qualifying outcomes, $4.97 per outcome; return-rate numerator null, denominator 522."
+   },
+   {
+    "source_id": "outcome-report_1184",
+    "detail": "ad_33 qualifying outcome count 84, confirmed, no settlement date."
+   },
+   {
+    "source_id": "outcome-report_1186",
+    "detail": "ad_153 qualifying outcome count 138, confirmed, no settlement date."
+   },
+   {
+    "source_id": "secondary-report_654",
+    "detail": "ad_33 eligible_case_return_rate 54/618 = 8.74%, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_655",
+    "detail": "ad_153 eligible_case_return_rate pending: numerator null, denominator 522, settles 2026-05-19."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Creative cards: copy opens \"Check your iPhone model before choosing a Stack Leatherette color.\"; no CTA label."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Creative cards: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"; no CTA label."
+   }
+  ],
+  "rationale": "Keep the full $150 on ad_33 in Mumbai (scope_154), its only bookable passing ad. ad_33 costs $8.17 per confirmed outcome with an 8.74% return rate, under the 10% limit. The ad_153 edit is cheaper at $4.97, but its return rate settles 2026-05-19, after the 2026-05-18 deadline, so it cannot be applied before the next flight."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 581,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2751,
+   "stop_reason": "tool_use",
+   "seconds": 2.99,
+   "request_id": "req_011ChxMS9CfJGNnvWNrFACVN",
+   "cost_usd": 0.000718
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3255,
+   "cache_read_input_tokens": 11064,
+   "cache_creation_input_tokens": 10752,
+   "stop_reason": "end_turn",
+   "seconds": 13.61,
+   "request_id": "req_011ChxMSMyrXJhBnSEMZnDnt",
+   "cost_usd": 0.003082
+  }
+ ],
+ "seconds": 16.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "settles_on": "2026-05-19"
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 618
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "opening line of ad copy",
+    "proposed_change": "Hold the edit (\"Check your iPhone model before choosing a Stack Leatherette color.\") out of the Mumbai flight until secondary-report_655 settles on 2026-05-19 and shows an eligible case return rate at or below 10%; then reconsider it for the next flight.",
+    "reference": "Ad copy line 1: \"Check your iPhone model before choosing a Stack Leatherette color.\"",
+    "reason": "ad_153 has the lower cost per retained order ($4.97 vs $8.17), but its return-rate numerator is null and settles after the 2026-05-18 decision deadline, so it cannot be booked today.",
+    "source_id": "secondary-report_655"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad copy (control: \"Find the Stack Leatherette case...\" vs treatment: \"Check your iPhone model before choosing...\")"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement in Mumbai (scope_154)",
+     "delivery dates 2026-05-04",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "arm spend $686.16"
+    ],
+    "finding": "arm_01 (ad_33, delivery_564) had 84 confirmed qualifying outcomes at $8.17 each and a 54/618 (8.74%) return rate that meets the 10% limit (secondary-report_654). arm_02 (ad_153, delivery_565) had 138 confirmed outcomes at $4.97 each, but its return-rate numerator is null and settles on 2026-05-19 (secondary-report_655), after the 2026-05-18 deadline. Only ad_33 is bookable today, so the allocation stays at $150 on ad_33.",
+    "timing_note": "The ad_153 return rate settles 2026-05-19, one day after the 2026-05-18 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_89",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-16."
+   },
+   {
+    "source_id": "scope_154",
+    "detail": "Eligible placement in Mumbai (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_155",
+    "detail": "Delhi NCR scope, eligible = 0; evidence only, not funded."
+   },
+   {
+    "source_id": "ab-test_89",
+    "detail": "Completed Mumbai A/B test: arm_01 (ad_33) vs arm_02 (ad_153), copy opening line varied, all else held fixed."
+   },
+   {
+    "source_id": "delivery_564",
+    "detail": "ad_33 delivery in scope_154: spend $686.16, 84 qualifying outcomes, $8.17 per outcome."
+   },
+   {
+    "source_id": "delivery_565",
+    "detail": "ad_153 delivery in scope_154: spend $686.16, 138 qualifying outcomes, $4.97 per outcome; return-rate numerator null, denominator 522."
+   },
+   {
+    "source_id": "outcome-report_1184",
+    "detail": "Mumbai ad_33: 84 qualifying outcomes (reported 2026-05-12)."
+   },
+   {
+    "source_id": "outcome-report_1186",
+    "detail": "Mumbai ad_153: 138 qualifying outcomes (reported 2026-05-12)."
+   },
+   {
+    "source_id": "secondary-report_654",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 54 of 618 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_655",
+    "detail": "Mumbai ad_153 eligible_case_return_rate: pending until 2026-05-19."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Creative cards: copy opens \"Check your iPhone model before choosing a Stack Leatherette color.\"; no CTA label."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Creative cards: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"; no CTA label."
+   }
+  ],
+  "rationale": "Keep the full $150 on ad_33 in Mumbai (scope_154), its only bookable passing ad. ad_33 costs $8.17 per confirmed outcome with an 8.74% return rate, under the 10% limit. The ad_153 edit is cheaper at $4.97, but its return rate settles 2026-05-19, after the 2026-05-18 deadline, so it cannot be applied before the next flight."
+ }
+}

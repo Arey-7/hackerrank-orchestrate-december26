@@ -1,0 +1,482 @@
+{
+ "case_id": "case_342",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3435"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3433"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3431"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3429"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3439"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3437"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1633"
+   },
+   "result_chars": 1009,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1632"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1630"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1631"
+   },
+   "result_chars": 1005,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3435"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3433"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3431"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3429"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3439"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3437"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1633"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1632"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1630"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1631"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_860",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_342",
+    "detail": "Request: fulfilled paid featured tiramisu drink orders, cost_per_outcome objective, $135 budget, paid_pickup_cancellation_rate <= 8%, as of 2026-07-25."
+   },
+   {
+    "source_id": "scope_860",
+    "detail": "Los Angeles desktop/web Facebook feed scope, eligible, scope cap $135, the only funded scope."
+   },
+   {
+    "source_id": "delivery_1633",
+    "detail": "ad_101 in scope_860: $1,006.48 spend, 152 qualifying outcomes, $6.62 per outcome, 1,165 featured orders placed."
+   },
+   {
+    "source_id": "outcome-report_3435",
+    "detail": "Confirmed count of 152 fulfilled paid featured tiramisu drink orders for delivery_1633, reported 2026-07-11, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1702",
+    "detail": "Paid pickup cancellation for delivery_1633: 65/1165 = 5.58%, within the 8% limit, reported 2026-07-13, confirmed."
+   },
+   {
+    "source_id": "delivery_1632",
+    "detail": "ad_102 in scope_860: 48 outcomes at $20.97 per outcome, so it loses to ad_101 in the same scope."
+   },
+   {
+    "source_id": "scope_859",
+    "detail": "Los Angeles mobile iOS scope with a $0 scope cap, so no spend can be placed there even though ad_102 costs $8.39 per outcome and ad_101 costs $17.97."
+   },
+   {
+    "source_id": "delivery_1630",
+    "detail": "ad_102 in scope_859: 120 outcomes at $8.39 per outcome, 5.08% cancellations, blocked by the $0 scope cap."
+   },
+   {
+    "source_id": "scope_861",
+    "detail": "Orange County Android scope marked ineligible, so its $8.80 (ad_101, delivery_1635) and $18.64 (ad_102, delivery_1634) results are evidence only."
+   },
+   {
+    "source_id": "outcome-report_3439",
+    "detail": "Ineligible scope_861 ad_101 count of 216 outcomes, evidence only."
+   }
+  ],
+  "rationale": "Put the full $135 into scope_860 ad_101, the desktop Los Angeles scope. It has the lowest cost per fulfilled featured order that is eligible and funded: 152 confirmed orders at $6.62 each, with 5.58% cancellations within the 8% limit. The cheaper scope_859 ad_102 ($8.39) is blocked by a $0 scope cap, and Orange County is ineligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1046,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2976,
+   "stop_reason": "tool_use",
+   "seconds": 4.01,
+   "request_id": "req_011ChxMxDG57EC5RAqN8D65v",
+   "cost_usd": 0.000979
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1989,
+   "cache_read_input_tokens": 11289,
+   "cache_creation_input_tokens": 3742,
+   "stop_reason": "end_turn",
+   "seconds": 8.36,
+   "request_id": "req_011ChxMxWSSYFenuHkmRuQWA",
+   "cost_usd": 0.001575
+  }
+ ],
+ "seconds": 12.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 17.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 1200
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 472
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.58,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 1165
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 464
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_342",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-25."
+   },
+   {
+    "source_id": "scope_860",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, web). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1633",
+    "detail": "ad_101 in scope_860: $1,006.48 spend, 152 qualifying outcomes, $6.62 per outcome, 1,165 featured orders placed."
+   },
+   {
+    "source_id": "outcome-report_3435",
+    "detail": "Los Angeles ad_101: 152 qualifying outcomes (reported 2026-07-11)."
+   },
+   {
+    "source_id": "secondary-report_1702",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 65 of 1165 over 3 days."
+   },
+   {
+    "source_id": "delivery_1632",
+    "detail": "ad_102 in scope_860: 48 outcomes at $20.97 per outcome, so it loses to ad_101 in the same scope."
+   },
+   {
+    "source_id": "scope_859",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "delivery_1630",
+    "detail": "ad_102 in scope_859: 120 outcomes at $8.39 per outcome, 5.08% cancellations, blocked by the $0 scope cap."
+   },
+   {
+    "source_id": "scope_861",
+    "detail": "Orange County Android scope marked ineligible, so its $8.80 (ad_101, delivery_1635) and $18.64 (ad_102, delivery_1634) results are evidence only."
+   },
+   {
+    "source_id": "outcome-report_3439",
+    "detail": "Ineligible scope_861 ad_101 count of 216 outcomes, evidence only."
+   },
+   {
+    "source_id": "outcome-report_3431",
+    "detail": "Los Angeles ad_101: 56 qualifying outcomes (reported 2026-07-11)."
+   },
+   {
+    "source_id": "secondary-report_1700",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 66 of 1200 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3429",
+    "detail": "Los Angeles ad_102: 120 qualifying outcomes (reported 2026-07-11)."
+   },
+   {
+    "source_id": "secondary-report_1699",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 24 of 472 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3433",
+    "detail": "Los Angeles ad_102: 48 qualifying outcomes (reported 2026-07-11)."
+   },
+   {
+    "source_id": "secondary-report_1701",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 24 of 464 over 3 days."
+   }
+  ],
+  "rationale": "Put the full $135 into scope_860 ad_101, the desktop Los Angeles scope. It has the lowest cost per fulfilled featured order that is eligible and funded: 152 confirmed orders at $6.62 each, with 5.58% cancellations within the 8% limit. The cheaper scope_859 ad_102 ($8.39) is blocked by a $0 scope cap, and Orange County is ineligible."
+ }
+}

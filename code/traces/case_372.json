@@ -1,0 +1,338 @@
+{
+ "case_id": "case_372",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1742"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3517"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1673"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_886"
+   },
+   "result_chars": 290,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1741"
+   },
+   "result_chars": 209,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1742"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3517"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1673"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_886"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1741"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_886",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_372",
+    "detail": "Request: retained eligible Soundgear Clips orders, cost per outcome, return rate <= 10%, budget $150."
+   },
+   {
+    "source_id": "scope_886",
+    "detail": "Only eligible scope with a passing result (California, Facebook feed, desktop, web, en-US, 18-24), scope cap $150."
+   },
+   {
+    "source_id": "delivery_1673",
+    "detail": "ad_118 in scope_886: spend $979.77, 209 retained orders, cost per outcome $4.69."
+   },
+   {
+    "source_id": "outcome-report_3517",
+    "detail": "ad_118 in scope_886: 209 retained eligible Soundgear Clips orders, confirmed, no pending settlement, no measurement definition attached."
+   },
+   {
+    "source_id": "secondary-report_1742",
+    "detail": "ad_118 in scope_886: eligible return rate 33/550 = 6.0%, confirmed, meets the 10% limit. The 550 denominator matches the soundgear_order_placed funnel count in outcome-report_3516."
+   },
+   {
+    "source_id": "delivery_1672",
+    "detail": "ad_117 in scope_886: 66 outcomes, cost per outcome $14.84, return rate 33/407 = 8.11% via secondary-report_1741. Passes, but is less efficient than ad_118."
+   },
+   {
+    "source_id": "delivery_1675",
+    "detail": "ad_118 in scope_887 (Florida, Android): $6.23 per outcome, 110/1480 = 7.43% return rate. Cheaper per outcome but ineligible, so it is evidence only."
+   },
+   {
+    "source_id": "delivery_1674",
+    "detail": "ad_117 in scope_887: $13.20 per outcome, 5.13% return rate. Ineligible, evidence only."
+   },
+   {
+    "source_id": "scope_885",
+    "detail": "California iOS mobile scope, eligible = 0. ad_117 ($5.94 per outcome) and ad_118 ($12.72 per outcome) are evidence only."
+   }
+  ],
+  "rationale": "Fund ad_118 in scope_886 at $150, the full scope cap and budget. It has the lowest cost per retained order among eligible candidates, $4.69, with a 6.0% return rate under the 10% limit. The cheaper Florida Android result is ineligible, so the eligible desktop web scope is the breakdown that decides the spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 793,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2896,
+   "stop_reason": "tool_use",
+   "seconds": 3.58,
+   "request_id": "req_011ChxN1coFngJM4vCBYfqs8",
+   "cost_usd": 0.000842
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1933,
+   "cache_read_input_tokens": 11209,
+   "cache_creation_input_tokens": 1777,
+   "stop_reason": "end_turn",
+   "seconds": 8.99,
+   "request_id": "req_011ChxN1t7WHLqhZYuN55j8A",
+   "cost_usd": 0.001301
+  }
+ ],
+ "seconds": 12.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "spend_usd": 979.77,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 407
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "spend_usd": 979.77,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 550
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_372",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_886",
+    "detail": "Eligible placement in California (Facebook facebook_feed, web). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1673",
+    "detail": "ad_118 in scope_886: spend $979.77, 209 retained orders, cost per outcome $4.69."
+   },
+   {
+    "source_id": "outcome-report_3517",
+    "detail": "California ad_118: 209 qualifying outcomes (reported 2026-02-19)."
+   },
+   {
+    "source_id": "secondary-report_1742",
+    "detail": "California ad_118 eligible_soundgear_clips_return_rate: 33 of 550 over 7 days."
+   },
+   {
+    "source_id": "delivery_1672",
+    "detail": "ad_117 in scope_886: 66 outcomes, cost per outcome $14.84, return rate 33/407 = 8.11% via secondary-report_1741. Passes, but is less efficient than ad_118."
+   },
+   {
+    "source_id": "delivery_1675",
+    "detail": "ad_118 in scope_887 (Florida, Android): $6.23 per outcome, 110/1480 = 7.43% return rate. Cheaper per outcome but ineligible, so it is evidence only."
+   },
+   {
+    "source_id": "delivery_1674",
+    "detail": "ad_117 in scope_887: $13.20 per outcome, 5.13% return rate. Ineligible, evidence only."
+   },
+   {
+    "source_id": "scope_885",
+    "detail": "California iOS mobile scope, eligible = 0. ad_117 ($5.94 per outcome) and ad_118 ($12.72 per outcome) are evidence only."
+   },
+   {
+    "source_id": "outcome-report_3515",
+    "detail": "California ad_117: 66 qualifying outcomes (reported 2026-02-19)."
+   },
+   {
+    "source_id": "secondary-report_1741",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 33 of 407 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_118 in scope_886 at $150, the full scope cap and budget. It has the lowest cost per retained order among eligible candidates, $4.69, with a 6.0% return rate under the 10% limit. The cheaper Florida Android result is ineligible, so the eligible desktop web scope is the breakdown that decides the spend."
+ }
+}

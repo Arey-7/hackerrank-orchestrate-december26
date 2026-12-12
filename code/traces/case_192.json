@@ -1,0 +1,698 @@
+{
+ "case_id": "case_192",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_192"
+   },
+   "result_chars": 3852,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 6174,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 6174,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2072"
+   },
+   "result_chars": 803,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2073"
+   },
+   "result_chars": 810,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_825"
+   },
+   "result_chars": 538,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_826"
+   },
+   "result_chars": 538,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2073"
+   },
+   "result_chars": 1166,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2072"
+   },
+   "result_chars": 1167,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ab-test_192"
+   },
+   "result_chars": 38,
+   "error": "unknown source ab-test_192"
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1161",
+      "ad_id": "ad_201"
+     }
+    ],
+    "budget_usd": 150,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 411,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_192"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_200"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_201"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2072"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2073"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_825"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_826"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2073"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2072"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ab-test_192"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1161",
+        "ad_id": "ad_201"
+       }
+      ],
+      "budget_usd": 150,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope_id": "scope_1161",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_200 replaces ad_201 in scope_1161 because ad_200's played footage (00:00.4–00:04.4) shows the blue clip in the side-on fit view the signed handoff requires, while ad_201's played window (00:31.7–00:35.8) has no clip-visible scene.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_200",
+    "element": "opening shot and caption overlay",
+    "proposed_change": "Keep the walking side-on opening with the blue clip visible, and test a version that starts on the clip-visible frame and removes the caption over the first 4.4 seconds. Keep the audio, copy, and CTA unchanged.",
+    "reference": "00:03.2–00:04.4: woman with phone and blue earbud visible turns toward camera; the caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' runs 00:00.0–00:03.2 over the walk.",
+    "reason": "The ad_200 opening window had the highest CTA clicks per 100 starts in the 0.4–4.4 second span (0.36, 0.77, 0.79), while the ad_201 window it is compared against had 0.32, 0.66, 0.68. The clip-visible frame is the element to test.",
+    "source_id": "video-segment_566"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01 (ad_201, delivery_2073, 00:31.7–00:35.8 played)",
+     "arm_02 (ad_200, delivery_2072, 00:00.4–00:04.4 played)"
+    ],
+    "varied": [
+     "Played footage window of the same video (opening 4.4 seconds versus 31.7–35.8 seconds)"
+    ],
+    "held_fixed": [
+     "Audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "CTA",
+     "spend at $685.71 per arm"
+    ],
+    "finding": "arm_01 (ad_201) had 69 confirmed outcomes at $9.94 each and 20/315 (6.35%) returns, passing the 10% limit. arm_02 (ad_200) had 51 at $13.45 each and 20/300 (6.67%), also passing. The arms differ in which part of the same video played, so the cost gap cannot be credited to a single edit. The 'changed element' field is non-specific, and the outcome counts are final.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening (walking side-on shot, caption over first 3.2 seconds)",
+     "Clip-first opening (clip-visible frame leads, no caption over it)"
+    ],
+    "varied": [
+     "Opening 4.4 seconds of the ad_200 edit"
+    ],
+    "held_fixed": [
+     "Copy line 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+     "CTA 'Shop now'",
+     "Approved cue",
+     "Instagram feed California scope_1161 audience",
+     "Offer",
+     "Destination",
+     "Placement",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the clip-first opening if cost per retained eligible Soundgear Clips order is lower than the current opening's and the 7-day return rate stays at or below 10% after both arms settle. Otherwise keep the current opening.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_192",
+    "detail": "Request: retained eligible Soundgear Clips order, cost per outcome, return rate limit 10%, budget $150."
+   },
+   {
+    "source_id": "scope_1161",
+    "detail": "California Instagram feed, eligible, scope cap $150. Allocation of $150 goes here."
+   },
+   {
+    "source_id": "scope_1162",
+    "detail": "Florida placement, ineligible; ad_181 is evidence only and not funded."
+   },
+   {
+    "source_id": "ad_200",
+    "detail": "Training-story clip; opening scene is the walk with caption; product first visible at 00:04.4."
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "Same media file as ad_200; not funded because its played window shows no clip-visible scene."
+   },
+   {
+    "source_id": "ad-limit_825",
+    "detail": "Signed handoff for ad_200 in this placement, $150 cap; applies to footage that actually played; side-on view required for the fit placement."
+   },
+   {
+    "source_id": "ad-limit_826",
+    "detail": "Signed handoff for ad_201 in this placement, $150 cap; applies to footage that actually played."
+   },
+   {
+    "source_id": "ad-limit_821",
+    "detail": "Preliminary spec for ad_200, superseded by ad-limit_825 on 2026-07-15."
+   },
+   {
+    "source_id": "ad-limit_823",
+    "detail": "Preliminary spec for ad_201, superseded by ad-limit_826 on 2026-07-15."
+   },
+   {
+    "source_id": "ab-test_192",
+    "detail": "Completed comparison of delivery_2073 (ad_201, arm_01) and delivery_2072 (ad_200, arm_02) at equal spend $685.71 each."
+   },
+   {
+    "source_id": "delivery_2072",
+    "detail": "ad_200, scope_1161, 51 confirmed outcomes, $13.45 per outcome, return rate 20/300 (6.67%)."
+   },
+   {
+    "source_id": "delivery_2073",
+    "detail": "ad_201, scope_1161, 69 confirmed outcomes, $9.94 per outcome, return rate 20/315 (6.35%)."
+   },
+   {
+    "source_id": "outcome-report_5236",
+    "detail": "ad_200 final attributed outcome count 51, reported 2026-07-16, not pending."
+   },
+   {
+    "source_id": "outcome-report_5237",
+    "detail": "ad_201 final attributed outcome count 69, reported 2026-07-16, not pending."
+   },
+   {
+    "source_id": "secondary-report_2125",
+    "detail": "ad_200 eligible return rate 20/300 = 6.67%, confirmed, meets the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2126",
+    "detail": "ad_201 eligible return rate 20/315 = 6.35%, confirmed, meets the 10% limit."
+   },
+   {
+    "source_id": "video-segment_564",
+    "detail": "ad_200 window 00:00.4–00:01.7: CTA clicks per 100 starts 0.36, retention 79.0%."
+   },
+   {
+    "source_id": "video-segment_565",
+    "detail": "ad_200 window 00:01.7–00:03.2: CTA clicks per 100 starts 0.77, retention 78.48%."
+   },
+   {
+    "source_id": "video-segment_566",
+    "detail": "ad_200 window 00:03.2–00:04.4: CTA clicks per 100 starts 0.79, retention 88.71%."
+   },
+   {
+    "source_id": "video-segment_561",
+    "detail": "ad_201 window 00:31.7–00:33.0: CTA clicks per 100 starts 0.32, retention 79.0%."
+   },
+   {
+    "source_id": "video-segment_562",
+    "detail": "ad_201 window 00:33.0–00:34.6: CTA clicks per 100 starts 0.66, retention 78.48%."
+   },
+   {
+    "source_id": "video-segment_563",
+    "detail": "ad_201 window 00:34.6–00:35.8: CTA clicks per 100 starts 0.68, retention 88.71%."
+   }
+  ],
+  "rationale": "Fund ad_200 at $150, the only version whose played footage shows the clip in the side-on fit view required by the signed handoff. ad_201 is cheaper at $9.94 per retained order versus $13.45, but its played window shows no clip, and both return rates pass the 10% limit at 6.35% and 6.67%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 551,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3143,
+   "stop_reason": "tool_use",
+   "seconds": 2.32,
+   "request_id": "req_011ChxMdwexvwbtCXMtSJpb5",
+   "cost_usd": 0.000752
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3560,
+   "cache_read_input_tokens": 11456,
+   "cache_creation_input_tokens": 8504,
+   "stop_reason": "tool_use",
+   "seconds": 15.56,
+   "request_id": "req_011ChxMe7am63dMXqLYAU9yB",
+   "cost_usd": 0.002958
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2035,
+   "cache_read_input_tokens": 19960,
+   "cache_creation_input_tokens": 4680,
+   "stop_reason": "tool_use",
+   "seconds": 9.89,
+   "request_id": "req_011ChxMfG9Uqq4hbqDAjY3SK",
+   "cost_usd": 0.001802
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3487,
+   "cache_read_input_tokens": 24640,
+   "cache_creation_input_tokens": 2247,
+   "stop_reason": "end_turn",
+   "seconds": 12.94,
+   "request_id": "req_011ChxMfzTCRYtiT9bXnMBgD",
+   "cost_usd": 0.002271
+  }
+ ],
+ "seconds": 40.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 300
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 315
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_200",
+    "element": "opening shot and caption overlay",
+    "proposed_change": "Keep the walking side-on opening with the blue clip visible, and test a version that starts on the clip-visible frame and removes the caption over the first 4.4 seconds. Keep the audio, copy, and CTA unchanged.",
+    "reference": "00:03.2–00:04.4: woman with phone and blue earbud visible turns toward camera; the caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' runs 00:00.0–00:03.2 over the walk.",
+    "reason": "The ad_200 opening window had the highest CTA clicks per 100 starts in the 0.4–4.4 second span (0.36, 0.77, 0.79), while the ad_201 window it is compared against had 0.32, 0.66, 0.68. The clip-visible frame is the element to test.",
+    "source_id": "video-segment_566"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01 (ad_201, delivery_2073, 00:31.7–00:35.8 played)",
+     "arm_02 (ad_200, delivery_2072, 00:00.4–00:04.4 played)"
+    ],
+    "varied": [
+     "Played footage window of the same video (opening 4.4 seconds versus 31.7–35.8 seconds)"
+    ],
+    "held_fixed": [
+     "Audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "CTA",
+     "spend at $685.71 per arm"
+    ],
+    "finding": "arm_01 (ad_201) had 69 confirmed outcomes at $9.94 each and 20/315 (6.35%) returns, passing the 10% limit. arm_02 (ad_200) had 51 at $13.45 each and 20/300 (6.67%), also passing. The arms differ in which part of the same video played, so the cost gap cannot be credited to a single edit. The 'changed element' field is non-specific, and the outcome counts are final."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening (walking side-on shot, caption over first 3.2 seconds)",
+     "Clip-first opening (clip-visible frame leads, no caption over it)"
+    ],
+    "varied": [
+     "Opening 4.4 seconds of the ad_200 edit"
+    ],
+    "held_fixed": [
+     "Copy line 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+     "CTA 'Shop now'",
+     "Approved cue",
+     "Instagram feed California scope_1161 audience",
+     "Offer",
+     "Destination",
+     "Placement",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the clip-first opening if cost per retained eligible Soundgear Clips order is lower than the current opening's and the 7-day return rate stays at or below 10% after both arms settle. Otherwise keep the current opening."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_192",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-16."
+   },
+   {
+    "source_id": "scope_1161",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1162",
+    "detail": "Florida placement, ineligible; ad_181 is evidence only and not funded."
+   },
+   {
+    "source_id": "ad_200",
+    "detail": "Training-story clip; opening scene is the walk with caption; product first visible at 00:04.4."
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "Same media file as ad_200; not funded because its played window shows no clip-visible scene."
+   },
+   {
+    "source_id": "ad-limit_825",
+    "detail": "ad_200 in California capped at $150. Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_826",
+    "detail": "ad_201 in California capped at $150. Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_821",
+    "detail": "Preliminary spec for ad_200, superseded by ad-limit_825 on 2026-07-15."
+   },
+   {
+    "source_id": "ad-limit_823",
+    "detail": "Preliminary spec for ad_201, superseded by ad-limit_826 on 2026-07-15."
+   },
+   {
+    "source_id": "ab-test_192",
+    "detail": "Completed comparison of delivery_2073 (ad_201, arm_01) and delivery_2072 (ad_200, arm_02) at equal spend $685.71 each."
+   },
+   {
+    "source_id": "delivery_2072",
+    "detail": "ad_200, scope_1161, 51 confirmed outcomes, $13.45 per outcome, return rate 20/300 (6.67%)."
+   },
+   {
+    "source_id": "delivery_2073",
+    "detail": "ad_201, scope_1161, 69 confirmed outcomes, $9.94 per outcome, return rate 20/315 (6.35%)."
+   },
+   {
+    "source_id": "outcome-report_5236",
+    "detail": "California ad_200: 51 qualifying outcomes (reported 2026-07-16)."
+   },
+   {
+    "source_id": "outcome-report_5237",
+    "detail": "California ad_201: 69 qualifying outcomes (reported 2026-07-16)."
+   },
+   {
+    "source_id": "secondary-report_2125",
+    "detail": "California ad_200 eligible_soundgear_clips_return_rate: 20 of 300 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2126",
+    "detail": "California ad_201 eligible_soundgear_clips_return_rate: 20 of 315 over 7 days."
+   },
+   {
+    "source_id": "video-segment_564",
+    "detail": "ad_200 window 00:00.4–00:01.7: CTA clicks per 100 starts 0.36, retention 79.0%."
+   },
+   {
+    "source_id": "video-segment_565",
+    "detail": "ad_200 window 00:01.7–00:03.2: CTA clicks per 100 starts 0.77, retention 78.48%."
+   },
+   {
+    "source_id": "video-segment_566",
+    "detail": "ad_200 window 00:03.2–00:04.4: CTA clicks per 100 starts 0.79, retention 88.71%."
+   },
+   {
+    "source_id": "video-segment_561",
+    "detail": "ad_201 window 00:31.7–00:33.0: CTA clicks per 100 starts 0.32, retention 79.0%."
+   },
+   {
+    "source_id": "video-segment_562",
+    "detail": "ad_201 window 00:33.0–00:34.6: CTA clicks per 100 starts 0.66, retention 78.48%."
+   },
+   {
+    "source_id": "video-segment_563",
+    "detail": "ad_201 window 00:34.6–00:35.8: CTA clicks per 100 starts 0.68, retention 88.71%."
+   }
+  ],
+  "rationale": "Fund ad_200 at $150, the only version whose played footage shows the clip in the side-on fit view required by the signed handoff. ad_201 is cheaper at $9.94 per retained order versus $13.45, but its played window shows no clip, and both return rates pass the 10% limit at 6.35% and 6.67%."
+ }
+}

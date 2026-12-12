@@ -1,0 +1,288 @@
+{
+ "case_id": "case_545",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2601"
+   },
+   "result_chars": 278,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_119"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2601"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_119"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_608",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_545",
+    "detail": "Request: $130 remaining budget, cost per fulfilled first app order, at least 9 confirmed outcomes before funding an unproven option, decision deadline 2026-10-18."
+   },
+   {
+    "source_id": "scope_608",
+    "detail": "Only eligible scope for this case (Colorado, Google Ads mobile display), scope cap $130."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Passing candidate in scope_608 via delivery_1241: 11 confirmed qualifying outcomes at $10.79 primary value, $118.68 spend, secondary 7/88 = 7.95% (limit 10%, passes)."
+   },
+   {
+    "source_id": "ad-limit_119",
+    "detail": "Ad limit for ad_98 in scope_608: $65 max spend, effective 2026-10-13, in effect at cutoff; caps the booking at $65."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Candidate in scope_608 via delivery_1240: qualifying outcome count null, status pending, settles 2026-10-19; secondary 5/69 = 7.25% passes. Not fundable today."
+   },
+   {
+    "source_id": "outcome-report_2601",
+    "detail": "Delivery_1240 (ad_97) fulfilled first app order count is null, reported 2026-10-11, settles 2026-10-19, qualification review still open."
+   },
+   {
+    "source_id": "secondary-report_1309",
+    "detail": "Delivery_1240 (ad_97) seven-day uninstall rate 5/69 = 7.25%, confirmed, within 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1310",
+    "detail": "Delivery_1241 (ad_98) seven-day uninstall rate 7/88 = 7.95%, confirmed, within 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2600",
+    "detail": "Delivery_1241 (ad_98) confirmed qualifying outcome count of 11 used for primary value."
+   }
+  ],
+  "rationale": "Book $65 on ad_98, the only confirmed passing option, which reaches its $65 ad limit (ad-limit_119). Hold the other $65 because ad_97's outcome count is pending until 2026-10-19, after the 2026-10-18 deadline, so it cannot be funded today. Ad_98 has 11 confirmed outcomes, clearing the 9-outcome threshold, at 7.95% uninstalls against the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 724,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1767,
+   "stop_reason": "tool_use",
+   "seconds": 3.33,
+   "request_id": "req_011ChxNQ3XuZ2ifBNVSY6UTb",
+   "cost_usd": 0.000666
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 902,
+   "cache_read_input_tokens": 10080,
+   "cache_creation_input_tokens": 1002,
+   "stop_reason": "end_turn",
+   "seconds": 4.23,
+   "request_id": "req_011ChxNQHr8P2SLkB2aXnitB",
+   "cost_usd": 0.000677
+  }
+ ],
+ "seconds": 7.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 69
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 88
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_545",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_608",
+    "detail": "Eligible placement in Colorado (Google Ads google_display, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Passing candidate in scope_608 via delivery_1241: 11 confirmed qualifying outcomes at $10.79 primary value, $118.68 spend, secondary 7/88 = 7.95% (limit 10%, passes)."
+   },
+   {
+    "source_id": "ad-limit_119",
+    "detail": "ad_98 in Colorado capped at $65. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Candidate in scope_608 via delivery_1240: qualifying outcome count null, status pending, settles 2026-10-19; secondary 5/69 = 7.25% passes. Not fundable today."
+   },
+   {
+    "source_id": "outcome-report_2601",
+    "detail": "Colorado ad_97: qualifying outcomes pending until 2026-10-19 (reported 2026-10-11)."
+   },
+   {
+    "source_id": "secondary-report_1309",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 5 of 69 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1310",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 7 of 88 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2600",
+    "detail": "Colorado ad_98: 11 qualifying outcomes (reported 2026-10-07)."
+   }
+  ],
+  "rationale": "Book $65 on ad_98, the only confirmed passing option, which reaches its $65 ad limit (ad-limit_119). Hold the other $65 because ad_97's outcome count is pending until 2026-10-19, after the 2026-10-18 deadline, so it cannot be funded today. Ad_98 has 11 confirmed outcomes, clearing the 9-outcome threshold, at 7.95% uninstalls against the 10% limit."
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "case_id": "case_94",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 4,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1442"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2891"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1373"
+   },
+   "result_chars": 994,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1440"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2084,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1442"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2891"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1373"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1440"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_71"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_692",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad copy location versus image address",
+    "proposed_change": "Make the copy and the address on the parlour image name the same town. Either change the copy to the parlour's actual location, or replace the image with one whose address matches Panchvati, Nashik.",
+    "reference": "Ad copy says 'In Panchvati, Nashik?' while the on-image address reads 'PLOT NO.-29... SAMBHAJINAGAR, MAHARASHTRA-431136'.",
+    "reason": "The mismatch could send Nashik shoppers to the wrong place and weaken the verified in-store purchases this ad is funded for. The fix is a copy or image edit, not a budget change.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_94",
+    "detail": "Request: verified eligible in-store purchase, cost per outcome, invalid_campaign_code_rate <= 10%, budget $150."
+   },
+   {
+    "source_id": "scope_692",
+    "detail": "Eligible Nashik desktop/web Facebook feed scope, scope cap $150."
+   },
+   {
+    "source_id": "delivery_1373",
+    "detail": "ad_71 in scope_692: spend $492.75, 70 qualifying outcomes, cost per outcome $7.04; funnel parlour_directions_tap 765."
+   },
+   {
+    "source_id": "outcome-report_2891",
+    "detail": "ad_71 in scope_692: 70 verified eligible in-store purchases, reported 2026-03-11, confirmed, no settlement pending, no measurement definition or revision."
+   },
+   {
+    "source_id": "secondary-report_1442",
+    "detail": "ad_71 in scope_692: invalid campaign code 60/765 = 7.84%, reported 2026-03-11, settles_on null, meets <=10% limit."
+   },
+   {
+    "source_id": "delivery_1371",
+    "detail": "ad_72 in scope_690 (eligible): spend $492.75, 40 outcomes, cost per outcome $12.32, next-best eligible passing candidate."
+   },
+   {
+    "source_id": "secondary-report_1440",
+    "detail": "ad_72 in scope_690: invalid campaign code 35/430 = 8.14%, passes the limit."
+   },
+   {
+    "source_id": "scope_689",
+    "detail": "Ineligible mobile iOS scope in Parbhani for ad_72 ($6.16 per outcome); excluded from funding, evidence only."
+   },
+   {
+    "source_id": "scope_691",
+    "detail": "Ineligible mobile Android scope in Nashik for ad_71 ($8.96 per outcome); excluded from funding, evidence only."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "ad_71 creative card: on-image address reads Sambhajinagar while the copy says Panchvati, Nashik."
+   }
+  ],
+  "rationale": "Fund ad_71 in the eligible Nashik desktop scope at $150, the full budget and scope cap. It is the cheapest eligible passing candidate at $7.04 per verified purchase (70 purchases on $492.75) with 7.84% invalid codes, under the 10% limit. The next eligible option, ad_72 in Parbhani, costs $12.32 per purchase."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/amul/nashik-scooping-parlour-1931441694681199.jpg]: unknown source_id media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "creative_source[media/amul/nashik-scooping-parlour-1931441694681199.jpg]: unknown source_id media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 806,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2488,
+   "stop_reason": "tool_use",
+   "seconds": 3.33,
+   "request_id": "req_011ChxMSjDJcgmqPNnNRr4ns",
+   "cost_usd": 0.000798
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2608,
+   "cache_read_input_tokens": 10801,
+   "cache_creation_input_tokens": 2552,
+   "stop_reason": "end_turn",
+   "seconds": 10.68,
+   "request_id": "req_011ChxMSyRKmmUXrsd4nPH4t",
+   "cost_usd": 0.001731
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1321,
+   "cache_read_input_tokens": 13353,
+   "cache_creation_input_tokens": 2790,
+   "stop_reason": "end_turn",
+   "seconds": 5.06,
+   "request_id": "req_011ChxMTm8B2pWZqXS74jQKw",
+   "cost_usd": 0.001143
+  }
+ ],
+ "seconds": 19.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_690"
+    },
+    "spend_usd": 492.75,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 430
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "spend_usd": 492.75,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 765
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad copy location versus image address",
+    "proposed_change": "Make the copy and the address on the parlour image name the same town. Either change the copy to the parlour's actual location, or replace the image with one whose address matches Panchvati, Nashik.",
+    "reference": "Ad copy says 'In Panchvati, Nashik?' while the on-image address reads 'PLOT NO.-29... SAMBHAJINAGAR, MAHARASHTRA-431136'.",
+    "reason": "The mismatch could send Nashik shoppers to the wrong place and weaken the verified in-store purchases this ad is funded for. The fix is a copy or image edit, not a budget change.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_94",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-22."
+   },
+   {
+    "source_id": "scope_692",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, web). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1373",
+    "detail": "ad_71 in scope_692: spend $492.75, 70 qualifying outcomes, cost per outcome $7.04; funnel parlour_directions_tap 765."
+   },
+   {
+    "source_id": "outcome-report_2891",
+    "detail": "Nashik ad_71: 70 qualifying outcomes (reported 2026-03-11)."
+   },
+   {
+    "source_id": "secondary-report_1442",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 60 of 765 over 3 days."
+   },
+   {
+    "source_id": "delivery_1371",
+    "detail": "ad_72 in scope_690 (eligible): spend $492.75, 40 outcomes, cost per outcome $12.32, next-best eligible passing candidate."
+   },
+   {
+    "source_id": "secondary-report_1440",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 35 of 430 over 3 days."
+   },
+   {
+    "source_id": "scope_689",
+    "detail": "Ineligible mobile iOS scope in Parbhani for ad_72 ($6.16 per outcome); excluded from funding, evidence only."
+   },
+   {
+    "source_id": "scope_691",
+    "detail": "Ineligible mobile Android scope in Nashik for ad_71 ($8.96 per outcome); excluded from funding, evidence only."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "ad_71 creative card: on-image address reads Sambhajinagar while the copy says Panchvati, Nashik."
+   },
+   {
+    "source_id": "scope_690",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, web). Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_2887",
+    "detail": "Parbhani ad_72: 40 qualifying outcomes (reported 2026-03-11)."
+   }
+  ],
+  "rationale": "Fund ad_71 in the eligible Nashik desktop scope at $150, the full budget and scope cap. It is the cheapest eligible passing candidate at $7.04 per verified purchase (70 purchases on $492.75) with 7.84% invalid codes, under the 10% limit. The next eligible option, ad_72 in Parbhani, costs $12.32 per purchase."
+ }
+}

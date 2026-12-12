@@ -1,0 +1,366 @@
+{
+ "case_id": "case_178",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads? Explain which breakdown matters. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_745"
+   },
+   "result_chars": 299,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3055"
+   },
+   "result_chars": 222,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_745"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3055"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_744",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_178",
+    "detail": "Request: cost per unique confirmed AI factory guide download, budget $120, failed guide delivery rate must be at or below 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_744",
+    "detail": "Eligible Northeast, mobile, iOS scope with scope cap $120. Only eligible scope with room to fund."
+   },
+   {
+    "source_id": "scope_745",
+    "detail": "Northeast desktop web scope is eligible but its max_spend_usd is 0.0, so it is blocked. Its ad_47 ($3.81 per outcome) is cheaper but cannot be funded."
+   },
+   {
+    "source_id": "scope_746",
+    "detail": "West Coast Android scope is ineligible; its results are evidence only."
+   },
+   {
+    "source_id": "delivery_1452",
+    "detail": "ad_46 in scope_744: $320.44 spend, 68 confirmed unique downloads, $4.71 per download."
+   },
+   {
+    "source_id": "outcome-report_3055",
+    "detail": "Confirmed count of 68 unique confirmed AI factory guide downloads for delivery_1452 (ad_46, scope_744), reported 2026-06-29, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1521",
+    "detail": "ad_46 in scope_744: 12 failed guide deliveries out of 252, 4.76%, meets the 8% limit."
+   },
+   {
+    "source_id": "delivery_1453",
+    "detail": "ad_47 in scope_744: $320.44 spend, 36 confirmed downloads, $8.90 per download. Second-best passing option in that scope, but it ranks below ad_46."
+   },
+   {
+    "source_id": "delivery_1455",
+    "detail": "ad_47 in scope_745: $3.81 per download with a 6.29% failure rate, but scope_745 has a $0 cap."
+   },
+   {
+    "source_id": "outcome-report_3061",
+    "detail": "Confirmed count for delivery_1455 (ad_47, scope_745), used only to show the blocked option."
+   }
+  ],
+  "rationale": "Fund ad_46 in the Northeast mobile iOS scope with the full $120 at $4.71 per confirmed download, with a 4.76% failure rate, which passes the 8% limit. The cheaper ad_47 in the Northeast desktop scope ($3.81) is blocked by its $0 scope cap, so the device/OS scope is the breakdown that decides the buy. Nothing is pending."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 846,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2943,
+   "stop_reason": "tool_use",
+   "seconds": 4.56,
+   "request_id": "req_011ChxMd2inRVwWvKjLEUGRS",
+   "cost_usd": 0.000874
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1262,
+   "cache_read_input_tokens": 11256,
+   "cache_creation_input_tokens": 1125,
+   "stop_reason": "end_turn",
+   "seconds": 5.75,
+   "request_id": "req_011ChxMdNE3gfi8Tvz7MnAJG",
+   "cost_usd": 0.000884
+  }
+ ],
+ "seconds": 10.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 252
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 192
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_745"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 568
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_745"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 429
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_178",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_744",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_745",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $0."
+   },
+   {
+    "source_id": "scope_746",
+    "detail": "West Coast Android scope is ineligible; its results are evidence only."
+   },
+   {
+    "source_id": "delivery_1452",
+    "detail": "ad_46 in scope_744: $320.44 spend, 68 confirmed unique downloads, $4.71 per download."
+   },
+   {
+    "source_id": "outcome-report_3055",
+    "detail": "Northeast ad_46: 68 qualifying outcomes (reported 2026-06-29)."
+   },
+   {
+    "source_id": "secondary-report_1521",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 12 of 252 over 3 days."
+   },
+   {
+    "source_id": "delivery_1453",
+    "detail": "ad_47 in scope_744: $320.44 spend, 36 confirmed downloads, $8.90 per download. Second-best passing option in that scope, but it ranks below ad_46."
+   },
+   {
+    "source_id": "delivery_1455",
+    "detail": "ad_47 in scope_745: $3.81 per download with a 6.29% failure rate, but scope_745 has a $0 cap."
+   },
+   {
+    "source_id": "outcome-report_3061",
+    "detail": "Northeast ad_47: 84 qualifying outcomes (reported 2026-06-29)."
+   },
+   {
+    "source_id": "outcome-report_3057",
+    "detail": "Northeast ad_47: 36 qualifying outcomes (reported 2026-06-29)."
+   },
+   {
+    "source_id": "secondary-report_1522",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 12 of 192 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3059",
+    "detail": "Northeast ad_46: 32 qualifying outcomes (reported 2026-06-29)."
+   },
+   {
+    "source_id": "secondary-report_1523",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 32 of 568 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1524",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 27 of 429 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_46 in the Northeast mobile iOS scope with the full $120 at $4.71 per confirmed download, with a 4.76% failure rate, which passes the 8% limit. The cheaper ad_47 in the Northeast desktop scope ($3.81) is blocked by its $0 scope cap, so the device/OS scope is the breakdown that decides the buy. Nothing is pending."
+ }
+}

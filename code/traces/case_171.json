@@ -1,0 +1,556 @@
+{
+ "case_id": "case_171",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 4193,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 4049,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2114"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4327"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4325"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2113"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2059"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2059"
+   },
+   "result_chars": 82,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1152"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1151",
+      "ad_id": "ad_67"
+     }
+    ],
+    "budget_usd": 145,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 283,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_68"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_67"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2114"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4327"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4325"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2113"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2059"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2059"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1152"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1151",
+        "ad_id": "ad_67"
+       }
+      ],
+      "budget_usd": 145,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_1151",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override: the placement review requires weekend retailer availability copy, which only ad_68 carries, so ad_68 replaces the baseline's ad_67 (tied at $4.60 per outcome); the what_if run excluded ad_67 and returned $145 for ad_68.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "Retailer availability message placement",
+    "proposed_change": "Keep the weekend retailer availability line in the ad copy and add it as on-screen text in the first two seconds, before the dancing montage. Example line: Weekend drinks? Check the multipack at your retailer.",
+    "reference": "Copy: 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' The video shows no availability text; on-screen text is only 'Red Bull' at 00:02.0 and the tagline at 00:04.3 and 00:05.0. The montage runs 00:00.0–00:02.0 before the product appears at 00:02.0.",
+    "reason": "The placement rule needs weekend retailer availability in the shipped creative. Today that message exists only in the copy, not in the video frames. Showing it before the montage makes the approved message visible in the video itself.",
+    "source_id": "ad_68"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_68 as shipped (availability in copy only)",
+     "B: ad_68 with availability line as on-screen text at 00:00–00:02"
+    ],
+    "varied": [
+     "Position of the retailer availability message relative to the festive montage"
+    ],
+    "held_fixed": [
+     "Scope_1151 audience, placement and device",
+     "Video montage and ending",
+     "Copy",
+     "CTA",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per fulfilled featured multipack order is lower and stock-related cancellation rate stays at or below 8% once both arms settle. Keep A if the result is unclear or B fails the limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not run before the 2026-12-21 deadline; the current booking proceeds on ad_68 as shipped."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_171",
+    "detail": "Request: placement requires weekend retailer availability multipack video; budget 145; limit 8% stock-related cancellation."
+   },
+   {
+    "source_id": "scope_1151",
+    "detail": "Eligible Greater London scope, scope cap $145."
+   },
+   {
+    "source_id": "delivery_2059",
+    "detail": "ad_68 delivery in scope_1151: spend $546.98, 119 fulfilled orders confirmed, cost per outcome $4.60, 350 retailer orders started."
+   },
+   {
+    "source_id": "outcome-report_4327",
+    "detail": "ad_68 (delivery_2059) fulfilled_featured_multipack_order count 119, reported 2026-12-09, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2114",
+    "detail": "ad_68 (delivery_2059) stock-related cancellation 21/350 = 6.0%, reported 2026-12-08, passes the 8% limit."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative card: copy carries weekend retailer availability; video has no availability text on screen; product first visible at 00:02.0; montage 00:00.0–00:02.0."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative card and copy: festive gathering wording with no weekend availability message, so it fails the placement requirement."
+   },
+   {
+    "source_id": "outcome-report_4325",
+    "detail": "ad_67 (delivery_2058) fulfilled orders 119, confirmed; excluded by placement rule, not by result."
+   },
+   {
+    "source_id": "secondary-report_2113",
+    "detail": "ad_67 (delivery_2058) cancellation 21/420 = 5.0%, passes; excluded by placement rule."
+   },
+   {
+    "source_id": "scope_1152",
+    "detail": "West Midlands scope is ineligible; not funded."
+   }
+  ],
+  "rationale": "Fund ad_68 in Greater London at $145, the full budget and scope cap. It is the only candidate whose copy shows weekend retailer availability, and it passes the 8% limit at 6.0% (21/350). It costs $4.60 per fulfilled order, the same as ad_67 but ad_67 fails the placement rule."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[get_creative ad_68]: unknown source_id get_creative ad_68",
+    "evidence[get_creative ad_67]: unknown source_id get_creative ad_67",
+    "creative_source[get_creative ad_68 (media/red-bull/festive-plans-2-4732549503647523.mp4)]: unknown source_id get_creative ad_68 (media/red-bull/festive-plans-2-4732549503647523.mp4)"
+   ],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 872,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2124,
+   "stop_reason": "tool_use",
+   "seconds": 4.13,
+   "request_id": "req_011ChxMbmftNiaKJzwZDfT5k",
+   "cost_usd": 0.000785
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 944,
+   "cache_read_input_tokens": 10437,
+   "cache_creation_input_tokens": 4722,
+   "stop_reason": "tool_use",
+   "seconds": 4.89,
+   "request_id": "req_011ChxMc5KmwJivrLBngjUuJ",
+   "cost_usd": 0.001167
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 467,
+   "cache_read_input_tokens": 15159,
+   "cache_creation_input_tokens": 1494,
+   "stop_reason": "tool_use",
+   "seconds": 2.47,
+   "request_id": "req_011ChxMcSEdBihBJTUv65hRH",
+   "cost_usd": 0.000572
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2180,
+   "cache_read_input_tokens": 16653,
+   "cache_creation_input_tokens": 618,
+   "stop_reason": "end_turn",
+   "seconds": 9.63,
+   "request_id": "req_011ChxMccp7dDiz5qC7HrQfd",
+   "cost_usd": 0.001334
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1822,
+   "cache_read_input_tokens": 17271,
+   "cache_creation_input_tokens": 2372,
+   "stop_reason": "end_turn",
+   "seconds": 6.62,
+   "request_id": "req_011ChxMdKyriokAHTYjTFVmw",
+   "cost_usd": 0.001381
+  }
+ ],
+ "seconds": 27.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 350
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "Retailer availability message placement",
+    "proposed_change": "Keep the weekend retailer availability line in the ad copy and add it as on-screen text in the first two seconds, before the dancing montage. Example line: Weekend drinks? Check the multipack at your retailer.",
+    "reference": "Copy: 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' The video shows no availability text; on-screen text is only 'Red Bull' at 00:02.0 and the tagline at 00:04.3 and 00:05.0. The montage runs 00:00.0–00:02.0 before the product appears at 00:02.0.",
+    "reason": "The placement rule needs weekend retailer availability in the shipped creative. Today that message exists only in the copy, not in the video frames. Showing it before the montage makes the approved message visible in the video itself.",
+    "source_id": "ad_68"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_68 as shipped (availability in copy only)",
+     "B: ad_68 with availability line as on-screen text at 00:00–00:02"
+    ],
+    "varied": [
+     "Position of the retailer availability message relative to the festive montage"
+    ],
+    "held_fixed": [
+     "Scope_1151 audience, placement and device",
+     "Video montage and ending",
+     "Copy",
+     "CTA",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per fulfilled featured multipack order is lower and stock-related cancellation rate stays at or below 8% once both arms settle. Keep A if the result is unclear or B fails the limit.",
+    "timing_note": "Not run before the 2026-12-21 deadline; the current booking proceeds on ad_68 as shipped."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_171",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1151",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2059",
+    "detail": "ad_68 delivery in scope_1151: spend $546.98, 119 fulfilled orders confirmed, cost per outcome $4.60, 350 retailer orders started."
+   },
+   {
+    "source_id": "outcome-report_4327",
+    "detail": "Greater London ad_68: 119 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "secondary-report_2114",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 21 of 350 over 3 days."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative card: copy carries weekend retailer availability; video has no availability text on screen; product first visible at 00:02.0; montage 00:00.0–00:02.0."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative card and copy: festive gathering wording with no weekend availability message, so it fails the placement requirement."
+   },
+   {
+    "source_id": "outcome-report_4325",
+    "detail": "Greater London ad_67: 119 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "secondary-report_2113",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 21 of 420 over 3 days."
+   },
+   {
+    "source_id": "scope_1152",
+    "detail": "West Midlands scope is ineligible; not funded."
+   }
+  ],
+  "rationale": "Fund ad_68 in Greater London at $145, the full budget and scope cap. It is the only candidate whose copy shows weekend retailer availability, and it passes the 8% limit at 6.0% (21/350). It costs $4.60 per fulfilled order, the same as ad_67 but ad_67 fails the placement rule."
+ }
+}

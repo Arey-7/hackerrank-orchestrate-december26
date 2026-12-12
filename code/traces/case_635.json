@@ -1,0 +1,316 @@
+{
+ "case_id": "case_635",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_635",
+  "campaign_id": "campaign_30",
+  "question": "Can we commit the last $130 today? The client needs first verified assigned workflows after install and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-11",
+  "decision_deadline": "2026-11-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2766"
+   },
+   "result_chars": 278,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1381"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2764"
+   },
+   "result_chars": 226,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1382"
+   },
+   "result_chars": 207,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2766"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1381"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2764"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1382"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_654",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_635",
+    "detail": "Request: $130 budget, cost per first verified assigned workflow after install, verification failure rate <= 12%, 10-outcome minimum for unproven options."
+   },
+   {
+    "source_id": "scope_654",
+    "detail": "Only eligible scope (US Northeast, LinkedIn feed, iOS), scope cap $130."
+   },
+   {
+    "source_id": "delivery_1312",
+    "detail": "ad_139 delivery: $106.94 spend, 21 outcomes, 7,400 impressions."
+   },
+   {
+    "source_id": "outcome-report_2766",
+    "detail": "ad_139 delivery_1312 final unique qualifying outcomes after reconciliation: 21, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1381",
+    "detail": "ad_139 delivery_1312 verification failures 10/95 = 10.53%, confirmed, passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_1313",
+    "detail": "ad_140 delivery: $106.94 spend, 12 outcomes."
+   },
+   {
+    "source_id": "outcome-report_2764",
+    "detail": "ad_140 delivery_1313: 12 outcomes, confirmed, no measurement definition stated."
+   },
+   {
+    "source_id": "secondary-report_1382",
+    "detail": "ad_140 delivery_1313 verification failures 11/112 = 9.82%, confirmed, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_130",
+    "detail": "ad_140 capped at $65 from 2026-11-10; no scope room remains after ad_139 takes $130."
+   }
+  ],
+  "rationale": "Commit the full $130 to ad_139, the best passing option at $5.09 per verified workflow (21 outcomes on $106.94) with 10.53% verification failures, under the 12% limit. ad_140 passes at $8.91 per outcome, but the scope cap leaves it no room. Both ads have at least 10 confirmed outcomes, so neither is unproven, and no test is needed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 605,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1789,
+   "stop_reason": "tool_use",
+   "seconds": 2.79,
+   "request_id": "req_011ChxNagnnT4FRsonaFZQmf",
+   "cost_usd": 0.00061
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1253,
+   "cache_read_input_tokens": 10102,
+   "cache_creation_input_tokens": 1094,
+   "stop_reason": "end_turn",
+   "seconds": 5.21,
+   "request_id": "req_011ChxNatheKzEqHQjv98USK",
+   "cost_usd": 0.000864
+  }
+ ],
+ "seconds": 8.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "spend_usd": 106.94,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 95
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "spend_usd": 106.94,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 112
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_635",
+    "detail": "$130 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-11."
+   },
+   {
+    "source_id": "scope_654",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1312",
+    "detail": "ad_139 delivery: $106.94 spend, 21 outcomes, 7,400 impressions."
+   },
+   {
+    "source_id": "outcome-report_2766",
+    "detail": "Northeast ad_139: 21 qualifying outcomes (reported 2026-11-10)."
+   },
+   {
+    "source_id": "secondary-report_1381",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 10 of 95 over 3 days."
+   },
+   {
+    "source_id": "delivery_1313",
+    "detail": "ad_140 delivery: $106.94 spend, 12 outcomes."
+   },
+   {
+    "source_id": "outcome-report_2764",
+    "detail": "Northeast ad_140: 12 qualifying outcomes (reported 2026-11-04)."
+   },
+   {
+    "source_id": "secondary-report_1382",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 11 of 112 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_130",
+    "detail": "ad_140 in Northeast capped at $65. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Commit the full $130 to ad_139, the best passing option at $5.09 per verified workflow (21 outcomes on $106.94) with 10.53% verification failures, under the 12% limit. ad_140 passes at $8.91 per outcome, but the scope cap leaves it no room. Both ads have at least 10 confirmed outcomes, so neither is unproven, and no test is needed."
+ }
+}

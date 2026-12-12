@@ -1,0 +1,641 @@
+{
+ "case_id": "case_06",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_06",
+  "campaign_id": "campaign_05",
+  "question": "Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada. Build it from the two approved deliveries and explain how that figure differs from the form-submission story. Then split the $160 using each market's own failed-delivery check and cap. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "guide_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 7
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "allocation_usd": 74
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_86"
+   },
+   "result_chars": 954,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_94"
+   },
+   "result_chars": 955,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_172"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_188"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_95"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_104"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2129,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(51+54)/(18+19)"
+   },
+   "result_chars": 50,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(51+54)/(30+51)"
+   },
+   "result_chars": 50,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "160-74"
+   },
+   "result_chars": 35,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_86"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_94"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_172"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_188"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_95"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_104"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_27"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(51+54)/(18+19)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(51+54)/(30+51)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "160-74"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_27",
+    "scope_id": "scope_02",
+    "allocation_usd": 74
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope_id": "scope_104",
+    "allocation_usd": 86
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_06",
+    "detail": "Request: pooled US and Canada cost per unique confirmed guide download, $160 split by each market's failed-delivery check and cap, secondary limit at most 7%."
+   },
+   {
+    "source_id": "ad_27",
+    "detail": "Only ad with a passing secondary result in both eligible markets; ad_27 copy and the Download CTA. Its creative card shows the visible button as 'Read the guide', not 'Download'."
+   },
+   {
+    "source_id": "delivery_86",
+    "detail": "ad_27 in scope_02 (US): $51 spend, 18 confirmed downloads (outcome-report_172, reported 2026-01-25), 30 form submissions (outcome-report_171)."
+   },
+   {
+    "source_id": "delivery_94",
+    "detail": "ad_27 in scope_104 (CA): $54 spend, 19 confirmed downloads (outcome-report_188, reported 2026-01-27), 51 form submissions (outcome-report_187)."
+   },
+   {
+    "source_id": "outcome-report_172",
+    "detail": "Unique confirmed intended guide download count 18 for delivery_86; no measurement definition or revision on file."
+   },
+   {
+    "source_id": "outcome-report_188",
+    "detail": "Unique confirmed intended guide download count 19 for delivery_94; no measurement definition or revision on file."
+   },
+   {
+    "source_id": "secondary-report_95",
+    "detail": "Guide delivery failure rate for delivery_86: 1/19 = 5.26%, window 3 days, final (settles_on null), within 7% limit; US cap scope_02 $74."
+   },
+   {
+    "source_id": "secondary-report_104",
+    "detail": "Guide delivery failure rate for delivery_94: 1/20 = 5.0%, window 3 days, final (settles_on null), within 7% limit; Canada cap scope_104 $95."
+   },
+   {
+    "source_id": "scope_02",
+    "detail": "US eligible scope, cap $74, platform engineering leads."
+   },
+   {
+    "source_id": "scope_104",
+    "detail": "Canada eligible scope, cap $95, platform engineering leads."
+   }
+  ],
+  "rationale": "Pooled ad_27 cost per confirmed download is $2.84 ($105 over 37 downloads), versus $1.30 per form submission ($105 over 81 submissions), which overstates the response because only 45.7% of submissions became confirmed downloads. Both markets pass the 7% delivery-failure limit at 5.26% and 5.0%, so the $160 fills the US cap of $74 and the remaining $86 goes to Canada, within its $95 cap."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1027,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 14244,
+   "stop_reason": "tool_use",
+   "seconds": 5.2,
+   "request_id": "req_011ChxMBe3aW6wa9PXdqJZiN",
+   "cost_usd": 0.002294
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 581,
+   "cache_read_input_tokens": 14244,
+   "cache_creation_input_tokens": 3204,
+   "stop_reason": "tool_use",
+   "seconds": 2.98,
+   "request_id": "req_011ChxMC1Y9cbdVTJ8F6y3hn",
+   "cost_usd": 0.000834
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1292,
+   "cache_read_input_tokens": 17448,
+   "cache_creation_input_tokens": 723,
+   "stop_reason": "end_turn",
+   "seconds": 5.82,
+   "request_id": "req_011ChxMCEDeKJEimoG4XrvsX",
+   "cost_usd": 0.000911
+  }
+ ],
+ "seconds": 14.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "allocation_usd": 74
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 63,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": null,
+     "settles_on": "2026-02-05"
+    }
+   },
+   {
+    "ad_variant_id": "ad_26",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 76,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 51,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 19
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 71,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": null,
+     "settles_on": "2026-02-05"
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 69,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 13
+    }
+   },
+   {
+    "ad_variant_id": "ad_26",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 54,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 20
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_06",
+    "detail": "$160 budget, objective cost_per_outcome, guide_delivery_failure_rate <= 7%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "ad_27",
+    "detail": "Only ad with a passing secondary result in both eligible markets; ad_27 copy and the Download CTA. Its creative card shows the visible button as 'Read the guide', not 'Download'."
+   },
+   {
+    "source_id": "delivery_86",
+    "detail": "ad_27 in scope_02 (US): $51 spend, 18 confirmed downloads (outcome-report_172, reported 2026-01-25), 30 form submissions (outcome-report_171)."
+   },
+   {
+    "source_id": "delivery_94",
+    "detail": "ad_27 in scope_104 (CA): $54 spend, 19 confirmed downloads (outcome-report_188, reported 2026-01-27), 51 form submissions (outcome-report_187)."
+   },
+   {
+    "source_id": "outcome-report_172",
+    "detail": "United States ad_27: 18 qualifying outcomes (reported 2026-01-25)."
+   },
+   {
+    "source_id": "outcome-report_188",
+    "detail": "Canada ad_27: 19 qualifying outcomes (reported 2026-01-27)."
+   },
+   {
+    "source_id": "secondary-report_95",
+    "detail": "United States ad_27 guide_delivery_failure_rate: 1 of 19 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_104",
+    "detail": "Canada ad_27 guide_delivery_failure_rate: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "scope_02",
+    "detail": "Eligible placement in United States (Facebook facebook_feed, iOS). Spend cap $74."
+   },
+   {
+    "source_id": "scope_104",
+    "detail": "Eligible placement in Canada (Facebook facebook_feed, Android). Spend cap $95."
+   },
+   {
+    "source_id": "outcome-report_170",
+    "detail": "United States ad_24: 20 qualifying outcomes (reported 2026-01-27)."
+   },
+   {
+    "source_id": "secondary-report_94",
+    "detail": "United States ad_24 guide_delivery_failure_rate: 5 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_174",
+    "detail": "United States ad_25: 14 qualifying outcomes (reported 2026-01-27)."
+   },
+   {
+    "source_id": "secondary-report_96",
+    "detail": "United States ad_25 guide_delivery_failure_rate: pending until 2026-02-05."
+   },
+   {
+    "source_id": "outcome-report_176",
+    "detail": "United States ad_26: 13 qualifying outcomes (reported 2026-01-27)."
+   },
+   {
+    "source_id": "secondary-report_98",
+    "detail": "United States ad_26 guide_delivery_failure_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_190",
+    "detail": "Canada ad_24: 15 qualifying outcomes (reported 2026-01-25)."
+   },
+   {
+    "source_id": "secondary-report_105",
+    "detail": "Canada ad_24 guide_delivery_failure_rate: pending until 2026-02-05."
+   },
+   {
+    "source_id": "outcome-report_192",
+    "detail": "Canada ad_25: 12 qualifying outcomes (reported 2026-01-25)."
+   },
+   {
+    "source_id": "secondary-report_107",
+    "detail": "Canada ad_25 guide_delivery_failure_rate: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_186",
+    "detail": "Canada ad_26: 20 qualifying outcomes (reported 2026-01-26)."
+   },
+   {
+    "source_id": "secondary-report_103",
+    "detail": "Canada ad_26 guide_delivery_failure_rate: 5 of 25 over 3 days."
+   }
+  ],
+  "rationale": "Pooled ad_27 cost per confirmed download is $2.84 ($105 over 37 downloads), versus $1.30 per form submission ($105 over 81 submissions), which overstates the response because only 45.7% of submissions became confirmed downloads. Both markets pass the 7% delivery-failure limit at 5.26% and 5.0%, so the $160 fills the US cap of $74 and the remaining $86 goes to Canada, within its $95 cap."
+ }
+}

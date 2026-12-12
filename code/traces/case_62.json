@@ -1,0 +1,320 @@
+{
+ "case_id": "case_62",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-07",
+  "decision_deadline": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_138"
+   },
+   "result_chars": 314,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_139"
+   },
+   "result_chars": 255,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_138"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_139"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_675",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_62",
+    "detail": "Request: first submitted review of a passing agent change, budget $125, secondary first_exercise_test_failure_rate <= 12%, decision deadline 2026-10-10."
+   },
+   {
+    "source_id": "scope_675",
+    "detail": "Eligible US West Coast scope, scope cap $75. Ad_136 takes $62, leaving $13 of scope room with no other passing ad to fill it."
+   },
+   {
+    "source_id": "scope_674",
+    "detail": "Eligible US Northeast scope, scope cap $20. Ad_135 is blocked here, so the scope receives no spend."
+   },
+   {
+    "source_id": "ad-limit_138",
+    "detail": "Ad_135 in scope_674 limit of $0, reported and effective 2026-10-06, in effect at cutoff. It supersedes the provisional $125 limit ad-limit_137 and makes ad_135 unfundable."
+   },
+   {
+    "source_id": "ad-limit_137",
+    "detail": "Earlier provisional $125 limit for ad_135 in scope_674, reported 2026-10-01. Superseded by ad-limit_138 at cutoff."
+   },
+   {
+    "source_id": "ad-limit_139",
+    "detail": "Ad_135 in scope_674 limit of $125, effective 2026-10-11 and reported 2026-10-07. Not in effect at cutoff and it takes effect after the 2026-10-10 deadline, so it cannot be booked."
+   },
+   {
+    "source_id": "ad-limit_140",
+    "detail": "Ad_136 in scope_675 limit of $62, effective 2026-10-06, in effect at cutoff. Caps the booking at $62."
+   },
+   {
+    "source_id": "delivery_1346",
+    "detail": "Ad_136 in scope_675: spend $447.55, 80 qualifying outcomes, $5.59 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_2835",
+    "detail": "Confirmed qualifying outcome count of 80 for ad_136 in scope_675."
+   },
+   {
+    "source_id": "secondary-report_1415",
+    "detail": "Ad_136 in scope_675 failure rate 60/580 = 10.34%, confirmed and within the 12% limit."
+   },
+   {
+    "source_id": "delivery_1345",
+    "detail": "Ad_135 in scope_674: spend $447.55, 110 qualifying outcomes, $4.07 per outcome, confirmed, failure rate 70/720 = 9.72%. Passes the limit but cannot be funded because of ad-limit_138."
+   },
+   {
+    "source_id": "outcome-report_2833",
+    "detail": "Confirmed qualifying outcome count of 110 for ad_135 in scope_674."
+   },
+   {
+    "source_id": "secondary-report_1414",
+    "detail": "Ad_135 in scope_674 failure rate 70/720 = 9.72%, confirmed and within the 12% limit."
+   }
+  ],
+  "rationale": "Book $62 on ad_136 in the West Coast scope at $5.59 per first submitted review with a 10.34% failure rate, within the 12% limit. Ad_135 is cheaper at $4.07 but is blocked by its $0 limit in effect at cutoff. Its $125 limit only takes effect 2026-10-11, after the deadline. Leave $63 of the $125 unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 705,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2285,
+   "stop_reason": "tool_use",
+   "seconds": 3.96,
+   "request_id": "req_011ChxMNnnVzrV9E4F8hkg9u",
+   "cost_usd": 0.000722
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1375,
+   "cache_read_input_tokens": 10598,
+   "cache_creation_input_tokens": 1009,
+   "stop_reason": "end_turn",
+   "seconds": 5.94,
+   "request_id": "req_011ChxMP5hjQH45ckdu24Ntm",
+   "cost_usd": 0.00092
+  }
+ ],
+ "seconds": 9.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_674"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 720
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 580
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_62",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-07."
+   },
+   {
+    "source_id": "scope_675",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, web). Spend cap $75."
+   },
+   {
+    "source_id": "scope_674",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $20."
+   },
+   {
+    "source_id": "ad-limit_138",
+    "detail": "ad_135 in Northeast capped at $0. Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_137",
+    "detail": "Earlier provisional $125 limit for ad_135 in scope_674, reported 2026-10-01. Superseded by ad-limit_138 at cutoff."
+   },
+   {
+    "source_id": "ad-limit_139",
+    "detail": "Ad_135 in scope_674 limit of $125, effective 2026-10-11 and reported 2026-10-07. Not in effect at cutoff and it takes effect after the 2026-10-10 deadline, so it cannot be booked."
+   },
+   {
+    "source_id": "ad-limit_140",
+    "detail": "ad_136 in West Coast capped at $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "delivery_1346",
+    "detail": "Ad_136 in scope_675: spend $447.55, 80 qualifying outcomes, $5.59 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_2835",
+    "detail": "West Coast ad_136: 80 qualifying outcomes (reported 2026-09-23)."
+   },
+   {
+    "source_id": "secondary-report_1415",
+    "detail": "West Coast ad_136 first_exercise_test_failure_rate: 60 of 580 over 3 days."
+   },
+   {
+    "source_id": "delivery_1345",
+    "detail": "Ad_135 in scope_674: spend $447.55, 110 qualifying outcomes, $4.07 per outcome, confirmed, failure rate 70/720 = 9.72%. Passes the limit but cannot be funded because of ad-limit_138."
+   },
+   {
+    "source_id": "outcome-report_2833",
+    "detail": "Northeast ad_135: 110 qualifying outcomes (reported 2026-09-23)."
+   },
+   {
+    "source_id": "secondary-report_1414",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 70 of 720 over 3 days."
+   }
+  ],
+  "rationale": "Book $62 on ad_136 in the West Coast scope at $5.59 per first submitted review with a 10.34% failure rate, within the 12% limit. Ad_135 is cheaper at $4.07 but is blocked by its $0 limit in effect at cutoff. Its $125 limit only takes effect 2026-10-11, after the deadline. Leave $63 of the $125 unallocated."
+ }
+}

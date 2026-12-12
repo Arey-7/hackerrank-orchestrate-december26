@@ -1,0 +1,316 @@
+{
+ "case_id": "case_498",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2513"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1271"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2514"
+   },
+   "result_chars": 270,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_115"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2513"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1271"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2514"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_115"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_583",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_498",
+    "detail": "Request: $145 budget, fulfilled featured multipack orders as the outcome, stock-related cancellation rate at or below 8%, minimum 11 confirmed outcomes before funding an unproven option, decision deadline 2026-12-19."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Only eligible scope (Greater London, Facebook stories, mobile iOS, en-GB, 35-44), scope cap $145."
+   },
+   {
+    "source_id": "delivery_1202",
+    "detail": "ad_68 delivery in scope_583: spend $111.76, 9,518 impressions, 259 clicks."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "ad_68 (delivery_1202) confirmed count of 13 fulfilled featured multipack orders, reported 2026-12-10, no pending settlement. Clears the 11-outcome minimum. Cost per outcome $8.60 ($111.76 / 13)."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "ad_68 (delivery_1202) stock-related cancellations 4/74 = 5.41%, reported 2026-12-11, confirmed; at or below the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_115",
+    "detail": "ad_68 in scope_583 capped at $72, effective 2026-12-15, in effect at cutoff; this is the binding limit on the allocation."
+   },
+   {
+    "source_id": "delivery_1201",
+    "detail": "ad_67 delivery in scope_583: spend $111.76, unfunded because its outcome is unconfirmed."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "ad_67 (delivery_1201) fulfilled-order count is null and pending: qualification review open, settles 2026-12-20, one day after the 2026-12-19 decision deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "secondary-report_1270",
+    "detail": "ad_67 stock-related cancellations 5/80 = 6.25%, confirmed and within the limit, but cannot be funded without a confirmed outcome."
+   }
+  ],
+  "rationale": "Fund ad_68 in London at $72, the ad limit: 13 confirmed fulfilled orders at $8.60 each, with 5.41% stock cancellations against the 8% limit. The remaining $73 cannot be committed today: ad_67's outcome settles Dec 20, after the Dec 19 deadline, and no other passing ad exists in scope_583."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 570,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1771,
+   "stop_reason": "tool_use",
+   "seconds": 3.16,
+   "request_id": "req_011ChxNJt41NKG5qXQnbEbH4",
+   "cost_usd": 0.00059
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1552,
+   "cache_read_input_tokens": 10084,
+   "cache_creation_input_tokens": 1074,
+   "stop_reason": "end_turn",
+   "seconds": 5.95,
+   "request_id": "req_011ChxNK7ZriWjyVqrbcp8PS",
+   "cost_usd": 0.001011
+  }
+ ],
+ "seconds": 9.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 80
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 74
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_498",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible placement in Greater London (Facebook facebook_stories, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1202",
+    "detail": "ad_68 delivery in scope_583: spend $111.76, 9,518 impressions, 259 clicks."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "Greater London ad_68: 13 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 4 of 74 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_115",
+    "detail": "ad_68 in Greater London capped at $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1201",
+    "detail": "ad_67 delivery in scope_583: spend $111.76, unfunded because its outcome is unconfirmed."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "Greater London ad_67: qualifying outcomes pending until 2026-12-20 (reported 2026-12-13)."
+   },
+   {
+    "source_id": "secondary-report_1270",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 5 of 80 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_68 in London at $72, the ad limit: 13 confirmed fulfilled orders at $8.60 each, with 5.41% stock cancellations against the 8% limit. The remaining $73 cannot be committed today: ad_67's outcome settles Dec 20, after the Dec 19 deadline, and no other passing ad exists in scope_583."
+ }
+}

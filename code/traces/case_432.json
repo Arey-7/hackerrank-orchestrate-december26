@@ -1,0 +1,371 @@
+{
+ "case_id": "case_432",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1224"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2411"
+   },
+   "result_chars": 265,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1223"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2410"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 3977,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1224"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2411"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1223"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2410"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_21"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_552",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_432",
+    "detail": "Request as_of 2026-12-09, budget $135, objective cost_per_outcome, secondary rejected_eligible_area_claim_rate <= 8%."
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Greater London, Facebook feed, eligible; the only eligible scope with a candidate passing or pending for this case."
+   },
+   {
+    "source_id": "scope_553",
+    "detail": "West Midlands, eligible = false; ad_21 there (delivery_1156, 10 confirmed claims, $17.12 per claim) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "ad_23 in scope_552 capped at $67.00, effective 2026-12-08, in effect at cutoff; binds the allocation."
+   },
+   {
+    "source_id": "delivery_1155",
+    "detail": "ad_23 delivery in scope_552: spend $406.60 and 50 confirmed claims."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "ad_23 (delivery_1155) confirmed eligible gift claims count 50, reported 2026-12-01, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "ad_23 (delivery_1155) rejected eligible area claims 30 of 495 = 6.06%, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "delivery_1154",
+    "detail": "ad_21 delivery in scope_552: spend $342.35 and 670 claims in the secondary denominator; qualifying count not yet available."
+   },
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "ad_21 (delivery_1154) confirmed-claim count is null, 'Qualification review still open', settles 2026-12-12, one day after the 2026-12-11 decision deadline."
+   },
+   {
+    "source_id": "secondary-report_1223",
+    "detail": "ad_21 (delivery_1154) rejected eligible area claims 40 of 670 = 5.97%, confirmed, passes limit but cannot fund without a confirmed outcome."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "ad_21 creative card: 6.06s clip; no product visible; on-screen 'Send a free gift secretly' at 00:01.5-00:04.7; shutter logo 00:04.8-00:06.1; no CTA shown on screen."
+   }
+  ],
+  "rationale": "Commit ad_23 in Greater London at $67, its ad ceiling, for $8.13 per confirmed claim at a 6.06% rejection rate that passes the 8% limit. Keep the remaining $68 unallocated: ad_21's claim count settles on 2026-12-12, after the 2026-12-11 deadline, and the West Midlands scope is ineligible. Do not start a follow-up ad_21 test, because its count is not settled at zero."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[video-segment_ad_21_creative]: unknown source_id video-segment_ad_21_creative"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 789,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2310,
+   "stop_reason": "tool_use",
+   "seconds": 3.18,
+   "request_id": "req_011ChxNA4dkGSx2b8gq37zvs",
+   "cost_usd": 0.000767
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1973,
+   "cache_read_input_tokens": 10623,
+   "cache_creation_input_tokens": 2920,
+   "stop_reason": "end_turn",
+   "seconds": 8.39,
+   "request_id": "req_011ChxNAJFnmKG3HrYagrVKM",
+   "cost_usd": 0.001458
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1450,
+   "cache_read_input_tokens": 13543,
+   "cache_creation_input_tokens": 2056,
+   "stop_reason": "end_turn",
+   "seconds": 5.49,
+   "request_id": "req_011ChxNAv9HxwNcBhj93K1rp",
+   "cost_usd": 0.001118
+  }
+ ],
+ "seconds": 17.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 342.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 670
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 406.6,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 495
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_432",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS)."
+   },
+   {
+    "source_id": "scope_553",
+    "detail": "West Midlands, eligible = false; ad_21 there (delivery_1156, 10 confirmed claims, $17.12 per claim) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "ad_23 in Greater London capped at $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1155",
+    "detail": "ad_23 delivery in scope_552: spend $406.60 and 50 confirmed claims."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "Greater London ad_23: 50 qualifying outcomes (reported 2026-12-01)."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 30 of 495 over 3 days."
+   },
+   {
+    "source_id": "delivery_1154",
+    "detail": "ad_21 delivery in scope_552: spend $342.35 and 670 claims in the secondary denominator; qualifying count not yet available."
+   },
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "Greater London ad_21: qualifying outcomes pending until 2026-12-12 (reported 2026-12-06)."
+   },
+   {
+    "source_id": "secondary-report_1223",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 40 of 670 over 3 days."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "ad_21 creative card: 6.06s clip; no product visible; on-screen 'Send a free gift secretly' at 00:01.5-00:04.7; shutter logo 00:04.8-00:06.1; no CTA shown on screen."
+   }
+  ],
+  "rationale": "Commit ad_23 in Greater London at $67, its ad ceiling, for $8.13 per confirmed claim at a 6.06% rejection rate that passes the 8% limit. Keep the remaining $68 unallocated: ad_21's claim count settles on 2026-12-12, after the 2026-12-11 deadline, and the West Midlands scope is ineligible. Do not start a follow-up ad_21 test, because its count is not settled at zero."
+ }
+}

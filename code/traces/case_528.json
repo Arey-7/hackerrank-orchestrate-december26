@@ -1,0 +1,396 @@
+{
+ "case_id": "case_528",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_528",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_528"
+   },
+   "result_chars": 3733,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_chars": 2174,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 2109,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_528"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_174"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_97"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope_id": "scope_211",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the opening line 'Check the PUMA app for products you can order during the drop.' in the Colorado ad and do not revert to the 'Looking for early-access drops?' opener.",
+    "reference": "ad_174 ad_copy, first line; ab-test_528 arm_02 changed element",
+    "reason": "The edit is already live in ad_174, the Colorado ad that the A/B test favored. It delivered 147 fulfilled first app orders at $3.31 each, against 84 at $5.80 for the control ad_97, and its seven-day uninstall rate of 8.85% is under the 10% limit.",
+    "source_id": "ab-test_528"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_528",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad copy (control: 'Looking for early-access drops?' vs treatment: 'Check the PUMA app for products you can order during the drop.')"
+    ],
+    "held_fixed": [
+     "Colorado scope_211 audience",
+     "Instagram feed placement",
+     "delivery date 2026-09-04",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Install Now'",
+     "arm spend $486.92"
+    ],
+    "finding": "Arm_02 (ad_174, delivery_652) had 147 qualifying outcomes at $3.31 per fulfilled first order and 70/791 (8.85%) seven-day uninstalls, which meets the 10% limit. Arm_01 (ad_97, delivery_651) had 84 outcomes at $5.80 and 63/665 (9.47%) uninstalls, which also passes. Both outcome reports carry no measurement definition or settlement date, and both secondary reports are final. The test isolates the opening line, so the credit applies to that line only.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_528",
+    "detail": "Request: cost per fulfilled first app order, $130 budget, seven-day uninstall rate at or below 10%, decision deadline 2026-10-21."
+   },
+   {
+    "source_id": "scope_211",
+    "detail": "Colorado Instagram feed iOS scope, eligible, scope cap $130."
+   },
+   {
+    "source_id": "scope_212",
+    "detail": "Texas Android scope, ineligible; excluded from funding."
+   },
+   {
+    "source_id": "ab-test_528",
+    "detail": "Completed Colorado test. arm_01 is ad_97 and arm_02 is ad_174. Both arms spent $486.92 on the same audience and placement."
+   },
+   {
+    "source_id": "delivery_652",
+    "detail": "ad_174 Colorado delivery: $486.92 spend, 147 qualifying outcomes, $3.31 per outcome."
+   },
+   {
+    "source_id": "delivery_651",
+    "detail": "ad_97 Colorado delivery: $486.92 spend, 84 qualifying outcomes, $5.80 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1360",
+    "detail": "ad_174 qualifying outcome count of 147, reported 2026-09-08, final with no settlement date."
+   },
+   {
+    "source_id": "outcome-report_1358",
+    "detail": "ad_97 qualifying outcome count of 84, reported 2026-09-08, final with no settlement date."
+   },
+   {
+    "source_id": "secondary-report_746",
+    "detail": "ad_174 seven-day uninstall rate 70/791 = 8.85%, meets the 10% limit, final."
+   },
+   {
+    "source_id": "secondary-report_745",
+    "detail": "ad_97 seven-day uninstall rate 63/665 = 9.47%, meets the 10% limit, final."
+   },
+   {
+    "source_id": "ad_174",
+    "detail": "Ad copy opens with 'Check the PUMA app for products you can order during the drop.' The creative card shows the same still image as ad_97."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Ad copy opens with 'Looking for early-access drops?' This is the control opener."
+   }
+  ],
+  "rationale": "Yes. The winning opener is already in ad_174, the Colorado ad, which costs $3.31 per fulfilled first app order against $5.80 for ad_97. Its 8.85% seven-day uninstall rate passes the 10% limit. Scope cap and budget are both $130, so the full $130 goes to ad_174."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 398,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2149,
+   "stop_reason": "tool_use",
+   "seconds": 2.49,
+   "request_id": "req_011ChxNN4iHgCykFwZjUQCci",
+   "cost_usd": 0.000551
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3312,
+   "cache_read_input_tokens": 10462,
+   "cache_creation_input_tokens": 3693,
+   "stop_reason": "end_turn",
+   "seconds": 13.8,
+   "request_id": "req_011ChxNNFKmPTH9DPFGJPLhK",
+   "cost_usd": 0.002222
+  }
+ ],
+ "seconds": 16.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "spend_usd": 486.92,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 791
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "spend_usd": 486.92,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 665
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the opening line 'Check the PUMA app for products you can order during the drop.' in the Colorado ad and do not revert to the 'Looking for early-access drops?' opener.",
+    "reference": "ad_174 ad_copy, first line; ab-test_528 arm_02 changed element",
+    "reason": "The edit is already live in ad_174, the Colorado ad that the A/B test favored. It delivered 147 fulfilled first app orders at $3.31 each, against 84 at $5.80 for the control ad_97, and its seven-day uninstall rate of 8.85% is under the 10% limit.",
+    "source_id": "ab-test_528"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_528",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad copy (control: 'Looking for early-access drops?' vs treatment: 'Check the PUMA app for products you can order during the drop.')"
+    ],
+    "held_fixed": [
+     "Colorado scope_211 audience",
+     "Instagram feed placement",
+     "delivery date 2026-09-04",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Install Now'",
+     "arm spend $486.92"
+    ],
+    "finding": "Arm_02 (ad_174, delivery_652) had 147 qualifying outcomes at $3.31 per fulfilled first order and 70/791 (8.85%) seven-day uninstalls, which meets the 10% limit. Arm_01 (ad_97, delivery_651) had 84 outcomes at $5.80 and 63/665 (9.47%) uninstalls, which also passes. Both outcome reports carry no measurement definition or settlement date, and both secondary reports are final. The test isolates the opening line, so the credit applies to that line only."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_528",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-17."
+   },
+   {
+    "source_id": "scope_211",
+    "detail": "Eligible placement in Colorado (Instagram instagram_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_212",
+    "detail": "Texas Android scope, ineligible; excluded from funding."
+   },
+   {
+    "source_id": "ab-test_528",
+    "detail": "Completed Colorado test. arm_01 is ad_97 and arm_02 is ad_174. Both arms spent $486.92 on the same audience and placement."
+   },
+   {
+    "source_id": "delivery_652",
+    "detail": "ad_174 Colorado delivery: $486.92 spend, 147 qualifying outcomes, $3.31 per outcome."
+   },
+   {
+    "source_id": "delivery_651",
+    "detail": "ad_97 Colorado delivery: $486.92 spend, 84 qualifying outcomes, $5.80 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1360",
+    "detail": "Colorado ad_174: 147 qualifying outcomes (reported 2026-09-08)."
+   },
+   {
+    "source_id": "outcome-report_1358",
+    "detail": "Colorado ad_97: 84 qualifying outcomes (reported 2026-09-08)."
+   },
+   {
+    "source_id": "secondary-report_746",
+    "detail": "Colorado ad_174 seven_day_uninstall_rate: 70 of 791 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_745",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 63 of 665 over 7 days."
+   },
+   {
+    "source_id": "ad_174",
+    "detail": "Ad copy opens with 'Check the PUMA app for products you can order during the drop.' The creative card shows the same still image as ad_97."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Ad copy opens with 'Looking for early-access drops?' This is the control opener."
+   }
+  ],
+  "rationale": "Yes. The winning opener is already in ad_174, the Colorado ad, which costs $3.31 per fulfilled first app order against $5.80 for ad_97. Its 8.85% seven-day uninstall rate passes the 10% limit. Scope cap and budget are both $130, so the full $130 goes to ad_174."
+ }
+}

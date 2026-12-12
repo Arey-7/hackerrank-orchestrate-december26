@@ -1,0 +1,371 @@
+{
+ "case_id": "case_316",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 4,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3379"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3375"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1676"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1607"
+   },
+   "result_chars": 997,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1605"
+   },
+   "result_chars": 1004,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3379"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3375"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1676"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1607"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1605"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_843",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_316",
+    "detail": "Request: $140 budget, minimize cost per unique confirmed intended guide download, failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_843",
+    "detail": "Canada desktop web en-CA scope, eligible, scope cap $140. Chosen scope."
+   },
+   {
+    "source_id": "delivery_1607",
+    "detail": "ad_25 delivery in scope_843: spend $269.55, 105 confirmed unique intended downloads, cost per outcome $2.57."
+   },
+   {
+    "source_id": "outcome-report_3379",
+    "detail": "Confirmed count 105 for delivery_1607, reported 2026-02-08, no settlement pending, no revision."
+   },
+   {
+    "source_id": "secondary-report_1676",
+    "detail": "failed_guide_delivery_rate 25/500 = 5.0% for delivery_1607, reported 2026-02-10, settled, meets the 8% limit."
+   },
+   {
+    "source_id": "delivery_1605",
+    "detail": "ad_24 delivery in scope_841 (US desktop): spend $269.55, 75 confirmed downloads, cost per outcome $3.59, failed delivery 25/450 = 5.56%, passes. Next-best passing option, lower efficiency."
+   },
+   {
+    "source_id": "outcome-report_3375",
+    "detail": "Confirmed count 75 for delivery_1605, reported 2026-02-08, settled."
+   },
+   {
+    "source_id": "scope_840",
+    "detail": "US mobile iOS scope, eligible, but scope cap $0, so ad_24 there is blocked despite the lowest raw cost per outcome ($2.34 on 115 downloads, 6.35% failed delivery)."
+   },
+   {
+    "source_id": "scope_842",
+    "detail": "Canada mobile Android scope marked ineligible; ad_25 there (90 downloads at $3.00 each) is evidence only."
+   }
+  ],
+  "rationale": "Fund ad_25 in scope_843 for the full $140, since its confirmed $2.57 per unique download is the best passing result in an eligible, funded scope. Its failed delivery rate is 5.0%, under the 8% limit. The lower $2.34 result in scope_840 is blocked by its $0 cap, and the US desktop option ($3.59) is less efficient."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 802,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2585,
+   "stop_reason": "tool_use",
+   "seconds": 3.9,
+   "request_id": "req_011ChxMu3ufqHCjTDD48cTPh",
+   "cost_usd": 0.000808
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1243,
+   "cache_read_input_tokens": 10898,
+   "cache_creation_input_tokens": 2104,
+   "stop_reason": "end_turn",
+   "seconds": 5.94,
+   "request_id": "req_011ChxMuLamoMViP5hLfJvnX",
+   "cost_usd": 0.000994
+  }
+ ],
+ "seconds": 9.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_840"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 315
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_841"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 450
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 500
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_316",
+    "detail": "$140 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-21."
+   },
+   {
+    "source_id": "scope_843",
+    "detail": "Eligible placement in Canada (Facebook facebook_feed, web). Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1607",
+    "detail": "ad_25 delivery in scope_843: spend $269.55, 105 confirmed unique intended downloads, cost per outcome $2.57."
+   },
+   {
+    "source_id": "outcome-report_3379",
+    "detail": "Canada ad_25: 105 qualifying outcomes (reported 2026-02-08)."
+   },
+   {
+    "source_id": "secondary-report_1676",
+    "detail": "Canada ad_25 failed_guide_delivery_rate: 25 of 500 over 3 days."
+   },
+   {
+    "source_id": "delivery_1605",
+    "detail": "ad_24 delivery in scope_841 (US desktop): spend $269.55, 75 confirmed downloads, cost per outcome $3.59, failed delivery 25/450 = 5.56%, passes. Next-best passing option, lower efficiency."
+   },
+   {
+    "source_id": "outcome-report_3375",
+    "detail": "United States ad_24: 75 qualifying outcomes (reported 2026-02-08)."
+   },
+   {
+    "source_id": "scope_840",
+    "detail": "Eligible placement in United States (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_842",
+    "detail": "Canada mobile Android scope marked ineligible; ad_25 there (90 downloads at $3.00 each) is evidence only."
+   },
+   {
+    "source_id": "outcome-report_3373",
+    "detail": "United States ad_24: 115 qualifying outcomes (reported 2026-02-08)."
+   },
+   {
+    "source_id": "secondary-report_1673",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 20 of 315 over 3 days."
+   },
+   {
+    "source_id": "scope_841",
+    "detail": "Eligible placement in United States (Facebook facebook_feed, web). Spend cap $140."
+   },
+   {
+    "source_id": "secondary-report_1674",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 25 of 450 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_25 in scope_843 for the full $140, since its confirmed $2.57 per unique download is the best passing result in an eligible, funded scope. Its failed delivery rate is 5.0%, under the 8% limit. The lower $2.34 result in scope_840 is blocked by its $0 cap, and the US desktop option ($3.59) is less efficient."
+ }
+}

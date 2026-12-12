@@ -1,0 +1,360 @@
+{
+ "case_id": "case_179",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1913"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1915"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1006"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1007"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_937"
+   },
+   "result_chars": 981,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_938"
+   },
+   "result_chars": 982,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1913"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1915"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1006"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1007"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_937"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_938"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_409",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_179",
+    "detail": "Request: max_confirmed_outcomes on net fulfilled featured Apple units, late gift fulfillment rate <= 6%, $125 budget, as_of 2026-12-20."
+   },
+   {
+    "source_id": "scope_409",
+    "detail": "Twin Cities Google Ads mobile iOS scope, eligible = 1, no scope cap in effect. Both passing ads run here."
+   },
+   {
+    "source_id": "scope_410",
+    "detail": "Chicago scope, eligible = 0. Ad_09 there (198 vs 252 outcomes, 5.0% limit pass) is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_937",
+    "detail": "ad_09 in scope_409: $870.39 spend, 198 confirmed net fulfilled units, cost per outcome $4.40."
+   },
+   {
+    "source_id": "outcome-report_1913",
+    "detail": "ad_09 net fulfilled featured Apple units = 198, reported 2026-12-14, confirmed, no settlement date, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_1006",
+    "detail": "ad_09 late gift fulfillment 36/600 = 6.0%, reported 2026-12-15, confirmed. Passes the <= 6% limit on equality."
+   },
+   {
+    "source_id": "delivery_938",
+    "detail": "ad_11 in scope_409: $870.39 spend, 153 confirmed net fulfilled units, cost per outcome $5.69."
+   },
+   {
+    "source_id": "outcome-report_1915",
+    "detail": "ad_11 net fulfilled featured Apple units = 153, reported 2026-12-14, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1007",
+    "detail": "ad_11 late gift fulfillment 30/750 = 4.0%, reported 2026-12-15, confirmed. Passes the limit with more headroom."
+   },
+   {
+    "source_id": "outcome-report_1912",
+    "detail": "ad_09 funnel step featured_units_ordered = 606 (not qualifying; context only)."
+   },
+   {
+    "source_id": "outcome-report_1914",
+    "detail": "ad_11 funnel step featured_units_ordered = 774 (not qualifying; context only)."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities with the full $125. At equal spend it has 198 confirmed net fulfilled units versus 153 for ad_11, and its 6.0% late-fulfillment rate meets the 6% limit on equality. Both results are confirmed with no pending settlement, so the booking stands."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 441,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2109,
+   "stop_reason": "tool_use",
+   "seconds": 1.77,
+   "request_id": "req_011ChxMd2kGrzxVZUktJw2dw",
+   "cost_usd": 0.000568
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1610,
+   "cache_read_input_tokens": 10422,
+   "cache_creation_input_tokens": 1845,
+   "stop_reason": "end_turn",
+   "seconds": 6.79,
+   "request_id": "req_011ChxMdAPuKnXJ6JAPvm1zK",
+   "cost_usd": 0.00114
+  }
+ ],
+ "seconds": 8.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 198,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 600
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 153,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 750
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_179",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_409",
+    "detail": "Eligible placement in Twin Cities (Google Ads google_display, iOS)."
+   },
+   {
+    "source_id": "scope_410",
+    "detail": "Chicago scope, eligible = 0. Ad_09 there (198 vs 252 outcomes, 5.0% limit pass) is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_937",
+    "detail": "ad_09 in scope_409: $870.39 spend, 198 confirmed net fulfilled units, cost per outcome $4.40."
+   },
+   {
+    "source_id": "outcome-report_1913",
+    "detail": "Twin Cities ad_09: 198 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_1006",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 36 of 600 over 3 days."
+   },
+   {
+    "source_id": "delivery_938",
+    "detail": "ad_11 in scope_409: $870.39 spend, 153 confirmed net fulfilled units, cost per outcome $5.69."
+   },
+   {
+    "source_id": "outcome-report_1915",
+    "detail": "Twin Cities ad_11: 153 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_1007",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 30 of 750 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1912",
+    "detail": "ad_09 funnel step featured_units_ordered = 606 (not qualifying; context only)."
+   },
+   {
+    "source_id": "outcome-report_1914",
+    "detail": "ad_11 funnel step featured_units_ordered = 774 (not qualifying; context only)."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities with the full $125. At equal spend it has 198 confirmed net fulfilled units versus 153 for ad_11, and its 6.0% late-fulfillment rate meets the 6% limit on equality. Both results are confirmed with no pending settlement, so the booking stands."
+ }
+}

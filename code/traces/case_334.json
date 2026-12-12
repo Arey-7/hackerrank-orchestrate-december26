@@ -1,0 +1,496 @@
+{
+ "case_id": "case_334",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_334",
+  "campaign_id": "campaign_04",
+  "question": "The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-10",
+  "decision_deadline": "2026-12-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 33
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1616"
+   },
+   "result_chars": 1147,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1617"
+   },
+   "result_chars": 1012,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1618"
+   },
+   "result_chars": 1012,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3399"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3401"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3403"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1685"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1686"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1687"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3368,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1616"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1617"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1618"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3399"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3401"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3403"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1685"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1686"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1687"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_850",
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_851",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_334",
+    "detail": "Request: budget USD 135, cost per confirmed free-gift claim, secondary rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-10."
+   },
+   {
+    "source_id": "scope_850",
+    "detail": "Greater London, eligible, scope cap USD 67; ad_23 is the best passing candidate here at $6.15 per confirmed claim (delivery_1617: $1,119.43 / 182)."
+   },
+   {
+    "source_id": "scope_851",
+    "detail": "West Midlands, eligible, scope cap USD 35; ad_23 is the only candidate and passes at $18.30 per confirmed claim (delivery_1618: $1,189.50 / 65)."
+   },
+   {
+    "source_id": "delivery_1617",
+    "detail": "ad_23 in scope_850: 182 confirmed eligible gift claims, spend $1,119.43, cost per outcome $6.15."
+   },
+   {
+    "source_id": "outcome-report_3401",
+    "detail": "Confirmed eligible gift claim count 182 for delivery_1617 (ad_23, scope_850), reported 2026-11-26, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1686",
+    "detail": "Rejected eligible-area claim rate for delivery_1617 (ad_23, scope_850): 52/988 = 5.26%, reported 2026-11-27, passes the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_281",
+    "detail": "Ad limit for ad_23 in scope_850: USD 67, in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1618",
+    "detail": "ad_23 in scope_851: 65 confirmed eligible gift claims, spend $1,189.50, cost per outcome $18.30. No ad limit is recorded for this scope, so only the scope cap of USD 35 binds."
+   },
+   {
+    "source_id": "outcome-report_3403",
+    "detail": "Confirmed eligible gift claim count 65 for delivery_1618 (ad_23, scope_851), reported 2026-11-26."
+   },
+   {
+    "source_id": "secondary-report_1687",
+    "detail": "Rejected eligible-area claim rate for delivery_1618 (ad_23, scope_851): 39/637 = 6.12%, reported 2026-11-27, passes the limit."
+   },
+   {
+    "source_id": "delivery_1616",
+    "detail": "ad_21 in scope_850: 104 confirmed claims, cost per outcome $10.76. Passes the limit at 26/637 = 4.08%, but it is worse than ad_23 in the same scope and the scope is already full."
+   },
+   {
+    "source_id": "outcome-report_3399",
+    "detail": "Confirmed eligible gift claim count 104 for delivery_1616 (ad_21)."
+   },
+   {
+    "source_id": "secondary-report_1685",
+    "detail": "Rejected eligible-area claim rate for delivery_1616 (ad_21): 26/637 = 4.08%."
+   },
+   {
+    "source_id": "outcome-report_3404",
+    "detail": "Planning deck credited-outcomes report of 182 is attached to delivery_1616 (ad_21). It is a deck figure, not a qualifying confirmed count, and it matches ad_23's 182 confirmed claims, not ad_21's 104. Not used for funding."
+   },
+   {
+    "source_id": "ad-limit_280",
+    "detail": "Ad limit for ad_21 in scope_850: USD 67, in effect at cutoff. Not binding because the scope is already full."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer. Its outcome is engagement or paid fulfilled orders, not confirmed eligible gift claims, and its measurement window differs. Not used as a benchmark."
+   }
+  ],
+  "rationale": "Fund ad_23 in both approved areas: $67 in Greater London at $6.15 per confirmed claim, and $35 in West Midlands at $18.30 per claim. Both pass the 8% rejected-claim limit at 5.26% and 6.12%. The remaining $33 has no approved room, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1351,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2500,
+   "stop_reason": "tool_use",
+   "seconds": 5.73,
+   "request_id": "req_011ChxMw4PFVPiD62pQicqJQ",
+   "cost_usd": 0.001072
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3196,
+   "cache_read_input_tokens": 10813,
+   "cache_creation_input_tokens": 5083,
+   "stop_reason": "end_turn",
+   "seconds": 13.08,
+   "request_id": "req_011ChxMwUtQ3B3KVcc2QMDGx",
+   "cost_usd": 0.002342
+  }
+ ],
+ "seconds": 18.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 33,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "spend_usd": 1119.43,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 637
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "spend_usd": 1119.43,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 988
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "spend_usd": 1189.5,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 18.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 637
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_334",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-10."
+   },
+   {
+    "source_id": "scope_850",
+    "detail": "Eligible placement in Greater London (Instagram instagram_reels, iOS). Spend cap $67."
+   },
+   {
+    "source_id": "scope_851",
+    "detail": "Eligible placement in West Midlands (Instagram instagram_reels, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1617",
+    "detail": "ad_23 in scope_850: 182 confirmed eligible gift claims, spend $1,119.43, cost per outcome $6.15."
+   },
+   {
+    "source_id": "outcome-report_3401",
+    "detail": "Greater London ad_23: 182 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "secondary-report_1686",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 52 of 988 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_281",
+    "detail": "ad_23 in Greater London capped at $67. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1618",
+    "detail": "ad_23 in scope_851: 65 confirmed eligible gift claims, spend $1,189.50, cost per outcome $18.30. No ad limit is recorded for this scope, so only the scope cap of USD 35 binds."
+   },
+   {
+    "source_id": "outcome-report_3403",
+    "detail": "West Midlands ad_23: 65 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "secondary-report_1687",
+    "detail": "West Midlands ad_23 rejected_eligible_area_claim_rate: 39 of 637 over 3 days."
+   },
+   {
+    "source_id": "delivery_1616",
+    "detail": "ad_21 in scope_850: 104 confirmed claims, cost per outcome $10.76. Passes the limit at 26/637 = 4.08%, but it is worse than ad_23 in the same scope and the scope is already full."
+   },
+   {
+    "source_id": "outcome-report_3399",
+    "detail": "Greater London ad_21: 104 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "secondary-report_1685",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 26 of 637 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3404",
+    "detail": "Planning deck credited-outcomes report of 182 is attached to delivery_1616 (ad_21). It is a deck figure, not a qualifying confirmed count, and it matches ad_23's 182 confirmed claims, not ad_21's 104. Not used for funding."
+   },
+   {
+    "source_id": "ad-limit_280",
+    "detail": "ad_21 in Greater London capped at $67. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer. Its outcome is engagement or paid fulfilled orders, not confirmed eligible gift claims, and its measurement window differs. Not used as a benchmark."
+   }
+  ],
+  "rationale": "Fund ad_23 in both approved areas: $67 in Greater London at $6.15 per confirmed claim, and $35 in West Midlands at $18.30 per claim. Both pass the 8% rejected-claim limit at 5.26% and 6.12%. The remaining $33 has no approved room, so it stays unallocated."
+ }
+}

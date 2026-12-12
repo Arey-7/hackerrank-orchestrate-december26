@@ -1,0 +1,363 @@
+{
+ "case_id": "case_561",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_561"
+   },
+   "result_chars": 3834,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 4129,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_707"
+   },
+   "result_chars": 212,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_561"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_166"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_707"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_187",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01 (ad_67, control, delivery_614)",
+     "arm_02 (ad_166, opening line treatment, delivery_615)"
+    ],
+    "varied": [
+     "Added opening line to the existing ad copy (arm_02 opens 'Check participating retailers for the featured multipack before the holidays.')"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "Instagram feed placement",
+     "Delivery date 2026-12-05",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Learn more'",
+     "Arm spend $641.41"
+    ],
+    "finding": "Control arm_01 (ad_67): $641.41 spend, 98 confirmed fulfilled featured multipack orders, $6.54 per order, stock-related cancellation 49/672 = 7.29%, meets the 8% limit. Treatment arm_02 (ad_166): $641.41 spend, 161 confirmed orders, $3.98 per order, but its stock-related cancellation count is null (denominator 636) and settles on 2026-12-23, after the 2026-12-22 decision deadline. The treatment cannot be booked today. Its lower cost per order is not yet usable under the limit rule.",
+    "decision_rule": "Switch Greater London to the treatment only after secondary-report_707 settles on or before 2026-12-23 and shows stock-related cancellation at or below 8% with cost per fulfilled order still below $6.54. Until then keep ad_67 at $145. Re-check on the next flight.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Secondary result for ad_166 settles 2026-12-23, one day after the 2026-12-22 deadline, so the edit cannot be applied before the decision deadline. Next-flight application is possible only if the settled result passes."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_561",
+    "detail": "Completed Greater London A/B test; arm_01 is ad_67 (control), arm_02 is ad_166 (treatment with opening line); reported 2026-12-17."
+   },
+   {
+    "source_id": "delivery_614",
+    "detail": "ad_67 delivery in scope_187: spend $641.41, 98 qualifying outcomes, cost per outcome $6.54."
+   },
+   {
+    "source_id": "delivery_615",
+    "detail": "ad_166 delivery in scope_187: spend $641.41, 161 qualifying outcomes, cost per outcome $3.98; secondary result pending."
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "Confirmed qualifying count of 98 orders for ad_67 (delivery_614), reported 2026-12-13."
+   },
+   {
+    "source_id": "outcome-report_1286",
+    "detail": "Confirmed qualifying count of 161 orders for ad_166 (delivery_615), reported 2026-12-13."
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "ad_67 stock-related cancellation 49/672 = 7.29%, confirmed, meets the <=8% limit (reported 2026-12-18)."
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "ad_166 stock-related cancellation numerator null, denominator 636, pending; settles 2026-12-23 (reported 2026-12-18)."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Greater London eligible scope, scope cap $145, the only eligible scope for this case."
+   },
+   {
+    "source_id": "scope_188",
+    "detail": "West Midlands scope is ineligible (eligible=0), so ad_68 is evidence only and not funded."
+   },
+   {
+    "source_id": "case_561",
+    "detail": "Request: fund within $145 budget, cost per fulfilled featured multipack order, stock-related cancellation at or below 8%, decision deadline 2026-12-22."
+   }
+  ],
+  "rationale": "Keep ad_67 at the full $145 in Greater London: it passes the 8% limit at 7.29% (49/672) and costs $6.54 per fulfilled order. The opening-line edit (ad_166) shows $3.98 per order, but its cancellation result settles 2026-12-23, after the 2026-12-22 deadline, so it cannot be booked or applied before the next flight yet."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 298,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2160,
+   "stop_reason": "tool_use",
+   "seconds": 1.85,
+   "request_id": "req_011ChxNRbFfBP24Bw4g4Q1tw",
+   "cost_usd": 0.000503
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2693,
+   "cache_read_input_tokens": 10473,
+   "cache_creation_input_tokens": 3761,
+   "stop_reason": "end_turn",
+   "seconds": 11.21,
+   "request_id": "req_011ChxNRj8viBFxY7DaGAAHx",
+   "cost_usd": 0.001922
+  }
+ ],
+ "seconds": 13.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "settles_on": "2026-12-23"
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 672
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01 (ad_67, control, delivery_614)",
+     "arm_02 (ad_166, opening line treatment, delivery_615)"
+    ],
+    "varied": [
+     "Added opening line to the existing ad copy (arm_02 opens 'Check participating retailers for the featured multipack before the holidays.')"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "Instagram feed placement",
+     "Delivery date 2026-12-05",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Learn more'",
+     "Arm spend $641.41"
+    ],
+    "finding": "Control arm_01 (ad_67): $641.41 spend, 98 confirmed fulfilled featured multipack orders, $6.54 per order, stock-related cancellation 49/672 = 7.29%, meets the 8% limit. Treatment arm_02 (ad_166): $641.41 spend, 161 confirmed orders, $3.98 per order, but its stock-related cancellation count is null (denominator 636) and settles on 2026-12-23, after the 2026-12-22 decision deadline. The treatment cannot be booked today. Its lower cost per order is not yet usable under the limit rule.",
+    "decision_rule": "Switch Greater London to the treatment only after secondary-report_707 settles on or before 2026-12-23 and shows stock-related cancellation at or below 8% with cost per fulfilled order still below $6.54. Until then keep ad_67 at $145. Re-check on the next flight.",
+    "timing_note": "Secondary result for ad_166 settles 2026-12-23, one day after the 2026-12-22 deadline, so the edit cannot be applied before the decision deadline. Next-flight application is possible only if the settled result passes."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_561",
+    "detail": "Completed Greater London A/B test; arm_01 is ad_67 (control), arm_02 is ad_166 (treatment with opening line); reported 2026-12-17."
+   },
+   {
+    "source_id": "delivery_614",
+    "detail": "ad_67 delivery in scope_187: spend $641.41, 98 qualifying outcomes, cost per outcome $6.54."
+   },
+   {
+    "source_id": "delivery_615",
+    "detail": "ad_166 delivery in scope_187: spend $641.41, 161 qualifying outcomes, cost per outcome $3.98; secondary result pending."
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "Greater London ad_67: 98 qualifying outcomes (reported 2026-12-13)."
+   },
+   {
+    "source_id": "outcome-report_1286",
+    "detail": "Greater London ad_166: 161 qualifying outcomes (reported 2026-12-13)."
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 49 of 672 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "Greater London ad_166 stock_related_cancellation_rate: pending until 2026-12-23."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Eligible placement in Greater London (Instagram instagram_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_188",
+    "detail": "West Midlands scope is ineligible (eligible=0), so ad_68 is evidence only and not funded."
+   },
+   {
+    "source_id": "case_561",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-19."
+   }
+  ],
+  "rationale": "Keep ad_67 at the full $145 in Greater London: it passes the 8% limit at 7.29% (49/672) and costs $6.54 per fulfilled order. The opening-line edit (ad_166) shows $3.98 per order, but its cancellation result settles 2026-12-23, after the 2026-12-22 deadline, so it cannot be booked or applied before the next flight yet."
+ }
+}

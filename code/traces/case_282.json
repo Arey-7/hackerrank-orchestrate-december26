@@ -1,0 +1,562 @@
+{
+ "case_id": "case_282",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_282",
+  "campaign_id": "campaign_07",
+  "question": "Mumbai asks which DailyObjects ad supports the stronger net contribution after offer credits and media. Compare the two signed reservations with the return ceiling and leave the money open if neither has positive value. Credit only paid and fulfilled eligible Stack Leatherette orders still kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": 150,
+  "objective": "net_value",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.65,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1100"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1101"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2130"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2132"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 11261,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1594,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(150*196/904.12)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(150*154/904.12)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "150*196//904.12"
+   },
+   "result_chars": 46,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "150*154//904.12"
+   },
+   "result_chars": 46,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "32*(6.00-0.65)-150"
+   },
+   "result_chars": 49,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "25*(9.40-0.65)-150"
+   },
+   "result_chars": 50,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_471",
+      "ad_id": "ad_33"
+     }
+    ],
+    "budget_usd": 150,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 404,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1100"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1101"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2130"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2132"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_33"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_34"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(150*196/904.12)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(150*154/904.12)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "150*196//904.12"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "150*154//904.12"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "32*(6.00-0.65)-150"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "25*(9.40-0.65)-150"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_471",
+        "ad_id": "ad_33"
+       }
+      ],
+      "budget_usd": 150,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_471",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides the baseline: ad_34 replaces ad_33 at scope_471 because the two reservations are full-budget alternatives and ad_34 has the higher projected net contribution.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_282",
+    "detail": "Request: $150 budget, reservations are full-budget alternatives, $0.65 incentive per order, return rate must be at most 10%, and deadline May 17, 2026."
+   },
+   {
+    "source_id": "ad-limit_746",
+    "detail": "ad_33 at scope_471: $150 signed reservation, $6.00 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_748",
+    "detail": "ad_34 at scope_471: $150 signed reservation, $9.40 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "delivery_1031",
+    "detail": "ad_33 at scope_471: $904.12 spend, 196 retained eligible Stack orders (historical base for projection)."
+   },
+   {
+    "source_id": "delivery_1032",
+    "detail": "ad_34 at scope_471: $904.12 spend, 154 retained eligible Stack orders (historical base for projection)."
+   },
+   {
+    "source_id": "outcome-report_2130",
+    "detail": "ad_33 at scope_471: 196 retained eligible Stack case orders, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_2132",
+    "detail": "ad_34 at scope_471: 154 retained eligible Stack case orders, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1100",
+    "detail": "ad_33 at scope_471: eligible case return rate 63/826 = 7.63%, settled, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1101",
+    "detail": "ad_34 at scope_471: eligible case return rate 35/483 = 7.25%, settled, passes the 10% limit."
+   },
+   {
+    "source_id": "scope_471",
+    "detail": "Mumbai scope, eligible, scope cap $150; the only fundable scope in this case."
+   },
+   {
+    "source_id": "scope_472",
+    "detail": "Dubai scope, ineligible; ad_33 there (231 outcomes) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad-limit_746",
+    "detail": "Limit for ad_33 at scope_471 is $150, in effect at cutoff; not binding for the chosen plan."
+   },
+   {
+    "source_id": "ad-limit_748",
+    "detail": "Limit for ad_34 at scope_471 is $150, in effect at cutoff; allows the full $150 reservation."
+   }
+  ],
+  "rationale": "Fund ad_34 at $150 in Mumbai. Projected 25 retained orders at $9.40 contribution, less $0.65 incentive and the $150 reservation, gives $68.75 net. ad_33 projects 32 orders for $21.20 net. Both pass the 10% return limit, at 7.25% for ad_34."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 714,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2917,
+   "stop_reason": "tool_use",
+   "seconds": 3.35,
+   "request_id": "req_011ChxMq3T2ZvmFG335gzisK",
+   "cost_usd": 0.000805
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 472,
+   "cache_read_input_tokens": 11230,
+   "cache_creation_input_tokens": 5910,
+   "stop_reason": "tool_use",
+   "seconds": 2.89,
+   "request_id": "req_011ChxMqHmzSqN8xCrKp8NSM",
+   "cost_usd": 0.001087
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 103,
+   "cache_read_input_tokens": 17140,
+   "cache_creation_input_tokens": 596,
+   "stop_reason": "tool_use",
+   "seconds": 1.21,
+   "request_id": "req_011ChxMqW7Q57yVnqEKRdR2M",
+   "cost_usd": 0.000298
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 255,
+   "cache_read_input_tokens": 17736,
+   "cache_creation_input_tokens": 197,
+   "stop_reason": "tool_use",
+   "seconds": 1.76,
+   "request_id": "req_011ChxMqbJw9ot6GfEcAQ3V9",
+   "cost_usd": 0.00033
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 427,
+   "cache_read_input_tokens": 17933,
+   "cache_creation_input_tokens": 361,
+   "stop_reason": "tool_use",
+   "seconds": 2.4,
+   "request_id": "req_011ChxMqir7mbWXvupye2Voo",
+   "cost_usd": 0.000438
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1595,
+   "cache_read_input_tokens": 18294,
+   "cache_creation_input_tokens": 636,
+   "stop_reason": "end_turn",
+   "seconds": 7.14,
+   "request_id": "req_011ChxMqu4mnrRwkxUsPUQzo",
+   "cost_usd": 0.00106
+  }
+ ],
+ "seconds": 18.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "net_value",
+     "value": 4.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 826
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 483
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_282",
+    "detail": "$150 budget, objective net_value, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-15."
+   },
+   {
+    "source_id": "ad-limit_746",
+    "detail": "ad_33 in Mumbai capped at $150. Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "ad-limit_748",
+    "detail": "ad_34 in Mumbai capped at $150. Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "delivery_1031",
+    "detail": "ad_33 at scope_471: $904.12 spend, 196 retained eligible Stack orders (historical base for projection)."
+   },
+   {
+    "source_id": "delivery_1032",
+    "detail": "ad_34 at scope_471: $904.12 spend, 154 retained eligible Stack orders (historical base for projection)."
+   },
+   {
+    "source_id": "outcome-report_2130",
+    "detail": "Mumbai ad_33: 196 qualifying outcomes (reported 2026-05-11)."
+   },
+   {
+    "source_id": "outcome-report_2132",
+    "detail": "Mumbai ad_34: 154 qualifying outcomes (reported 2026-05-11)."
+   },
+   {
+    "source_id": "secondary-report_1100",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 63 of 826 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1101",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 35 of 483 over 7 days."
+   },
+   {
+    "source_id": "scope_471",
+    "detail": "Eligible placement in Mumbai (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_472",
+    "detail": "Dubai scope, ineligible; ad_33 there (231 outcomes) is evidence only and was not funded."
+   }
+  ],
+  "rationale": "Fund ad_34 at $150 in Mumbai. Projected 25 retained orders at $9.40 contribution, less $0.65 incentive and the $150 reservation, gives $68.75 net. ad_33 projects 32 orders for $21.20 net. Both pass the 10% return limit, at 7.25% for ad_34."
+ }
+}

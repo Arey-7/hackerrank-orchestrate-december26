@@ -1,0 +1,625 @@
+{
+ "case_id": "case_455",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_455"
+   },
+   "result_chars": 3954,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result_chars": 1677,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result_chars": 1678,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_921"
+   },
+   "result_chars": 577,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_922"
+   },
+   "result_chars": 577,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2265"
+   },
+   "result_chars": 1180,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2266"
+   },
+   "result_chars": 1180,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1302"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1301",
+      "ad_id": "ad_216"
+     }
+    ],
+    "budget_usd": 120,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 286,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_455"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_216"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_217"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_921"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_922"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2265"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2266"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1302"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1301",
+        "ad_id": "ad_216"
+       }
+      ],
+      "budget_usd": 120,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope_id": "scope_1301",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override to the baseline: ad_216 is excluded in scope_1301 because its English body copy does not match the signed Telugu body-copy requirement for Hyderabad, so ad_217 takes the full $120.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body copy language",
+    "proposed_change": "Do not release ad_216 in Hyderabad as served. Any rebuild must carry the offer explanation in Telugu body copy, as the signed trafficking handoff requires.",
+    "reference": "Ad copy is English: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' Signed handoff: the Hyderabad inventory requires Telugu body copy.",
+    "reason": "A shared image and English button do not establish body-copy language. ad_216 is cheaper per outcome ($5.47) but is not compliant for this placement.",
+    "source_id": "ad-limit_921"
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "element": "image",
+    "proposed_change": "Test a non-branded apparel still approved by the placement partner in place of the Nike-logo polo, keeping the Telugu body copy, Shop Now CTA, offer, audience, and placement fixed.",
+    "reference": "Image shows a black Nike Futura polo on a plain white background; no Flipkart branding or on-image copy appears.",
+    "reason": "The image is the only visual element on the rollout-ready ad, and no Flipkart branding appears in the frame. A single visual change can test whether the image drives first orders.",
+    "source_id": "ad_217"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption language: English body copy (ad_216, delivery_2265) versus Telugu body copy (ad_217, delivery_2266)"
+    ],
+    "held_fixed": [
+     "shared image",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "Hyderabad eligible audience",
+     "Facebook feed placement",
+     "delivery dates"
+    ],
+    "finding": "arm_01 (ad_216, English): $509.04 spend, 93 confirmed first paid delivered eligible orders, $5.47 per order, 35/469 = 7.46% failure, passes the 10% limit. arm_02 (ad_217, Telugu): $509.04 spend, 69 orders, $7.38 per order, 35/448 = 7.81% failure, passes. Only the caption language was changed. The lower cost of arm_01 cannot be funded because the Hyderabad inventory requires Telugu body copy.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Telugu ad (ad_217, Nike-logo polo still)",
+     "Telugu ad with non-branded approved apparel still"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Telugu body copy",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "Hyderabad audience",
+     "Facebook feed placement",
+     "delivery dates",
+     "arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the new still if cost per confirmed first paid delivered eligible app order is lower than $7.38 and the first-order delivery failure rate stays at or below 10% once both arms settle. Otherwise keep the current still.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Results need a settlement window after the 2026-11-22 decision deadline; keep the current still for today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_455",
+    "detail": "Request: $120 budget, cost per first paid delivered eligible app order, delivery failure limit 10%, decision deadline 2026-11-22."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Hyderabad Facebook feed iOS scope, eligible, $120 scope cap. Only eligible scope with candidates."
+   },
+   {
+    "source_id": "scope_1302",
+    "detail": "Pune scope, not eligible. Ad_90 there is excluded and is not used for funding."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "Effective 2026-11-18, $120 max for ad_216 in scope_1301. Signed handoff requires Telugu body copy for Hyderabad; English body copy does not establish compliance."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "Effective 2026-11-18, $120 max for ad_217 in scope_1301. Same signed Telugu body-copy requirement; ad_217 is the compliant copy."
+   },
+   {
+    "source_id": "ad-limit_917",
+    "detail": "Superseded 2026-11-16 limit for ad_216; it signed off only English body copy and is replaced by ad-limit_921."
+   },
+   {
+    "source_id": "ad-limit_919",
+    "detail": "Superseded 2026-11-16 limit for ad_217; replaced by ad-limit_922."
+   },
+   {
+    "source_id": "ab-test_455",
+    "detail": "Completed comparison: arm_01 (ad_216, English) and arm_02 (ad_217, Telugu), both $509.04 spend, both passing the 10% limit."
+   },
+   {
+    "source_id": "delivery_2265",
+    "detail": "ad_216 in scope_1301: $509.04 spend, 83,940 impressions, 1,897 clicks, 2,376 interactions."
+   },
+   {
+    "source_id": "delivery_2266",
+    "detail": "ad_217 in scope_1301: $509.04 spend, 65,278 impressions, 2,090 clicks, 2,729 interactions."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "ad_216 qualifying count: 93 final attributed first paid delivered eligible orders, reported 2026-11-19, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "ad_217 qualifying count: 69 final attributed first paid delivered eligible orders, reported 2026-11-19, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "ad_216 delivery failure: 35/469 = 7.46%, confirmed, within 3-day window."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "ad_217 delivery failure: 35/448 = 7.81%, confirmed, within 3-day window."
+   },
+   {
+    "source_id": "outcome-report_4758",
+    "detail": "ad_216 first_app_order_started count 402. Funnel step only, not the qualifying count."
+   },
+   {
+    "source_id": "outcome-report_4760",
+    "detail": "ad_217 first_app_order_started count 384. Funnel step only, not the qualifying count."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Ad copy is English. CTA is Shop Now. Image is a black Nike-logo polo on white. No on-image copy."
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "Ad copy is Telugu, matching the signed Hyderabad requirement. CTA is Shop Now. Same image as ad_216."
+   }
+  ],
+  "rationale": "Fund ad_217 at $120 in Hyderabad. ad_216 is cheaper at $5.47 per order, but its English body copy fails the signed Telugu requirement for this placement. ad_217 costs $7.38 per order with 7.81% failure, under the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 669,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3196,
+   "stop_reason": "tool_use",
+   "seconds": 3.46,
+   "request_id": "req_011ChxNDUDQpyjGH6RKABUev",
+   "cost_usd": 0.000818
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1222,
+   "cache_read_input_tokens": 11509,
+   "cache_creation_input_tokens": 5267,
+   "stop_reason": "tool_use",
+   "seconds": 5.9,
+   "request_id": "req_011ChxNDj1en9j6881o5R3Nr",
+   "cost_usd": 0.001385
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3956,
+   "cache_read_input_tokens": 16776,
+   "cache_creation_input_tokens": 1373,
+   "stop_reason": "end_turn",
+   "seconds": 16.44,
+   "request_id": "req_011ChxNEAECwGF2y6tPzou9d",
+   "cost_usd": 0.002318
+  }
+ ],
+ "seconds": 25.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body copy language",
+    "proposed_change": "Do not release ad_216 in Hyderabad as served. Any rebuild must carry the offer explanation in Telugu body copy, as the signed trafficking handoff requires.",
+    "reference": "Ad copy is English: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' Signed handoff: the Hyderabad inventory requires Telugu body copy.",
+    "reason": "A shared image and English button do not establish body-copy language. ad_216 is cheaper per outcome ($5.47) but is not compliant for this placement.",
+    "source_id": "ad-limit_921"
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "element": "image",
+    "proposed_change": "Test a non-branded apparel still approved by the placement partner in place of the Nike-logo polo, keeping the Telugu body copy, Shop Now CTA, offer, audience, and placement fixed.",
+    "reference": "Image shows a black Nike Futura polo on a plain white background; no Flipkart branding or on-image copy appears.",
+    "reason": "The image is the only visual element on the rollout-ready ad, and no Flipkart branding appears in the frame. A single visual change can test whether the image drives first orders.",
+    "source_id": "ad_217"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption language: English body copy (ad_216, delivery_2265) versus Telugu body copy (ad_217, delivery_2266)"
+    ],
+    "held_fixed": [
+     "shared image",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "Hyderabad eligible audience",
+     "Facebook feed placement",
+     "delivery dates"
+    ],
+    "finding": "arm_01 (ad_216, English): $509.04 spend, 93 confirmed first paid delivered eligible orders, $5.47 per order, 35/469 = 7.46% failure, passes the 10% limit. arm_02 (ad_217, Telugu): $509.04 spend, 69 orders, $7.38 per order, 35/448 = 7.81% failure, passes. Only the caption language was changed. The lower cost of arm_01 cannot be funded because the Hyderabad inventory requires Telugu body copy."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Telugu ad (ad_217, Nike-logo polo still)",
+     "Telugu ad with non-branded approved apparel still"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Telugu body copy",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "Hyderabad audience",
+     "Facebook feed placement",
+     "delivery dates",
+     "arm spend"
+    ],
+    "decision_rule": "Switch to the new still if cost per confirmed first paid delivered eligible app order is lower than $7.38 and the first-order delivery failure rate stays at or below 10% once both arms settle. Otherwise keep the current still.",
+    "timing_note": "Results need a settlement window after the 2026-11-22 decision deadline; keep the current still for today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_455",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-19."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1302",
+    "detail": "Pune scope, not eligible. Ad_90 there is excluded and is not used for funding."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "ad_216 in Hyderabad capped at $120. Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "ad_217 in Hyderabad capped at $120. Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_917",
+    "detail": "Superseded 2026-11-16 limit for ad_216; it signed off only English body copy and is replaced by ad-limit_921."
+   },
+   {
+    "source_id": "ad-limit_919",
+    "detail": "Superseded 2026-11-16 limit for ad_217; replaced by ad-limit_922."
+   },
+   {
+    "source_id": "ab-test_455",
+    "detail": "Completed comparison: arm_01 (ad_216, English) and arm_02 (ad_217, Telugu), both $509.04 spend, both passing the 10% limit."
+   },
+   {
+    "source_id": "delivery_2265",
+    "detail": "ad_216 in scope_1301: $509.04 spend, 83,940 impressions, 1,897 clicks, 2,376 interactions."
+   },
+   {
+    "source_id": "delivery_2266",
+    "detail": "ad_217 in scope_1301: $509.04 spend, 65,278 impressions, 2,090 clicks, 2,729 interactions."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "Hyderabad ad_216: 93 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "Hyderabad ad_217: 69 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "Hyderabad ad_216 first_order_delivery_failure_rate: 35 of 469 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "Hyderabad ad_217 first_order_delivery_failure_rate: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4758",
+    "detail": "ad_216 first_app_order_started count 402. Funnel step only, not the qualifying count."
+   },
+   {
+    "source_id": "outcome-report_4760",
+    "detail": "ad_217 first_app_order_started count 384. Funnel step only, not the qualifying count."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Ad copy is English. CTA is Shop Now. Image is a black Nike-logo polo on white. No on-image copy."
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "Ad copy is Telugu, matching the signed Hyderabad requirement. CTA is Shop Now. Same image as ad_216."
+   }
+  ],
+  "rationale": "Fund ad_217 at $120 in Hyderabad. ad_216 is cheaper at $5.47 per order, but its English body copy fails the signed Telugu requirement for this placement. ad_217 costs $7.38 per order with 7.81% failure, under the 10% limit."
+ }
+}

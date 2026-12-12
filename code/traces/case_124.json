@@ -1,0 +1,406 @@
+{
+ "case_id": "case_124",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1813"
+   },
+   "result_chars": 270,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_893"
+   },
+   "result_chars": 1153,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 3675,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_83"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1813"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_893"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_83"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_381",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "opening scene and proof of the starter workflow",
+    "proposed_change": "Open on the starter brief typed into the Lovable prompt box, then show the required workflow passing, the publish action, and the live project URL before the end card.",
+    "reference": "Scenes 00:00.0-00:01.0 (group chat) and 00:01.0-00:05.7 (prompt typed as a shift-scheduling request); dashboard 00:06.0-00:10.0 for Damson & Rye Shifts; no publish or URL step appears in any scene.",
+    "reason": "The ad_113 copy promises verify, publish, and check the URL, but the video shows a shift-scheduling app and never shows a publish step or URL. Its cohort settled at 0 verified projects from 648 starter projects created (outcome-report_1813, outcome-report_1809), so the creative does not drive the qualifying step.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_113 current shift-scheduling video",
+     "B: starter-brief video with publish and URL check shown"
+    ],
+    "varied": [
+     "Opening scene and on-screen workflow (starter brief, publish, URL check) in the 15-second video"
+    ],
+    "held_fixed": [
+     "scope_381 audience (US Northeast, new builders who opened the starter project)",
+     "LinkedIn feed, mobile iOS, en-US, age 25-34",
+     "Ad copy",
+     "Decision deadline",
+     "Equal spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if it records at least one verified first published project and its cost per verified project is lower than A's after both arms settle, with post-publish verification failures at or below 10%. Retire ad_113 if it still has zero verified projects after settlement. Keep A if the result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "ad_113's delivery ran 2026-01-20 and its outcome report was only reported 2026-02-04, about 15 days later. A new test cannot produce settled results by the 2026-02-07 decision deadline, so it is proposed for later, not for today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_124",
+    "detail": "Request: verified first published working project, cost per outcome, post-publish verification failure rate <= 10%, budget 145, as_of 2026-02-04."
+   },
+   {
+    "source_id": "scope_381",
+    "detail": "Eligible scope (US Northeast, LinkedIn feed, mobile iOS), scope cap 145.0."
+   },
+   {
+    "source_id": "scope_382",
+    "detail": "West Coast scope is ineligible (eligible = 0), so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "ad-limit_83",
+    "detail": "ad_114 in scope_381 capped at 72.0, effective 2026-02-03 and in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_894",
+    "detail": "ad_114 in scope_381: spend 454.85, 50 confirmed verified first published projects, cost per outcome 9.10."
+   },
+   {
+    "source_id": "outcome-report_1811",
+    "detail": "Confirmed 50 qualifying outcomes for ad_114 in scope_381, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_963",
+    "detail": "ad_114 post-publish verification failures 40/535 = 7.48%, passes the <= 10% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_893",
+    "detail": "ad_113 in scope_381: spend 383.05, 0 qualifying outcomes, settled (reported 2026-02-04, no settles_on), not fundable because the primary result is unavailable."
+   },
+   {
+    "source_id": "outcome-report_1813",
+    "detail": "ad_113 delivery_893 final unique qualifying outcomes after reconciliation: count 0, reported 2026-02-04, settles_on null. This satisfies the account note for a follow-up test."
+   },
+   {
+    "source_id": "secondary-report_962",
+    "detail": "ad_113 post-publish verification failures 48/648 = 7.41%, passes the limit, but this does not offset zero outcomes."
+   },
+   {
+    "source_id": "outcome-report_1809",
+    "detail": "Funnel: starter_project_created count 648 for delivery_893 (funnel step only, not a qualifying outcome)."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Creative card: 15-second video shows a group chat (00:00.0-00:01.0), a prompt for a shift schedule (00:01.0-00:05.7), and a Damson & Rye Shifts dashboard (00:06.0-00:10.0). No publish or URL step appears."
+   }
+  ],
+  "rationale": "Commit $72 to ad_114 in scope_381, its ad-limit ceiling, at $9.10 per verified project and 7.48% verification failures. Ad_113 settled at zero verified projects, so it gets no funding and a follow-up starter-brief test is proposed for later. The remaining $73 stays unallocated because no other eligible ad passes."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 914,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2106,
+   "stop_reason": "tool_use",
+   "seconds": 3.92,
+   "request_id": "req_011ChxMWDM4D5dbEuKFgNSr1",
+   "cost_usd": 0.000804
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3616,
+   "cache_read_input_tokens": 10419,
+   "cache_creation_input_tokens": 3183,
+   "stop_reason": "end_turn",
+   "seconds": 15.43,
+   "request_id": "req_011ChxMWVsj9kzLjHYRHZfzs",
+   "cost_usd": 0.00231
+  }
+ ],
+ "seconds": 19.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "spend_usd": 383.05,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 648
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "spend_usd": 454.85,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 535
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "opening scene and proof of the starter workflow",
+    "proposed_change": "Open on the starter brief typed into the Lovable prompt box, then show the required workflow passing, the publish action, and the live project URL before the end card.",
+    "reference": "Scenes 00:00.0-00:01.0 (group chat) and 00:01.0-00:05.7 (prompt typed as a shift-scheduling request); dashboard 00:06.0-00:10.0 for Damson & Rye Shifts; no publish or URL step appears in any scene.",
+    "reason": "The ad_113 copy promises verify, publish, and check the URL, but the video shows a shift-scheduling app and never shows a publish step or URL. Its cohort settled at 0 verified projects from 648 starter projects created (outcome-report_1813, outcome-report_1809), so the creative does not drive the qualifying step.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_113 current shift-scheduling video",
+     "B: starter-brief video with publish and URL check shown"
+    ],
+    "varied": [
+     "Opening scene and on-screen workflow (starter brief, publish, URL check) in the 15-second video"
+    ],
+    "held_fixed": [
+     "scope_381 audience (US Northeast, new builders who opened the starter project)",
+     "LinkedIn feed, mobile iOS, en-US, age 25-34",
+     "Ad copy",
+     "Decision deadline",
+     "Equal spend per arm"
+    ],
+    "decision_rule": "Switch to B only if it records at least one verified first published project and its cost per verified project is lower than A's after both arms settle, with post-publish verification failures at or below 10%. Retire ad_113 if it still has zero verified projects after settlement. Keep A if the result is unclear.",
+    "fits_deadline": false,
+    "timing_note": "ad_113's delivery ran 2026-01-20 and its outcome report was only reported 2026-02-04, about 15 days later. A new test cannot produce settled results by the 2026-02-07 decision deadline, so it is proposed for later, not for today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_124",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_381",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_382",
+    "detail": "West Coast scope is ineligible (eligible = 0), so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "ad-limit_83",
+    "detail": "ad_114 in Northeast capped at $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_894",
+    "detail": "ad_114 in scope_381: spend 454.85, 50 confirmed verified first published projects, cost per outcome 9.10."
+   },
+   {
+    "source_id": "outcome-report_1811",
+    "detail": "Northeast ad_114: 50 qualifying outcomes (reported 2026-01-28)."
+   },
+   {
+    "source_id": "secondary-report_963",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 40 of 535 over 3 days."
+   },
+   {
+    "source_id": "delivery_893",
+    "detail": "ad_113 in scope_381: spend 383.05, 0 qualifying outcomes, settled (reported 2026-02-04, no settles_on), not fundable because the primary result is unavailable."
+   },
+   {
+    "source_id": "outcome-report_1813",
+    "detail": "Northeast ad_113: 0 qualifying outcomes (reported 2026-02-04)."
+   },
+   {
+    "source_id": "secondary-report_962",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 48 of 648 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1809",
+    "detail": "Funnel: starter_project_created count 648 for delivery_893 (funnel step only, not a qualifying outcome)."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Creative card: 15-second video shows a group chat (00:00.0-00:01.0), a prompt for a shift schedule (00:01.0-00:05.7), and a Damson & Rye Shifts dashboard (00:06.0-00:10.0). No publish or URL step appears."
+   }
+  ],
+  "rationale": "Commit $72 to ad_114 in scope_381, its ad-limit ceiling, at $9.10 per verified project and 7.48% verification failures. Ad_113 settled at zero verified projects, so it gets no funding and a follow-up starter-brief test is proposed for later. The remaining $73 stays unallocated because no other eligible ad passes."
+ }
+}

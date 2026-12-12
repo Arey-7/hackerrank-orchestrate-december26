@@ -1,0 +1,409 @@
+{
+ "case_id": "case_578",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-21",
+  "decision_deadline": "2026-10-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_632"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2688"
+   },
+   "result_chars": 274,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1347"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_124"
+   },
+   "result_chars": 229,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result_chars": 5101,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1278"
+   },
+   "result_chars": 1166,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2688"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1347"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_124"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_107"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1278"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope_id": "scope_632",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "opening scene and offer currency and checkout",
+    "proposed_change": "Make a US-market cut for the US Eastern audience: open on a Stripe dashboard with the test-mode label and a USD consulting price, show creating a Payment Link, then a customer opening it and completing a test card checkout. Keep the existing ad copy and Sign Up CTA.",
+    "reference": "Scenes 00:00.0–00:05.8 (creator talk, no product shown), 00:07.0–00:12.7 (A$299 AUD price), 00:17.4–00:19.7 (checkout in Philippine pesos), 00:20.8–00:25.8 (AU BECS Direct Debit and Alipay/WeChat options).",
+    "reason": "ad_107 completed zero assigned test checkouts on $223.68 (outcome-report_2688, final count 0, settles_on null). Its video shows AUD pricing and non-US payment methods, while the audience is US Eastern, and the product is not visible until 00:06.2. The copy asks for a test-mode checkout, so the video should show that step first.",
+    "source_id": "outcome-report_2688"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_107 video (paused)",
+     "US-priced test-mode Payment Link cut"
+    ],
+    "varied": [
+     "Opening scene and on-screen offer currency and checkout methods"
+    ],
+    "held_fixed": [
+     "Small merchants who opened the Payment Links setup guide audience",
+     "US Eastern scope_632",
+     "YouTube in-feed desktop Windows placement",
+     "en-US language",
+     "Ad copy",
+     "Sign Up CTA",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "After the test-mode checkouts settle, switch to the new cut if its cost per first completed assigned test-mode checkout is lower than ad_108's $5.11 and its live_mode_misrouting_rate is at or below 2% (count at or below 2%). Otherwise keep ad_108 at $70 and do not fund ad_107.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Test results cannot settle before the 2026-10-24 decision deadline, so the test cannot change today's booking; the test is a follow-up, not part of today's allocation."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_578",
+    "detail": "Request: objective cost_per_outcome, success event first completed assigned test-mode checkout, secondary live_mode_misrouting_rate <= 2%, budget 140, decision deadline 2026-10-24."
+   },
+   {
+    "source_id": "outcome-report_2688",
+    "detail": "ad_107 in scope_632 (delivery_1278): final reconciled count 0 first completed assigned test-mode checkouts, reported 2026-10-21, settles_on null. This settled zero meets the account note for a follow-up creative test of ad_107."
+   },
+   {
+    "source_id": "delivery_1278",
+    "detail": "ad_107 in scope_632: spend $223.68, 30,922 impressions, 1,274 clicks, 564 assigned test checkouts started (outcome-report_2684), 0 dashboard display count."
+   },
+   {
+    "source_id": "secondary-report_1347",
+    "detail": "ad_107 in scope_632: live_mode_misrouting 0/564 (0.0%), reported 2026-10-13, passes the <=2% limit."
+   },
+   {
+    "source_id": "scope_632",
+    "detail": "US Eastern, small merchants who opened the Payment Links setup guide, YouTube in-feed desktop Windows, en-US, eligible, scope cap $140."
+   },
+   {
+    "source_id": "scope_633",
+    "detail": "US Pacific scope is ineligible for this case; ad_107 there (delivery_1280, 8 outcomes at $13.98) is evidence only and was not funded."
+   },
+   {
+    "source_id": "outcome-report_2686",
+    "detail": "ad_108 in scope_632 (delivery_1279): 52 confirmed qualifying outcomes at $265.64 spend, $5.11 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1348",
+    "detail": "ad_108 in scope_632 (delivery_1279): live_mode_misrouting 0/380 (0.0%), passes the limit."
+   },
+   {
+    "source_id": "ad-limit_124",
+    "detail": "ad_108 in scope_632 capped at $70.00, effective 2026-10-20, in effect at the cutoff."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "Creative card: 46.31s video; product first visible at 00:06.2; A$299 AUD offer; Philippine pesos and AU BECS checkout methods shown; ad copy refers to test mode."
+   }
+  ],
+  "rationale": "Commit $70 to ad_108 in US Eastern, the only passing candidate with a confirmed result: $5.11 per completed test checkout on 52 outcomes, 0/380 misrouting. Stop ad_107, which had zero settled checkouts on $223.68. Its follow-up test is proposed and cannot change today's booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 670,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2204,
+   "stop_reason": "tool_use",
+   "seconds": 3.33,
+   "request_id": "req_011ChxNTNjeZG1CcaLj8p7vn",
+   "cost_usd": 0.000694
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3390,
+   "cache_read_input_tokens": 10517,
+   "cache_creation_input_tokens": 3831,
+   "stop_reason": "end_turn",
+   "seconds": 15.15,
+   "request_id": "req_011ChxNTcy9t2DwvqdSZ11D5",
+   "cost_usd": 0.002279
+  }
+ ],
+ "seconds": 18.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_632"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_632"
+    },
+    "spend_usd": 223.68,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 564
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_632"
+    },
+    "spend_usd": 265.64,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 380
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "opening scene and offer currency and checkout",
+    "proposed_change": "Make a US-market cut for the US Eastern audience: open on a Stripe dashboard with the test-mode label and a USD consulting price, show creating a Payment Link, then a customer opening it and completing a test card checkout. Keep the existing ad copy and Sign Up CTA.",
+    "reference": "Scenes 00:00.0–00:05.8 (creator talk, no product shown), 00:07.0–00:12.7 (A$299 AUD price), 00:17.4–00:19.7 (checkout in Philippine pesos), 00:20.8–00:25.8 (AU BECS Direct Debit and Alipay/WeChat options).",
+    "reason": "ad_107 completed zero assigned test checkouts on $223.68 (outcome-report_2688, final count 0, settles_on null). Its video shows AUD pricing and non-US payment methods, while the audience is US Eastern, and the product is not visible until 00:06.2. The copy asks for a test-mode checkout, so the video should show that step first.",
+    "source_id": "outcome-report_2688"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_107 video (paused)",
+     "US-priced test-mode Payment Link cut"
+    ],
+    "varied": [
+     "Opening scene and on-screen offer currency and checkout methods"
+    ],
+    "held_fixed": [
+     "Small merchants who opened the Payment Links setup guide audience",
+     "US Eastern scope_632",
+     "YouTube in-feed desktop Windows placement",
+     "en-US language",
+     "Ad copy",
+     "Sign Up CTA",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "After the test-mode checkouts settle, switch to the new cut if its cost per first completed assigned test-mode checkout is lower than ad_108's $5.11 and its live_mode_misrouting_rate is at or below 2% (count at or below 2%). Otherwise keep ad_108 at $70 and do not fund ad_107.",
+    "timing_note": "Test results cannot settle before the 2026-10-24 decision deadline, so the test cannot change today's booking; the test is a follow-up, not part of today's allocation."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_578",
+    "detail": "$140 budget, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-21."
+   },
+   {
+    "source_id": "outcome-report_2688",
+    "detail": "US Eastern ad_107: 0 qualifying outcomes (reported 2026-10-21)."
+   },
+   {
+    "source_id": "delivery_1278",
+    "detail": "ad_107 in scope_632: spend $223.68, 30,922 impressions, 1,274 clicks, 564 assigned test checkouts started (outcome-report_2684), 0 dashboard display count."
+   },
+   {
+    "source_id": "secondary-report_1347",
+    "detail": "US Eastern ad_107 live_mode_misrouting_rate: 0 of 564 over 3 days."
+   },
+   {
+    "source_id": "scope_632",
+    "detail": "Eligible placement in US Eastern (YouTube youtube_in_feed, Windows). Spend cap $140."
+   },
+   {
+    "source_id": "scope_633",
+    "detail": "US Pacific scope is ineligible for this case; ad_107 there (delivery_1280, 8 outcomes at $13.98) is evidence only and was not funded."
+   },
+   {
+    "source_id": "outcome-report_2686",
+    "detail": "US Eastern ad_108: 52 qualifying outcomes (reported 2026-10-13)."
+   },
+   {
+    "source_id": "secondary-report_1348",
+    "detail": "US Eastern ad_108 live_mode_misrouting_rate: 0 of 380 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_124",
+    "detail": "ad_108 in US Eastern capped at $70. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "Creative card: 46.31s video; product first visible at 00:06.2; A$299 AUD offer; Philippine pesos and AU BECS checkout methods shown; ad copy refers to test mode."
+   }
+  ],
+  "rationale": "Commit $70 to ad_108 in US Eastern, the only passing candidate with a confirmed result: $5.11 per completed test checkout on 52 outcomes, 0/380 misrouting. Stop ad_107, which had zero settled checkouts on $223.68. Its follow-up test is proposed and cannot change today's booking."
+ }
+}

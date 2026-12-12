@@ -1,0 +1,551 @@
+{
+ "case_id": "case_394",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 4,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_394"
+   },
+   "result_chars": 3929,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1689"
+   },
+   "result_chars": 796,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1690"
+   },
+   "result_chars": 798,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 3962,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 3963,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_777"
+   },
+   "result_chars": 538,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_394"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_1689"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_1690"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_192"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_193"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_777"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope_id": "scope_896",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "opening frames and pickup-time selector timing",
+    "proposed_change": "Keep the full 10-second cut and its Install Now CTA. Move the phone order-ahead shot and the pickup-time selector into the first 4 seconds, so the slot that plays shows the required selector.",
+    "reference": "00:00.0–00:02.8 woman holding the green drink with the overlay 'Coffee break? We've got you.'; 00:05.0–00:07.8 pickup-time selector with '11:10-11:15' option",
+    "reason": "The delivered ad_192 cut played only 0–3.9 seconds, ending before the selector at 00:05.0. Signed clearance now requires a visible working pickup-time selector, so the opening must carry it inside the slot.",
+    "source_id": "video-segment_513"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01 (ad_193, full 10-second cut, Install Now, delivery_1690)",
+     "arm_02 (ad_192, 4-second played cut, Learn More, delivery_1689)"
+    ],
+    "varied": [
+     "presentation length (full 10-second cut vs cut ending at 00:03.9)",
+     "CTA (Install Now vs Learn More)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "ad copy",
+     "offer",
+     "destination",
+     "qualifying cohort"
+    ],
+    "finding": "Both arms spent $593.44. arm_01 (ad_193) had 38 first fulfilled orders at $15.62 each and 35/535 (6.54%) seven-day uninstalls, passing the 10% limit. arm_02 (ad_192) had 28 at $21.19 each and 16/312 (5.13%), also passing. Presentation and CTA changed together, so the result credits the full ad as a whole, not either change alone.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current full 10-second cut (ad_193, Install Now)",
+     "Selector-first opening (ad_193 edit, same cut length, Install Now)"
+    ],
+    "varied": [
+     "opening scene: order-ahead phone shot and pickup-time selector moved into 00:00–00:04"
+    ],
+    "held_fixed": [
+     "pickup-time cue",
+     "Install Now CTA",
+     "copy",
+     "offer",
+     "destination",
+     "Seattle iPhone 35-44 audience",
+     "Instagram feed placement",
+     "delivery dates",
+     "per-arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the selector-first opening if cost per first fulfilled attributed app order is lower than $15.62 on settled results and seven-day uninstalls stay at or below 10%. Otherwise keep the current full cut.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Test results settle after the 48-hour attribution and fulfillment windows, so they cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_394",
+    "detail": "Request: Seattle pickup placement, $130 budget, cost per first fulfilled attributed app order, 7-day uninstall limit of 10%."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed comparison; arm_01 ad_193 and arm_02 ad_192 in scope_896, each with $593.44 spend."
+   },
+   {
+    "source_id": "delivery_1690",
+    "detail": "ad_193 delivery: full 10-second video, 38 qualifying outcomes, $15.62 per outcome."
+   },
+   {
+    "source_id": "delivery_1689",
+    "detail": "ad_192 delivery: 4-second played cut, 28 qualifying outcomes, $21.19 per outcome."
+   },
+   {
+    "source_id": "video-segment_513",
+    "detail": "ad_193 0.00–03.20 seconds: 10,505 starts, 46 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_514",
+    "detail": "ad_193 03.20–07.10 seconds: 78 CTA clicks; the selector appears from 00:05.0."
+   },
+   {
+    "source_id": "video-segment_515",
+    "detail": "ad_193 07.10–10.00 seconds: 62 CTA clicks; the closing app-download card."
+   },
+   {
+    "source_id": "video-segment_516",
+    "detail": "ad_192 played 00.00–01.20 seconds: 34 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_518",
+    "detail": "ad_192 played 02.80–03.90 seconds, the last played window, with no pickup-time selector shown."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "detail": "Signed trafficking handoff effective 2026-06-04: full-length presentation approved; visible working pickup-time selector required; limit applies to footage that played."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "Same signed handoff for ad_193, max $130 in scope_896."
+   },
+   {
+    "source_id": "ad-limit_773",
+    "detail": "Superseded 4-second slot spec for ad_192 (effective 2026-06-02)."
+   },
+   {
+    "source_id": "ad-limit_775",
+    "detail": "Superseded 4-second slot spec for ad_193 (effective 2026-06-02)."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "ad_193 qualifying outcome: 38 orders, final attributed count reported 2026-06-05."
+   },
+   {
+    "source_id": "outcome-report_5220",
+    "detail": "ad_192 qualifying outcome: 28 orders, final attributed count reported 2026-06-05."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "ad_193 seven-day uninstalls 35/535 = 6.54%, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_1758",
+    "detail": "ad_192 seven-day uninstalls 16/312 = 5.13%, meets the <=10% limit."
+   },
+   {
+    "source_id": "ad_192",
+    "detail": "Creative card: 10.01-second source video; played window in delivery_1689 ends at 3.9 seconds and does not show the selector. CTA Learn More."
+   },
+   {
+    "source_id": "ad_193",
+    "detail": "Creative card: full 10.01-second video with the selector at 00:05.0–00:07.8 and the Download-and-join card; CTA Install Now."
+   }
+  ],
+  "rationale": "Run ad_193 at $130, the full cut. It cost $15.62 per first fulfilled order versus $21.19 for the 4-second ad_192, and both passed the 10% uninstall limit at 6.54% and 5.13%. The comparison also changed the CTA, so the gain belongs to the full ad as a whole."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 498,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 4146,
+   "stop_reason": "tool_use",
+   "seconds": 2.56,
+   "request_id": "req_011ChxN5699CoySUdACeCheD",
+   "cost_usd": 0.000851
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 6274,
+   "cache_read_input_tokens": 12459,
+   "cache_creation_input_tokens": 6624,
+   "stop_reason": "end_turn",
+   "seconds": 25.88,
+   "request_id": "req_011ChxN5H7h58KjVsfdD8DvS",
+   "cost_usd": 0.00409
+  }
+ ],
+ "seconds": 28.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 312
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 535
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "opening frames and pickup-time selector timing",
+    "proposed_change": "Keep the full 10-second cut and its Install Now CTA. Move the phone order-ahead shot and the pickup-time selector into the first 4 seconds, so the slot that plays shows the required selector.",
+    "reference": "00:00.0–00:02.8 woman holding the green drink with the overlay 'Coffee break? We've got you.'; 00:05.0–00:07.8 pickup-time selector with '11:10-11:15' option",
+    "reason": "The delivered ad_192 cut played only 0–3.9 seconds, ending before the selector at 00:05.0. Signed clearance now requires a visible working pickup-time selector, so the opening must carry it inside the slot.",
+    "source_id": "video-segment_513"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01 (ad_193, full 10-second cut, Install Now, delivery_1690)",
+     "arm_02 (ad_192, 4-second played cut, Learn More, delivery_1689)"
+    ],
+    "varied": [
+     "presentation length (full 10-second cut vs cut ending at 00:03.9)",
+     "CTA (Install Now vs Learn More)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "ad copy",
+     "offer",
+     "destination",
+     "qualifying cohort"
+    ],
+    "finding": "Both arms spent $593.44. arm_01 (ad_193) had 38 first fulfilled orders at $15.62 each and 35/535 (6.54%) seven-day uninstalls, passing the 10% limit. arm_02 (ad_192) had 28 at $21.19 each and 16/312 (5.13%), also passing. Presentation and CTA changed together, so the result credits the full ad as a whole, not either change alone."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current full 10-second cut (ad_193, Install Now)",
+     "Selector-first opening (ad_193 edit, same cut length, Install Now)"
+    ],
+    "varied": [
+     "opening scene: order-ahead phone shot and pickup-time selector moved into 00:00–00:04"
+    ],
+    "held_fixed": [
+     "pickup-time cue",
+     "Install Now CTA",
+     "copy",
+     "offer",
+     "destination",
+     "Seattle iPhone 35-44 audience",
+     "Instagram feed placement",
+     "delivery dates",
+     "per-arm spend"
+    ],
+    "decision_rule": "Switch to the selector-first opening if cost per first fulfilled attributed app order is lower than $15.62 on settled results and seven-day uninstalls stay at or below 10%. Otherwise keep the current full cut.",
+    "timing_note": "Test results settle after the 48-hour attribution and fulfillment windows, so they cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_394",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-05."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed comparison; arm_01 ad_193 and arm_02 ad_192 in scope_896, each with $593.44 spend."
+   },
+   {
+    "source_id": "delivery_1690",
+    "detail": "ad_193 delivery: full 10-second video, 38 qualifying outcomes, $15.62 per outcome."
+   },
+   {
+    "source_id": "delivery_1689",
+    "detail": "ad_192 delivery: 4-second played cut, 28 qualifying outcomes, $21.19 per outcome."
+   },
+   {
+    "source_id": "video-segment_513",
+    "detail": "ad_193 0.00–03.20 seconds: 10,505 starts, 46 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_514",
+    "detail": "ad_193 03.20–07.10 seconds: 78 CTA clicks; the selector appears from 00:05.0."
+   },
+   {
+    "source_id": "video-segment_515",
+    "detail": "ad_193 07.10–10.00 seconds: 62 CTA clicks; the closing app-download card."
+   },
+   {
+    "source_id": "video-segment_516",
+    "detail": "ad_192 played 00.00–01.20 seconds: 34 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_518",
+    "detail": "ad_192 played 02.80–03.90 seconds, the last played window, with no pickup-time selector shown."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "detail": "ad_192 in Seattle capped at $130. Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "ad_193 in Seattle capped at $130. Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_773",
+    "detail": "Superseded 4-second slot spec for ad_192 (effective 2026-06-02)."
+   },
+   {
+    "source_id": "ad-limit_775",
+    "detail": "Superseded 4-second slot spec for ad_193 (effective 2026-06-02)."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "Seattle ad_193: 38 qualifying outcomes (reported 2026-06-05)."
+   },
+   {
+    "source_id": "outcome-report_5220",
+    "detail": "Seattle ad_192: 28 qualifying outcomes (reported 2026-06-05)."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "Seattle ad_193 seven_day_uninstall_rate: 35 of 535 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1758",
+    "detail": "Seattle ad_192 seven_day_uninstall_rate: 16 of 312 over 7 days."
+   },
+   {
+    "source_id": "ad_192",
+    "detail": "Creative card: 10.01-second source video; played window in delivery_1689 ends at 3.9 seconds and does not show the selector. CTA Learn More."
+   },
+   {
+    "source_id": "ad_193",
+    "detail": "Creative card: full 10.01-second video with the selector at 00:05.0–00:07.8 and the Download-and-join card; CTA Install Now."
+   },
+   {
+    "source_id": "scope_896",
+    "detail": "Eligible placement in Seattle (Instagram instagram_feed, iOS). Spend cap $130."
+   }
+  ],
+  "rationale": "Run ad_193 at $130, the full cut. It cost $15.62 per first fulfilled order versus $21.19 for the 4-second ad_192, and both passed the 10% uninstall limit at 6.54% and 5.13%. The comparison also changed the CTA, so the gain belongs to the full ad as a whole."
+ }
+}

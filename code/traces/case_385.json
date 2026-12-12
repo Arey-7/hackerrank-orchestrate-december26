@@ -1,0 +1,334 @@
+{
+ "case_id": "case_385",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_315"
+   },
+   "result_chars": 303,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_316"
+   },
+   "result_chars": 244,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_317"
+   },
+   "result_chars": 211,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_315"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_316"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_317"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_891",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_385",
+    "detail": "Request: fund fulfilled first app orders from new installs, budget $130, cost per outcome, seven-day uninstall rate must be at or below 10%, decision deadline 2026-10-19."
+   },
+   {
+    "source_id": "ad-limit_315",
+    "detail": "ad_97 in scope_890 capped at $0 (remaining capacity 0, effective 2026-10-14), which blocks ad_97 in Colorado; availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_314",
+    "detail": "Earlier ad_97 provisional limit of $130 in scope_890, superseded by ad-limit_315 effective 2026-10-14."
+   },
+   {
+    "source_id": "ad-limit_316",
+    "detail": "ad_97 next release of $130 in scope_890 takes effect 2026-10-20, after the 2026-10-19 decision deadline and not in effect at cutoff; not usable today."
+   },
+   {
+    "source_id": "ad-limit_317",
+    "detail": "ad_98 in scope_891 capped at $65 (approved local backup capacity, effective 2026-10-14)."
+   },
+   {
+    "source_id": "scope_891",
+    "detail": "Texas Android scope, eligible, scope cap $115; ad_98 uses $65 of that room."
+   },
+   {
+    "source_id": "scope_890",
+    "detail": "Colorado iOS scope, eligible, no scope cap; ad_97 cannot be funded because its ad limit is $0."
+   },
+   {
+    "source_id": "delivery_1680",
+    "detail": "ad_98 in scope_891: spend $1435.56, 180 qualifying outcomes, cost per outcome $7.98, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3532",
+    "detail": "Confirmed qualifying outcome report for ad_98 in scope_891 (180 outcomes)."
+   },
+   {
+    "source_id": "secondary-report_1749",
+    "detail": "ad_98 in scope_891: 48 of 744 seven-day uninstalls, 6.45%, passes the 10% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_1679",
+    "detail": "ad_97 in scope_890: 252 qualifying outcomes at $5.70 cost per outcome, confirmed, but blocked by ad-limit_315."
+   },
+   {
+    "source_id": "outcome-report_3530",
+    "detail": "Confirmed qualifying outcome report for ad_97 in scope_890 (252 outcomes)."
+   },
+   {
+    "source_id": "secondary-report_1748",
+    "detail": "ad_97 in scope_890: 36 of 588 seven-day uninstalls, 6.12%, passes the limit but is blocked by its $0 ad limit."
+   }
+  ],
+  "rationale": "Fund ad_98 in Texas Android at $65, its ad limit, with a 6.45% seven-day uninstall rate and $7.98 per fulfilled first order. ad_97 has the lower cost per outcome at $5.70, but its $0 limit blocks Colorado spend, and the $130 release arrives Oct 20, after the Oct 19 deadline. The remaining $65 stays unallocated because no other eligible passing scope has room."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 849,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2242,
+   "stop_reason": "tool_use",
+   "seconds": 3.79,
+   "request_id": "req_011ChxN3ZjmNV6f46HHzfaz4",
+   "cost_usd": 0.000788
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1125,
+   "cache_read_input_tokens": 10555,
+   "cache_creation_input_tokens": 1275,
+   "stop_reason": "end_turn",
+   "seconds": 4.15,
+   "request_id": "req_011ChxN3qvboWd1vCXuLimYS",
+   "cost_usd": 0.000828
+  }
+ ],
+ "seconds": 7.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_890"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 588
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 744
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_385",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-15."
+   },
+   {
+    "source_id": "ad-limit_315",
+    "detail": "ad_97 in Colorado capped at $0. Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_314",
+    "detail": "Earlier ad_97 provisional limit of $130 in scope_890, superseded by ad-limit_315 effective 2026-10-14."
+   },
+   {
+    "source_id": "ad-limit_316",
+    "detail": "ad_97 next release of $130 in scope_890 takes effect 2026-10-20, after the 2026-10-19 decision deadline and not in effect at cutoff; not usable today."
+   },
+   {
+    "source_id": "ad-limit_317",
+    "detail": "ad_98 in Texas capped at $65. Approved local backup capacity."
+   },
+   {
+    "source_id": "scope_891",
+    "detail": "Eligible placement in Texas (Google Ads google_display, Android). Spend cap $115."
+   },
+   {
+    "source_id": "scope_890",
+    "detail": "Eligible placement in Colorado (Google Ads google_display, iOS)."
+   },
+   {
+    "source_id": "delivery_1680",
+    "detail": "ad_98 in scope_891: spend $1435.56, 180 qualifying outcomes, cost per outcome $7.98, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3532",
+    "detail": "Texas ad_98: 180 qualifying outcomes (reported 2026-07-26)."
+   },
+   {
+    "source_id": "secondary-report_1749",
+    "detail": "Texas ad_98 seven_day_uninstall_rate: 48 of 744 over 7 days."
+   },
+   {
+    "source_id": "delivery_1679",
+    "detail": "ad_97 in scope_890: 252 qualifying outcomes at $5.70 cost per outcome, confirmed, but blocked by ad-limit_315."
+   },
+   {
+    "source_id": "outcome-report_3530",
+    "detail": "Colorado ad_97: 252 qualifying outcomes (reported 2026-07-26)."
+   },
+   {
+    "source_id": "secondary-report_1748",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 36 of 588 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_98 in Texas Android at $65, its ad limit, with a 6.45% seven-day uninstall rate and $7.98 per fulfilled first order. ad_97 has the lower cost per outcome at $5.70, but its $0 limit blocks Colorado spend, and the $130 release arrives Oct 20, after the Oct 19 deadline. The remaining $65 stays unallocated because no other eligible passing scope has room."
+ }
+}

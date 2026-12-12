@@ -1,0 +1,434 @@
+{
+ "case_id": "case_513",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 1908,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_659"
+   },
+   "result_chars": 404,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2499"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2314"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1324"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1323",
+      "ad_id": "ad_102"
+     }
+    ],
+    "budget_usd": 135,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 208,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_659"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2499"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2314"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1324"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1323",
+        "ad_id": "ad_102"
+       }
+      ],
+      "budget_usd": 135,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_102 is blocked in scope_1323 by the 23 Jul placement sign-off (ad-limit_659), and ad_101 fails the 8% cancellation limit, so nothing is funded and the $135 stays unallocated.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "pickup card image (matcha pair layout)",
+    "proposed_change": "For a later approved run, keep the image's two matcha presentations shown together, including the green-topped matcha cup with the numbered 1 and 2 callouts, and drop any single-serve Da Hong Pao oolong artwork from this placement.",
+    "reference": "Image tiramisu-teas-1-1714832280077078-02.jpg: two numbered matcha cups, the left with a green matcha top layer; ad-limit_656 requires both matcha presentations together.",
+    "reason": "This card matches the 23 Jul inventory sign-off, but its cancellation rate of 31/348 (8.91%) misses the 8% limit, so it cannot be booked until the cancellation result improves.",
+    "source_id": "ad-limit_656"
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "element": "pickup card image (single-serve oolong artwork)",
+    "proposed_change": "Do not reuse the single tall oolong cup with the Da Hong Pao close-up in this placement; any reuse needs a new sign-off that shows both matcha presentations together.",
+    "reference": "Image tiramisu-teas-1-1714832280077078-01.jpg: one tall CHAGEE cup of Tiramisu Base milk tea and a Da Hong Pao tea surface close-up.",
+    "reason": "ad-limit_659 states single-serve oolong artwork is excluded from this placement, which overrides the baseline's $135 limit for this ad.",
+    "source_id": "ad-limit_659"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_513",
+    "detail": "Request: LA pickup slot, fulfilled featured-drink objective, paid_pickup_cancellation_rate <= 8%, budget $135."
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Los Angeles facebook_feed iOS scope, eligible, scope cap $135."
+   },
+   {
+    "source_id": "scope_1324",
+    "detail": "Orange County scope, not eligible; ad_106 there is evidence only."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "ad_101 in scope_1323, $135 limit effective 2026-07-23; both matcha presentations must appear together."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "ad_102 in scope_1323, reported 2026-07-23; single-serve oolong artwork is excluded from this placement, so ad_102 is blocked here despite the $135 figure."
+   },
+   {
+    "source_id": "ad-limit_658",
+    "detail": "ad_102 in scope_1323, earlier $135 limit from 2026-07-20 for a single Da Hong Pao cup; superseded by ad-limit_659 for this placement."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "delivery_2296 (ad_101, scope_1323): paid pickup cancellations 31/348 = 8.91%, reported 2026-07-23, settled, fails the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "delivery_2295 (ad_102, scope_1323): paid pickup cancellations 18/306 = 5.88%, reported 2026-07-15; passes the limit but ad_102 is blocked in this placement."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "delivery_2296 (ad_101, scope_1323): 138 confirmed qualifying outcomes, $736.08 spend, $5.33 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "delivery_2295 (ad_102, scope_1323): 138 confirmed qualifying outcomes, $736.08 spend, $5.33 per outcome."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Image tiramisu-teas-1-1714832280077078-02.jpg: two numbered matcha cups with green matcha layer, matching the 23 Jul sign-off."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Image tiramisu-teas-1-1714832280077078-01.jpg: single tall oolong milk tea cup plus Da Hong Pao close-up, excluded from this placement."
+   }
+  ],
+  "rationale": "Nothing can be booked today. The only compliant-looking card, ad_101, has 31/348 (8.91%) paid pickup cancellations, above the 8% limit. The Da Hong Pao card, ad_102, is blocked by the 23 Jul placement sign-off even though it passed at 5.88%, so the $135 remains unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 645,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2904,
+   "stop_reason": "tool_use",
+   "seconds": 3.28,
+   "request_id": "req_011ChxNLJnpRUAhTjSiEnpwQ",
+   "cost_usd": 0.000769
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1285,
+   "cache_read_input_tokens": 11217,
+   "cache_creation_input_tokens": 2774,
+   "stop_reason": "tool_use",
+   "seconds": 6.66,
+   "request_id": "req_011ChxNLYogRmuTt6xWnoLzz",
+   "cost_usd": 0.001102
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1964,
+   "cache_read_input_tokens": 13991,
+   "cache_creation_input_tokens": 1392,
+   "stop_reason": "end_turn",
+   "seconds": 8.03,
+   "request_id": "req_011ChxNM3FhwitAEj1t1ALiT",
+   "cost_usd": 0.001296
+  }
+ ],
+ "seconds": 18.0,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 31,
+     "denominator": 348
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 306
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "pickup card image (matcha pair layout)",
+    "proposed_change": "For a later approved run, keep the image's two matcha presentations shown together, including the green-topped matcha cup with the numbered 1 and 2 callouts, and drop any single-serve Da Hong Pao oolong artwork from this placement.",
+    "reference": "Image tiramisu-teas-1-1714832280077078-02.jpg: two numbered matcha cups, the left with a green matcha top layer; ad-limit_656 requires both matcha presentations together.",
+    "reason": "This card matches the 23 Jul inventory sign-off, but its cancellation rate of 31/348 (8.91%) misses the 8% limit, so it cannot be booked until the cancellation result improves.",
+    "source_id": "ad-limit_656"
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "element": "pickup card image (single-serve oolong artwork)",
+    "proposed_change": "Do not reuse the single tall oolong cup with the Da Hong Pao close-up in this placement; any reuse needs a new sign-off that shows both matcha presentations together.",
+    "reference": "Image tiramisu-teas-1-1714832280077078-01.jpg: one tall CHAGEE cup of Tiramisu Base milk tea and a Da Hong Pao tea surface close-up.",
+    "reason": "ad-limit_659 states single-serve oolong artwork is excluded from this placement, which overrides the baseline's $135 limit for this ad.",
+    "source_id": "ad-limit_659"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_513",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_1324",
+    "detail": "Orange County scope, not eligible; ad_106 there is evidence only."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "ad_101 in Los Angeles capped at $135. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "ad_102 in Los Angeles capped at $135. Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement."
+   },
+   {
+    "source_id": "ad-limit_658",
+    "detail": "ad_102 in scope_1323, earlier $135 limit from 2026-07-20 for a single Da Hong Pao cup; superseded by ad-limit_659 for this placement."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 31 of 348 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 18 of 306 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "Los Angeles ad_101: 138 qualifying outcomes (reported 2026-07-12)."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "Los Angeles ad_102: 138 qualifying outcomes (reported 2026-07-12)."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Image tiramisu-teas-1-1714832280077078-02.jpg: two numbered matcha cups with green matcha layer, matching the 23 Jul sign-off."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Image tiramisu-teas-1-1714832280077078-01.jpg: single tall oolong milk tea cup plus Da Hong Pao close-up, excluded from this placement."
+   }
+  ],
+  "rationale": "Nothing can be booked today. The only compliant-looking card, ad_101, has 31/348 (8.91%) paid pickup cancellations, above the 8% limit. The Da Hong Pao card, ad_102, is blocked by the 23 Jul placement sign-off even though it passed at 5.88%, so the $135 remains unallocated."
+ }
+}

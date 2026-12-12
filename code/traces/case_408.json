@@ -1,0 +1,298 @@
+{
+ "case_id": "case_408",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_408",
+  "campaign_id": "campaign_24",
+  "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1200"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2358"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1199"
+   },
+   "result_chars": 211,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1200"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2358"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1199"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_536",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_408",
+    "detail": "Request: $145 next-spend decision, cost per verified first published project, post-publish verification failure rate must be at or below 10%."
+   },
+   {
+    "source_id": "scope_536",
+    "detail": "Eligible US Northeast LinkedIn mobile iOS scope; the only eligible scope in the case, with no scope cap."
+   },
+   {
+    "source_id": "delivery_1131",
+    "detail": "ad_114 delivery in scope_536: $518.4 spend, 84 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_2358",
+    "detail": "ad_114 qualifying count of 84 verified first published working projects, confirmed, reported 2025-09-26, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1200",
+    "detail": "ad_114 verification failures 40/500 = 8.0%, confirmed, passes the 10% limit, reported 2025-09-25."
+   },
+   {
+    "source_id": "delivery_1130",
+    "detail": "ad_113 delivery in scope_536: $518.4 spend, 114 qualifying outcomes, $4.55 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1199",
+    "detail": "ad_113 verification failures 66/600 = 11.0%, confirmed, fails the 10% limit, so it cannot be funded."
+   },
+   {
+    "source_id": "scope_537",
+    "detail": "West Coast Android scope marked ineligible; ad_113 there (delivery_1132, 150 outcomes at $4.32, 9.0% failure) is evidence only and was not funded."
+   }
+  ],
+  "rationale": "Fund ad_114 in scope_536 with the full $145. It is the best passing candidate at $6.17 per verified project with 8.0% verification failures, inside the 10% limit. The cheaper ad_113 ($4.55 per project) fails the limit at 11.0%, so it cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 409,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1940,
+   "stop_reason": "tool_use",
+   "seconds": 2.4,
+   "request_id": "req_011ChxN7FaUgBd5XWkEqYp7P",
+   "cost_usd": 0.000531
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 957,
+   "cache_read_input_tokens": 10253,
+   "cache_creation_input_tokens": 757,
+   "stop_reason": "end_turn",
+   "seconds": 4.18,
+   "request_id": "req_011ChxN7Rsc2Fa1tmsXxKkWm",
+   "cost_usd": 0.000676
+  }
+ ],
+ "seconds": 6.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 66,
+     "denominator": 600
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 500
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_408",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-08."
+   },
+   {
+    "source_id": "scope_536",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, iOS)."
+   },
+   {
+    "source_id": "delivery_1131",
+    "detail": "ad_114 delivery in scope_536: $518.4 spend, 84 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_2358",
+    "detail": "Northeast ad_114: 84 qualifying outcomes (reported 2025-09-26)."
+   },
+   {
+    "source_id": "secondary-report_1200",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 40 of 500 over 3 days."
+   },
+   {
+    "source_id": "delivery_1130",
+    "detail": "ad_113 delivery in scope_536: $518.4 spend, 114 qualifying outcomes, $4.55 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1199",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 66 of 600 over 3 days."
+   },
+   {
+    "source_id": "scope_537",
+    "detail": "West Coast Android scope marked ineligible; ad_113 there (delivery_1132, 150 outcomes at $4.32, 9.0% failure) is evidence only and was not funded."
+   },
+   {
+    "source_id": "outcome-report_2356",
+    "detail": "Northeast ad_113: 114 qualifying outcomes (reported 2025-09-26)."
+   }
+  ],
+  "rationale": "Fund ad_114 in scope_536 with the full $145. It is the best passing candidate at $6.17 per verified project with 8.0% verification failures, inside the 10% limit. The cheaper ad_113 ($4.55 per project) fails the limit at 11.0%, so it cannot be funded."
+ }
+}

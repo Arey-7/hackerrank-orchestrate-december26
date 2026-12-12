@@ -1,0 +1,490 @@
+{
+ "case_id": "case_29",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_29",
+  "campaign_id": "campaign_28",
+  "question": "LinkedIn's account team wants to use an overseas signup report to justify the Texas sandbox buy. Identify the highest verified-publish count in the archive and explain why that scope cannot get this money. Show which Texas delivery both earns and can take the next reservation. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-09-08",
+  "decision_deadline": "2026-09-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "sandbox_publish_verification_rate",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 90
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "allocation_usd": 96
+   }
+  ],
+  "unallocated_budget_usd": 49
+ },
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 140,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_470"
+   },
+   "result_chars": 987,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_946"
+   },
+   "result_chars": 219,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_470"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_946"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_55",
+    "allocation_usd": 96
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_946",
+    "detail": "Highest verified-publish count in the archive: 26 for ad_132 in scope_80 (Dublin, ineligible), delivery_473, reported 2026-09-01."
+   },
+   {
+    "source_id": "scope_80",
+    "detail": "Dublin scope, eligible = 0, scope cap null. Its 26-outcome result is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_470",
+    "detail": "Texas delivery for ad_132 in scope_55: $60 spend, 15 confirmed verified publishes, $4.00 per outcome, sandbox_publish_verification_rate 15/16 = 93.75% (secondary-report_525), meets the 90% limit."
+   },
+   {
+    "source_id": "scope_55",
+    "detail": "Texas scope, eligible, scope cap $96. The $96 allocation to ad_132 uses the full scope room, so nothing else can be reserved here."
+   },
+   {
+    "source_id": "scope_47",
+    "detail": "New York scope, eligible, but scope cap $0, so no money can go there."
+   },
+   {
+    "source_id": "outcome-report_942",
+    "detail": "ad_131 in scope_55 (delivery_471): 10 confirmed outcomes at $5.20 each, but the secondary result (secondary-report_526) is pending and settles 2026-09-09, so it cannot be booked today."
+   },
+   {
+    "source_id": "case_29",
+    "detail": "Request: $145 budget, cost per verified first sandbox campaign published, sandbox_publish_verification_rate >= 90%."
+   }
+  ],
+  "rationale": "Book $96 to ad_132 in Texas (scope_55), the best passing buy at $4.00 per verified publish and 93.75% verification. Dublin's 26-outcome result is ineligible and New York has a $0 cap. The $49 remainder has no passing room, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1875,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5786,
+   "stop_reason": "tool_use",
+   "seconds": 8.73,
+   "request_id": "req_011ChxMFQYqHo8hEjCdxqPqi",
+   "cost_usd": 0.001744
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1194,
+   "cache_read_input_tokens": 14099,
+   "cache_creation_input_tokens": 2555,
+   "stop_reason": "end_turn",
+   "seconds": 5.69,
+   "request_id": "req_011ChxMG3rRGq1uat5RkuBpk",
+   "cost_usd": 0.001058
+  }
+ ],
+ "seconds": 14.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "allocation_usd": 96
+   }
+  ],
+  "unallocated_budget_usd": 49,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 61,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 88.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": false,
+     "numerator": 8,
+     "denominator": 9
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 51,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 93.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 16
+    }
+   },
+   {
+    "ad_variant_id": "ad_133",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": null,
+     "settles_on": "2026-09-09"
+    }
+   },
+   {
+    "ad_variant_id": "ad_134",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 80,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": false,
+     "numerator": 16,
+     "denominator": 20
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": null,
+     "settles_on": "2026-09-09"
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 60,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 93.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 16
+    }
+   },
+   {
+    "ad_variant_id": "ad_133",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 51,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 80.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": false,
+     "numerator": 17,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_134",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 87.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90,
+     "meets_limit": false,
+     "numerator": 7,
+     "denominator": 8
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_946",
+    "detail": "Highest verified-publish count in the archive: 26 for ad_132 in scope_80 (Dublin, ineligible), delivery_473, reported 2026-09-01."
+   },
+   {
+    "source_id": "scope_80",
+    "detail": "Dublin scope, eligible = 0, scope cap null. Its 26-outcome result is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_470",
+    "detail": "Texas delivery for ad_132 in scope_55: $60 spend, 15 confirmed verified publishes, $4.00 per outcome, sandbox_publish_verification_rate 15/16 = 93.75% (secondary-report_525), meets the 90% limit."
+   },
+   {
+    "source_id": "scope_55",
+    "detail": "Eligible placement in Texas (Facebook facebook_feed, web). Spend cap $96."
+   },
+   {
+    "source_id": "scope_47",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, web). Spend cap $0."
+   },
+   {
+    "source_id": "outcome-report_942",
+    "detail": "Texas ad_131: 10 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "case_29",
+    "detail": "$145 budget, objective cost_per_outcome, sandbox_publish_verification_rate >= 90%, evidence cutoff 2026-09-08."
+   },
+   {
+    "source_id": "outcome-report_960",
+    "detail": "New York ad_131: 8 qualifying outcomes (reported 2026-08-31)."
+   },
+   {
+    "source_id": "secondary-report_537",
+    "detail": "New York ad_131 sandbox_publish_verification_rate: 8 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_956",
+    "detail": "New York ad_132: 15 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "secondary-report_534",
+    "detail": "New York ad_132 sandbox_publish_verification_rate: 15 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_958",
+    "detail": "New York ad_133: 11 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "secondary-report_535",
+    "detail": "New York ad_133 sandbox_publish_verification_rate: pending until 2026-09-09."
+   },
+   {
+    "source_id": "outcome-report_954",
+    "detail": "New York ad_134: 16 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "secondary-report_533",
+    "detail": "New York ad_134 sandbox_publish_verification_rate: 16 of 20 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_526",
+    "detail": "Texas ad_131 sandbox_publish_verification_rate: pending until 2026-09-09."
+   },
+   {
+    "source_id": "outcome-report_940",
+    "detail": "Texas ad_132: 15 qualifying outcomes (reported 2026-08-30)."
+   },
+   {
+    "source_id": "secondary-report_525",
+    "detail": "Texas ad_132 sandbox_publish_verification_rate: 15 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_938",
+    "detail": "Texas ad_133: 17 qualifying outcomes (reported 2026-09-01)."
+   },
+   {
+    "source_id": "secondary-report_524",
+    "detail": "Texas ad_133 sandbox_publish_verification_rate: 17 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_944",
+    "detail": "Texas ad_134: 7 qualifying outcomes (reported 2026-09-01)."
+   },
+   {
+    "source_id": "secondary-report_528",
+    "detail": "Texas ad_134 sandbox_publish_verification_rate: 7 of 8 over 3 days."
+   }
+  ],
+  "rationale": "Book $96 to ad_132 in Texas (scope_55), the best passing buy at $4.00 per verified publish and 93.75% verification. Dublin's 26-outcome result is ineligible and New York has a $0 cap. The $49 remainder has no passing room, so it stays unallocated."
+ }
+}

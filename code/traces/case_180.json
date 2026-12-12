@@ -1,0 +1,330 @@
+{
+ "case_id": "case_180",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_180",
+  "campaign_id": "campaign_11",
+  "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1009"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1919"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1010"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1921"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_940"
+   },
+   "result_chars": 1000,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1009"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1919"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1010"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1921"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_940"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_411",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_180",
+    "detail": "Request: optimize net value at $26 per retained eligible playset order, late gift delivery rate <= 8%, $125 budget, as of 2026-12-20."
+   },
+   {
+    "source_id": "scope_411",
+    "detail": "Only eligible scope in the case (eligible = 1, scope cap $125). Holds the full $125 allocation."
+   },
+   {
+    "source_id": "scope_412",
+    "detail": "Ineligible (eligible = 0), so ad_50 there (net value per dollar 4.46) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_940",
+    "detail": "ad_50 in scope_411: $1,048.08 spend, 209 retained eligible playset orders, net value $4,385.92 (4.18 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_1919",
+    "detail": "Confirmed count of 209 retained eligible playset orders for delivery_940 (ad_50), reported 2026-11-29, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1009",
+    "detail": "Late gift delivery for delivery_940 (ad_50): 52/650 = 8.0% over a 3-day window, reported 2026-11-28, meets the <= 8% limit on equality."
+   },
+   {
+    "source_id": "delivery_941",
+    "detail": "ad_51 in scope_411: $1,048.08 spend, 154 retained eligible playset orders, net value $2,955.92 (2.82 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_1921",
+    "detail": "Confirmed count of 154 retained eligible playset orders for delivery_941 (ad_51), reported 2026-11-29."
+   },
+   {
+    "source_id": "secondary-report_1010",
+    "detail": "Late gift delivery for delivery_941 (ad_51): 66/1100 = 6.0%, meets the limit, reported 2026-11-25."
+   }
+  ],
+  "rationale": "Fund ad_50 in scope_411 with the full $125. It returns $4.18 net per dollar against $2.82 for ad_51. Its late gift delivery rate is exactly 8.0% (52/650), which passes the inclusive limit. The budget is fully used."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 679,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2153,
+   "stop_reason": "tool_use",
+   "seconds": 3.33,
+   "request_id": "req_011ChxMd3ZPZ133jGG8uQVRs",
+   "cost_usd": 0.000692
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1276,
+   "cache_read_input_tokens": 10466,
+   "cache_creation_input_tokens": 1609,
+   "stop_reason": "end_turn",
+   "seconds": 5.57,
+   "request_id": "req_011ChxMdHptCQdaY9UMgHZTa",
+   "cost_usd": 0.000944
+  }
+ ],
+ "seconds": 8.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "spend_usd": 1048.08,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "net_value",
+     "value": 4385.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 650
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "spend_usd": 1048.08,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 2955.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 1100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_180",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_411",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_412",
+    "detail": "Ineligible (eligible = 0), so ad_50 there (net value per dollar 4.46) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_940",
+    "detail": "ad_50 in scope_411: $1,048.08 spend, 209 retained eligible playset orders, net value $4,385.92 (4.18 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_1919",
+    "detail": "Northeast ad_50: 209 qualifying outcomes (reported 2026-11-29)."
+   },
+   {
+    "source_id": "secondary-report_1009",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 52 of 650 over 3 days."
+   },
+   {
+    "source_id": "delivery_941",
+    "detail": "ad_51 in scope_411: $1,048.08 spend, 154 retained eligible playset orders, net value $2,955.92 (2.82 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_1921",
+    "detail": "Northeast ad_51: 154 qualifying outcomes (reported 2026-11-29)."
+   },
+   {
+    "source_id": "secondary-report_1010",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 66 of 1100 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_50 in scope_411 with the full $125. It returns $4.18 net per dollar against $2.82 for ad_51. Its late gift delivery rate is exactly 8.0% (52/650), which passes the inclusive limit. The budget is fully used."
+ }
+}

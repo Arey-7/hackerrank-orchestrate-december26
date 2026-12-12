@@ -1,0 +1,332 @@
+{
+ "case_id": "case_485",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2286 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-23",
+  "decision_deadline": "2026-08-26",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2286"
+   },
+   "result_chars": 615,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2286"
+   },
+   "result_chars": 191,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2283"
+   },
+   "result_chars": 1100,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4795"
+   },
+   "result_chars": 222,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2286"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2286"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2283"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4795"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1315",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2286",
+    "detail": "Reference extract: ad_46 in scope_1314 (ineligible), spend 362.44, 776 outbound clicks, no qualifying outcome report (outcome-report_4801 is an outbound_click funnel count only), so it cannot serve as a download benchmark."
+   },
+   {
+    "source_id": "scope_1314",
+    "detail": "Ineligible scope (eligible = 0) where delivery_2286 ran; evidence only, not fundable."
+   },
+   {
+    "source_id": "delivery_2283",
+    "detail": "ad_46 in scope_1315 (eligible, cap 120): spend 383.76, 80 confirmed unique downloads, cost per outcome 4.8, 444 clicks, 147 guide form submissions."
+   },
+   {
+    "source_id": "outcome-report_4795",
+    "detail": "Confirmed count of 80 unique_confirmed_ai_factory_guide_download for delivery_2283, reported 2026-08-15, no pending settlement, no measurement-definition revision."
+   },
+   {
+    "source_id": "secondary-report_2305",
+    "detail": "ad_46 in scope_1315: failed_guide_delivery_rate 6/147 = 4.08%, confirmed, passes the <= 8% limit."
+   },
+   {
+    "source_id": "delivery_2284",
+    "detail": "ad_47 in scope_1315: spend 383.76, 64 confirmed downloads, cost per outcome 6.0, secondary 12/196 = 6.12% (secondary-report_2306), passes the limit but costs more per download than ad_46."
+   },
+   {
+    "source_id": "outcome-report_4797",
+    "detail": "Confirmed count of 64 downloads for delivery_2284 (ad_47, scope_1315)."
+   },
+   {
+    "source_id": "delivery_2285",
+    "detail": "ad_47 in scope_1316 (ineligible): 120 confirmed downloads at 3.77 but scope not fundable for this case."
+   },
+   {
+    "source_id": "scope_1316",
+    "detail": "Ineligible West Coast scope; evidence only."
+   },
+   {
+    "source_id": "case_485",
+    "detail": "Request: cost per unique confirmed AI factory guide download, budget 120, failed_guide_delivery_rate <= 8%, deadline 2026-08-26."
+   }
+  ],
+  "rationale": "delivery_2286 is not a usable benchmark: it ran in ineligible scope_1314 and has no confirmed download count, only 776 outbound clicks. Fund ad_46 in eligible scope_1315 for the full $120: 80 confirmed downloads at $4.8 each and a 4.08% failed-delivery rate that passes the 8% limit. Ad_47 costs $6.0 per download there, so it gets nothing."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 658,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2396,
+   "stop_reason": "tool_use",
+   "seconds": 2.79,
+   "request_id": "req_011ChxNHkBx8pFQXTnmmzPut",
+   "cost_usd": 0.000712
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1867,
+   "cache_read_input_tokens": 10709,
+   "cache_creation_input_tokens": 1731,
+   "stop_reason": "end_turn",
+   "seconds": 7.8,
+   "request_id": "req_011ChxNHxDWS4F5yT3MBGNz1",
+   "cost_usd": 0.001257
+  }
+ ],
+ "seconds": 10.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "spend_usd": 383.76,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 147
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "spend_usd": 383.76,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 196
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2286",
+    "detail": "Reference extract: ad_46 in scope_1314 (ineligible), spend 362.44, 776 outbound clicks, no qualifying outcome report (outcome-report_4801 is an outbound_click funnel count only), so it cannot serve as a download benchmark."
+   },
+   {
+    "source_id": "scope_1314",
+    "detail": "Ineligible scope (eligible = 0) where delivery_2286 ran; evidence only, not fundable."
+   },
+   {
+    "source_id": "delivery_2283",
+    "detail": "ad_46 in scope_1315 (eligible, cap 120): spend 383.76, 80 confirmed unique downloads, cost per outcome 4.8, 444 clicks, 147 guide form submissions."
+   },
+   {
+    "source_id": "outcome-report_4795",
+    "detail": "Northeast ad_46: 80 qualifying outcomes (reported 2026-08-15)."
+   },
+   {
+    "source_id": "secondary-report_2305",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 6 of 147 over 3 days."
+   },
+   {
+    "source_id": "delivery_2284",
+    "detail": "ad_47 in scope_1315: spend 383.76, 64 confirmed downloads, cost per outcome 6.0, secondary 12/196 = 6.12% (secondary-report_2306), passes the limit but costs more per download than ad_46."
+   },
+   {
+    "source_id": "outcome-report_4797",
+    "detail": "Northeast ad_47: 64 qualifying outcomes (reported 2026-08-15)."
+   },
+   {
+    "source_id": "delivery_2285",
+    "detail": "ad_47 in scope_1316 (ineligible): 120 confirmed downloads at 3.77 but scope not fundable for this case."
+   },
+   {
+    "source_id": "scope_1316",
+    "detail": "Ineligible West Coast scope; evidence only."
+   },
+   {
+    "source_id": "case_485",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-23."
+   },
+   {
+    "source_id": "scope_1315",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "secondary-report_2306",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 12 of 196 over 3 days."
+   }
+  ],
+  "rationale": "delivery_2286 is not a usable benchmark: it ran in ineligible scope_1314 and has no confirmed download count, only 776 outbound clicks. Fund ad_46 in eligible scope_1315 for the full $120: 80 confirmed downloads at $4.8 each and a 4.08% failed-delivery rate that passes the 8% limit. Ad_47 costs $6.0 per download there, so it gets nothing."
+ }
+}

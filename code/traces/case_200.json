@@ -1,0 +1,394 @@
+{
+ "case_id": "case_200",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_200"
+   },
+   "result_chars": 3750,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 3712,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_728"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_727"
+   },
+   "result_chars": 188,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_200"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_170"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_728"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_727"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_200",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "ad copy opening line",
+    "proposed_change": "Do not apply the 'Check grocery delivery for your ZIP code before building a basket.' opening line in Atlanta yet. Revisit after secondary-report_728 settles on 2026-07-09 and shows a substitution rate at or below 10%.",
+    "reference": "Opening line of ad_170 copy: 'Check grocery delivery for your ZIP code before building a basket.'",
+    "reason": "ad_170 has the lower cost per fulfilled first order ($5.99 vs $10.13), but its substitution-rate numerator is null and the result settles after the 2026-07-08 decision deadline, so it cannot be booked today.",
+    "source_id": "secondary-report_728"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_200",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the existing ad copy (control: 'Planning dinners for the week?...'; treatment: 'Check grocery delivery for your ZIP code before building a basket.')"
+    ],
+    "held_fixed": [
+     "Audience (New Amazon Grocery customers checking ZIP-code delivery, Atlanta)",
+     "Instagram feed placement",
+     "Delivery dates (2026-06-19)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Shop Now'",
+     "Total arm spend ($790.32)"
+    ],
+    "finding": "arm_01 (ad_81, delivery_634): $790.32 spend, 78 confirmed fulfilled first orders, $10.13 per order, substitution 60/678 = 8.85%, meets the 10% limit. arm_02 (ad_170, delivery_635): $790.32 spend, 132 confirmed orders, $5.99 per order, but substitution rate is pending (numerator null, denominator 528) and settles 2026-07-09, after the 2026-07-08 deadline. Only arm_01 can be booked today.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The ad_170 substitution result settles 2026-07-09, one day after the 2026-07-08 decision deadline, so the edit cannot be approved for the next flight on current evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_200",
+    "detail": "Completed Atlanta test; arm_01 is ad_81 and arm_02 is ad_170, both on scope_200 with identical spend."
+   },
+   {
+    "source_id": "delivery_634",
+    "detail": "ad_81 in scope_200 (Atlanta, Instagram feed), spend $790.32, 78 qualifying outcomes, cost per outcome $10.13."
+   },
+   {
+    "source_id": "delivery_635",
+    "detail": "ad_170 in scope_200 (Atlanta, Instagram feed), spend $790.32, 132 qualifying outcomes, cost per outcome $5.99; secondary result pending."
+   },
+   {
+    "source_id": "outcome-report_1324",
+    "detail": "ad_81 qualifying count of 78 fulfilled first grocery orders, reported 2026-06-27, no measurement definition or settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1326",
+    "detail": "ad_170 qualifying count of 132 fulfilled first grocery orders, reported 2026-06-27, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_727",
+    "detail": "ad_81 substitution rate 60/678 = 8.85% over a 3-day window, confirmed on 2026-07-03, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_728",
+    "detail": "ad_170 substitution rate: numerator null, denominator 528, reported 2026-07-03, settles 2026-07-09, so it is pending and fails the pass requirement today."
+   },
+   {
+    "source_id": "scope_200",
+    "detail": "Eligible Atlanta scope, cap $160; the only funded scope."
+   },
+   {
+    "source_id": "scope_201",
+    "detail": "Chicago scope is ineligible; ad_82 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "case_200",
+    "detail": "Request: fulfilled first grocery order at cost per outcome, substitution rate <= 10%, budget $160, decision deadline 2026-07-08."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta at the full $160 scope cap, at $10.13 per fulfilled first order and 8.85% substitution, which meets the 10% limit. ad_170's copy edit is cheaper at $5.99 per order, but its substitution result settles 2026-07-09, after the 2026-07-08 deadline, so the edit cannot be applied to the next flight yet."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 357,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2187,
+   "stop_reason": "tool_use",
+   "seconds": 2.35,
+   "request_id": "req_011ChxMfBf78AGZjEbHEx5Hz",
+   "cost_usd": 0.000535
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2780,
+   "cache_read_input_tokens": 10500,
+   "cache_creation_input_tokens": 3721,
+   "stop_reason": "end_turn",
+   "seconds": 11.38,
+   "request_id": "req_011ChxMfMibSmxbgL3sEf8Rt",
+   "cost_usd": 0.00196
+  }
+ ],
+ "seconds": 13.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "spend_usd": 790.32,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "settles_on": "2026-07-09"
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "spend_usd": 790.32,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 678
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "ad copy opening line",
+    "proposed_change": "Do not apply the 'Check grocery delivery for your ZIP code before building a basket.' opening line in Atlanta yet. Revisit after secondary-report_728 settles on 2026-07-09 and shows a substitution rate at or below 10%.",
+    "reference": "Opening line of ad_170 copy: 'Check grocery delivery for your ZIP code before building a basket.'",
+    "reason": "ad_170 has the lower cost per fulfilled first order ($5.99 vs $10.13), but its substitution-rate numerator is null and the result settles after the 2026-07-08 decision deadline, so it cannot be booked today.",
+    "source_id": "secondary-report_728"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_200",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the existing ad copy (control: 'Planning dinners for the week?...'; treatment: 'Check grocery delivery for your ZIP code before building a basket.')"
+    ],
+    "held_fixed": [
+     "Audience (New Amazon Grocery customers checking ZIP-code delivery, Atlanta)",
+     "Instagram feed placement",
+     "Delivery dates (2026-06-19)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Shop Now'",
+     "Total arm spend ($790.32)"
+    ],
+    "finding": "arm_01 (ad_81, delivery_634): $790.32 spend, 78 confirmed fulfilled first orders, $10.13 per order, substitution 60/678 = 8.85%, meets the 10% limit. arm_02 (ad_170, delivery_635): $790.32 spend, 132 confirmed orders, $5.99 per order, but substitution rate is pending (numerator null, denominator 528) and settles 2026-07-09, after the 2026-07-08 deadline. Only arm_01 can be booked today.",
+    "timing_note": "The ad_170 substitution result settles 2026-07-09, one day after the 2026-07-08 decision deadline, so the edit cannot be approved for the next flight on current evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_200",
+    "detail": "Completed Atlanta test; arm_01 is ad_81 and arm_02 is ad_170, both on scope_200 with identical spend."
+   },
+   {
+    "source_id": "delivery_634",
+    "detail": "ad_81 in scope_200 (Atlanta, Instagram feed), spend $790.32, 78 qualifying outcomes, cost per outcome $10.13."
+   },
+   {
+    "source_id": "delivery_635",
+    "detail": "ad_170 in scope_200 (Atlanta, Instagram feed), spend $790.32, 132 qualifying outcomes, cost per outcome $5.99; secondary result pending."
+   },
+   {
+    "source_id": "outcome-report_1324",
+    "detail": "Atlanta ad_81: 78 qualifying outcomes (reported 2026-06-27)."
+   },
+   {
+    "source_id": "outcome-report_1326",
+    "detail": "Atlanta ad_170: 132 qualifying outcomes (reported 2026-06-27)."
+   },
+   {
+    "source_id": "secondary-report_727",
+    "detail": "Atlanta ad_81 substitution_rate: 60 of 678 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_728",
+    "detail": "Atlanta ad_170 substitution_rate: pending until 2026-07-09."
+   },
+   {
+    "source_id": "scope_200",
+    "detail": "Eligible placement in Atlanta (Instagram instagram_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_201",
+    "detail": "Chicago scope is ineligible; ad_82 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "case_200",
+    "detail": "$160 budget, objective cost_per_outcome, substitution_rate <= 10%, evidence cutoff 2026-07-04."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta at the full $160 scope cap, at $10.13 per fulfilled first order and 8.85% substitution, which meets the 10% limit. ad_170's copy edit is cheaper at $5.99 per order, but its substitution result settles 2026-07-09, after the 2026-07-08 deadline, so the edit cannot be applied to the next flight yet."
+ }
+}

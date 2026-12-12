@@ -1,0 +1,532 @@
+{
+ "case_id": "case_352",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 215,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1535"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_28"
+   },
+   "result_chars": 230,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_837"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_768"
+   },
+   "result_chars": 975,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_769"
+   },
+   "result_chars": 967,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 1889,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1535"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_28"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_837"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_768"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_769"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_28"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_299",
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_300",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "on-image headline and offer line",
+    "proposed_change": "Add a headline on the still such as \"Four unlocked phones? Check eligibility before you transfer\" and keep the unlimited offer line and fine print.",
+    "reference": "Still text reads \"Learn how to get\" / \"AT&T unlimited starting at $25 mo per line for 4 lines\"; the supplied copy \"Bring four eligible phones...\" does not appear legibly on the image.",
+    "reason": "The four-phone eligibility message is in the copy but not on the image, so the still does not show viewers the qualifying check. This is a test candidate only, not a funded change.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_28 current still and copy in scope_299",
+     "B: ad_28 with on-image eligibility line about four unlocked phones"
+    ],
+    "varied": [
+     "On-image eligibility headline"
+    ],
+    "held_fixed": [
+     "Dallas-Fort Worth eligible four-line audience (scope_299)",
+     "Facebook feed placement, mobile iOS",
+     "Ad copy",
+     "CTA Shop Now",
+     "Offer",
+     "Delivery dates",
+     "Spend $32 per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if, after each arm's seven-day activation window closes, cost per household with four distinct lines active and transfers complete is lower than A's and the transfer failure rate is at or below 10% for B. Keep A if the result is unclear or B misses either test.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "Budget fits: two $32 arms cost $64 against the $71 left after rollout. Deadline does not fit: with launch no earlier than 2026-03-11, the seven-day window cannot close before 2026-03-18, after the 2026-03-15 decision deadline, so the test cannot inform the booking on 03-15. Rollout is booked on current mature evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_352",
+    "detail": "Request: $215 budget, cost_per_outcome objective, transfer failure secondary limit <=10%, decision deadline 2026-03-15, test minimum $32 per arm."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Dallas-Fort Worth eligible four-line households, scope cap $114."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Houston eligible four-line households, scope cap $75; ad_29 cost capped at scope cap."
+   },
+   {
+    "source_id": "delivery_768",
+    "detail": "ad_28 in scope_299, delivered 2026-02-27, spend $93, 26 qualifying outcomes, cost per outcome $3.58, 53 switches started."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "ad_28 scope_299 qualifying count 26 reported 2026-03-07, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "ad_28 scope_299 transfer failure 4/53 = 7.55%, reported 2026-03-07, meets <=10%."
+   },
+   {
+    "source_id": "ad-limit_28",
+    "detail": "Signed placement clearance for ad_28 in scope_299 at $69, effective 2026-03-10; supersedes provisional ad-limit_27 at $106."
+   },
+   {
+    "source_id": "ad-limit_27",
+    "detail": "Provisional $106 limit for ad_28 in scope_299, superseded by ad-limit_28 signed clearance."
+   },
+   {
+    "source_id": "delivery_769",
+    "detail": "ad_29 in scope_300, delivered 2026-02-27, spend $93, 21 qualifying outcomes, cost per outcome $4.43."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "ad_29 scope_300 qualifying count 21 reported 2026-03-07, confirmed."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "ad_29 scope_300 transfer failure 4/51 = 7.84%, reported 2026-03-07, meets limit."
+   },
+   {
+    "source_id": "outcome-report_1539",
+    "detail": "ad_29 scope_299 qualifying count 33 confirmed, but transfer failure 8/61 = 13.11% (secondary-report_839) fails the limit, so it is not funded there."
+   }
+  ],
+  "rationale": "Fund ad_28 in Dallas-Fort Worth at $69, its signed limit, at $3.58 per household with 7.55% transfer failures. Fund ad_29 in Houston at $75, the scope cap, at $4.43 per household. Leave $71 for a $32-per-arm eligibility test, which fits budget but cannot finish its seven-day window before the 03-15 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "creative_source[media/att/bring-your-phone-still-1448495016928983.jpg]: unknown source_id media/att/bring-your-phone-still-1448495016928983.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 948,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2533,
+   "stop_reason": "tool_use",
+   "seconds": 5.0,
+   "request_id": "req_011ChxMyRix7K2N4TBUG6swk",
+   "cost_usd": 0.000874
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 873,
+   "cache_read_input_tokens": 10846,
+   "cache_creation_input_tokens": 2241,
+   "stop_reason": "tool_use",
+   "seconds": 4.7,
+   "request_id": "req_011ChxMyo8ozPf91gpq3soRg",
+   "cost_usd": 0.000825
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2391,
+   "cache_read_input_tokens": 13087,
+   "cache_creation_input_tokens": 1611,
+   "stop_reason": "end_turn",
+   "seconds": 10.14,
+   "request_id": "req_011ChxMz9Aa3iT8rYMDgvn7F",
+   "cost_usd": 0.001528
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1827,
+   "cache_read_input_tokens": 14698,
+   "cache_creation_input_tokens": 2499,
+   "stop_reason": "end_turn",
+   "seconds": 6.09,
+   "request_id": "req_011ChxMztXn7Szmyh98KYEge",
+   "cost_usd": 0.001373
+  }
+ ],
+ "seconds": 25.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 53
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 8,
+     "denominator": 61
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 51
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "on-image headline and offer line",
+    "proposed_change": "Add a headline on the still such as \"Four unlocked phones? Check eligibility before you transfer\" and keep the unlimited offer line and fine print.",
+    "reference": "Still text reads \"Learn how to get\" / \"AT&T unlimited starting at $25 mo per line for 4 lines\"; the supplied copy \"Bring four eligible phones...\" does not appear legibly on the image.",
+    "reason": "The four-phone eligibility message is in the copy but not on the image, so the still does not show viewers the qualifying check. This is a test candidate only, not a funded change.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_28 current still and copy in scope_299",
+     "B: ad_28 with on-image eligibility line about four unlocked phones"
+    ],
+    "varied": [
+     "On-image eligibility headline"
+    ],
+    "held_fixed": [
+     "Dallas-Fort Worth eligible four-line audience (scope_299)",
+     "Facebook feed placement, mobile iOS",
+     "Ad copy",
+     "CTA Shop Now",
+     "Offer",
+     "Delivery dates",
+     "Spend $32 per arm"
+    ],
+    "decision_rule": "Switch to B only if, after each arm's seven-day activation window closes, cost per household with four distinct lines active and transfers complete is lower than A's and the transfer failure rate is at or below 10% for B. Keep A if the result is unclear or B misses either test.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "Budget fits: two $32 arms cost $64 against the $71 left after rollout. Deadline does not fit: with launch no earlier than 2026-03-11, the seven-day window cannot close before 2026-03-18, after the 2026-03-15 decision deadline, so the test cannot inform the booking on 03-15. Rollout is booked on current mature evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_352",
+    "detail": "$215 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Eligible placement in Dallas–Fort Worth (Facebook facebook_feed, iOS). Spend cap $114."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Eligible placement in Houston (Facebook facebook_feed, Android). Spend cap $75."
+   },
+   {
+    "source_id": "delivery_768",
+    "detail": "ad_28 in scope_299, delivered 2026-02-27, spend $93, 26 qualifying outcomes, cost per outcome $3.58, 53 switches started."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "Dallas–Fort Worth ad_28: 26 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 4 of 53 over 8 days."
+   },
+   {
+    "source_id": "ad-limit_28",
+    "detail": "ad_28 in Dallas–Fort Worth capped at $69. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "ad-limit_27",
+    "detail": "Provisional $106 limit for ad_28 in scope_299, superseded by ad-limit_28 signed clearance."
+   },
+   {
+    "source_id": "delivery_769",
+    "detail": "ad_29 in scope_300, delivered 2026-02-27, spend $93, 21 qualifying outcomes, cost per outcome $4.43."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "Houston ad_29: 21 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "Houston ad_29 number_transfer_failure_rate: 4 of 51 over 8 days."
+   },
+   {
+    "source_id": "outcome-report_1539",
+    "detail": "Dallas–Fort Worth ad_29: 33 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "secondary-report_839",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 8 of 61 over 8 days."
+   }
+  ],
+  "rationale": "Fund ad_28 in Dallas-Fort Worth at $69, its signed limit, at $3.58 per household with 7.55% transfer failures. Fund ad_29 in Houston at $75, the scope cap, at $4.43 per household. Leave $71 for a $32-per-arm eligibility test, which fits budget but cannot finish its seven-day window before the 03-15 deadline."
+ }
+}

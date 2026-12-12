@@ -1,0 +1,332 @@
+{
+ "case_id": "case_142",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2039 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-09",
+  "decision_deadline": "2026-05-13",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2039"
+   },
+   "result_chars": 635,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2095"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4279"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1135"
+   },
+   "result_chars": 299,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2039"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2095"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4279"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1135"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1136",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_142",
+    "detail": "Request: retained orders with a featured Creme Bar, cost_per_outcome objective, budget $160, substitution rate <= 10%, as_of 2026-05-09. The campaign brief's USD 620 total is not used because the request budget is $160."
+   },
+   {
+    "source_id": "delivery_2039",
+    "detail": "Reference extract named in the request. It is ad_127 in scope_1135 with $1,476.6 spend and 3,345 outbound clicks. It has no qualifying outcome and no secondary result, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1135",
+    "detail": "Northeast Facebook iOS scope with eligible = 0 and no scope cap. It is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4285",
+    "detail": "Only funnel report for delivery_2039: outbound_click count 3,345 reported 2026-04-08, with no settlement date. It is not a retained-order count."
+   },
+   {
+    "source_id": "scope_1136",
+    "detail": "Eligible Northeast Facebook iOS scope with a $160 scope cap. It is the funded scope."
+   },
+   {
+    "source_id": "delivery_2036",
+    "detail": "Delivery for ad_127 in scope_1136: $1,563.3 spend, 330 qualifying outcomes, $4.74 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4279",
+    "detail": "Retained-order count for delivery_2036: 330, reported 2026-05-03, settled, no measurement definition. Confirmed."
+   },
+   {
+    "source_id": "secondary-report_2095",
+    "detail": "Featured bar substitution rate for delivery_2036: 45/555 = 8.11% over a 3-day window, reported 2026-05-01, settled. Passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_2037",
+    "detail": "Delivery for ad_128 in scope_1136: $1,563.3 spend, 270 qualifying outcomes, $5.79 cost per outcome. Passes at 7.81% (75/960), but costs more per retained order than ad_127."
+   },
+   {
+    "source_id": "delivery_2038",
+    "detail": "Delivery for ad_128 in scope_1137, which is ineligible (eligible = 0) and cannot be funded. Its $3.84 cost per outcome is evidence only."
+   }
+  ],
+  "rationale": "delivery_2039 is not a usable benchmark: its scope_1135 is ineligible and it reports only 3,345 outbound clicks, with no retained-order count or substitution rate. Fund ad_127 in scope_1136 for the full $160: 330 retained Creme Bar orders at $4.74 each, with 8.11% substitution (45/555) under the 10% limit. ad_128 costs $5.79 there."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 877,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2449,
+   "stop_reason": "tool_use",
+   "seconds": 3.86,
+   "request_id": "req_011ChxMYohqtLMjbW2V97iWd",
+   "cost_usd": 0.000828
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1788,
+   "cache_read_input_tokens": 10762,
+   "cache_creation_input_tokens": 1588,
+   "stop_reason": "end_turn",
+   "seconds": 7.7,
+   "request_id": "req_011ChxMZ6EGU7KdXATVSWNLH",
+   "cost_usd": 0.0012
+  }
+ ],
+ "seconds": 11.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "spend_usd": 1563.3,
+    "qualifying_outcomes": 330,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 555
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "spend_usd": 1563.3,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 75,
+     "denominator": 960
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_142",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-09."
+   },
+   {
+    "source_id": "delivery_2039",
+    "detail": "Reference extract named in the request. It is ad_127 in scope_1135 with $1,476.6 spend and 3,345 outbound clicks. It has no qualifying outcome and no secondary result, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1135",
+    "detail": "Northeast Facebook iOS scope with eligible = 0 and no scope cap. It is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4285",
+    "detail": "Only funnel report for delivery_2039: outbound_click count 3,345 reported 2026-04-08, with no settlement date. It is not a retained-order count."
+   },
+   {
+    "source_id": "scope_1136",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_2036",
+    "detail": "Delivery for ad_127 in scope_1136: $1,563.3 spend, 330 qualifying outcomes, $4.74 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4279",
+    "detail": "Northeast ad_127: 330 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_2095",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 45 of 555 over 3 days."
+   },
+   {
+    "source_id": "delivery_2037",
+    "detail": "Delivery for ad_128 in scope_1136: $1,563.3 spend, 270 qualifying outcomes, $5.79 cost per outcome. Passes at 7.81% (75/960), but costs more per retained order than ad_127."
+   },
+   {
+    "source_id": "delivery_2038",
+    "detail": "Delivery for ad_128 in scope_1137, which is ineligible (eligible = 0) and cannot be funded. Its $3.84 cost per outcome is evidence only."
+   },
+   {
+    "source_id": "outcome-report_4281",
+    "detail": "Northeast ad_128: 270 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_2096",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 75 of 960 over 3 days."
+   }
+  ],
+  "rationale": "delivery_2039 is not a usable benchmark: its scope_1135 is ineligible and it reports only 3,345 outbound clicks, with no retained-order count or substitution rate. Fund ad_127 in scope_1136 for the full $160: 330 retained Creme Bar orders at $4.74 each, with 8.11% substitution (45/555) under the 10% limit. ad_128 costs $5.79 there."
+ }
+}

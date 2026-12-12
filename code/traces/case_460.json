@@ -1,0 +1,470 @@
+{
+ "case_id": "case_460",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_460",
+  "campaign_id": "campaign_26",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3668"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1814"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3670"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1815"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3674"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1817"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1745"
+   },
+   "result_chars": 1002,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1748"
+   },
+   "result_chars": 999,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3668"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1814"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3670"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1815"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3674"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1817"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1745"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1748"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_935",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_460",
+    "detail": "Request: net value at $42 per retained eligible Coastal Collection order, secondary return rate <= 8%, budget $155."
+   },
+   {
+    "source_id": "scope_935",
+    "detail": "New York mobile iOS scope, eligible, scope cap $155; hosts the funded ad_123 allocation."
+   },
+   {
+    "source_id": "scope_936",
+    "detail": "New York desktop web scope, eligible but scope cap $0, so it cannot be funded despite ad_124's 10.32 net value per dollar."
+   },
+   {
+    "source_id": "scope_937",
+    "detail": "Massachusetts Android scope, ineligible; evidence only (ad_124 at 6.84 per dollar is not fundable)."
+   },
+   {
+    "source_id": "delivery_1745",
+    "detail": "ad_123 in scope_935: 286 retained orders on $1253.98 spend, net value $10758.02 (8.58 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_3668",
+    "detail": "Retained eligible order count 286 for delivery_1745, reported 2026-06-11, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1814",
+    "detail": "Return rate 63/1092 = 5.77% for delivery_1745, reported 2026-06-11, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_1746",
+    "detail": "ad_124 in scope_935: 182 retained orders, net value $6390.02 (5.10 per dollar); outcome-report_3670 and secondary-report_1815 (36/816 = 4.41%)."
+   },
+   {
+    "source_id": "delivery_1748",
+    "detail": "ad_124 in scope_936: 338 retained orders, net value $12942.02 (10.32 per dollar), but blocked by the $0 scope cap; secondary-report_1817 is 24/480 = 5.0%."
+   },
+   {
+    "source_id": "outcome-report_3674",
+    "detail": "Retained eligible order count 338 for delivery_1748, reported 2026-06-11, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1817",
+    "detail": "Return rate 24/480 = 5.0% for delivery_1748, reported 2026-06-12, passes the limit."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Bose Sport Open Earbuds Coastal Collection ad, Shop Now CTA."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "QuietComfort Headphones Coastal Collection ad, Check availability CTA."
+   }
+  ],
+  "rationale": "Fund ad_123 in New York mobile iOS scope_935 for the full $155. It returns $8.58 net per dollar with 5.77% returns, under the 8% limit. The higher-value ad_124 in desktop scope_936 has a $0 cap, so it cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1190,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3078,
+   "stop_reason": "tool_use",
+   "seconds": 5.36,
+   "request_id": "req_011ChxNEMZb5UQhtcUg2cv1K",
+   "cost_usd": 0.001063
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1982,
+   "cache_read_input_tokens": 11391,
+   "cache_creation_input_tokens": 2841,
+   "stop_reason": "end_turn",
+   "seconds": 8.42,
+   "request_id": "req_011ChxNEkVUrv4WS8RPF9WTU",
+   "cost_usd": 0.00146
+  }
+ ],
+ "seconds": 13.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 286,
+    "primary": {
+     "name": "net_value",
+     "value": 10758.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 1092
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "net_value",
+     "value": 6390.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 816
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_936"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 169,
+    "primary": {
+     "name": "net_value",
+     "value": 5844.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 834
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_936"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 338,
+    "primary": {
+     "name": "net_value",
+     "value": 12942.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_460",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_935",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_936",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, web). Spend cap $0."
+   },
+   {
+    "source_id": "scope_937",
+    "detail": "Massachusetts Android scope, ineligible; evidence only (ad_124 at 6.84 per dollar is not fundable)."
+   },
+   {
+    "source_id": "delivery_1745",
+    "detail": "ad_123 in scope_935: 286 retained orders on $1253.98 spend, net value $10758.02 (8.58 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_3668",
+    "detail": "New York ad_123: 286 qualifying outcomes (reported 2026-06-11)."
+   },
+   {
+    "source_id": "secondary-report_1814",
+    "detail": "New York ad_123 coastal_collection_return_rate: 63 of 1092 over 7 days."
+   },
+   {
+    "source_id": "delivery_1746",
+    "detail": "ad_124 in scope_935: 182 retained orders, net value $6390.02 (5.10 per dollar); outcome-report_3670 and secondary-report_1815 (36/816 = 4.41%)."
+   },
+   {
+    "source_id": "delivery_1748",
+    "detail": "ad_124 in scope_936: 338 retained orders, net value $12942.02 (10.32 per dollar), but blocked by the $0 scope cap; secondary-report_1817 is 24/480 = 5.0%."
+   },
+   {
+    "source_id": "outcome-report_3674",
+    "detail": "New York ad_124: 338 qualifying outcomes (reported 2026-06-11)."
+   },
+   {
+    "source_id": "secondary-report_1817",
+    "detail": "New York ad_124 coastal_collection_return_rate: 24 of 480 over 7 days."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Bose Sport Open Earbuds Coastal Collection ad, Shop Now CTA."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "QuietComfort Headphones Coastal Collection ad, Check availability CTA."
+   },
+   {
+    "source_id": "outcome-report_3670",
+    "detail": "New York ad_124: 182 qualifying outcomes (reported 2026-06-11)."
+   },
+   {
+    "source_id": "secondary-report_1815",
+    "detail": "New York ad_124 coastal_collection_return_rate: 36 of 816 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3672",
+    "detail": "New York ad_123: 169 qualifying outcomes (reported 2026-06-11)."
+   },
+   {
+    "source_id": "secondary-report_1816",
+    "detail": "New York ad_123 coastal_collection_return_rate: 48 of 834 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_123 in New York mobile iOS scope_935 for the full $155. It returns $8.58 net per dollar with 5.77% returns, under the 8% limit. The higher-value ad_124 in desktop scope_936 has a $0 cap, so it cannot be funded."
+ }
+}

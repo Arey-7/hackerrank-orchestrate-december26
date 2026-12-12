@@ -1,0 +1,422 @@
+{
+ "case_id": "case_266",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-14",
+  "decision_deadline": "2026-01-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1562"
+   },
+   "result_chars": 992,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1560"
+   },
+   "result_chars": 991,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1561"
+   },
+   "result_chars": 1124,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3287"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1631"
+   },
+   "result_chars": 200,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1562"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1560"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1561"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3287"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1631"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_810",
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_811",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline; the $30 left of the $130 budget cannot be placed because both approved scope caps are full ($65 in scope_810 and $35 in scope_811).",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_266",
+    "detail": "Request: fund the best attended-demo cost within the $130 budget, with qualified-demo no-show rate at or below 20%, counting one attended demo per qualifying company."
+   },
+   {
+    "source_id": "scope_810",
+    "detail": "Northeast, eligible, scope cap $65; fully used by ad_54 at $65."
+   },
+   {
+    "source_id": "scope_811",
+    "detail": "West Coast, eligible, scope cap $35; fully used by ad_55 at $35."
+   },
+   {
+    "source_id": "delivery_1560",
+    "detail": "ad_54 in scope_810: $365.16 spend, 52 confirmed qualifying outcomes, $7.02 per outcome (lowest of all candidates)."
+   },
+   {
+    "source_id": "outcome-report_3283",
+    "detail": "Confirmed 52 attended qualified demos for delivery_1560 (ad_54, scope_810)."
+   },
+   {
+    "source_id": "secondary-report_1629",
+    "detail": "ad_54 scope_810 no-show 46/256 = 17.97%, passes the 20% limit."
+   },
+   {
+    "source_id": "ad-limit_240",
+    "detail": "ad_54 in scope_810 limit $65, in effect at cutoff; the ad cap equals the scope room."
+   },
+   {
+    "source_id": "delivery_1561",
+    "detail": "ad_55 in scope_810: $365.16 spend, 28 confirmed qualifying outcomes, $13.04 per outcome. Not funded because scope_810 room is used by ad_54."
+   },
+   {
+    "source_id": "outcome-report_3285",
+    "detail": "Confirmed 28 qualifying outcomes for delivery_1561 (ad_55, scope_810)."
+   },
+   {
+    "source_id": "outcome-report_3288",
+    "detail": "Planning deck credit of 52 for ad_55 in scope_810 is a planning_deck_credited_outcomes figure, not a qualifying count; the 28 confirmed outcomes were used."
+   },
+   {
+    "source_id": "secondary-report_1630",
+    "detail": "ad_55 scope_810 no-show 21/135 = 15.56%, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_241",
+    "detail": "ad_55 in scope_810 limit $65, in effect at cutoff; not binding because scope room is used by ad_54."
+   },
+   {
+    "source_id": "delivery_1562",
+    "detail": "ad_55 in scope_811: $388.0 spend, 16 confirmed qualifying outcomes, $24.25 per outcome, the only candidate in that scope; funded at $35."
+   },
+   {
+    "source_id": "outcome-report_3287",
+    "detail": "Confirmed 16 attended qualified Token Spend Management demos for delivery_1562 (ad_55, scope_811)."
+   },
+   {
+    "source_id": "secondary-report_1631",
+    "detail": "ad_55 scope_811 no-show 51/288 = 17.71%, passes the 20% limit; denominator matches 288 demo_booked in outcome-report_3286."
+   }
+  ],
+  "rationale": "Fund ad_54 in the Northeast at $65, the lowest cost per attended qualified demo at $7.02 (52 outcomes, 17.97% no-show). Fund ad_55 on the West Coast at $35, $24.25 per demo (16 outcomes, 17.71% no-show). Both scopes are full, so $30 of the $130 budget stays unallocated. ad_55 in the Northeast ($13.04) has no room left."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1000,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2373,
+   "stop_reason": "tool_use",
+   "seconds": 4.72,
+   "request_id": "req_011ChxMoh6PmNs1bLLhengPT",
+   "cost_usd": 0.00088
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2495,
+   "cache_read_input_tokens": 10686,
+   "cache_creation_input_tokens": 2731,
+   "stop_reason": "end_turn",
+   "seconds": 10.74,
+   "request_id": "req_011ChxMp3GqJQnS5kN6r9dMt",
+   "cost_usd": 0.001696
+  }
+ ],
+ "seconds": 15.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 256
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 135
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "spend_usd": 388,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 24.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 51,
+     "denominator": 288
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_266",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-14."
+   },
+   {
+    "source_id": "scope_810",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, Windows). Spend cap $65."
+   },
+   {
+    "source_id": "scope_811",
+    "detail": "Eligible placement in West Coast (LinkedIn linkedin_feed, Windows). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1560",
+    "detail": "ad_54 in scope_810: $365.16 spend, 52 confirmed qualifying outcomes, $7.02 per outcome (lowest of all candidates)."
+   },
+   {
+    "source_id": "outcome-report_3283",
+    "detail": "Northeast ad_54: 52 qualifying outcomes (reported 2026-01-05)."
+   },
+   {
+    "source_id": "secondary-report_1629",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 46 of 256 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_240",
+    "detail": "ad_54 in Northeast capped at $65. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1561",
+    "detail": "ad_55 in scope_810: $365.16 spend, 28 confirmed qualifying outcomes, $13.04 per outcome. Not funded because scope_810 room is used by ad_54."
+   },
+   {
+    "source_id": "outcome-report_3285",
+    "detail": "Northeast ad_55: 28 qualifying outcomes (reported 2026-01-05)."
+   },
+   {
+    "source_id": "outcome-report_3288",
+    "detail": "Planning deck credit of 52 for ad_55 in scope_810 is a planning_deck_credited_outcomes figure, not a qualifying count; the 28 confirmed outcomes were used."
+   },
+   {
+    "source_id": "secondary-report_1630",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 21 of 135 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_241",
+    "detail": "ad_55 in Northeast capped at $65. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1562",
+    "detail": "ad_55 in scope_811: $388.0 spend, 16 confirmed qualifying outcomes, $24.25 per outcome, the only candidate in that scope; funded at $35."
+   },
+   {
+    "source_id": "outcome-report_3287",
+    "detail": "West Coast ad_55: 16 qualifying outcomes (reported 2026-01-05)."
+   },
+   {
+    "source_id": "secondary-report_1631",
+    "detail": "West Coast ad_55 qualified_demo_no_show_rate: 51 of 288 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_54 in the Northeast at $65, the lowest cost per attended qualified demo at $7.02 (52 outcomes, 17.97% no-show). Fund ad_55 on the West Coast at $35, $24.25 per demo (16 outcomes, 17.71% no-show). Both scopes are full, so $30 of the $130 budget stays unallocated. ad_55 in the Northeast ($13.04) has no room left."
+ }
+}

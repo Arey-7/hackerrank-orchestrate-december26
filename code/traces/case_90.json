@@ -1,0 +1,360 @@
+{
+ "case_id": "case_90",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_90",
+  "campaign_id": "campaign_02",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units? Explain which breakdown matters. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2861"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2863"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1427"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1428"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1358"
+   },
+   "result_chars": 1000,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1359"
+   },
+   "result_chars": 1000,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2861"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2863"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1427"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1428"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1358"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1359"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_683",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_90",
+    "detail": "Request: $125 budget, max_confirmed_outcomes on net fulfilled featured Apple units, late_gift_fulfillment_rate <= 6%."
+   },
+   {
+    "source_id": "scope_683",
+    "detail": "Only eligible scope (Twin Cities, mobile, iOS, en-US, 25-34); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1358",
+    "detail": "ad_09 in scope_683: $188.62 spend, 38 net fulfilled featured units, $4.96 per unit, the best eligible result per dollar."
+   },
+   {
+    "source_id": "outcome-report_2861",
+    "detail": "ad_09 net_fulfilled_featured_apple_unit count 38, reported 2026-12-09, confirmed with no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1427",
+    "detail": "ad_09 late_gift_fulfillment_rate 8/244 = 3.28%, reported 2026-12-10, confirmed, passes the 6% limit."
+   },
+   {
+    "source_id": "delivery_1359",
+    "detail": "ad_11 in scope_683: $188.62 spend, 22 net fulfilled featured units, $8.57 per unit. Lower outcome yield per dollar, so it is not funded."
+   },
+   {
+    "source_id": "outcome-report_2863",
+    "detail": "ad_11 net_fulfilled_featured_apple_unit count 22, reported 2026-12-09, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1428",
+    "detail": "ad_11 late_gift_fulfillment_rate 8/238 = 3.36%, passes the limit."
+   },
+   {
+    "source_id": "scope_684",
+    "detail": "Ineligible desktop/web Twin Cities scope. ad_09 (20 outcomes) and ad_11 (46 outcomes) are evidence only."
+   },
+   {
+    "source_id": "scope_685",
+    "detail": "Ineligible Android Chicago scope. ad_11 (62 outcomes at $356.26) and ad_09 (44 outcomes at $502.98) are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Apple Watch Series 12 ad with Target Circle Card 5% offer, Shop Now CTA."
+   }
+  ],
+  "rationale": "Fund ad_09 in the eligible Twin Cities mobile iOS scope at $125, the full budget. It delivered 38 confirmed net fulfilled units at $4.96 each, with late-fulfillment at 3.28%, under the 6% limit. Chicago and desktop show more units, but they are ineligible, so they are evidence only."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 624,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2992,
+   "stop_reason": "tool_use",
+   "seconds": 2.96,
+   "request_id": "req_011ChxMSJ4U6eTordUvRiive",
+   "cost_usd": 0.00077
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1718,
+   "cache_read_input_tokens": 11305,
+   "cache_creation_input_tokens": 2050,
+   "stop_reason": "end_turn",
+   "seconds": 7.13,
+   "request_id": "req_011ChxMSWhyRtR3XH7FxcS48",
+   "cost_usd": 0.001228
+  }
+ ],
+ "seconds": 10.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "spend_usd": 188.62,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 38,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 244
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "spend_usd": 188.62,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 22,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 238
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_90",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_683",
+    "detail": "Eligible placement in Twin Cities (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1358",
+    "detail": "ad_09 in scope_683: $188.62 spend, 38 net fulfilled featured units, $4.96 per unit, the best eligible result per dollar."
+   },
+   {
+    "source_id": "outcome-report_2861",
+    "detail": "Twin Cities ad_09: 38 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "secondary-report_1427",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 8 of 244 over 3 days."
+   },
+   {
+    "source_id": "delivery_1359",
+    "detail": "ad_11 in scope_683: $188.62 spend, 22 net fulfilled featured units, $8.57 per unit. Lower outcome yield per dollar, so it is not funded."
+   },
+   {
+    "source_id": "outcome-report_2863",
+    "detail": "Twin Cities ad_11: 22 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "secondary-report_1428",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 8 of 238 over 3 days."
+   },
+   {
+    "source_id": "scope_684",
+    "detail": "Ineligible desktop/web Twin Cities scope. ad_09 (20 outcomes) and ad_11 (46 outcomes) are evidence only."
+   },
+   {
+    "source_id": "scope_685",
+    "detail": "Ineligible Android Chicago scope. ad_11 (62 outcomes at $356.26) and ad_09 (44 outcomes at $502.98) are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Apple Watch Series 12 ad with Target Circle Card 5% offer, Shop Now CTA."
+   }
+  ],
+  "rationale": "Fund ad_09 in the eligible Twin Cities mobile iOS scope at $125, the full budget. It delivered 38 confirmed net fulfilled units at $4.96 each, with late-fulfillment at 3.28%, under the 6% limit. Chicago and desktop show more units, but they are ineligible, so they are evidence only."
+ }
+}

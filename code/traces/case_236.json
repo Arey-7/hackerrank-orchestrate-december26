@@ -1,0 +1,560 @@
+{
+ "case_id": "case_236",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 1,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result_chars": 236,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_629"
+   },
+   "result_chars": 413,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_626"
+   },
+   "result_chars": 354,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2097"
+   },
+   "result_chars": 1035,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2098"
+   },
+   "result_chars": 997,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_628"
+   },
+   "result_chars": 293,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1179",
+      "ad_id": "ad_12"
+     }
+    ],
+    "budget_usd": 130,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 409,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_12"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_629"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_626"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2097"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2098"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_628"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1179",
+        "ad_id": "ad_12"
+       }
+      ],
+      "budget_usd": 130,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1179",
+    "allocation_usd": 105
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_12 is excluded because it is a text unit with no video, so the 06-03 Seattle mobile video clearance (which requires a working pickup-time choice in the video itself) cannot cover it; ad_13 is booked at its latest $105 cap (ad-limit_626), leaving $25 unallocated.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (first 3 seconds)",
+    "proposed_change": "Move the working pickup-time picker (ASAP in 3-6 mins / 11:10-11:15 options) into the 00:00-00:03 opening, keeping the 'Order ahead in the app' line, the caption, and the destination unchanged as the clearance requires.",
+    "reference": "00:04-00:07.8 pickup-time picker drew 3.6 CTA clicks per 100 starts, versus 0.9 per 100 in 00:00-00:03 and 00:03-00:04; the opening shows a drink and a phone with no pickup-time choice until 00:05.0.",
+    "reason": "The pickup-time window produces the most CTA clicks per playback start, while the opening loses about 39% of playbacks (60.76% retention at 3s). Bringing the picker forward should lift CTA response in a later test. Only qualifying orders should decide the test.",
+    "source_id": "video-segment_451"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (drink shot, then phone shot)",
+     "picker-first opening (pickup-time picker in 00:00-00:03)"
+    ],
+    "varied": [
+     "opening 3 seconds of the clip"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "caption",
+     "CTA",
+     "destination",
+     "placement",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to picker-first if cost per fulfilled first attributed app order is lower and seven-day uninstall rate stays at or below 10% once both arms settle; otherwise keep the current opening.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_236",
+    "detail": "Request: Seattle one slot left, $130 scope room, first fulfilled attributed app order, seven-day uninstall <=10%."
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Seattle eligible scope, scope cap $130."
+   },
+   {
+    "source_id": "scope_1180",
+    "detail": "Boston scope ineligible; ad_146 is evidence only and not funded."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "detail": "ad_13 Seattle video clearance effective 2026-06-03, max $105; supersedes ad-limit_625 ($130, 2026-05-31)."
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "ad_12 limit $130 effective 2026-06-03 with the same clearance text; ad_12 has no media, so it cannot show the required in-video pickup-time choice and is not booked."
+   },
+   {
+    "source_id": "ad-limit_628",
+    "detail": "ad_12 earlier $130 limit (2026-05-31) for text placement; motion inventory paused."
+   },
+   {
+    "source_id": "delivery_2097",
+    "detail": "ad_13 Seattle delivery: video ad, spend $666.32, 104 qualifying outcomes, cost per outcome 6.41."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "ad_13 Seattle confirmed qualifying count 104 (pooled in candidates)."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "ad_13 Seattle seven-day uninstall 32/408 = 7.84%, passes <=10%."
+   },
+   {
+    "source_id": "delivery_2098",
+    "detail": "ad_12 Seattle text delivery: spend $666.32, 104 qualifying outcomes, cost per outcome 6.41, no video; not booked under the video clearance."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "ad_12 seven-day uninstall 24/368 = 6.52%, passes, but the unit is not eligible for the 06-03 video approval."
+   },
+   {
+    "source_id": "video-segment_449",
+    "detail": "ad_13 window 00:00-00:03: retention 60.76%, 0.9 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_450",
+    "detail": "ad_13 window 00:03-00:04: retention 87.5%, 0.9 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "ad_13 window 00:04-00:07.8 (pickup-time picker): retention 73.69%, 3.6 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "ad_13 creative card: product visible from 00:00.0; order-ahead text 00:02.8-00:05.0; pickup-time UI 00:05.0-00:07.8; closing download card 00:07.8-00:10.0."
+   }
+  ],
+  "rationale": "Book ad_13 at $105 under the latest Seattle video clearance, the only approved version with a working in-video pickup-time choice. Its cost per first fulfilled order is $6.41 with 7.84% seven-day uninstalls, under the 10% limit. The $25 remainder has no eligible passing unit in Seattle, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/starbucks/scheduled-pickup-1094349916323568.mp4]: unknown source_id media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "evidence[peer_ad_17]: unknown source_id peer_ad_17"
+   ],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1171,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2886,
+   "stop_reason": "tool_use",
+   "seconds": 5.24,
+   "request_id": "req_011ChxMjP6oH7QH5zKervcRy",
+   "cost_usd": 0.00103
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3038,
+   "cache_read_input_tokens": 11199,
+   "cache_creation_input_tokens": 3921,
+   "stop_reason": "tool_use",
+   "seconds": 13.67,
+   "request_id": "req_011ChxMjmUhpuvem161Csm5H",
+   "cost_usd": 0.002121
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3273,
+   "cache_read_input_tokens": 15120,
+   "cache_creation_input_tokens": 3903,
+   "stop_reason": "end_turn",
+   "seconds": 13.15,
+   "request_id": "req_011ChxMkmxFd8xJGQLPbmWRM",
+   "cost_usd": 0.002276
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1999,
+   "cache_read_input_tokens": 19023,
+   "cache_creation_input_tokens": 3412,
+   "stop_reason": "end_turn",
+   "seconds": 6.64,
+   "request_id": "req_011ChxMmkBcteDKRTse28xEC",
+   "cost_usd": 0.001617
+  }
+ ],
+ "seconds": 38.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 368
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 408
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (first 3 seconds)",
+    "proposed_change": "Move the working pickup-time picker (ASAP in 3-6 mins / 11:10-11:15 options) into the 00:00-00:03 opening, keeping the 'Order ahead in the app' line, the caption, and the destination unchanged as the clearance requires.",
+    "reference": "00:04-00:07.8 pickup-time picker drew 3.6 CTA clicks per 100 starts, versus 0.9 per 100 in 00:00-00:03 and 00:03-00:04; the opening shows a drink and a phone with no pickup-time choice until 00:05.0.",
+    "reason": "The pickup-time window produces the most CTA clicks per playback start, while the opening loses about 39% of playbacks (60.76% retention at 3s). Bringing the picker forward should lift CTA response in a later test. Only qualifying orders should decide the test.",
+    "source_id": "video-segment_451"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (drink shot, then phone shot)",
+     "picker-first opening (pickup-time picker in 00:00-00:03)"
+    ],
+    "varied": [
+     "opening 3 seconds of the clip"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "caption",
+     "CTA",
+     "destination",
+     "placement",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to picker-first if cost per fulfilled first attributed app order is lower and seven-day uninstall rate stays at or below 10% once both arms settle; otherwise keep the current opening."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_236",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1180",
+    "detail": "Boston scope ineligible; ad_146 is evidence only and not funded."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "detail": "ad_13 in Seattle capped at $105. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged."
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "ad_12 in Seattle capped at $130. Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged."
+   },
+   {
+    "source_id": "ad-limit_628",
+    "detail": "ad_12 earlier $130 limit (2026-05-31) for text placement; motion inventory paused."
+   },
+   {
+    "source_id": "delivery_2097",
+    "detail": "ad_13 Seattle delivery: video ad, spend $666.32, 104 qualifying outcomes, cost per outcome 6.41."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "Seattle ad_13: 104 qualifying outcomes (reported 2026-04-25)."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 32 of 408 over 7 days."
+   },
+   {
+    "source_id": "delivery_2098",
+    "detail": "ad_12 Seattle text delivery: spend $666.32, 104 qualifying outcomes, cost per outcome 6.41, no video; not booked under the video clearance."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 24 of 368 over 7 days."
+   },
+   {
+    "source_id": "video-segment_449",
+    "detail": "ad_13 window 00:00-00:03: retention 60.76%, 0.9 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_450",
+    "detail": "ad_13 window 00:03-00:04: retention 87.5%, 0.9 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "ad_13 window 00:04-00:07.8 (pickup-time picker): retention 73.69%, 3.6 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "ad_13 creative card: product visible from 00:00.0; order-ahead text 00:02.8-00:05.0; pickup-time UI 00:05.0-00:07.8; closing download card 00:07.8-00:10.0."
+   },
+   {
+    "source_id": "outcome-report_4408",
+    "detail": "Seattle ad_12: 104 qualifying outcomes (reported 2026-04-25)."
+   }
+  ],
+  "rationale": "Book ad_13 at $105 under the latest Seattle video clearance, the only approved version with a working in-video pickup-time choice. Its cost per first fulfilled order is $6.41 with 7.84% seven-day uninstalls, under the 10% limit. The $25 remainder has no eligible passing unit in Seattle, so it stays unallocated."
+ }
+}

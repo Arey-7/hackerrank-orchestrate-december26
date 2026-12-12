@@ -1,0 +1,344 @@
+{
+ "case_id": "case_462",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3682"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1821"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_355"
+   },
+   "result_chars": 306,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_356"
+   },
+   "result_chars": 247,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3682"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1821"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_355"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_356"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_939",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_462",
+    "detail": "Request: net fulfilled featured Apple units, late gift fulfillment rate <= 6%, budget $125, decision deadline 2026-12-20."
+   },
+   {
+    "source_id": "scope_939",
+    "detail": "Chicago Instagram feed scope, eligible. Scope cap not set, so the ad limit governs."
+   },
+   {
+    "source_id": "scope_938",
+    "detail": "Twin Cities scope, eligible, scope cap $10, but its only ad (ad_09) is blocked by ad-limit_355."
+   },
+   {
+    "source_id": "ad-limit_357",
+    "detail": "ad_11 in scope_939 capped at $62 in effect at cutoff (reported 2026-12-16)."
+   },
+   {
+    "source_id": "ad-limit_355",
+    "detail": "ad_09 in scope_938 set to $0 from 2026-12-16 (remaining capacity 0, not transferable). Blocks funding."
+   },
+   {
+    "source_id": "ad-limit_356",
+    "detail": "Next release for ad_09 in scope_938 raises the limit to $125, but it takes effect 2026-12-21 and is not in effect at the 2026-12-17 cutoff, after the 2026-12-20 deadline."
+   },
+   {
+    "source_id": "ad-limit_354",
+    "detail": "Earlier provisional $125 limit for ad_09 in scope_938, superseded by ad-limit_355."
+   },
+   {
+    "source_id": "delivery_1752",
+    "detail": "ad_11 delivery in scope_939: spend $994.18, 110 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "outcome-report_3682",
+    "detail": "ad_11 scope_939: 110 net_fulfilled_featured_apple_unit, reported 2026-12-11, no settlement pending, no measurement definition change."
+   },
+   {
+    "source_id": "secondary-report_1821",
+    "detail": "ad_11 scope_939: late gift fulfillment 18/711 = 2.53%, reported 2026-12-12, confirmed, passes <= 6%."
+   },
+   {
+    "source_id": "delivery_1751",
+    "detail": "ad_09 scope_938 delivery: spend $994.18, 176 outcomes, 11/561 = 1.96% late fulfillment. Excluded because ad-limit_355 blocks funding."
+   },
+   {
+    "source_id": "ad-limit_355",
+    "detail": "Blocks ad_09 in scope_938; the passing 176 outcomes cannot be funded at cutoff."
+   }
+  ],
+  "rationale": "Fund ad_11 in Chicago at $62, the only passing ad with an in-effect limit above zero. Its 110 net units and 2.53% late-fulfillment rate meet the 6% limit. The Twin Cities ad_09 is blocked at $0 until the next release, effective 2026-12-21, after the 2026-12-20 deadline. $63 of the $125 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1030,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2412,
+   "stop_reason": "tool_use",
+   "seconds": 4.8,
+   "request_id": "req_011ChxNF6JqjeHFQxsMjpjSm",
+   "cost_usd": 0.0009
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1244,
+   "cache_read_input_tokens": 10725,
+   "cache_creation_input_tokens": 1568,
+   "stop_reason": "end_turn",
+   "seconds": 5.9,
+   "request_id": "req_011ChxNFSosz6Z2RmyTWsD27",
+   "cost_usd": 0.000925
+  }
+ ],
+ "seconds": 10.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_938"
+    },
+    "spend_usd": 994.18,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 176,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 1.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 561
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "spend_usd": 994.18,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 110,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 711
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_462",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_939",
+    "detail": "Eligible placement in Chicago (Instagram instagram_feed, Android)."
+   },
+   {
+    "source_id": "scope_938",
+    "detail": "Eligible placement in Twin Cities (Instagram instagram_feed, iPadOS). Spend cap $10."
+   },
+   {
+    "source_id": "ad-limit_357",
+    "detail": "ad_11 in Chicago capped at $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_355",
+    "detail": "ad_09 in Twin Cities capped at $0. Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_356",
+    "detail": "Next release for ad_09 in scope_938 raises the limit to $125, but it takes effect 2026-12-21 and is not in effect at the 2026-12-17 cutoff, after the 2026-12-20 deadline."
+   },
+   {
+    "source_id": "ad-limit_354",
+    "detail": "Earlier provisional $125 limit for ad_09 in scope_938, superseded by ad-limit_355."
+   },
+   {
+    "source_id": "delivery_1752",
+    "detail": "ad_11 delivery in scope_939: spend $994.18, 110 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "outcome-report_3682",
+    "detail": "Chicago ad_11: 110 qualifying outcomes (reported 2026-12-11)."
+   },
+   {
+    "source_id": "secondary-report_1821",
+    "detail": "Chicago ad_11 late_gift_fulfillment_rate: 18 of 711 over 3 days."
+   },
+   {
+    "source_id": "delivery_1751",
+    "detail": "ad_09 scope_938 delivery: spend $994.18, 176 outcomes, 11/561 = 1.96% late fulfillment. Excluded because ad-limit_355 blocks funding."
+   },
+   {
+    "source_id": "outcome-report_3680",
+    "detail": "Twin Cities ad_09: 176 qualifying outcomes (reported 2026-12-11)."
+   },
+   {
+    "source_id": "secondary-report_1820",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 11 of 561 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_11 in Chicago at $62, the only passing ad with an in-effect limit above zero. Its 110 net units and 2.53% late-fulfillment rate meet the 6% limit. The Twin Cities ad_09 is blocked at $0 until the next release, effective 2026-12-21, after the 2026-12-20 deadline. $63 of the $125 stays unallocated."
+ }
+}

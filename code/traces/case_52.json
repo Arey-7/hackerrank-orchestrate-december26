@@ -1,0 +1,649 @@
+{
+ "case_id": "case_52",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_52"
+   },
+   "result_chars": 4459,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2084,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result_chars": 2143,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_621"
+   },
+   "result_chars": 994,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_622"
+   },
+   "result_chars": 994,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_703"
+   },
+   "result_chars": 451,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_704"
+   },
+   "result_chars": 452,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1298"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1300"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1302"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1304"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "211.32/24 - 352.23/48"
+   },
+   "result_chars": 56,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_52"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_71"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_167"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_621"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_622"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_703"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_704"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1298"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1300"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1302"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1304"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "211.32/24 - 352.23/48"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_191",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "storefront artwork crop",
+    "proposed_change": "Display only the top 76% of the storefront photo height, keep the Nashik caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' and the 'Learn more' CTA unchanged, and do not use any render that shows another store address.",
+    "reference": "ad-limit_703: the only cleared render is the top 76% of the storefront photo height; artwork showing another store address is excluded. The visible lower-panel address reads Waluj Mahanagar, Sambhajinagar, which conflicts with the Panchvati, Nashik copy.",
+    "reason": "The $150 ad limit is in effect only for the cleared cropped render. Both historical arms used the full uncropped image, so the funded ad must match the cleared render.",
+    "source_id": "ad-limit_703"
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "opening line",
+    "proposed_change": "Do not fund the 'Visit the Panchvati parlour in Nashik for this campaign.' opening line for the next booking. If it is used later, it must carry the same 76% crop, unchanged Nashik caption and CTA, and no other store address.",
+    "reference": "ad-limit_704 uses the same cropped-render condition. In the eligible Nashik scope, this line cost $8.80 per verified purchase against $7.34 for the original opening.",
+    "reason": "The eligible-scope comparison does not credit the new opening line with any gain, and the dashboard lift came from an ineligible repeat-shopper batch.",
+    "source_id": "ad-limit_704"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_52",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line: 'Visit the Panchvati parlour in Nashik for this campaign.' added before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media and original body copy",
+     "Nashik market",
+     "Facebook feed channel",
+     "delivery dates",
+     "eligible scope_191 audience"
+    ],
+    "finding": "The pooled arm_02 result of $4.35 per verified purchase (81 outcomes on $352.23) includes delivery_623 in ineligible scope_193, a supplemental repeat-shopper batch from the open countertop QR list, and no cross-list receipt key has been signed off. The clean eligible comparison is delivery_621 (ad_71, original opening): $352.23 for 48 verified purchases = $7.34, 30/327 invalid codes = 9.17%, passing. delivery_622 (ad_167, new opening, scope_191): $211.32 for 24 = $8.80, 15/180 invalid codes = 8.33%, passing. The new line costs about $1.47 more per purchase in the eligible scope, so no lift can be credited to the new opening line.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: original first sentence (ad_71), cropped to top 76%",
+     "B: Panchvati caption first (ad_167), cropped to top 76%"
+    ],
+    "varied": [
+     "opening line before the original first sentence"
+    ],
+    "held_fixed": [
+     "Nashik scope_191 audience and Facebook feed placement",
+     "76% crop",
+     "CTA and body copy",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if its cost per verified eligible in-store purchase (receipt-verified, one per campaign code, eligible scope only) is lower than A's and its invalid campaign code rate stays at or below 10%. Otherwise keep A. Exclude any supplemental or out-of-cohort batch.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not runnable before the 2026-05-24 decision deadline; the planned booking uses the full $150 to ad_71."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_52",
+    "detail": "Request: Nashik receipt pilot, $150 budget, cost per verified eligible in-store purchase, invalid campaign code rate <= 10%."
+   },
+   {
+    "source_id": "ab-test_52",
+    "detail": "Completed comparison; arm_02 pooled figures combine eligible delivery_622 with ineligible scope_193 delivery_623, so only delivery_621 and delivery_622 form the clean eligible comparison."
+   },
+   {
+    "source_id": "delivery_621",
+    "detail": "ad_71 in scope_191: $352.23 spend, 48 verified purchases, $7.34 per purchase, invalid codes 30/327 (9.17%), meets limit."
+   },
+   {
+    "source_id": "delivery_622",
+    "detail": "ad_167 in scope_191 with the Panchvati opening line: $211.32 spend, 24 verified purchases, $8.80 per purchase, invalid codes 15/180 (8.33%), meets limit."
+   },
+   {
+    "source_id": "delivery_623",
+    "detail": "ad_167 in ineligible scope_193 (open prospecting, eligible=0): $140.91 spend, 57 verified purchases, 12/141 invalid codes. Excluded from the booking because it is outside the eligible cohort."
+   },
+   {
+    "source_id": "outcome-report_1298",
+    "detail": "delivery_621 (ad_71) verified eligible in-store purchase count 48, reported 2026-03-22, no settlement pending, no measurement definition supplied."
+   },
+   {
+    "source_id": "outcome-report_1300",
+    "detail": "delivery_622 (ad_167, scope_191) verified eligible in-store purchase count 24, reported 2026-03-22, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1302",
+    "detail": "delivery_623 (ad_167, ineligible scope_193) verified purchase count 57, reported 2026-03-22; excluded from the eligible result."
+   },
+   {
+    "source_id": "secondary-report_714",
+    "detail": "delivery_621 invalid_campaign_code_rate 30/327 = 9.17%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_715",
+    "detail": "delivery_622 invalid_campaign_code_rate 15/180 = 8.33%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_716",
+    "detail": "delivery_623 invalid_campaign_code_rate 12/141 = 8.51%, out-of-cohort scope, not used for funding."
+   },
+   {
+    "source_id": "ad-limit_703",
+    "detail": "ad_71 in scope_191: $150 limit effective 2026-05-21, only for the cleared top 76% crop with the Nashik caption and CTA unchanged; another store address excluded."
+   },
+   {
+    "source_id": "ad-limit_704",
+    "detail": "ad_167 in scope_191: $150 limit effective 2026-05-21, with the same cropped-render condition."
+   },
+   {
+    "source_id": "scope_191",
+    "detail": "Eligible Nashik scope, Facebook feed, Android, audience of shoppers near a participating parlour; scope cap $150."
+   },
+   {
+    "source_id": "scope_193",
+    "detail": "Ineligible Nashik open-prospecting scope (eligible=0) where the supplemental repeat-shopper batch ran; evidence only."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative card: storefront photo with Amul signboard; visible lower-panel address reads Waluj Mahanagar, Sambhajinagar, which conflicts with the Panchvati, Nashik copy."
+   }
+  ],
+  "rationale": "Fund ad_71 at $150 in scope_191: it is the best passing eligible candidate at $7.34 per verified purchase and 9.17% invalid codes. The dashboard lift came from pooling ineligible scope_193 repeat shoppers; in the eligible scope the Panchvati opening cost $8.80. Only the cleared top-76% storefront crop may run."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 423,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3036,
+   "stop_reason": "tool_use",
+   "seconds": 1.9,
+   "request_id": "req_011ChxMMXMH41nLRhQ17aZp7",
+   "cost_usd": 0.000675
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1752,
+   "cache_read_input_tokens": 11349,
+   "cache_creation_input_tokens": 5172,
+   "stop_reason": "tool_use",
+   "seconds": 7.78,
+   "request_id": "req_011ChxMMfWAtzMu85aAiZJKL",
+   "cost_usd": 0.001636
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2107,
+   "cache_read_input_tokens": 16521,
+   "cache_creation_input_tokens": 2620,
+   "stop_reason": "tool_use",
+   "seconds": 10.02,
+   "request_id": "req_011ChxMNEnA8Gxeqi3GXpNGA",
+   "cost_usd": 0.001546
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3840,
+   "cache_read_input_tokens": 19141,
+   "cache_creation_input_tokens": 2139,
+   "stop_reason": "end_turn",
+   "seconds": 15.37,
+   "request_id": "req_011ChxMNyaswjSJqnotHk45Z",
+   "cost_usd": 0.002379
+  }
+ ],
+ "seconds": 35.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "spend_usd": 211.32,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 180
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 327
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "storefront artwork crop",
+    "proposed_change": "Display only the top 76% of the storefront photo height, keep the Nashik caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' and the 'Learn more' CTA unchanged, and do not use any render that shows another store address.",
+    "reference": "ad-limit_703: the only cleared render is the top 76% of the storefront photo height; artwork showing another store address is excluded. The visible lower-panel address reads Waluj Mahanagar, Sambhajinagar, which conflicts with the Panchvati, Nashik copy.",
+    "reason": "The $150 ad limit is in effect only for the cleared cropped render. Both historical arms used the full uncropped image, so the funded ad must match the cleared render.",
+    "source_id": "ad-limit_703"
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "opening line",
+    "proposed_change": "Do not fund the 'Visit the Panchvati parlour in Nashik for this campaign.' opening line for the next booking. If it is used later, it must carry the same 76% crop, unchanged Nashik caption and CTA, and no other store address.",
+    "reference": "ad-limit_704 uses the same cropped-render condition. In the eligible Nashik scope, this line cost $8.80 per verified purchase against $7.34 for the original opening.",
+    "reason": "The eligible-scope comparison does not credit the new opening line with any gain, and the dashboard lift came from an ineligible repeat-shopper batch.",
+    "source_id": "ad-limit_704"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_52",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line: 'Visit the Panchvati parlour in Nashik for this campaign.' added before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media and original body copy",
+     "Nashik market",
+     "Facebook feed channel",
+     "delivery dates",
+     "eligible scope_191 audience"
+    ],
+    "finding": "The pooled arm_02 result of $4.35 per verified purchase (81 outcomes on $352.23) includes delivery_623 in ineligible scope_193, a supplemental repeat-shopper batch from the open countertop QR list, and no cross-list receipt key has been signed off. The clean eligible comparison is delivery_621 (ad_71, original opening): $352.23 for 48 verified purchases = $7.34, 30/327 invalid codes = 9.17%, passing. delivery_622 (ad_167, new opening, scope_191): $211.32 for 24 = $8.80, 15/180 invalid codes = 8.33%, passing. The new line costs about $1.47 more per purchase in the eligible scope, so no lift can be credited to the new opening line."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: original first sentence (ad_71), cropped to top 76%",
+     "B: Panchvati caption first (ad_167), cropped to top 76%"
+    ],
+    "varied": [
+     "opening line before the original first sentence"
+    ],
+    "held_fixed": [
+     "Nashik scope_191 audience and Facebook feed placement",
+     "76% crop",
+     "CTA and body copy",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B only if its cost per verified eligible in-store purchase (receipt-verified, one per campaign code, eligible scope only) is lower than A's and its invalid campaign code rate stays at or below 10%. Otherwise keep A. Exclude any supplemental or out-of-cohort batch.",
+    "timing_note": "Not runnable before the 2026-05-24 decision deadline; the planned booking uses the full $150 to ad_71."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_52",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-22."
+   },
+   {
+    "source_id": "ab-test_52",
+    "detail": "Completed comparison; arm_02 pooled figures combine eligible delivery_622 with ineligible scope_193 delivery_623, so only delivery_621 and delivery_622 form the clean eligible comparison."
+   },
+   {
+    "source_id": "delivery_621",
+    "detail": "ad_71 in scope_191: $352.23 spend, 48 verified purchases, $7.34 per purchase, invalid codes 30/327 (9.17%), meets limit."
+   },
+   {
+    "source_id": "delivery_622",
+    "detail": "ad_167 in scope_191 with the Panchvati opening line: $211.32 spend, 24 verified purchases, $8.80 per purchase, invalid codes 15/180 (8.33%), meets limit."
+   },
+   {
+    "source_id": "delivery_623",
+    "detail": "ad_167 in ineligible scope_193 (open prospecting, eligible=0): $140.91 spend, 57 verified purchases, 12/141 invalid codes. Excluded from the booking because it is outside the eligible cohort."
+   },
+   {
+    "source_id": "outcome-report_1298",
+    "detail": "Nashik ad_71: 48 qualifying outcomes (reported 2026-03-22)."
+   },
+   {
+    "source_id": "outcome-report_1300",
+    "detail": "Nashik ad_167: 24 qualifying outcomes (reported 2026-03-22)."
+   },
+   {
+    "source_id": "outcome-report_1302",
+    "detail": "delivery_623 (ad_167, ineligible scope_193) verified purchase count 57, reported 2026-03-22; excluded from the eligible result."
+   },
+   {
+    "source_id": "secondary-report_714",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 30 of 327 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_715",
+    "detail": "Nashik ad_167 invalid_campaign_code_rate: 15 of 180 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_716",
+    "detail": "delivery_623 invalid_campaign_code_rate 12/141 = 8.51%, out-of-cohort scope, not used for funding."
+   },
+   {
+    "source_id": "ad-limit_703",
+    "detail": "ad_71 in Nashik capped at $150. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+   },
+   {
+    "source_id": "ad-limit_704",
+    "detail": "ad_167 in Nashik capped at $150. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+   },
+   {
+    "source_id": "scope_191",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $150."
+   },
+   {
+    "source_id": "scope_193",
+    "detail": "Ineligible Nashik open-prospecting scope (eligible=0) where the supplemental repeat-shopper batch ran; evidence only."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative card: storefront photo with Amul signboard; visible lower-panel address reads Waluj Mahanagar, Sambhajinagar, which conflicts with the Panchvati, Nashik copy."
+   }
+  ],
+  "rationale": "Fund ad_71 at $150 in scope_191: it is the best passing eligible candidate at $7.34 per verified purchase and 9.17% invalid codes. The dashboard lift came from pooling ineligible scope_193 repeat shoppers; in the eligible scope the Panchvati opening cost $8.80. Only the cleared top-76% storefront crop may run."
+ }
+}

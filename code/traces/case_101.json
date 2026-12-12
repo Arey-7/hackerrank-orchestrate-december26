@@ -1,0 +1,507 @@
+{
+ "case_id": "case_101",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 1908,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2069"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2068"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_653"
+   },
+   "result_chars": 443,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_650"
+   },
+   "result_chars": 384,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_101",
+      "value_usd": 0
+     },
+     {
+      "ad_id": "ad_102",
+      "value_usd": 0
+     }
+    ],
+    "exclude_scope_ids": [
+     "scope_1114"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1113",
+      "ad_id": "ad_101"
+     }
+    ],
+    "budget_usd": 135,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 289,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2069"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2068"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_653"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_650"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_101",
+        "value_usd": 0
+       },
+       {
+        "ad_id": "ad_102",
+        "value_usd": 0
+       }
+      ],
+      "exclude_scope_ids": [
+       "scope_1114"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1113",
+        "ad_id": "ad_101"
+       }
+      ],
+      "budget_usd": 135,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_1113",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_101 is removed from scope_1113 because its image shows two served matcha cups, which ad-limit_653 says is outside the placement, so ad_102 takes the full $135.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "Single served cocoa-topped Da Hong Pao cup as the hero, with the Da Hong Pao ingredient inset",
+    "proposed_change": "Carry over the single tall cup with a cocoa-dusted cap and the orange Da Hong Pao leaf inset into the refresh. Do not show two served drinks or a matcha hero.",
+    "reference": "ad_102 image tiramisu-teas-1-...-01: tall frosted CHAGEE cup with cocoa-dusted cap (left) and Da Hong Pao tea close-up (right); headline 'tea'ramisu Da Hong Pao Milk tea with Cap'",
+    "reason": "ad-limit_650 (effective 2026-07-23) permits a single served cocoa-topped cup and an ingredient inset. ad_101 shows two served cups and a matcha hero, which the sign-off excludes.",
+    "source_id": "ad-limit_650"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_101",
+    "detail": "Request case; cutoff 2026-07-24; objective cost per fulfilled featured-drink order; secondary limit paid pickup cancellation rate <= 8%."
+   },
+   {
+    "source_id": "scope_1113",
+    "detail": "Los Angeles scope, eligible, cap $135; funded scope for ad_102."
+   },
+   {
+    "source_id": "scope_1114",
+    "detail": "Orange County scope, eligible = 0; excluded from funding."
+   },
+   {
+    "source_id": "ad-limit_650",
+    "detail": "ad_102 in scope_1113, $135, effective 2026-07-23: single served cocoa-topped Da Hong Pao cup allowed; two served drinks or matcha hero outside placement."
+   },
+   {
+    "source_id": "ad-limit_653",
+    "detail": "ad_101 in scope_1113, $135, effective 2026-07-23: same placement sign-off; blocks ad_101's two-cup matcha layout."
+   },
+   {
+    "source_id": "ad-limit_649",
+    "detail": "Superseded preliminary matcha comparison-card limit for ad_102 (2026-07-20); replaced by ad-limit_650."
+   },
+   {
+    "source_id": "ad-limit_652",
+    "detail": "Superseded preliminary matcha comparison-card limit for ad_101 (2026-07-20); replaced by ad-limit_653."
+   },
+   {
+    "source_id": "delivery_2005",
+    "detail": "ad_102 delivery in scope_1113: spend $709.17, 161 confirmed fulfilled outcomes, cost per outcome $4.40."
+   },
+   {
+    "source_id": "outcome-report_4213",
+    "detail": "ad_102 qualifying outcome count of 161 in scope_1113 (confirmed)."
+   },
+   {
+    "source_id": "secondary-report_2068",
+    "detail": "ad_102 delivery_2005 paid pickup cancellations 21/357 = 5.88%, confirmed, reported 2026-07-12, no pending settlement; passes <= 8%."
+   },
+   {
+    "source_id": "delivery_2006",
+    "detail": "ad_101 delivery in scope_1113: spend $709.17, 161 confirmed outcomes, cost per outcome $4.40, 21/406 = 5.17% cancellations; not fundable under the placement sign-off."
+   },
+   {
+    "source_id": "outcome-report_4215",
+    "detail": "ad_101 qualifying outcome count of 161 in scope_1113 (confirmed)."
+   },
+   {
+    "source_id": "secondary-report_2069",
+    "detail": "ad_101 delivery_2006 paid pickup cancellations 21/406 = 5.17%, confirmed, reported 2026-07-12."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "ad_101 creative (image tiramisu-teas-1-1714832280077078-02.jpg): two served matcha cups with a matcha layer and a 'with Cap' label; outside placement per ad-limit_653."
+   }
+  ],
+  "rationale": "Fund ad_102 for the full $135 in Los Angeles. It is the only ad in that scope that passes the cancellation limit (5.88% against 8%) and matches the placement sign-off, at $4.40 per fulfilled order. ad_101 ties on cost but shows two served matcha cups, which the sign-off excludes."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/chagee/tiramisu-teas-1-1714832280077078-02.jpg]: unknown source_id media/chagee/tiramisu-teas-1-1714832280077078-02.jpg"
+   ],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 750,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2939,
+   "stop_reason": "tool_use",
+   "seconds": 3.0,
+   "request_id": "req_011ChxMTNBnburFApg91LbjC",
+   "cost_usd": 0.000826
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1262,
+   "cache_read_input_tokens": 11252,
+   "cache_creation_input_tokens": 3092,
+   "stop_reason": "tool_use",
+   "seconds": 5.81,
+   "request_id": "req_011ChxMTb1DKgb6fYAGHVNVC",
+   "cost_usd": 0.00113
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1697,
+   "cache_read_input_tokens": 14344,
+   "cache_creation_input_tokens": 1419,
+   "stop_reason": "end_turn",
+   "seconds": 6.9,
+   "request_id": "req_011ChxMU22ccMDit2VW5v4fE",
+   "cost_usd": 0.00117
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1736,
+   "cache_read_input_tokens": 15763,
+   "cache_creation_input_tokens": 1814,
+   "stop_reason": "end_turn",
+   "seconds": 6.08,
+   "request_id": "req_011ChxMUXNiZuZqcoLD8acCj",
+   "cost_usd": 0.001253
+  }
+ ],
+ "seconds": 21.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 406
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 357
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "Single served cocoa-topped Da Hong Pao cup as the hero, with the Da Hong Pao ingredient inset",
+    "proposed_change": "Carry over the single tall cup with a cocoa-dusted cap and the orange Da Hong Pao leaf inset into the refresh. Do not show two served drinks or a matcha hero.",
+    "reference": "ad_102 image tiramisu-teas-1-...-01: tall frosted CHAGEE cup with cocoa-dusted cap (left) and Da Hong Pao tea close-up (right); headline 'tea'ramisu Da Hong Pao Milk tea with Cap'",
+    "reason": "ad-limit_650 (effective 2026-07-23) permits a single served cocoa-topped cup and an ingredient inset. ad_101 shows two served cups and a matcha hero, which the sign-off excludes.",
+    "source_id": "ad-limit_650"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_101",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_1113",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_1114",
+    "detail": "Orange County scope, eligible = 0; excluded from funding."
+   },
+   {
+    "source_id": "ad-limit_650",
+    "detail": "ad_102 in Los Angeles capped at $135. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+   },
+   {
+    "source_id": "ad-limit_653",
+    "detail": "ad_101 in Los Angeles capped at $135. Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+   },
+   {
+    "source_id": "ad-limit_649",
+    "detail": "Superseded preliminary matcha comparison-card limit for ad_102 (2026-07-20); replaced by ad-limit_650."
+   },
+   {
+    "source_id": "ad-limit_652",
+    "detail": "Superseded preliminary matcha comparison-card limit for ad_101 (2026-07-20); replaced by ad-limit_653."
+   },
+   {
+    "source_id": "delivery_2005",
+    "detail": "ad_102 delivery in scope_1113: spend $709.17, 161 confirmed fulfilled outcomes, cost per outcome $4.40."
+   },
+   {
+    "source_id": "outcome-report_4213",
+    "detail": "Los Angeles ad_102: 161 qualifying outcomes (reported 2026-07-12)."
+   },
+   {
+    "source_id": "secondary-report_2068",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 21 of 357 over 3 days."
+   },
+   {
+    "source_id": "delivery_2006",
+    "detail": "ad_101 delivery in scope_1113: spend $709.17, 161 confirmed outcomes, cost per outcome $4.40, 21/406 = 5.17% cancellations; not fundable under the placement sign-off."
+   },
+   {
+    "source_id": "outcome-report_4215",
+    "detail": "Los Angeles ad_101: 161 qualifying outcomes (reported 2026-07-12)."
+   },
+   {
+    "source_id": "secondary-report_2069",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 21 of 406 over 3 days."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "ad_101 creative (image tiramisu-teas-1-1714832280077078-02.jpg): two served matcha cups with a matcha layer and a 'with Cap' label; outside placement per ad-limit_653."
+   }
+  ],
+  "rationale": "Fund ad_102 for the full $135 in Los Angeles. It is the only ad in that scope that passes the cancellation limit (5.88% against 8%) and matches the placement sign-off, at $4.40 per fulfilled order. ad_101 ties on cost but shows two served matcha cups, which the sign-off excludes."
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "case_id": "case_49",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 4,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2811"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1404"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2815"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1406"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1335"
+   },
+   "result_chars": 994,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1337"
+   },
+   "result_chars": 995,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2811"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1404"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2815"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1406"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1335"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1337"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_666",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_49",
+    "detail": "Request: fund the most efficient confirmed verified in-store purchase within the $150 budget, with invalid_campaign_code_rate <= 10%."
+   },
+   {
+    "source_id": "scope_666",
+    "detail": "Eligible Parbhani iOS mobile scope, scope cap $150. Best passing eligible candidate: ad_72 at $382.88 spend for 64 verified purchases, $5.98 per outcome, 7.59% invalid code rate (24/316)."
+   },
+   {
+    "source_id": "delivery_1335",
+    "detail": "ad_72 in scope_666: spend $382.88, 64 qualifying outcomes, cost per outcome $5.98, secondary 24/316 meets the limit."
+   },
+   {
+    "source_id": "outcome-report_2811",
+    "detail": "Confirmed count of 64 verified_eligible_in_store_purchase for delivery_1335, reported 2026-03-16, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1404",
+    "detail": "invalid_campaign_code_rate 24/316 = 7.59% for delivery_1335, reported 2026-03-18, settled, meets the <=10% limit."
+   },
+   {
+    "source_id": "scope_668",
+    "detail": "Eligible Nashik Android mobile scope, scope cap $150. Passing but less efficient: ad_71 at $8.70 per verified purchase (44 outcomes), 6.76% invalid code rate."
+   },
+   {
+    "source_id": "delivery_1337",
+    "detail": "ad_71 in scope_668: spend $382.88, 44 qualifying outcomes, cost per outcome $8.70, secondary 20/296 meets the limit."
+   },
+   {
+    "source_id": "outcome-report_2815",
+    "detail": "Confirmed count of 44 verified_eligible_in_store_purchase for delivery_1337, reported 2026-03-16."
+   },
+   {
+    "source_id": "secondary-report_1406",
+    "detail": "invalid_campaign_code_rate 20/296 = 6.76% for delivery_1337, reported 2026-03-18, settled, meets the limit."
+   },
+   {
+    "source_id": "scope_667",
+    "detail": "Desktop web scope, ineligible, evidence only. ad_72 there showed $11.96 per outcome (32 outcomes); not funded."
+   },
+   {
+    "source_id": "scope_669",
+    "detail": "Desktop web Nashik scope, ineligible, evidence only. ad_71 there showed $6.84 per outcome (56 outcomes); not funded."
+   },
+   {
+    "source_id": "outcome-report_2813",
+    "detail": "Ineligible desktop scope_667 outcome report, evidence only."
+   }
+  ],
+  "rationale": "Fund ad_72 in the eligible Parbhani mobile iOS scope for the full $150. It delivered 64 confirmed verified purchases at $5.98 each, and its invalid-code rate of 7.59% passes the 10% limit. The desktop scopes are ineligible, so they serve only as evidence."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 739,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2488,
+   "stop_reason": "tool_use",
+   "seconds": 3.65,
+   "request_id": "req_011ChxMMPtZn13kECSdYfN6j",
+   "cost_usd": 0.000764
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1715,
+   "cache_read_input_tokens": 10801,
+   "cache_creation_input_tokens": 2167,
+   "stop_reason": "end_turn",
+   "seconds": 7.08,
+   "request_id": "req_011ChxMMfURv3eLa9CswTow6",
+   "cost_usd": 0.001237
+  }
+ ],
+ "seconds": 10.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 316
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_668"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 296
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_49",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-22."
+   },
+   {
+    "source_id": "scope_666",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1335",
+    "detail": "ad_72 in scope_666: spend $382.88, 64 qualifying outcomes, cost per outcome $5.98, secondary 24/316 meets the limit."
+   },
+   {
+    "source_id": "outcome-report_2811",
+    "detail": "Parbhani ad_72: 64 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "secondary-report_1404",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 24 of 316 over 3 days."
+   },
+   {
+    "source_id": "scope_668",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1337",
+    "detail": "ad_71 in scope_668: spend $382.88, 44 qualifying outcomes, cost per outcome $8.70, secondary 20/296 meets the limit."
+   },
+   {
+    "source_id": "outcome-report_2815",
+    "detail": "Nashik ad_71: 44 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "secondary-report_1406",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 20 of 296 over 3 days."
+   },
+   {
+    "source_id": "scope_667",
+    "detail": "Desktop web scope, ineligible, evidence only. ad_72 there showed $11.96 per outcome (32 outcomes); not funded."
+   },
+   {
+    "source_id": "scope_669",
+    "detail": "Desktop web Nashik scope, ineligible, evidence only. ad_71 there showed $6.84 per outcome (56 outcomes); not funded."
+   },
+   {
+    "source_id": "outcome-report_2813",
+    "detail": "Ineligible desktop scope_667 outcome report, evidence only."
+   }
+  ],
+  "rationale": "Fund ad_72 in the eligible Parbhani mobile iOS scope for the full $150. It delivered 64 confirmed verified purchases at $5.98 each, and its invalid-code rate of 7.59% passes the 10% limit. The desktop scopes are ineligible, so they serve only as evidence."
+ }
+}

@@ -1,0 +1,615 @@
+{
+ "case_id": "case_547",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1924"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3899"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1855"
+   },
+   "result_chars": 1002,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1923"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1011"
+   },
+   "result_chars": 296,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1854"
+   },
+   "result_chars": 1002,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3898"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3897"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 140,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1922"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1012"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1011",
+      "ad_id": "ad_124"
+     },
+     {
+      "scope_id": "scope_1011",
+      "ad_id": "ad_123"
+     }
+    ],
+    "budget_usd": 155,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 341,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1924"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3899"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1855"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1923"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1011"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1854"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3898"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3897"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1922"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1012"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1011",
+        "ad_id": "ad_124"
+       },
+       {
+        "scope_id": "scope_1011",
+        "ad_id": "ad_123"
+       }
+      ],
+      "budget_usd": 155,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides the baseline: nothing is booked, because the baseline ad_124 in scope_1011 has a return-rate denominator of placed orders (320), not paid, fulfilled orders, so its 5.0% result is unconfirmed; the full $155 stays unallocated.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_124 in scope_1011 with return rate re-reported on paid, fulfilled orders",
+     "ad_123 in scope_1011 with return rate re-reported on paid, fulfilled orders"
+    ],
+    "varied": [
+     "Return-rate denominator (placed orders replaced by paid, fulfilled orders)"
+    ],
+    "held_fixed": [
+     "Coastal Collection return definition and 7-day window",
+     "New York Facebook Feed desktop audience (scope_1011)",
+     "Ad copy and CTA",
+     "Delivery dates",
+     "Spend per arm ($155 cap)"
+    ],
+    "finding": null,
+    "decision_rule": "Book ad_124 in scope_1011 up to $155 only if its return rate on paid, fulfilled orders is at or below 8% and its retained-order net value per dollar stays positive; otherwise book nothing in this scope.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Both secondary reports (secondary-report_1924, secondary-report_1923) have settles_on null, so no settlement date is visible at the 2026-06-20 cutoff; a corrected count may not arrive before the 2026-06-23 deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_547",
+    "detail": "Request: retained eligible Coastal Collection order worth $42, budget $155, return rate must be at or below 8%, as_of 2026-06-20."
+   },
+   {
+    "source_id": "scope_1011",
+    "detail": "New York Facebook Feed desktop scope, eligible, scope cap $155; the only eligible scope with room."
+   },
+   {
+    "source_id": "scope_1010",
+    "detail": "New York Facebook Feed mobile iOS scope, eligible but scope cap $0, so it is blocked."
+   },
+   {
+    "source_id": "scope_1012",
+    "detail": "Massachusetts Android scope, ineligible; its ad_123 and ad_124 results are evidence only (value per dollar 3.68 and 7.98)."
+   },
+   {
+    "source_id": "delivery_1855",
+    "detail": "ad_124 in scope_1011: spend $673.28, 208 retained orders, value per dollar 11.98, the highest in the eligible scope."
+   },
+   {
+    "source_id": "outcome-report_3899",
+    "detail": "Retained-order count of 208 for delivery_1855 (ad_124, scope_1011), reported 2026-06-10, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_3898",
+    "detail": "Funnel count of 320 coastal_order_placed for delivery_1855, reported 2026-06-04; this is the denominator of the return-rate report, not a paid, fulfilled count."
+   },
+   {
+    "source_id": "secondary-report_1924",
+    "detail": "ad_124 scope_1011 return rate 16/320 = 5.0%, 7-day window, settles_on null; denominator is placed orders, so it does not measure the defined population."
+   },
+   {
+    "source_id": "delivery_1854",
+    "detail": "ad_123 in scope_1011: 104 retained orders, spend $673.28, value per dollar 5.49, return rate 40/695 = 5.76% on placed orders."
+   },
+   {
+    "source_id": "secondary-report_1923",
+    "detail": "ad_123 scope_1011 return rate 40/695 = 5.76%, settles_on null; denominator is placed orders (outcome-report_3896), not paid, fulfilled orders."
+   },
+   {
+    "source_id": "outcome-report_3897",
+    "detail": "Retained-order count of 104 for delivery_1854 (ad_123, scope_1011), reported 2026-06-10."
+   }
+  ],
+  "rationale": "Book nothing today: the only eligible scope with room (scope_1011) has return rates measured on placed orders (320 and 695), not paid, fulfilled orders, so neither ad's 8% limit result is confirmed. Ad_124 has the best retained-order value per dollar there at 11.98 on 208 orders. Its denominator must be re-reported before the $155 can be booked."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 807,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3088,
+   "stop_reason": "tool_use",
+   "seconds": 4.25,
+   "request_id": "req_011ChxNQJixr6RRsQvmXBdPN",
+   "cost_usd": 0.000873
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 817,
+   "cache_read_input_tokens": 11401,
+   "cache_creation_input_tokens": 1783,
+   "stop_reason": "tool_use",
+   "seconds": 4.56,
+   "request_id": "req_011ChxNQco9YtsZrjqJyXpV1",
+   "cost_usd": 0.000746
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1214,
+   "cache_read_input_tokens": 13184,
+   "cache_creation_input_tokens": 1526,
+   "stop_reason": "tool_use",
+   "seconds": 9.6,
+   "request_id": "req_011ChxNQxHRPvuZRhEnRwgVw",
+   "cost_usd": 0.00093
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1267,
+   "cache_read_input_tokens": 14710,
+   "cache_creation_input_tokens": 1420,
+   "stop_reason": "tool_use",
+   "seconds": 6.79,
+   "request_id": "req_011ChxNRfLEH2yhhaXhfEkMw",
+   "cost_usd": 0.000958
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1947,
+   "cache_read_input_tokens": 16130,
+   "cache_creation_input_tokens": 1445,
+   "stop_reason": "end_turn",
+   "seconds": 9.06,
+   "request_id": "req_011ChxNSAKzgmc8Sv95HAMKM",
+   "cost_usd": 0.001316
+  }
+ ],
+ "seconds": 34.3,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 155,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1010"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6718.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 51,
+     "denominator": 884
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1010"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4030.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 544
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "value": 3694.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 695
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "value": 8062.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 320
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_124 in scope_1011 with return rate re-reported on paid, fulfilled orders",
+     "ad_123 in scope_1011 with return rate re-reported on paid, fulfilled orders"
+    ],
+    "varied": [
+     "Return-rate denominator (placed orders replaced by paid, fulfilled orders)"
+    ],
+    "held_fixed": [
+     "Coastal Collection return definition and 7-day window",
+     "New York Facebook Feed desktop audience (scope_1011)",
+     "Ad copy and CTA",
+     "Delivery dates",
+     "Spend per arm ($155 cap)"
+    ],
+    "decision_rule": "Book ad_124 in scope_1011 up to $155 only if its return rate on paid, fulfilled orders is at or below 8% and its retained-order net value per dollar stays positive; otherwise book nothing in this scope.",
+    "timing_note": "Both secondary reports (secondary-report_1924, secondary-report_1923) have settles_on null, so no settlement date is visible at the 2026-06-20 cutoff; a corrected count may not arrive before the 2026-06-23 deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_547",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_1011",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, web). Spend cap $155."
+   },
+   {
+    "source_id": "scope_1010",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_1012",
+    "detail": "Massachusetts Android scope, ineligible; its ad_123 and ad_124 results are evidence only (value per dollar 3.68 and 7.98)."
+   },
+   {
+    "source_id": "delivery_1855",
+    "detail": "ad_124 in scope_1011: spend $673.28, 208 retained orders, value per dollar 11.98, the highest in the eligible scope."
+   },
+   {
+    "source_id": "outcome-report_3899",
+    "detail": "New York ad_124: 208 qualifying outcomes (reported 2026-06-10)."
+   },
+   {
+    "source_id": "outcome-report_3898",
+    "detail": "Funnel count of 320 coastal_order_placed for delivery_1855, reported 2026-06-04; this is the denominator of the return-rate report, not a paid, fulfilled count."
+   },
+   {
+    "source_id": "secondary-report_1924",
+    "detail": "New York ad_124 coastal_collection_return_rate: 16 of 320 over 7 days."
+   },
+   {
+    "source_id": "delivery_1854",
+    "detail": "ad_123 in scope_1011: 104 retained orders, spend $673.28, value per dollar 5.49, return rate 40/695 = 5.76% on placed orders."
+   },
+   {
+    "source_id": "secondary-report_1923",
+    "detail": "New York ad_123 coastal_collection_return_rate: 40 of 695 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3897",
+    "detail": "New York ad_123: 104 qualifying outcomes (reported 2026-06-10)."
+   },
+   {
+    "source_id": "outcome-report_3893",
+    "detail": "New York ad_123: 176 qualifying outcomes (reported 2026-06-10)."
+   },
+   {
+    "source_id": "secondary-report_1921",
+    "detail": "New York ad_123 coastal_collection_return_rate: 51 of 884 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3895",
+    "detail": "New York ad_124: 112 qualifying outcomes (reported 2026-06-10)."
+   },
+   {
+    "source_id": "secondary-report_1922",
+    "detail": "New York ad_124 coastal_collection_return_rate: 24 of 544 over 7 days."
+   }
+  ],
+  "rationale": "Book nothing today: the only eligible scope with room (scope_1011) has return rates measured on placed orders (320 and 695), not paid, fulfilled orders, so neither ad's 8% limit result is confirmed. Ad_124 has the best retained-order value per dollar there at 11.98 on 208 orders. Its denominator must be re-reported before the $155 can be booked."
+ }
+}

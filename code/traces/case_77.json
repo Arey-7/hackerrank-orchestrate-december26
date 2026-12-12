@@ -1,0 +1,504 @@
+{
+ "case_id": "case_77",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_77"
+   },
+   "result_chars": 3833,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1867,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1806,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_77"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_158"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_46"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope_id": "scope_167",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_158",
+    "element": "opening line and CTA (changed together)",
+    "proposed_change": "Keep ad_158 as booked in scope_167 and do not claim a single-edit cause. Use the Northeast result only where the same audience, placement and device apply.",
+    "reference": "Copy opens 'Start here if you are planning AI factory infrastructure.' with CTA 'See Details', versus ad_46's 'Planning an AI factory?' opener with 'Learn more'. The image is the same file in both ads.",
+    "reason": "The test changed the opening line and the CTA at the same time, so the 4.45 versus 9.23 cost per confirmed download cannot be credited to either edit alone. Both ads used the same media file, so the image was not the changed element.",
+    "source_id": "ab-test_77"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "opening line only",
+    "proposed_change": "Test the ad_46 copy with only the 'Start here if you are planning AI factory infrastructure.' line added, keeping the 'Learn more' CTA.",
+    "reference": "Opening line from ad_158; CTA from ad_46.",
+    "reason": "This isolates the opening line. A separate CTA test is needed to isolate the button text.",
+    "source_id": "ab-test_77"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the copy",
+     "CTA changed from Learn more to See Details (both changed together)"
+    ],
+    "held_fixed": [
+     "audience",
+     "Facebook feed placement",
+     "mobile iOS device",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "spend"
+    ],
+    "finding": "Arm A (ad_46, delivery_584, scope_167) had $720.12 spend, 78 confirmed downloads at $9.23 each, and failed delivery 36/504 (7.14%, meets the 8% limit). Arm B (ad_158, delivery_585, scope_167) had $720.12 spend, 162 confirmed downloads at $4.45 each, and failed delivery 48/672 (7.14%, meets the limit). Both arms changed the opening line and the CTA together, so the gain cannot be credited to one edit. The test covers only Northeast (scope_167); the West Coast scope is ineligible.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46 copy with Learn more CTA (control)",
+     "ad_46 copy with the Start here opening line and Learn more CTA"
+    ],
+    "varied": [
+     "opening line only"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "Facebook feed placement",
+     "iOS mobile",
+     "image",
+     "CTA Learn more",
+     "offer",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Credit the opening line only if its cost per confirmed guide download is lower than the control and failed guide delivery stays at or below 8% for both arms after settlement. Otherwise keep the control.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Results need the usual reporting lag before they can be read."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_77",
+    "detail": "Request: unique confirmed AI factory guide download, cost per outcome, failed guide delivery at or below 8%, budget $120."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible Northeast scope, Facebook feed, iOS, cap $120; the only eligible scope with a passing candidate."
+   },
+   {
+    "source_id": "scope_168",
+    "detail": "West Coast scope marked ineligible, so it cannot be funded and cannot be used to repeat the result. ad_47 there is evidence only."
+   },
+   {
+    "source_id": "ab-test_77",
+    "detail": "Completed test. Both arms changed the opening line and the CTA together; the image was the same."
+   },
+   {
+    "source_id": "delivery_585",
+    "detail": "ad_158 in scope_167: $720.12 spend, 162 qualifying outcomes, $4.45 per outcome."
+   },
+   {
+    "source_id": "delivery_584",
+    "detail": "ad_46 in scope_167: $720.12 spend, 78 qualifying outcomes, $9.23 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "Confirmed qualifying count of 162 for ad_158 (delivery_585), reported 2026-04-02, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1224",
+    "detail": "Confirmed qualifying count of 78 for ad_46 (delivery_584), reported 2026-04-02, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1225",
+    "detail": "Funnel guide_form_submitted count of 787 for ad_158. Not a qualifying outcome, so it was not used."
+   },
+   {
+    "source_id": "outcome-report_1223",
+    "detail": "Funnel guide_form_submitted count of 561 for ad_46. Not a qualifying outcome, so it was not used."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "ad_158 failed guide delivery 48/672 = 7.14%, confirmed, meets the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_675",
+    "detail": "ad_46 failed guide delivery 36/504 = 7.14%, confirmed, meets the 8% limit."
+   },
+   {
+    "source_id": "ad_158",
+    "detail": "Creative for ad_158 (campaign_10): same image file as ad_46, so the image was not the changed element; only the copy opener and CTA differ."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative for ad_46 (campaign_10): same image file as ad_158, with the original copy opener and 'Learn more' CTA."
+   }
+  ],
+  "rationale": "Book ad_158 at $120 in Northeast scope_167, the best passing option at $4.45 per confirmed download versus $9.23 for ad_46, with 7.14% failed delivery against the 8% limit. The test changed both the opening line and the CTA, so the gain cannot be credited to one edit. Repeat it only in eligible Northeast, and isolate the opening line next."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/nvidia/ai-factory-build-1713723466935127.jpg]: unknown source_id media/nvidia/ai-factory-build-1713723466935127.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 407,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2229,
+   "stop_reason": "tool_use",
+   "seconds": 1.99,
+   "request_id": "req_011ChxMQSSSJT9tziUrbemBv",
+   "cost_usd": 0.000566
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3685,
+   "cache_read_input_tokens": 10542,
+   "cache_creation_input_tokens": 3511,
+   "stop_reason": "end_turn",
+   "seconds": 15.73,
+   "request_id": "req_011ChxMQayeMwKaDZUeGyEWm",
+   "cost_usd": 0.002387
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2259,
+   "cache_read_input_tokens": 14053,
+   "cache_creation_input_tokens": 3794,
+   "stop_reason": "end_turn",
+   "seconds": 7.45,
+   "request_id": "req_011ChxMRkCoZFUbLNYL52XZX",
+   "cost_usd": 0.001745
+  }
+ ],
+ "seconds": 25.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 672
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 504
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_158",
+    "element": "opening line and CTA (changed together)",
+    "proposed_change": "Keep ad_158 as booked in scope_167 and do not claim a single-edit cause. Use the Northeast result only where the same audience, placement and device apply.",
+    "reference": "Copy opens 'Start here if you are planning AI factory infrastructure.' with CTA 'See Details', versus ad_46's 'Planning an AI factory?' opener with 'Learn more'. The image is the same file in both ads.",
+    "reason": "The test changed the opening line and the CTA at the same time, so the 4.45 versus 9.23 cost per confirmed download cannot be credited to either edit alone. Both ads used the same media file, so the image was not the changed element.",
+    "source_id": "ab-test_77"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "opening line only",
+    "proposed_change": "Test the ad_46 copy with only the 'Start here if you are planning AI factory infrastructure.' line added, keeping the 'Learn more' CTA.",
+    "reference": "Opening line from ad_158; CTA from ad_46.",
+    "reason": "This isolates the opening line. A separate CTA test is needed to isolate the button text.",
+    "source_id": "ab-test_77"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the copy",
+     "CTA changed from Learn more to See Details (both changed together)"
+    ],
+    "held_fixed": [
+     "audience",
+     "Facebook feed placement",
+     "mobile iOS device",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "spend"
+    ],
+    "finding": "Arm A (ad_46, delivery_584, scope_167) had $720.12 spend, 78 confirmed downloads at $9.23 each, and failed delivery 36/504 (7.14%, meets the 8% limit). Arm B (ad_158, delivery_585, scope_167) had $720.12 spend, 162 confirmed downloads at $4.45 each, and failed delivery 48/672 (7.14%, meets the limit). Both arms changed the opening line and the CTA together, so the gain cannot be credited to one edit. The test covers only Northeast (scope_167); the West Coast scope is ineligible."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46 copy with Learn more CTA (control)",
+     "ad_46 copy with the Start here opening line and Learn more CTA"
+    ],
+    "varied": [
+     "opening line only"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "Facebook feed placement",
+     "iOS mobile",
+     "image",
+     "CTA Learn more",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Credit the opening line only if its cost per confirmed guide download is lower than the control and failed guide delivery stays at or below 8% for both arms after settlement. Otherwise keep the control.",
+    "timing_note": "Results need the usual reporting lag before they can be read."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_77",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_168",
+    "detail": "West Coast scope marked ineligible, so it cannot be funded and cannot be used to repeat the result. ad_47 there is evidence only."
+   },
+   {
+    "source_id": "ab-test_77",
+    "detail": "Completed test. Both arms changed the opening line and the CTA together; the image was the same."
+   },
+   {
+    "source_id": "delivery_585",
+    "detail": "ad_158 in scope_167: $720.12 spend, 162 qualifying outcomes, $4.45 per outcome."
+   },
+   {
+    "source_id": "delivery_584",
+    "detail": "ad_46 in scope_167: $720.12 spend, 78 qualifying outcomes, $9.23 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "Northeast ad_158: 162 qualifying outcomes (reported 2026-04-02)."
+   },
+   {
+    "source_id": "outcome-report_1224",
+    "detail": "Northeast ad_46: 78 qualifying outcomes (reported 2026-04-02)."
+   },
+   {
+    "source_id": "outcome-report_1225",
+    "detail": "Funnel guide_form_submitted count of 787 for ad_158. Not a qualifying outcome, so it was not used."
+   },
+   {
+    "source_id": "outcome-report_1223",
+    "detail": "Funnel guide_form_submitted count of 561 for ad_46. Not a qualifying outcome, so it was not used."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "Northeast ad_158 failed_guide_delivery_rate: 48 of 672 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_675",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 36 of 504 over 3 days."
+   },
+   {
+    "source_id": "ad_158",
+    "detail": "Creative for ad_158 (campaign_10): same image file as ad_46, so the image was not the changed element; only the copy opener and CTA differ."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative for ad_46 (campaign_10): same image file as ad_158, with the original copy opener and 'Learn more' CTA."
+   }
+  ],
+  "rationale": "Book ad_158 at $120 in Northeast scope_167, the best passing option at $4.45 per confirmed download versus $9.23 for ad_46, with 7.14% failed delivery against the 8% limit. The test changed both the opening line and the CTA, so the gain cannot be credited to one edit. Repeat it only in eligible Northeast, and isolate the opening line next."
+ }
+}

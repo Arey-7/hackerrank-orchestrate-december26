@@ -1,0 +1,404 @@
+{
+ "case_id": "case_608",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_608",
+  "campaign_id": "campaign_06",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1992"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4043"
+   },
+   "result_chars": 226,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1923"
+   },
+   "result_chars": 1021,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1055"
+   },
+   "result_chars": 311,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4083,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1992"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4043"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1923"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1055"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_29"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_1056",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_608",
+    "detail": "Request: budget $145, cost_per_outcome objective, transfer failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1056",
+    "detail": "Eligible Dallas–Fort Worth desktop web scope, scope cap $145, the only eligible scope with room in this plan."
+   },
+   {
+    "source_id": "delivery_1923",
+    "detail": "ad_29 in scope_1056: spend $771.00, 156 confirmed four-line households, cost per outcome $4.94, 52/696 transfer failures (7.47%), meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4043",
+    "detail": "Confirmed count of 156 four-distinct-lines-active-and-ports-complete outcomes for delivery_1923, reported 2025-10-18, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1992",
+    "detail": "Transfer failure numerator 52 over denominator 696 (window 3 days), reported 2025-10-15, no settlement pending; rate 7.47% passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_1922",
+    "detail": "ad_28 in scope_1056: 78 confirmed outcomes at $9.88 each, 12/180 transfer failures (6.67%). Passes the limit but costs more per outcome than ad_29 there."
+   },
+   {
+    "source_id": "scope_1055",
+    "detail": "Eligible Dallas–Fort Worth mobile iOS scope with a $0 scope cap, so it cannot be funded even though ad_29 shows $9.18 per outcome (delivery_1921, 84 outcomes) and ad_28 shows $5.84 (delivery_1920, 132 outcomes)."
+   },
+   {
+    "source_id": "delivery_1925",
+    "detail": "ad_29 in scope_1057 (Houston Android, eligible = 0): $7.14 per outcome, 204 outcomes. Evidence only, not fundable."
+   },
+   {
+    "source_id": "outcome-report_4047",
+    "detail": "Confirmed outcome count for delivery_1925 (Houston, ineligible), used only as evidence of the Houston result."
+   }
+  ],
+  "rationale": "Fund ad_29 in the Dallas–Fort Worth desktop web scope at $145: $4.94 per confirmed four-line household, the lowest cost among eligible passing candidates, with 7.47% transfer failures under the 10% limit. The mobile iOS scope has a $0 cap, so its cheaper ad_28 result cannot be booked. Houston is ineligible. The full budget is used with $0 unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1035,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3049,
+   "stop_reason": "tool_use",
+   "seconds": 4.51,
+   "request_id": "req_011ChxNXPUQSTqJQW78wwcFt",
+   "cost_usd": 0.000982
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2575,
+   "cache_read_input_tokens": 11362,
+   "cache_creation_input_tokens": 3558,
+   "stop_reason": "end_turn",
+   "seconds": 11.65,
+   "request_id": "req_011ChxNXimmZH78KWhd2NS9F",
+   "cost_usd": 0.001846
+  }
+ ],
+ "seconds": 16.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1055"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 210
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1055"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 414
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 180
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 696
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_608",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_1056",
+    "detail": "Eligible placement in Dallas–Fort Worth (Facebook facebook_feed, web). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1923",
+    "detail": "ad_29 in scope_1056: spend $771.00, 156 confirmed four-line households, cost per outcome $4.94, 52/696 transfer failures (7.47%), meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4043",
+    "detail": "Dallas–Fort Worth ad_29: 156 qualifying outcomes (reported 2025-10-18)."
+   },
+   {
+    "source_id": "secondary-report_1992",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 52 of 696 over 3 days."
+   },
+   {
+    "source_id": "delivery_1922",
+    "detail": "ad_28 in scope_1056: 78 confirmed outcomes at $9.88 each, 12/180 transfer failures (6.67%). Passes the limit but costs more per outcome than ad_29 there."
+   },
+   {
+    "source_id": "scope_1055",
+    "detail": "Eligible placement in Dallas–Fort Worth (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "delivery_1925",
+    "detail": "ad_29 in scope_1057 (Houston Android, eligible = 0): $7.14 per outcome, 204 outcomes. Evidence only, not fundable."
+   },
+   {
+    "source_id": "outcome-report_4047",
+    "detail": "Confirmed outcome count for delivery_1925 (Houston, ineligible), used only as evidence of the Houston result."
+   },
+   {
+    "source_id": "outcome-report_4037",
+    "detail": "Dallas–Fort Worth ad_28: 132 qualifying outcomes (reported 2025-10-18)."
+   },
+   {
+    "source_id": "secondary-report_1989",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 12 of 210 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4039",
+    "detail": "Dallas–Fort Worth ad_29: 84 qualifying outcomes (reported 2025-10-18)."
+   },
+   {
+    "source_id": "secondary-report_1990",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 30 of 414 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4041",
+    "detail": "Dallas–Fort Worth ad_28: 78 qualifying outcomes (reported 2025-10-18)."
+   },
+   {
+    "source_id": "secondary-report_1991",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 12 of 180 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_29 in the Dallas–Fort Worth desktop web scope at $145: $4.94 per confirmed four-line household, the lowest cost among eligible passing candidates, with 7.47% transfer failures under the 10% limit. The mobile iOS scope has a $0 cap, so its cheaper ad_28 result cannot be booked. Houston is ineligible. The full budget is used with $0 unallocated."
+ }
+}

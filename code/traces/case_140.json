@@ -1,0 +1,312 @@
+{
+ "case_id": "case_140",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2035 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2035"
+   },
+   "result_chars": 762,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1132"
+   },
+   "result_chars": 297,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2035"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1132"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1133",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_140",
+    "detail": "Request: cost per verified first published project, budget $145, secondary post-publish verification failure rate <= 10%."
+   },
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference extract is ad_113 in ineligible scope_1132 with $435.24 spend and a null qualifying outcome (outcome unavailable); it shows only funnel steps (84 landing-engaged sessions, 2,778 landing sessions), which are not qualifying outcomes, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1132",
+    "detail": "Ineligible scope (eligible = 0); evidence only, not fundable."
+   },
+   {
+    "source_id": "outcome-report_4276",
+    "detail": "delivery_2035 funnel step landing_engaged_session = 84; not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_4277",
+    "detail": "delivery_2035 funnel step landing_page_session = 2778; not a qualifying count."
+   },
+   {
+    "source_id": "delivery_2032",
+    "detail": "ad_113 in eligible scope_1133: $460.86 spend, 102 confirmed qualifying outcomes, cost per outcome $4.52."
+   },
+   {
+    "source_id": "outcome-report_4270",
+    "detail": "Confirmed qualifying outcome count of 102 for ad_113 in scope_1133."
+   },
+   {
+    "source_id": "secondary-report_2092",
+    "detail": "ad_113 in scope_1133 post-publish verification failures 18/246 = 7.32%, passes the <= 10% limit."
+   },
+   {
+    "source_id": "scope_1133",
+    "detail": "Eligible scope with $145 scope cap; no ad limits known at cutoff, so the full $145 budget fits here."
+   },
+   {
+    "source_id": "delivery_2033",
+    "detail": "ad_114 in eligible scope_1133: $460.86 spend, 78 confirmed outcomes, cost per outcome $5.91, 6.38% failure rate (18/282); passes but costs more per outcome than ad_113."
+   },
+   {
+    "source_id": "delivery_2034",
+    "detail": "ad_114 in ineligible scope_1134 at $3.35 per outcome; evidence only, not fundable."
+   }
+  ],
+  "rationale": "The reference extract delivery_2035 is in an ineligible scope with no qualifying outcome, so it is not a usable benchmark. Fund ad_113 in scope_1133 for the full $145: $4.52 per verified project, 7.32% verification failures (within the 10% limit), and it fills the scope cap and budget."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 510,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2306,
+   "stop_reason": "tool_use",
+   "seconds": 2.89,
+   "request_id": "req_011ChxMYeaR1BDkzNAdbw8wa",
+   "cost_usd": 0.000627
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1327,
+   "cache_read_input_tokens": 10619,
+   "cache_creation_input_tokens": 1023,
+   "stop_reason": "end_turn",
+   "seconds": 5.31,
+   "request_id": "req_011ChxMYru5W83FNkCqh7Bcu",
+   "cost_usd": 0.000898
+  }
+ ],
+ "seconds": 8.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 246
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 282
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_140",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-08."
+   },
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference extract is ad_113 in ineligible scope_1132 with $435.24 spend and a null qualifying outcome (outcome unavailable); it shows only funnel steps (84 landing-engaged sessions, 2,778 landing sessions), which are not qualifying outcomes, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1132",
+    "detail": "Ineligible scope (eligible = 0); evidence only, not fundable."
+   },
+   {
+    "source_id": "outcome-report_4276",
+    "detail": "delivery_2035 funnel step landing_engaged_session = 84; not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_4277",
+    "detail": "delivery_2035 funnel step landing_page_session = 2778; not a qualifying count."
+   },
+   {
+    "source_id": "delivery_2032",
+    "detail": "ad_113 in eligible scope_1133: $460.86 spend, 102 confirmed qualifying outcomes, cost per outcome $4.52."
+   },
+   {
+    "source_id": "outcome-report_4270",
+    "detail": "Northeast ad_113: 102 qualifying outcomes (reported 2026-02-01)."
+   },
+   {
+    "source_id": "secondary-report_2092",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 18 of 246 over 3 days."
+   },
+   {
+    "source_id": "scope_1133",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2033",
+    "detail": "ad_114 in eligible scope_1133: $460.86 spend, 78 confirmed outcomes, cost per outcome $5.91, 6.38% failure rate (18/282); passes but costs more per outcome than ad_113."
+   },
+   {
+    "source_id": "delivery_2034",
+    "detail": "ad_114 in ineligible scope_1134 at $3.35 per outcome; evidence only, not fundable."
+   },
+   {
+    "source_id": "outcome-report_4272",
+    "detail": "Northeast ad_114: 78 qualifying outcomes (reported 2026-02-01)."
+   },
+   {
+    "source_id": "secondary-report_2093",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 18 of 282 over 3 days."
+   }
+  ],
+  "rationale": "The reference extract delivery_2035 is in an ineligible scope with no qualifying outcome, so it is not a usable benchmark. Fund ad_113 in scope_1133 for the full $145: $4.52 per verified project, 7.32% verification failures (within the 10% limit), and it fills the scope cap and budget."
+ }
+}

@@ -1,0 +1,392 @@
+{
+ "case_id": "case_190",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2071"
+   },
+   "result_chars": 649,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 1731,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2071"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_1159",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline. delivery_2071 (scope_1158) is ineligible with no confirmed outcome count or secondary result, so it cannot set the spend; the funded row is ad_102 in scope_1159 at the $135 scope cap.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "headline",
+    "proposed_change": "Test a bold hook headline that names the two featured tiramisu drinks as a pair, for example \"Two tiramisu teas. One pickup.\", keeping the image, copy, CTA-free layout and offer fixed.",
+    "reference": "ad_105 peer copy opens with the bold hook \"TRIPLE MINT JOY\" and a three-item series framing; ad_102 headline text reads \"tea'ramisu Da Hong Pao Milk tea with Cap\" with no hook line.",
+    "reason": "The peer leads with a short bold hook and a named series. The Gong cha peer is a different market and outcome, so it is used only for copy structure, not as a benchmark.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_102 headline",
+     "Bold two-drink hook headline"
+    ],
+    "varied": [
+     "headline wording"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "scope_1159 Facebook feed placement",
+     "image",
+     "ad copy body",
+     "CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the hook headline if cost per fulfilled paid featured-drink order is below $4.33 (ad_102 in scope_1159 today) and paid pickup cancellation rate stays at or below 8% once both arms settle. Keep the current headline otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_190",
+    "detail": "Request: fulfilled paid featured-drink order objective, paid pickup cancellation limit at or below 8%, budget $135, deadline 2026-07-28."
+   },
+   {
+    "source_id": "delivery_2071",
+    "detail": "Reference extract requested by the client, but it sits in scope_1158 (ineligible) with 912 outbound clicks, no qualifying outcome (outcome-report_4352 only), and no secondary result, so it cannot be funded or used as the target basis."
+   },
+   {
+    "source_id": "scope_1158",
+    "detail": "Ineligible Los Angeles scope where delivery_2071 ran; excluded from funding."
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible Los Angeles Facebook feed scope, scope cap $135, which is the only funded placement."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "ad_102 in scope_1159: 152 confirmed fulfilled orders on $657.76 spend, cost per outcome $4.33, the best passing candidate in this scope."
+   },
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "Confirmed qualifying outcome count of 152 for ad_102 in scope_1159 (delivery_2068)."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "Paid pickup cancellation 10/230 = 4.35% for ad_102 in scope_1159, passing the at-or-below 8% limit."
+   },
+   {
+    "source_id": "delivery_2069",
+    "detail": "ad_101 in scope_1159: 120 confirmed outcomes at $5.48 each and 24/432 (5.56%) cancellations; passes but costs more than ad_102, so it gets no room."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative card: image text reads \"tea'ramisu Da Hong Pao Milk tea with Cap\" and \"tiramisu Base\"; no CTA or offer visible."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Gong cha Vietnam peer copy opens with \"TRIPLE MINT JOY\" and a three-item series; Vietnamese language, Instagram Reels, Vietnam market, and a mint-drink outcome, so it is a creative reference only and not a benchmark."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Peer delivery for ad_105 in Ho Chi Minh City Instagram Reels; outcome is a mint-drink pickup order with no confirmed count, so not comparable."
+   }
+  ],
+  "rationale": "Fund ad_102 in scope_1159 at the full $135 cap: 152 fulfilled orders at $4.33 each, with 4.35% cancellations under the 8% limit. The reference extract delivery_2071 is ineligible and unreported, so it cannot set spend. Use $4.33 per fulfilled order as the test target, not the Gong cha engagement figures."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 783,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2474,
+   "stop_reason": "tool_use",
+   "seconds": 3.46,
+   "request_id": "req_011ChxMdnpu4NM9a4YvrVmKY",
+   "cost_usd": 0.000784
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3567,
+   "cache_read_input_tokens": 10787,
+   "cache_creation_input_tokens": 2808,
+   "stop_reason": "end_turn",
+   "seconds": 15.43,
+   "request_id": "req_011ChxMe3iqaKqnv5TzPJvEt",
+   "cost_usd": 0.002243
+  }
+ ],
+ "seconds": 18.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 432
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 230
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "headline",
+    "proposed_change": "Test a bold hook headline that names the two featured tiramisu drinks as a pair, for example \"Two tiramisu teas. One pickup.\", keeping the image, copy, CTA-free layout and offer fixed.",
+    "reference": "ad_105 peer copy opens with the bold hook \"TRIPLE MINT JOY\" and a three-item series framing; ad_102 headline text reads \"tea'ramisu Da Hong Pao Milk tea with Cap\" with no hook line.",
+    "reason": "The peer leads with a short bold hook and a named series. The Gong cha peer is a different market and outcome, so it is used only for copy structure, not as a benchmark.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_102 headline",
+     "Bold two-drink hook headline"
+    ],
+    "varied": [
+     "headline wording"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "scope_1159 Facebook feed placement",
+     "image",
+     "ad copy body",
+     "CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the hook headline if cost per fulfilled paid featured-drink order is below $4.33 (ad_102 in scope_1159 today) and paid pickup cancellation rate stays at or below 8% once both arms settle. Keep the current headline otherwise."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_190",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-26."
+   },
+   {
+    "source_id": "delivery_2071",
+    "detail": "Reference extract requested by the client, but it sits in scope_1158 (ineligible) with 912 outbound clicks, no qualifying outcome (outcome-report_4352 only), and no secondary result, so it cannot be funded or used as the target basis."
+   },
+   {
+    "source_id": "scope_1158",
+    "detail": "Ineligible Los Angeles scope where delivery_2071 ran; excluded from funding."
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "ad_102 in scope_1159: 152 confirmed fulfilled orders on $657.76 spend, cost per outcome $4.33, the best passing candidate in this scope."
+   },
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "Los Angeles ad_102: 152 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 10 of 230 over 3 days."
+   },
+   {
+    "source_id": "delivery_2069",
+    "detail": "ad_101 in scope_1159: 120 confirmed outcomes at $5.48 each and 24/432 (5.56%) cancellations; passes but costs more than ad_102, so it gets no room."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative card: image text reads \"tea'ramisu Da Hong Pao Milk tea with Cap\" and \"tiramisu Base\"; no CTA or offer visible."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Gong cha Vietnam peer copy opens with \"TRIPLE MINT JOY\" and a three-item series; Vietnamese language, Instagram Reels, Vietnam market, and a mint-drink outcome, so it is a creative reference only and not a benchmark."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Peer delivery for ad_105 in Ho Chi Minh City Instagram Reels; outcome is a mint-drink pickup order with no confirmed count, so not comparable."
+   },
+   {
+    "source_id": "outcome-report_4348",
+    "detail": "Los Angeles ad_101: 120 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_2123",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 24 of 432 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_102 in scope_1159 at the full $135 cap: 152 fulfilled orders at $4.33 each, with 4.35% cancellations under the 8% limit. The reference extract delivery_2071 is ineligible and unreported, so it cannot set spend. Use $4.33 per fulfilled order as the test target, not the Gong cha engagement figures."
+ }
+}

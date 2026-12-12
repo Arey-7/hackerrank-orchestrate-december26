@@ -1,0 +1,414 @@
+{
+ "case_id": "case_219",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_219"
+   },
+   "result_chars": 4574,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4042,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_219"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_146"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_137",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption line 'Choose a pickup time in the Starbucks app before you leave.' added before the original first sentence (ad_146 versus ad_13)"
+    ],
+    "held_fixed": [
+     "Video media",
+     "Offer and CTA",
+     "Original body copy",
+     "Seattle market",
+     "Facebook feed channel",
+     "Delivery dates (2025-12-04)"
+    ],
+    "finding": "The pooled arm_02 result ($4.58 per outcome, 192 outcomes on $880.16) includes delivery_541, which ran in ineligible scope_139 (open prospecting outside the assigned cohort, $2.44 per outcome, 144 outcomes). That delivery is not eligible evidence. In the eligible scope_137 pair on the same dates, ad_146 (delivery_540) cost $11.00 per outcome ($528.08 for 48 outcomes, outcome-report_1136) versus $8.46 for ad_13 (delivery_539, $880.16 for 104 outcomes, outcome-report_1134). Both passed the 10% seven-day uninstall limit: ad_146 32/400 = 8.00% (secondary-report_630) and ad_13 88/1008 = 8.73% (secondary-report_629). The caption lift is not credited. Arm_01 also had audience expansion after its first block, and the late delivery did not use the first-install roster, so the test is not a clean assignment.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 current opening",
+     "B: ad_146 with caption line added"
+    ],
+    "varied": [
+     "Caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "Video media",
+     "Offer and CTA",
+     "Original body copy",
+     "Seattle iPhone 25-34 audience in scope_137 only (no open-prospecting or audience expansion)",
+     "Facebook feed placement",
+     "Delivery dates",
+     "Equal spend per arm, randomized split of the eligible cohort"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if, after both arms settle, cost per first fulfilled attributed app order is lower than A and seven-day uninstall rate stays at or below 10%. Otherwise keep A (ad_13).",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_219",
+    "detail": "Completed test; arm_01 (delivery_539, ad_13) versus arm_02 (delivery_540 in scope_137 plus delivery_541 in ineligible scope_139). Pooled arm_02 is driven by the ineligible delivery."
+   },
+   {
+    "source_id": "delivery_539",
+    "detail": "ad_13 in scope_137, spend $880.16, 104 outcomes (outcome-report_1134), secondary 88/1008 = 8.73% (secondary-report_629), passes limit."
+   },
+   {
+    "source_id": "delivery_540",
+    "detail": "ad_146 in scope_137, spend $528.08, 48 outcomes (outcome-report_1136), $11.00 per outcome, secondary 32/400 = 8.00% (secondary-report_630), passes limit."
+   },
+   {
+    "source_id": "delivery_541",
+    "detail": "ad_146 in ineligible scope_139 (open prospecting), spend $352.08, 144 outcomes (outcome-report_1138), $2.44 per outcome, secondary 32/320 = 10.00% (secondary-report_631). Evidence only; not fundable."
+   },
+   {
+    "source_id": "scope_137",
+    "detail": "Seattle iPhone 25-34 Facebook feed scope, eligible, scope cap $130; funded at $130 for ad_13."
+   },
+   {
+    "source_id": "scope_139",
+    "detail": "Seattle open prospecting scope, eligible = 0; excluded from funding and from the clean comparison."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Caption adds 'Choose a pickup time in the Starbucks app before you leave.' above the original copy; same video media as ad_13."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Incumbent with original copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.'; no ad limit in effect."
+   },
+   {
+    "source_id": "case_219",
+    "detail": "Request: Seattle single-version booking, $130 budget, cost per first fulfilled attributed app order, seven-day uninstall rate <= 10%, as_of 2026-06-05."
+   }
+  ],
+  "rationale": "Keep ad_13 at the full $130 Seattle scope cap, matching baseline. The caption lift came from ineligible open-prospecting delivery_541 and expanded audience; in the eligible scope ad_146 cost $11.00 per fulfilled first order versus $8.46 for ad_13, and both pass the 10% uninstall limit. The next test needs a randomized split within the eligible cohort."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 312,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2670,
+   "stop_reason": "tool_use",
+   "seconds": 1.8,
+   "request_id": "req_011ChxMhVjr98V4uNCAapzxS",
+   "cost_usd": 0.000573
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4217,
+   "cache_read_input_tokens": 10983,
+   "cache_creation_input_tokens": 5650,
+   "stop_reason": "end_turn",
+   "seconds": 17.32,
+   "request_id": "req_011ChxMhdPixRerW6oUpYhDu",
+   "cost_usd": 0.002925
+  }
+ ],
+ "seconds": 19.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1008
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 528.08,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption line 'Choose a pickup time in the Starbucks app before you leave.' added before the original first sentence (ad_146 versus ad_13)"
+    ],
+    "held_fixed": [
+     "Video media",
+     "Offer and CTA",
+     "Original body copy",
+     "Seattle market",
+     "Facebook feed channel",
+     "Delivery dates (2025-12-04)"
+    ],
+    "finding": "The pooled arm_02 result ($4.58 per outcome, 192 outcomes on $880.16) includes delivery_541, which ran in ineligible scope_139 (open prospecting outside the assigned cohort, $2.44 per outcome, 144 outcomes). That delivery is not eligible evidence. In the eligible scope_137 pair on the same dates, ad_146 (delivery_540) cost $11.00 per outcome ($528.08 for 48 outcomes, outcome-report_1136) versus $8.46 for ad_13 (delivery_539, $880.16 for 104 outcomes, outcome-report_1134). Both passed the 10% seven-day uninstall limit: ad_146 32/400 = 8.00% (secondary-report_630) and ad_13 88/1008 = 8.73% (secondary-report_629). The caption lift is not credited. Arm_01 also had audience expansion after its first block, and the late delivery did not use the first-install roster, so the test is not a clean assignment."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 current opening",
+     "B: ad_146 with caption line added"
+    ],
+    "varied": [
+     "Caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "Video media",
+     "Offer and CTA",
+     "Original body copy",
+     "Seattle iPhone 25-34 audience in scope_137 only (no open-prospecting or audience expansion)",
+     "Facebook feed placement",
+     "Delivery dates",
+     "Equal spend per arm, randomized split of the eligible cohort"
+    ],
+    "decision_rule": "Switch to B only if, after both arms settle, cost per first fulfilled attributed app order is lower than A and seven-day uninstall rate stays at or below 10%. Otherwise keep A (ad_13)."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_219",
+    "detail": "Completed test; arm_01 (delivery_539, ad_13) versus arm_02 (delivery_540 in scope_137 plus delivery_541 in ineligible scope_139). Pooled arm_02 is driven by the ineligible delivery."
+   },
+   {
+    "source_id": "delivery_539",
+    "detail": "ad_13 in scope_137, spend $880.16, 104 outcomes (outcome-report_1134), secondary 88/1008 = 8.73% (secondary-report_629), passes limit."
+   },
+   {
+    "source_id": "delivery_540",
+    "detail": "ad_146 in scope_137, spend $528.08, 48 outcomes (outcome-report_1136), $11.00 per outcome, secondary 32/400 = 8.00% (secondary-report_630), passes limit."
+   },
+   {
+    "source_id": "delivery_541",
+    "detail": "ad_146 in ineligible scope_139 (open prospecting), spend $352.08, 144 outcomes (outcome-report_1138), $2.44 per outcome, secondary 32/320 = 10.00% (secondary-report_631). Evidence only; not fundable."
+   },
+   {
+    "source_id": "scope_137",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_139",
+    "detail": "Seattle open prospecting scope, eligible = 0; excluded from funding and from the clean comparison."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Caption adds 'Choose a pickup time in the Starbucks app before you leave.' above the original copy; same video media as ad_13."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Incumbent with original copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.'; no ad limit in effect."
+   },
+   {
+    "source_id": "case_219",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-05."
+   },
+   {
+    "source_id": "outcome-report_1134",
+    "detail": "Seattle ad_13: 104 qualifying outcomes (reported 2025-12-08)."
+   },
+   {
+    "source_id": "secondary-report_629",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 88 of 1008 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1136",
+    "detail": "Seattle ad_146: 48 qualifying outcomes (reported 2025-12-08)."
+   },
+   {
+    "source_id": "secondary-report_630",
+    "detail": "Seattle ad_146 seven_day_uninstall_rate: 32 of 400 over 7 days."
+   }
+  ],
+  "rationale": "Keep ad_13 at the full $130 Seattle scope cap, matching baseline. The caption lift came from ineligible open-prospecting delivery_541 and expanded audience; in the eligible scope ad_146 cost $11.00 per fulfilled first order versus $8.46 for ad_13, and both pass the 10% uninstall limit. The next test needs a randomized split within the eligible cohort."
+ }
+}

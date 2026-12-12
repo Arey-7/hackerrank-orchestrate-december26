@@ -1,0 +1,338 @@
+{
+ "case_id": "case_574",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "question": "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1944"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1945"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3942"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3944"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 11261,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1944"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1945"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3942"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3944"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_33"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1027",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_574",
+    "detail": "Request: $150 budget, cost per retained eligible Stack case order, eligible_case_return_rate <= 10%, as of 2026-05-14."
+   },
+   {
+    "source_id": "ad-limit_447",
+    "detail": "ad_33 in scope_1027 capped at $150, in effect at cutoff (effective 2026-05-13); this is the cap used."
+   },
+   {
+    "source_id": "ad-limit_448",
+    "detail": "Newer ad_33 limit of $150 takes effect 2026-05-17, after the cutoff, so it is not in effect and was not used."
+   },
+   {
+    "source_id": "ad-limit_449",
+    "detail": "ad_34 in scope_1028 capped at $75 at cutoff; it is the second-best passing option but receives no budget because ad_33 uses the full $150."
+   },
+   {
+    "source_id": "outcome-report_3942",
+    "detail": "ad_33 (delivery_1875, scope_1027): 136 retained eligible Stack case orders, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_3944",
+    "detail": "ad_34 (delivery_1876, scope_1028): 88 retained eligible Stack case orders, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1944",
+    "detail": "ad_33 (delivery_1875, scope_1027): eligible case return rate 16/280 = 5.71%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1945",
+    "detail": "ad_34 (delivery_1876, scope_1028): eligible case return rate 40/560 = 7.14%, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "scope_1027",
+    "detail": "Mumbai scope, eligible, scope cap $150."
+   },
+   {
+    "source_id": "scope_1028",
+    "detail": "Delhi NCR scope, eligible, scope cap $150."
+   }
+  ],
+  "rationale": "Fund ad_33 in Mumbai (scope_1027) for the full $150. It has the lowest cost per retained eligible order at $4.55 (618.48/136), against $7.03 for ad_34, and its 5.71% return rate passes the 10% limit. Both ads pass, and the budget is fully used with nothing unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 820,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2599,
+   "stop_reason": "tool_use",
+   "seconds": 3.83,
+   "request_id": "req_011ChxNT8epCNVnaJRiBWY94",
+   "cost_usd": 0.000818
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1294,
+   "cache_read_input_tokens": 10912,
+   "cache_creation_input_tokens": 5414,
+   "stop_reason": "end_turn",
+   "seconds": 5.79,
+   "request_id": "req_011ChxNTR15FJUNBKNbozp2J",
+   "cost_usd": 0.001433
+  }
+ ],
+ "seconds": 9.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 280
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1028"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 560
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_574",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-14."
+   },
+   {
+    "source_id": "ad-limit_447",
+    "detail": "ad_33 in Mumbai capped at $150. Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_448",
+    "detail": "Newer ad_33 limit of $150 takes effect 2026-05-17, after the cutoff, so it is not in effect and was not used."
+   },
+   {
+    "source_id": "ad-limit_449",
+    "detail": "ad_34 in Delhi NCR capped at $75. Approved local backup capacity."
+   },
+   {
+    "source_id": "outcome-report_3942",
+    "detail": "Mumbai ad_33: 136 qualifying outcomes (reported 2026-03-01)."
+   },
+   {
+    "source_id": "outcome-report_3944",
+    "detail": "Delhi NCR ad_34: 88 qualifying outcomes (reported 2026-03-01)."
+   },
+   {
+    "source_id": "secondary-report_1944",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 16 of 280 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1945",
+    "detail": "Delhi NCR ad_34 eligible_case_return_rate: 40 of 560 over 7 days."
+   },
+   {
+    "source_id": "scope_1027",
+    "detail": "Eligible placement in Mumbai (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1028",
+    "detail": "Eligible placement in Delhi NCR (Facebook facebook_feed, iOS). Spend cap $150."
+   }
+  ],
+  "rationale": "Fund ad_33 in Mumbai (scope_1027) for the full $150. It has the lowest cost per retained eligible order at $4.55 (618.48/136), against $7.03 for ad_34, and its 5.71% return rate passes the 10% limit. Both ads pass, and the budget is fully used with nothing unallocated."
+ }
+}

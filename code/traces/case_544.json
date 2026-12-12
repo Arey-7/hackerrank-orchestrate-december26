@@ -1,0 +1,376 @@
+{
+ "case_id": "case_544",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3882"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3884"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1916"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1917"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1847"
+   },
+   "result_chars": 992,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1848"
+   },
+   "result_chars": 991,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3882"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3884"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1916"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1917"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1847"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1848"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1006",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_544",
+    "detail": "Request: retained eligible Soundgear Clips orders, cost_per_outcome objective, budget $150, eligible return rate must be <= 10%, decision deadline 2026-07-18."
+   },
+   {
+    "source_id": "scope_1006",
+    "detail": "California Instagram Reels scope, eligible, no scope cap; hosts ad_117."
+   },
+   {
+    "source_id": "scope_1007",
+    "detail": "Florida Instagram Reels scope, eligible, no scope cap; hosts ad_118."
+   },
+   {
+    "source_id": "delivery_1847",
+    "detail": "ad_117 in scope_1006: spend $689.5, 147 retained outcomes, 486 orders in the return-rate denominator, cost per outcome $4.69."
+   },
+   {
+    "source_id": "delivery_1848",
+    "detail": "ad_118 in scope_1007: spend $689.5, 105 retained outcomes, 294 orders in the return-rate denominator, cost per outcome $6.57."
+   },
+   {
+    "source_id": "outcome-report_3882",
+    "detail": "ad_117 retained_eligible_soundgear_clips_order count 147, reported 2026-07-04, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_3884",
+    "detail": "ad_118 retained_eligible_soundgear_clips_order count 105, reported 2026-07-04, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1916",
+    "detail": "ad_117 eligible_soundgear_clips_return_rate 36/486 = 7.41% over a 7-day window, reported 2026-07-05, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_1917",
+    "detail": "ad_118 eligible_soundgear_clips_return_rate 14/294 = 4.76% over a 7-day window, reported 2026-07-08, meets the <=10% limit."
+   },
+   {
+    "source_id": "ad-limit_419",
+    "detail": "ad_117 in scope_1006: max spend $150, effective 2026-07-14, in effect at cutoff. Governs the allocation."
+   },
+   {
+    "source_id": "ad-limit_418",
+    "detail": "ad_117 in scope_1006: earlier provisional $150 limit from 2026-07-09, superseded by ad-limit_419."
+   },
+   {
+    "source_id": "ad-limit_420",
+    "detail": "ad_117 in scope_1006: $150 limit effective 2026-07-19, not in effect at the 2026-07-15 cutoff and after the 2026-07-18 deadline, so it cannot be used."
+   },
+   {
+    "source_id": "ad-limit_421",
+    "detail": "ad_118 in scope_1007: approved local backup capacity of $75, in effect at cutoff; not needed because the budget is used by ad_117."
+   }
+  ],
+  "rationale": "Fund ad_117 in California at the full $150 budget. It has the lowest cost per retained order at $4.69 (689.5/147) and a 7.41% return rate, under the 10% limit. The Florida ad_118 costs $6.57 per retained order and stays as backup, but the budget is already used. The next California limit starts July 19, after the July 18 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 617,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2305,
+   "stop_reason": "tool_use",
+   "seconds": 3.01,
+   "request_id": "req_011ChxNPZG3vzTi8v7Yo8WJA",
+   "cost_usd": 0.00068
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2350,
+   "cache_read_input_tokens": 10618,
+   "cache_creation_input_tokens": 2039,
+   "stop_reason": "end_turn",
+   "seconds": 9.37,
+   "request_id": "req_011ChxNPn6ijoEK1ZJ2gGk8A",
+   "cost_usd": 0.001536
+  }
+ ],
+ "seconds": 12.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "spend_usd": 689.5,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 486
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1007"
+    },
+    "spend_usd": 689.5,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 294
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_544",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-15."
+   },
+   {
+    "source_id": "scope_1006",
+    "detail": "Eligible placement in California (Instagram instagram_reels, iOS)."
+   },
+   {
+    "source_id": "scope_1007",
+    "detail": "Eligible placement in Florida (Instagram instagram_reels, Android)."
+   },
+   {
+    "source_id": "delivery_1847",
+    "detail": "ad_117 in scope_1006: spend $689.5, 147 retained outcomes, 486 orders in the return-rate denominator, cost per outcome $4.69."
+   },
+   {
+    "source_id": "delivery_1848",
+    "detail": "ad_118 in scope_1007: spend $689.5, 105 retained outcomes, 294 orders in the return-rate denominator, cost per outcome $6.57."
+   },
+   {
+    "source_id": "outcome-report_3882",
+    "detail": "California ad_117: 147 qualifying outcomes (reported 2026-07-04)."
+   },
+   {
+    "source_id": "outcome-report_3884",
+    "detail": "Florida ad_118: 105 qualifying outcomes (reported 2026-07-04)."
+   },
+   {
+    "source_id": "secondary-report_1916",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 36 of 486 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1917",
+    "detail": "Florida ad_118 eligible_soundgear_clips_return_rate: 14 of 294 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_419",
+    "detail": "ad_117 in California capped at $150. Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_418",
+    "detail": "ad_117 in scope_1006: earlier provisional $150 limit from 2026-07-09, superseded by ad-limit_419."
+   },
+   {
+    "source_id": "ad-limit_420",
+    "detail": "ad_117 in scope_1006: $150 limit effective 2026-07-19, not in effect at the 2026-07-15 cutoff and after the 2026-07-18 deadline, so it cannot be used."
+   },
+   {
+    "source_id": "ad-limit_421",
+    "detail": "ad_118 in Florida capped at $75. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund ad_117 in California at the full $150 budget. It has the lowest cost per retained order at $4.69 (689.5/147) and a 7.41% return rate, under the 10% limit. The Florida ad_118 costs $6.57 per retained order and stays as backup, but the budget is already used. The next California limit starts July 19, after the July 18 deadline."
+ }
+}

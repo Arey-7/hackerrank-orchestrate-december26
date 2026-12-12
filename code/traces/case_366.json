@@ -1,0 +1,334 @@
+{
+ "case_id": "case_366",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1171"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2290"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2291"
+   },
+   "result_chars": 281,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1102"
+   },
+   "result_chars": 995,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_106"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1171"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2290"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2291"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1102"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_106"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_517",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_366",
+    "detail": "Request: four distinct lines active and ports complete, cost per outcome, transfer failure rate <= 10%, budget $145, decision deadline 2026-03-15."
+   },
+   {
+    "source_id": "scope_517",
+    "detail": "Eligible Dallas-Fort Worth scope, no scope cap. Hosts ad_29 (funded) and ad_28 (pending)."
+   },
+   {
+    "source_id": "scope_518",
+    "detail": "Houston scope is ineligible, so it is excluded from funding. Its ad_28 result (10 outcomes, $259.3 spend) is evidence only."
+   },
+   {
+    "source_id": "delivery_1102",
+    "detail": "ad_29 in scope_517: $615.8 spend, 60 confirmed outcomes, $10.26 cost per outcome, 530 household switches started."
+   },
+   {
+    "source_id": "outcome-report_2290",
+    "detail": "ad_29 in scope_517 (delivery_1102): 60 qualifying four-line households, reported 2026-03-08, no settlement pending, no measurement definition given."
+   },
+   {
+    "source_id": "secondary-report_1171",
+    "detail": "ad_29 in scope_517 (delivery_1102): transfer failures 40 of 530, 7.55%, reported 2026-03-03, meets the <=10% limit. The 530 denominator matches the household_switch_started count."
+   },
+   {
+    "source_id": "ad-limit_106",
+    "detail": "ad_29 in scope_517 capped at $72.00, effective 2026-03-10 and in effect at the cutoff."
+   },
+   {
+    "source_id": "outcome-report_2291",
+    "detail": "ad_28 in scope_517 (delivery_1101): qualifying count null, qualification review open, settles 2026-03-16, one day after the 2026-03-15 decision deadline. Not fundable today and cannot change today's booking."
+   },
+   {
+    "source_id": "delivery_1101",
+    "detail": "ad_28 in scope_517: $518.6 spend, 50/635 transfer failures (7.87%, passes), primary outcome pending. No follow-up creative test is recommended because the settled count is not zero."
+   }
+  ],
+  "rationale": "Commit $72 to ad_29 in Dallas-Fort Worth, the only confirmed passing candidate: 60 households at $10.26 each with 7.55% transfer failures against the 10% limit. Hold the remaining $73: ad_28's household count settles 2026-03-16, after the 2026-03-15 deadline, so it cannot be funded or tested now."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 813,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2286,
+   "stop_reason": "tool_use",
+   "seconds": 3.8,
+   "request_id": "req_011ChxMzsVmk5Si9SHJYgEhj",
+   "cost_usd": 0.000776
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1454,
+   "cache_read_input_tokens": 10599,
+   "cache_creation_input_tokens": 1791,
+   "stop_reason": "end_turn",
+   "seconds": 6.33,
+   "request_id": "req_011ChxN19iq9vYjuS5PzCuFT",
+   "cost_usd": 0.001057
+  }
+ ],
+ "seconds": 10.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 518.6,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 635
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 615.8,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 530
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_366",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_517",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "scope_518",
+    "detail": "Houston scope is ineligible, so it is excluded from funding. Its ad_28 result (10 outcomes, $259.3 spend) is evidence only."
+   },
+   {
+    "source_id": "delivery_1102",
+    "detail": "ad_29 in scope_517: $615.8 spend, 60 confirmed outcomes, $10.26 cost per outcome, 530 household switches started."
+   },
+   {
+    "source_id": "outcome-report_2290",
+    "detail": "Dallas–Fort Worth ad_29: 60 qualifying outcomes (reported 2026-03-08)."
+   },
+   {
+    "source_id": "secondary-report_1171",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 40 of 530 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_106",
+    "detail": "ad_29 in Dallas–Fort Worth capped at $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2291",
+    "detail": "Dallas–Fort Worth ad_28: qualifying outcomes pending until 2026-03-16 (reported 2026-03-08)."
+   },
+   {
+    "source_id": "delivery_1101",
+    "detail": "ad_28 in scope_517: $518.6 spend, 50/635 transfer failures (7.87%, passes), primary outcome pending. No follow-up creative test is recommended because the settled count is not zero."
+   },
+   {
+    "source_id": "secondary-report_1170",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 50 of 635 over 3 days."
+   }
+  ],
+  "rationale": "Commit $72 to ad_29 in Dallas-Fort Worth, the only confirmed passing candidate: 60 households at $10.26 each with 7.55% transfer failures against the 10% limit. Hold the remaining $73: ad_28's household count settles 2026-03-16, after the 2026-03-15 deadline, so it cannot be funded or tested now."
+ }
+}

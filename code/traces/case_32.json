@@ -1,0 +1,434 @@
+{
+ "case_id": "case_32",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_32",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE's designer says the single-cup framing caused the Los Angeles lift. Recover the observed difference in fulfilled pickups at equal spend from the finished test. Decide which still to use for the existing $40 and specify a follow-up that can isolate the framing claim. Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.",
+  "as_of": "2026-07-12",
+  "decision_deadline": "2026-07-14",
+  "budget_usd": 40,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_32"
+   },
+   "result_chars": 3608,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 1908,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_32"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_101"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_123",
+    "allocation_usd": 40
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "cup count on the oolong still",
+    "proposed_change": "Make a two-cup version of the Da Hong Pao oolong still, keeping the oolong drink, background, caption, and CTA-free layout of ad_102 unchanged, and test it against the current one-cup still.",
+    "reference": "ad_102 image shows one tall CHAGEE cup of tiramisu milk tea with a cream cap, beside a close-up of Da Hong Pao tea; ad_101 shows two cups but is matcha.",
+    "reason": "The finished test changed both cup count and flavor, so the framing claim is not isolated. A same-flavor two-cup oolong still tests cup count alone.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_32",
+    "arms": [
+     "arm_01 (ad_102, one-cup oolong, delivery_517)",
+     "arm_02 (ad_101, two-cup matcha, delivery_518)"
+    ],
+    "varied": [
+     "cup count shown",
+     "featured flavor (Da Hong Pao oolong vs matcha)"
+    ],
+    "held_fixed": [
+     "Los Angeles audience (adults in participating shops' pickup areas)",
+     "Facebook feed placement",
+     "caption",
+     "arm spend ($36 each)"
+    ],
+    "finding": "At equal $36 spend, arm_01 produced 18 confirmed fulfilled oolong pickups at $2.00 each with 2/100 (2%) cancellations, and arm_02 produced 12 at $3.00 each with 3/100 (3%) cancellations. Both passed the 8% limit. The observed difference is 6 more fulfilled pickups, a 50% lift over arm_02. Because flavor and cup count changed together, the lift cannot be attributed to single-cup framing alone.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current one-cup oolong still (ad_102)",
+     "Matched two-cup oolong still"
+    ],
+    "varied": [
+     "number of oolong cups shown"
+    ],
+    "held_fixed": [
+     "Da Hong Pao oolong flavor",
+     "caption",
+     "offer",
+     "Los Angeles pickup audience",
+     "Facebook feed placement",
+     "delivery dates",
+     "arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the two-cup still if its cost per fulfilled featured-drink order is lower than the one-cup still and paid pickup cancellation rate stays at or below 8%. Otherwise keep the one-cup still.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_32",
+    "detail": "Completed Los Angeles test; arm_01 (ad_102, delivery_517) vs arm_02 (ad_101, delivery_518); both arms $36 spend and changed cup composition and featured flavor."
+   },
+   {
+    "source_id": "delivery_517",
+    "detail": "ad_102 one-cup oolong delivery in scope_123: $36 spend, 18 qualifying outcomes, $2.00 per outcome."
+   },
+   {
+    "source_id": "delivery_518",
+    "detail": "ad_101 two-cup matcha delivery in scope_123: $36 spend, 12 qualifying outcomes, $3.00 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1034",
+    "detail": "Qualifying outcome count of 18 for ad_102 (delivery_517), reported 2026-07-10, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1036",
+    "detail": "Qualifying outcome count of 12 for ad_101 (delivery_518), reported 2026-07-10, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1035",
+    "detail": "Funnel only: 100 featured_drink_order_placed for ad_101; not a qualifying count."
+   },
+   {
+    "source_id": "secondary-report_578",
+    "detail": "ad_102 paid pickup cancellations 2/100 (2.0%), reported 2026-07-12, meets the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_579",
+    "detail": "ad_101 paid pickup cancellations 3/100 (3.0%), reported 2026-07-12, meets the 8% limit."
+   },
+   {
+    "source_id": "scope_123",
+    "detail": "Los Angeles Facebook feed iOS scope, eligible, scope cap $40; ad_102 is funded at the full $40."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "One-cup oolong still; image shows one tall CHAGEE cup of tiramisu milk tea with cream cap next to a Da Hong Pao close-up."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Two-cup matcha still; image shows two numbered CHAGEE cups."
+   }
+  ],
+  "rationale": "Fund ad_102, the one-cup oolong still, with the full $40: $2.00 per fulfilled pickup and 2% cancellations versus $3.00 and 3% for ad_101. The observed lift is 18 versus 12 pickups at $36 each, or 50%. The arms also changed flavor, so framing is not isolated; test a two-cup oolong still against the one-cup version."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 223,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1790,
+   "stop_reason": "tool_use",
+   "seconds": 1.44,
+   "request_id": "req_011ChxMFm9pfoFP9Yb6LV6sp",
+   "cost_usd": 0.000419
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3540,
+   "cache_read_input_tokens": 10103,
+   "cache_creation_input_tokens": 3564,
+   "stop_reason": "end_turn",
+   "seconds": 14.72,
+   "request_id": "req_011ChxMFsLtqV6nhLboxkcYU",
+   "cost_usd": 0.002317
+  }
+ ],
+ "seconds": 16.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "spend_usd": 36,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 3.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 100
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "spend_usd": 36,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "cup count on the oolong still",
+    "proposed_change": "Make a two-cup version of the Da Hong Pao oolong still, keeping the oolong drink, background, caption, and CTA-free layout of ad_102 unchanged, and test it against the current one-cup still.",
+    "reference": "ad_102 image shows one tall CHAGEE cup of tiramisu milk tea with a cream cap, beside a close-up of Da Hong Pao tea; ad_101 shows two cups but is matcha.",
+    "reason": "The finished test changed both cup count and flavor, so the framing claim is not isolated. A same-flavor two-cup oolong still tests cup count alone.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_32",
+    "arms": [
+     "arm_01 (ad_102, one-cup oolong, delivery_517)",
+     "arm_02 (ad_101, two-cup matcha, delivery_518)"
+    ],
+    "varied": [
+     "cup count shown",
+     "featured flavor (Da Hong Pao oolong vs matcha)"
+    ],
+    "held_fixed": [
+     "Los Angeles audience (adults in participating shops' pickup areas)",
+     "Facebook feed placement",
+     "caption",
+     "arm spend ($36 each)"
+    ],
+    "finding": "At equal $36 spend, arm_01 produced 18 confirmed fulfilled oolong pickups at $2.00 each with 2/100 (2%) cancellations, and arm_02 produced 12 at $3.00 each with 3/100 (3%) cancellations. Both passed the 8% limit. The observed difference is 6 more fulfilled pickups, a 50% lift over arm_02. Because flavor and cup count changed together, the lift cannot be attributed to single-cup framing alone."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current one-cup oolong still (ad_102)",
+     "Matched two-cup oolong still"
+    ],
+    "varied": [
+     "number of oolong cups shown"
+    ],
+    "held_fixed": [
+     "Da Hong Pao oolong flavor",
+     "caption",
+     "offer",
+     "Los Angeles pickup audience",
+     "Facebook feed placement",
+     "delivery dates",
+     "arm spend"
+    ],
+    "decision_rule": "Switch to the two-cup still if its cost per fulfilled featured-drink order is lower than the one-cup still and paid pickup cancellation rate stays at or below 8%. Otherwise keep the one-cup still."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_32",
+    "detail": "Completed Los Angeles test; arm_01 (ad_102, delivery_517) vs arm_02 (ad_101, delivery_518); both arms $36 spend and changed cup composition and featured flavor."
+   },
+   {
+    "source_id": "delivery_517",
+    "detail": "ad_102 one-cup oolong delivery in scope_123: $36 spend, 18 qualifying outcomes, $2.00 per outcome."
+   },
+   {
+    "source_id": "delivery_518",
+    "detail": "ad_101 two-cup matcha delivery in scope_123: $36 spend, 12 qualifying outcomes, $3.00 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1034",
+    "detail": "Los Angeles ad_102: 18 qualifying outcomes (reported 2026-07-10)."
+   },
+   {
+    "source_id": "outcome-report_1036",
+    "detail": "Los Angeles ad_101: 12 qualifying outcomes (reported 2026-07-10)."
+   },
+   {
+    "source_id": "outcome-report_1035",
+    "detail": "Funnel only: 100 featured_drink_order_placed for ad_101; not a qualifying count."
+   },
+   {
+    "source_id": "secondary-report_578",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 2 of 100 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_579",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 3 of 100 over 3 days."
+   },
+   {
+    "source_id": "scope_123",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $40."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "One-cup oolong still; image shows one tall CHAGEE cup of tiramisu milk tea with cream cap next to a Da Hong Pao close-up."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Two-cup matcha still; image shows two numbered CHAGEE cups."
+   },
+   {
+    "source_id": "case_32",
+    "detail": "$40 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-12."
+   }
+  ],
+  "rationale": "Fund ad_102, the one-cup oolong still, with the full $40: $2.00 per fulfilled pickup and 2% cancellations versus $3.00 and 3% for ad_101. The observed lift is 18 versus 12 pickups at $36 each, or 50%. The arms also changed flavor, so framing is not isolated; test a two-cup oolong still against the one-cup version."
+ }
+}

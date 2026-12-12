@@ -1,0 +1,619 @@
+{
+ "case_id": "case_216",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_216"
+   },
+   "result_chars": 3868,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2083"
+   },
+   "result_chars": 796,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2084"
+   },
+   "result_chars": 804,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 5241,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 5241,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_784"
+   },
+   "result_chars": 545,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_783"
+   },
+   "result_chars": 545,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "93/69 - 1"
+   },
+   "result_chars": 44,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "11.24 - 8.34"
+   },
+   "result_chars": 42,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_216"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2083"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2084"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_195"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_194"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_784"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_783"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "93/69 - 1"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "11.24 - 8.34"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope_id": "scope_1169",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video opening (cast-led teaser slot)",
+    "proposed_change": "Keep the cast-led opening exactly as served in delivery_2083 (00:00.0–00:05.2, with the SAMSUNG presents card and the switchers wordmark), and renew it only for that served window. Do not extend the renewal to the Quick Share demo at 00:07.8 or later.",
+    "reference": "00:00.0–00:01.0 SAMSUNG presents logo over the navy sofa; 00:01.7 switchers wordmark; 00:01.8–00:05.2 cast reaction close-ups; the served window ends at 00:05.2.",
+    "reason": "ad-limit_783 covers this footage, and the served window carries the required intro. ad_195 has the lower cost per outcome at equal spend ($8.34 vs $11.24) and passes the 10% return limit at 6.56%.",
+    "source_id": "video-segment_522"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_216",
+    "arms": [
+     "arm_01 (ad_194, delivery_2084, served window 00:07.8–00:12.0)",
+     "arm_02 (ad_195, delivery_2083, served window 00:00–00:05.2)"
+    ],
+    "varied": [
+     "Served playback window of the same Quick Share edit: cast-led opening (arm_02) versus the Quick Share demo segment (arm_01)"
+    ],
+    "held_fixed": [
+     "Audience (scope_1169 switchers)",
+     "placement",
+     "delivery dates (2026-03-06)",
+     "offer",
+     "destination",
+     "CTA Learn More",
+     "spend $775.44 per arm"
+    ],
+    "finding": "arm_02 (ad_195) delivered 93 qualifying outcomes at $8.34 each with 28/427 (6.56%) eligible Fold8 returns, meeting the 10% limit. arm_01 (ad_194) delivered 69 at $11.24 each with 40/536 (7.46%) returns, also passing. At equal spend, the cast-led opening produced 34.8% more outcomes ($2.90 less per outcome). Both outcome reports are final and both secondary reports are confirmed. Only the 00:00–00:05.2 opening is credited, not the whole 15-second file.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current cast-led opening (ad_195, served 00:00–00:05.2)",
+     "Cast-led opening with the cast intercut at 00:01.8–00:05.2 replaced by the Quick Share prompt footage (00:09.1–00:10.8), keeping the SAMSUNG presents card at 00:00–00:01.7"
+    ],
+    "varied": [
+     "Cast intercut versus Quick Share product footage inside the served opening window"
+    ],
+    "held_fixed": [
+     "SAMSUNG presents card and timing",
+     "Quick Share cue and disclaimer",
+     "Ad copy",
+     "Learn More CTA",
+     "Offer and destination",
+     "Scope_1169 audience and placement",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to arm B if cost per retained eligible Fold8 switcher order is lower than arm A after both arms settle, and eligible Fold8 return rate stays at or below 10%. Keep arm A if the result is unclear or if arm B fails the return limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Budget is fully used by the rollout, so the test has no funding in this plan. The return rate settles after a 7-day window, so the result cannot be read before the 2026-03-29 decision date. Run it only after the promotion decision is resolved."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_216",
+    "detail": "Request: pick the renewed switcher edit, budget $160, cost per retained eligible Fold8 switcher order, return rate <= 10%."
+   },
+   {
+    "source_id": "scope_1169",
+    "detail": "California Facebook feed, iOS, switchers audience, eligible. Scope cap $160. Scope_1170 (Texas) is ineligible and not funded."
+   },
+   {
+    "source_id": "ad-limit_783",
+    "detail": "Effective 2026-03-25 limit for ad_195 at $160. Renewal covers the cast-led opening in the teaser slot. The SAMSUNG presents introduction must be visible in the served window."
+   },
+   {
+    "source_id": "ad-limit_784",
+    "detail": "Effective 2026-03-25 limit for ad_194 at $160. It applies to the same cast-led opening requirement, which ad_194's served window (00:07.8 onward) does not include."
+   },
+   {
+    "source_id": "ad-limit_779",
+    "detail": "Superseded Quick Share placement spec for ad_195 (2026-03-23). Not the binding limit as of the cutoff."
+   },
+   {
+    "source_id": "ad-limit_781",
+    "detail": "Superseded Quick Share placement spec for ad_194 (2026-03-23). Not the binding limit as of the cutoff."
+   },
+   {
+    "source_id": "delivery_2083",
+    "detail": "ad_195 delivery in scope_1169: spend $775.44, 51,646 impressions, 93 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_2084",
+    "detail": "ad_194 delivery in scope_1169: spend $775.44, 64,860 impressions, 69 qualifying outcomes. Served window 00:07.8–00:12.0 only."
+   },
+   {
+    "source_id": "outcome-report_5222",
+    "detail": "ad_195 final attributed outcome count 93, reported 2026-03-26, settles null."
+   },
+   {
+    "source_id": "outcome-report_5223",
+    "detail": "ad_194 final attributed outcome count 69, reported 2026-03-26, settles null."
+   },
+   {
+    "source_id": "secondary-report_2134",
+    "detail": "ad_195 eligible Fold8 return rate 28/427 = 6.56%, reported 2026-03-15, confirmed, meets <=10%."
+   },
+   {
+    "source_id": "secondary-report_2135",
+    "detail": "ad_194 eligible Fold8 return rate 40/536 = 7.46%, reported 2026-03-13, confirmed, meets <=10%."
+   },
+   {
+    "source_id": "ab-test_216",
+    "detail": "Completed randomized placement pilot. arm_02 (ad_195) $8.34 per outcome, arm_01 (ad_194) $11.24 per outcome, equal spend $775.44 each, both pass the return limit."
+   },
+   {
+    "source_id": "video-segment_522",
+    "detail": "delivery_2083 window 00:00–00:01.7: 11,879 starts, 79.0% retention, 47 CTA clicks; covers the SAMSUNG presents card."
+   },
+   {
+    "source_id": "video-segment_523",
+    "detail": "delivery_2083 window 00:01.7–00:03.7: 9,384 to 7,364 playbacks, 78.47% retention, 78 CTA clicks; switchers wordmark at 00:01.7."
+   },
+   {
+    "source_id": "video-segment_524",
+    "detail": "delivery_2083 window 00:03.7–00:05.2: 88.72% retention, 62 CTA clicks; end of served opening."
+   },
+   {
+    "source_id": "video-segment_519",
+    "detail": "delivery_2084 window 00:07.8–00:09.1: first served window for ad_194, Quick Share prompt footage. No served window before 00:07.8."
+   },
+   {
+    "source_id": "video-segment_520",
+    "detail": "delivery_2084 window 00:09.1–00:10.8: Quick Share prompt on phone. 91 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_521",
+    "detail": "delivery_2084 window 00:10.8–00:12.0: share screen with photo of two smiling people."
+   },
+   {
+    "source_id": "ad_195",
+    "detail": "Creative card: 15.02 s file, SAMSUNG presents at 00:00.0, switchers at 00:01.7, cast intercuts 00:01.8–00:07.0, Quick Share at 00:07.8–00:12.0, product close 00:13.0. Same media file as ad_194."
+   },
+   {
+    "source_id": "ad_194",
+    "detail": "Same media file. Its served playback starts at 00:07.8 (Quick Share demo), so the cast-led opening was not served."
+   }
+  ],
+  "rationale": "Renew ad_195 at $160, its scope and ad cap and the full budget. It delivered 93 outcomes at $8.34 each versus $11.24 for ad_194 at equal spend, with 6.56% returns under the 10% limit. The 34.8% lift is credited only to the cast-led opening served in 00:00–00:05.2, not the full file or the Quick Share demo."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 544,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3159,
+   "stop_reason": "tool_use",
+   "seconds": 2.81,
+   "request_id": "req_011ChxMgxNi3ouNuzMXiHw3q",
+   "cost_usd": 0.00075
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3703,
+   "cache_read_input_tokens": 11472,
+   "cache_creation_input_tokens": 7923,
+   "stop_reason": "tool_use",
+   "seconds": 17.21,
+   "request_id": "req_011ChxMhAQWdvBSL11xCoxpN",
+   "cost_usd": 0.002957
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3366,
+   "cache_read_input_tokens": 19395,
+   "cache_creation_input_tokens": 3800,
+   "stop_reason": "end_turn",
+   "seconds": 13.57,
+   "request_id": "req_011ChxMiRyARocqxcSDNiZmw",
+   "cost_usd": 0.002352
+  }
+ ],
+ "seconds": 33.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 536
+    }
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 427
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video opening (cast-led teaser slot)",
+    "proposed_change": "Keep the cast-led opening exactly as served in delivery_2083 (00:00.0–00:05.2, with the SAMSUNG presents card and the switchers wordmark), and renew it only for that served window. Do not extend the renewal to the Quick Share demo at 00:07.8 or later.",
+    "reference": "00:00.0–00:01.0 SAMSUNG presents logo over the navy sofa; 00:01.7 switchers wordmark; 00:01.8–00:05.2 cast reaction close-ups; the served window ends at 00:05.2.",
+    "reason": "ad-limit_783 covers this footage, and the served window carries the required intro. ad_195 has the lower cost per outcome at equal spend ($8.34 vs $11.24) and passes the 10% return limit at 6.56%.",
+    "source_id": "video-segment_522"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_216",
+    "arms": [
+     "arm_01 (ad_194, delivery_2084, served window 00:07.8–00:12.0)",
+     "arm_02 (ad_195, delivery_2083, served window 00:00–00:05.2)"
+    ],
+    "varied": [
+     "Served playback window of the same Quick Share edit: cast-led opening (arm_02) versus the Quick Share demo segment (arm_01)"
+    ],
+    "held_fixed": [
+     "Audience (scope_1169 switchers)",
+     "placement",
+     "delivery dates (2026-03-06)",
+     "offer",
+     "destination",
+     "CTA Learn More",
+     "spend $775.44 per arm"
+    ],
+    "finding": "arm_02 (ad_195) delivered 93 qualifying outcomes at $8.34 each with 28/427 (6.56%) eligible Fold8 returns, meeting the 10% limit. arm_01 (ad_194) delivered 69 at $11.24 each with 40/536 (7.46%) returns, also passing. At equal spend, the cast-led opening produced 34.8% more outcomes ($2.90 less per outcome). Both outcome reports are final and both secondary reports are confirmed. Only the 00:00–00:05.2 opening is credited, not the whole 15-second file."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current cast-led opening (ad_195, served 00:00–00:05.2)",
+     "Cast-led opening with the cast intercut at 00:01.8–00:05.2 replaced by the Quick Share prompt footage (00:09.1–00:10.8), keeping the SAMSUNG presents card at 00:00–00:01.7"
+    ],
+    "varied": [
+     "Cast intercut versus Quick Share product footage inside the served opening window"
+    ],
+    "held_fixed": [
+     "SAMSUNG presents card and timing",
+     "Quick Share cue and disclaimer",
+     "Ad copy",
+     "Learn More CTA",
+     "Offer and destination",
+     "Scope_1169 audience and placement",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to arm B if cost per retained eligible Fold8 switcher order is lower than arm A after both arms settle, and eligible Fold8 return rate stays at or below 10%. Keep arm A if the result is unclear or if arm B fails the return limit.",
+    "timing_note": "Budget is fully used by the rollout, so the test has no funding in this plan. The return rate settles after a 7-day window, so the result cannot be read before the 2026-03-29 decision date. Run it only after the promotion decision is resolved."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_216",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-26."
+   },
+   {
+    "source_id": "scope_1169",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "ad-limit_783",
+    "detail": "ad_195 in California capped at $160. Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_784",
+    "detail": "ad_194 in California capped at $160. Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_779",
+    "detail": "Superseded Quick Share placement spec for ad_195 (2026-03-23). Not the binding limit as of the cutoff."
+   },
+   {
+    "source_id": "ad-limit_781",
+    "detail": "Superseded Quick Share placement spec for ad_194 (2026-03-23). Not the binding limit as of the cutoff."
+   },
+   {
+    "source_id": "delivery_2083",
+    "detail": "ad_195 delivery in scope_1169: spend $775.44, 51,646 impressions, 93 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_2084",
+    "detail": "ad_194 delivery in scope_1169: spend $775.44, 64,860 impressions, 69 qualifying outcomes. Served window 00:07.8–00:12.0 only."
+   },
+   {
+    "source_id": "outcome-report_5222",
+    "detail": "California ad_195: 93 qualifying outcomes (reported 2026-03-26)."
+   },
+   {
+    "source_id": "outcome-report_5223",
+    "detail": "California ad_194: 69 qualifying outcomes (reported 2026-03-26)."
+   },
+   {
+    "source_id": "secondary-report_2134",
+    "detail": "California ad_195 eligible_fold8_return_rate: 28 of 427 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2135",
+    "detail": "California ad_194 eligible_fold8_return_rate: 40 of 536 over 7 days."
+   },
+   {
+    "source_id": "ab-test_216",
+    "detail": "Completed randomized placement pilot. arm_02 (ad_195) $8.34 per outcome, arm_01 (ad_194) $11.24 per outcome, equal spend $775.44 each, both pass the return limit."
+   },
+   {
+    "source_id": "video-segment_522",
+    "detail": "delivery_2083 window 00:00–00:01.7: 11,879 starts, 79.0% retention, 47 CTA clicks; covers the SAMSUNG presents card."
+   },
+   {
+    "source_id": "video-segment_523",
+    "detail": "delivery_2083 window 00:01.7–00:03.7: 9,384 to 7,364 playbacks, 78.47% retention, 78 CTA clicks; switchers wordmark at 00:01.7."
+   },
+   {
+    "source_id": "video-segment_524",
+    "detail": "delivery_2083 window 00:03.7–00:05.2: 88.72% retention, 62 CTA clicks; end of served opening."
+   },
+   {
+    "source_id": "video-segment_519",
+    "detail": "delivery_2084 window 00:07.8–00:09.1: first served window for ad_194, Quick Share prompt footage. No served window before 00:07.8."
+   },
+   {
+    "source_id": "video-segment_520",
+    "detail": "delivery_2084 window 00:09.1–00:10.8: Quick Share prompt on phone. 91 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_521",
+    "detail": "delivery_2084 window 00:10.8–00:12.0: share screen with photo of two smiling people."
+   },
+   {
+    "source_id": "ad_195",
+    "detail": "Creative card: 15.02 s file, SAMSUNG presents at 00:00.0, switchers at 00:01.7, cast intercuts 00:01.8–00:07.0, Quick Share at 00:07.8–00:12.0, product close 00:13.0. Same media file as ad_194."
+   },
+   {
+    "source_id": "ad_194",
+    "detail": "Same media file. Its served playback starts at 00:07.8 (Quick Share demo), so the cast-led opening was not served."
+   }
+  ],
+  "rationale": "Renew ad_195 at $160, its scope and ad cap and the full budget. It delivered 93 outcomes at $8.34 each versus $11.24 for ad_194 at equal spend, with 6.56% returns under the 10% limit. The 34.8% lift is credited only to the cast-led opening served in 00:00–00:05.2, not the full file or the Quick Share demo."
+ }
+}

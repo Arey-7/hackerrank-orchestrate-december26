@@ -1,0 +1,310 @@
+{
+ "case_id": "case_599",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result_chars": 189,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2356"
+   },
+   "result_chars": 209,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_58"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_61"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2356"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_1358",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_599",
+    "detail": "Request: placement approval requires calendar-first text proof with no checklist; secondary limit two_channel_publication_failure_rate <= 12%; budget $135."
+   },
+   {
+    "source_id": "scope_1358",
+    "detail": "US Eastern, Fanout workspace_prompt, eligible, scope cap $135."
+   },
+   {
+    "source_id": "delivery_2342",
+    "detail": "Delivery for ad_58 in scope_1358: $581.98 spend, 105 confirmed two-channel cross-posts."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "Confirmed qualifying outcome count of 105 for ad_58 in scope_1358, giving $5.54 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "Failure rate for ad_58 in scope_1358: 42 failures of 434 posts, 9.68%, confirmed and within the 12% limit."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Copy: 'Schedule a test post / Open on the calendar'. Calendar-first text with no checklist, so it meets the placement review."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Copy includes 'Scheduling checklist' and points to the preview. Blocked by the placement review despite a passing 8.2% failure rate and $5.54 per outcome."
+   },
+   {
+    "source_id": "ad_59",
+    "detail": "Copy includes 'Scheduling checklist'. Blocked by the placement review. Its scope_1359 is ineligible."
+   },
+   {
+    "source_id": "scope_1359",
+    "detail": "US Pacific scope, ineligible for this case. Its ad_59 result is evidence only."
+   }
+  ],
+  "rationale": "Fund ad_58 at the full $135 scope cap in scope_1358. It is the only ad whose copy is calendar-first with no checklist, and it costs $5.54 per confirmed cross-post at 9.68% failure, inside the 12% limit. Keep the calendar line and CTA as shipped; do not add a preview pointer or checklist, since the checklist ads are blocked and no evidence supports a preview instruction."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 777,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2043,
+   "stop_reason": "tool_use",
+   "seconds": 3.27,
+   "request_id": "req_011ChxNVyDcsTzQ5bP2tBvoY",
+   "cost_usd": 0.000727
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1243,
+   "cache_read_input_tokens": 10356,
+   "cache_creation_input_tokens": 1146,
+   "stop_reason": "end_turn",
+   "seconds": 5.74,
+   "request_id": "req_011ChxNWDCk2RjnfT5kUpf2f",
+   "cost_usd": 0.000869
+  }
+ ],
+ "seconds": 9.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 434
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 427
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_599",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_1358",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_prompt, macOS). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2342",
+    "detail": "Delivery for ad_58 in scope_1358: $581.98 spend, 105 confirmed two-channel cross-posts."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "US Eastern ad_58: 105 qualifying outcomes (reported 2026-02-22)."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 42 of 434 over 3 days."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Copy: 'Schedule a test post / Open on the calendar'. Calendar-first text with no checklist, so it meets the placement review."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Copy includes 'Scheduling checklist' and points to the preview. Blocked by the placement review despite a passing 8.2% failure rate and $5.54 per outcome."
+   },
+   {
+    "source_id": "ad_59",
+    "detail": "Copy includes 'Scheduling checklist'. Blocked by the placement review. Its scope_1359 is ineligible."
+   },
+   {
+    "source_id": "scope_1359",
+    "detail": "US Pacific scope, ineligible for this case. Its ad_59 result is evidence only."
+   },
+   {
+    "source_id": "outcome-report_4920",
+    "detail": "US Eastern ad_61: 105 qualifying outcomes (reported 2026-02-22)."
+   },
+   {
+    "source_id": "secondary-report_2357",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 35 of 427 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_58 at the full $135 scope cap in scope_1358. It is the only ad whose copy is calendar-first with no checklist, and it costs $5.54 per confirmed cross-post at 9.68% failure, inside the 12% limit. Keep the calendar line and CTA as shipped; do not add a preview pointer or checklist, since the checklist ads are blocked and no evidence supports a preview instruction."
+ }
+}

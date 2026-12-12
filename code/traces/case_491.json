@@ -1,0 +1,310 @@
+{
+ "case_id": "case_491",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published? Explain which breakdown matters. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1853"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3748"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1784"
+   },
+   "result_chars": 1022,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1853"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3748"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1784"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_964",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_491",
+    "detail": "Request: fund the most efficient qualified delivery with a $120 budget, cost per outcome objective, and publish failure rate <= 10%."
+   },
+   {
+    "source_id": "scope_964",
+    "detail": "Only eligible scope with spend room (Texas, desktop, web, facebook_feed); scope cap $120 equals the budget."
+   },
+   {
+    "source_id": "scope_963",
+    "detail": "Ineligible Texas mobile iOS scope; ad_131 and ad_132 there are evidence only."
+   },
+   {
+    "source_id": "scope_965",
+    "detail": "Ineligible New York desktop scope; ad_131 and ad_132 there are evidence only."
+   },
+   {
+    "source_id": "delivery_1784",
+    "detail": "ad_132 in scope_964: spend $648.76, 182 confirmed outcomes, cost per outcome $3.56."
+   },
+   {
+    "source_id": "outcome-report_3748",
+    "detail": "ad_132 in scope_964 qualifying count 182 for verified_first_sandbox_campaign_published, reported 2026-05-02, confirmed, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_1853",
+    "detail": "ad_132 in scope_964 publish failure 14/196 = 7.14%, reported 2026-05-01, settled, meets the <= 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3747",
+    "detail": "Draft-created funnel count of 196 for delivery_1784 matches the secondary denominator, so the rate covers the first-sandbox population."
+   },
+   {
+    "source_id": "delivery_1783",
+    "detail": "ad_131 in scope_964: 91 confirmed outcomes on $648.76 spend, cost per outcome $7.13, failure rate 7.85% (secondary-report_1852); ranks second in the scope."
+   }
+  ],
+  "rationale": "Fund ad_132 in the Texas desktop scope_964 at $120, the full scope cap and budget. It has the best passing cost per verified first publish at $3.56, against $7.13 for ad_131, with publish failure at 7.14%, within the 10% limit. The scope is the breakdown that matters, since the other two scopes are ineligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 531,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2905,
+   "stop_reason": "tool_use",
+   "seconds": 2.93,
+   "request_id": "req_011ChxNJBg8WMLHsccGW7oDk",
+   "cost_usd": 0.000712
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1408,
+   "cache_read_input_tokens": 11218,
+   "cache_creation_input_tokens": 1257,
+   "stop_reason": "end_turn",
+   "seconds": 6.52,
+   "request_id": "req_011ChxNJQBi4pH3UxwbUy1Bz",
+   "cost_usd": 0.000974
+  }
+ ],
+ "seconds": 9.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 105,
+     "denominator": 1337
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 196
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_491",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_964",
+    "detail": "Eligible placement in Texas (Facebook facebook_feed, web). Spend cap $120."
+   },
+   {
+    "source_id": "scope_963",
+    "detail": "Ineligible Texas mobile iOS scope; ad_131 and ad_132 there are evidence only."
+   },
+   {
+    "source_id": "scope_965",
+    "detail": "Ineligible New York desktop scope; ad_131 and ad_132 there are evidence only."
+   },
+   {
+    "source_id": "delivery_1784",
+    "detail": "ad_132 in scope_964: spend $648.76, 182 confirmed outcomes, cost per outcome $3.56."
+   },
+   {
+    "source_id": "outcome-report_3748",
+    "detail": "Texas ad_132: 182 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_1853",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 14 of 196 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3747",
+    "detail": "Draft-created funnel count of 196 for delivery_1784 matches the secondary denominator, so the rate covers the first-sandbox population."
+   },
+   {
+    "source_id": "delivery_1783",
+    "detail": "ad_131 in scope_964: 91 confirmed outcomes on $648.76 spend, cost per outcome $7.13, failure rate 7.85% (secondary-report_1852); ranks second in the scope."
+   },
+   {
+    "source_id": "outcome-report_3746",
+    "detail": "Texas ad_131: 91 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_1852",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 105 of 1337 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_132 in the Texas desktop scope_964 at $120, the full scope cap and budget. It has the best passing cost per verified first publish at $3.56, against $7.13 for ad_131, with publish failure at 7.14%, within the 10% limit. The scope is the breakdown that matters, since the other two scopes are ineligible."
+ }
+}

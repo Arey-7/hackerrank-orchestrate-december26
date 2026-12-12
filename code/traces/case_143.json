@@ -1,0 +1,457 @@
+{
+ "case_id": "case_143",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $145. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 3675,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 3672,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_500"
+   },
+   "result_chars": 239,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2392"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2393"
+   },
+   "result_chars": 211,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_114"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_500"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2392"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2393"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1385",
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_1386",
+    "allocation_usd": 63
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "workflow check timing in the video",
+    "proposed_change": "Hold the prescribed workflow check on screen at 00:06.0–00:10.0 with the caption 'Check the workflow before you publish' over the Check In and Approve step, and keep the opening at 00:01.0–00:05.7 unchanged.",
+    "reference": "00:06.0–00:10.0 dashboard with cursor on Check In and Approve; ad copy line 'Verify that the required workflow works, then publish it and check the URL.'",
+    "reason": "The copy asks viewers to verify the workflow, but no on-screen check is labeled before the end card. A labeled check at the dashboard step tests whether placing the check mid-video changes verified first publishes. Only qualifying outcomes decide the change.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current workflow-check placement (ad_113 as live)",
+     "B: workflow check labeled on screen at 00:06.0–00:10.0"
+    ],
+    "varied": [
+     "Timing and on-screen labeling of the workflow check"
+    ],
+    "held_fixed": [
+     "Opening scene 00:00.0–00:05.7",
+     "Scope_1385 Northeast audience and YouTube in-feed placement",
+     "Copy",
+     "Offer",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to arm B if cost per verified first published project is lower than arm A after both arms settle and post-publish verification failure rate stays at or below 10%. Otherwise keep arm A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The test awaits approval and would not settle by the 2026-02-07 decision deadline, since the 3-day verification window and project checks must settle first. It can only inform a later rollout."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_143",
+    "detail": "Request: $145 budget, shared cap for ad_113 and ad_114, cost per verified first published project, post-publish verification failure rate <= 10%."
+   },
+   {
+    "source_id": "scope_1385",
+    "detail": "Northeast eligible scope, scope cap $110."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "West Coast eligible scope, scope cap $90."
+   },
+   {
+    "source_id": "ad-limit_498",
+    "detail": "ad_113 in scope_1385 capped at $82, effective 2026-02-03, in effect at cutoff; supersedes provisional ad-limit_497 ($94, 2026-01-28)."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "ad_114 in scope_1386 capped at $63, effective 2026-02-03, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_500",
+    "detail": "ad_113 $145 limit effective 2026-02-08, not in effect at the 2026-02-04 cutoff; not used."
+   },
+   {
+    "source_id": "delivery_2381",
+    "detail": "ad_113 delivery in scope_1385: $516.95 spend, 85 confirmed qualifying outcomes, $6.08 per outcome."
+   },
+   {
+    "source_id": "delivery_2382",
+    "detail": "ad_114 delivery in scope_1386: $516.95 spend, 55 confirmed qualifying outcomes, $9.40 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4998",
+    "detail": "Confirmed qualifying outcome count for ad_113 (85)."
+   },
+   {
+    "source_id": "outcome-report_5000",
+    "detail": "Confirmed qualifying outcome count for ad_114 (55)."
+   },
+   {
+    "source_id": "secondary-report_2392",
+    "detail": "ad_113 verification failures 34/442 = 7.69%, confirmed, no settlement pending, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2393",
+    "detail": "ad_114 verification failures 35/470 = 7.45%, confirmed, no settlement pending, passes the 10% limit."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Video 00:06.0–00:10.0 shows the Check In and Approve step; copy asks viewers to verify the workflow before publishing."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Copy says 'Check the starter workflow before you publish'; the same video is used, with no labeled check on screen."
+   }
+  ],
+  "rationale": "Fund ad_113 at $82 in Northeast and ad_114 at $63 in West Coast, using the 2026-02-03 ad limits and the $145 shared cap in full. Both pass the 10% verification limit at 7.69% and 7.45%, and cost $6.08 and $9.40 per verified project. The Northeast cap is binding, so the plan books the full $145."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1322,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2395,
+   "stop_reason": "tool_use",
+   "seconds": 6.26,
+   "request_id": "req_011ChxMYpGpbTbLxkkR5YYqJ",
+   "cost_usd": 0.001044
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2709,
+   "cache_read_input_tokens": 10708,
+   "cache_creation_input_tokens": 4626,
+   "stop_reason": "end_turn",
+   "seconds": 11.87,
+   "request_id": "req_011ChxMZH2eTFiK2Zpbq4BSh",
+   "cost_usd": 0.00204
+  }
+ ],
+ "seconds": 18.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 442
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 470
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "workflow check timing in the video",
+    "proposed_change": "Hold the prescribed workflow check on screen at 00:06.0–00:10.0 with the caption 'Check the workflow before you publish' over the Check In and Approve step, and keep the opening at 00:01.0–00:05.7 unchanged.",
+    "reference": "00:06.0–00:10.0 dashboard with cursor on Check In and Approve; ad copy line 'Verify that the required workflow works, then publish it and check the URL.'",
+    "reason": "The copy asks viewers to verify the workflow, but no on-screen check is labeled before the end card. A labeled check at the dashboard step tests whether placing the check mid-video changes verified first publishes. Only qualifying outcomes decide the change.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current workflow-check placement (ad_113 as live)",
+     "B: workflow check labeled on screen at 00:06.0–00:10.0"
+    ],
+    "varied": [
+     "Timing and on-screen labeling of the workflow check"
+    ],
+    "held_fixed": [
+     "Opening scene 00:00.0–00:05.7",
+     "Scope_1385 Northeast audience and YouTube in-feed placement",
+     "Copy",
+     "Offer",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to arm B if cost per verified first published project is lower than arm A after both arms settle and post-publish verification failure rate stays at or below 10%. Otherwise keep arm A.",
+    "fits_deadline": false,
+    "timing_note": "The test awaits approval and would not settle by the 2026-02-07 decision deadline, since the 3-day verification window and project checks must settle first. It can only inform a later rollout."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_143",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_1385",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $110."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "Eligible placement in West Coast (YouTube youtube_in_feed, Android). Spend cap $90."
+   },
+   {
+    "source_id": "ad-limit_498",
+    "detail": "ad_113 in Northeast capped at $82. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "ad_114 in West Coast capped at $63. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_500",
+    "detail": "ad_113 $145 limit effective 2026-02-08, not in effect at the 2026-02-04 cutoff; not used."
+   },
+   {
+    "source_id": "delivery_2381",
+    "detail": "ad_113 delivery in scope_1385: $516.95 spend, 85 confirmed qualifying outcomes, $6.08 per outcome."
+   },
+   {
+    "source_id": "delivery_2382",
+    "detail": "ad_114 delivery in scope_1386: $516.95 spend, 55 confirmed qualifying outcomes, $9.40 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4998",
+    "detail": "Northeast ad_113: 85 qualifying outcomes (reported 2025-10-02)."
+   },
+   {
+    "source_id": "outcome-report_5000",
+    "detail": "West Coast ad_114: 55 qualifying outcomes (reported 2025-10-02)."
+   },
+   {
+    "source_id": "secondary-report_2392",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 34 of 442 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2393",
+    "detail": "West Coast ad_114 post_publish_verification_failure_rate: 35 of 470 over 3 days."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Video 00:06.0–00:10.0 shows the Check In and Approve step; copy asks viewers to verify the workflow before publishing."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Copy says 'Check the starter workflow before you publish'; the same video is used, with no labeled check on screen."
+   }
+  ],
+  "rationale": "Fund ad_113 at $82 in Northeast and ad_114 at $63 in West Coast, using the 2026-02-03 ad limits and the $145 shared cap in full. Both pass the 10% verification limit at 7.69% and 7.45%, and cost $6.08 and $9.40 per verified project. The Northeast cap is binding, so the plan books the full $145."
+ }
+}

@@ -1,0 +1,489 @@
+{
+ "case_id": "case_470",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "net_value",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.6,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1242"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1241"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2451"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2452"
+   },
+   "result_chars": 355,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1173"
+   },
+   "result_chars": 1022,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1172"
+   },
+   "result_chars": 1152,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(135*144/988.47)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(135*108/988.47)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(135*144)//988.47"
+   },
+   "result_chars": 48,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(135*108)//988.47"
+   },
+   "result_chars": 48,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "19*(5.85-0.6)-135"
+   },
+   "result_chars": 50,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "14*(7.10-0.6)-135"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1242"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1241"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2451"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2452"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1173"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1172"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(135*144/988.47)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(135*108/988.47)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(135*144)//988.47"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(135*108)//988.47"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "19*(5.85-0.6)-135"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "14*(7.10-0.6)-135"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [
+   {
+    "ad_id": "ad_101",
+    "value_usd": 5.85
+   },
+   {
+    "ad_id": "ad_102",
+    "value_usd": 7.1
+   }
+  ],
+  "allocation_note": "Overrides the baseline: the baseline reserves ad_101 for $135, but neither reservation has positive net value, so the budget stays unallocated.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_470",
+    "detail": "Request: $135 budget, net_value objective, fulfilled paid featured tiramisu drink success event, $0.60 incentive per order, paid pickup cancellation limit <=8%, as of 2026-07-24."
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Only eligible scope (Los Angeles, Instagram feed, iOS). scope_565 is ineligible and was not used."
+   },
+   {
+    "source_id": "ad-limit_740",
+    "detail": "ad_101 in scope_564 is capped at $135. Signed terms: contribution $5.85 per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "ad_102 in scope_564 is capped at $135. Signed terms: contribution $7.10 per qualifying order before incentive."
+   },
+   {
+    "source_id": "delivery_1173",
+    "detail": "ad_101 historical delivery: $988.47 spend, 144 qualifying orders (outcome-report_2451), so 144/988.47 outcomes per dollar."
+   },
+   {
+    "source_id": "delivery_1172",
+    "detail": "ad_102 historical delivery: $988.47 spend, 108 qualifying orders (outcome-report_2452, signed review), so 108/988.47 outcomes per dollar."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "ad_101 settled cancellation rate 54/873 = 6.19%, passes the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "ad_102 settled cancellation rate 35/595 = 5.88%, passes the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "ad_101 count 144, reported 2026-07-11, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "ad_102 count 108, signed review with the same fulfilled paid featured-drink definition, reported 2026-07-18."
+   }
+  ],
+  "rationale": "Both reservations pass the 6.19% and 5.88% cancellation limits, but neither pays back. Reserving ad_101 projects 19 orders and -$35.25 net value; ad_102 projects 14 orders and -$44.00. Leave the $135 unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1111,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2688,
+   "stop_reason": "tool_use",
+   "seconds": 4.98,
+   "request_id": "req_011ChxNGAUPm3mY49JT6VKLB",
+   "cost_usd": 0.000975
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 255,
+   "cache_read_input_tokens": 11001,
+   "cache_creation_input_tokens": 2663,
+   "stop_reason": "tool_use",
+   "seconds": 1.5,
+   "request_id": "req_011ChxNGXnoXCbRdesHNBg6f",
+   "cost_usd": 0.000571
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 107,
+   "cache_read_input_tokens": 13664,
+   "cache_creation_input_tokens": 379,
+   "stop_reason": "tool_use",
+   "seconds": 0.89,
+   "request_id": "req_011ChxNGeDG1TxYEYEFMeRYZ",
+   "cost_usd": 0.000238
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 115,
+   "cache_read_input_tokens": 14043,
+   "cache_creation_input_tokens": 205,
+   "stop_reason": "tool_use",
+   "seconds": 0.77,
+   "request_id": "req_011ChxNGhyENJvDiGNM73qkk",
+   "cost_usd": 0.000224
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 942,
+   "cache_read_input_tokens": 14248,
+   "cache_creation_input_tokens": 223,
+   "stop_reason": "end_turn",
+   "seconds": 3.74,
+   "request_id": "req_011ChxNGmGR8dGuV3sD34RDy",
+   "cost_usd": 0.000642
+  }
+ ],
+ "seconds": 11.9,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "net_value",
+     "value": -146.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 873
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "net_value",
+     "value": -221.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 595
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_470",
+    "detail": "$135 budget, objective net_value, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Eligible placement in Los Angeles (Instagram instagram_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "ad-limit_740",
+    "detail": "ad_101 in Los Angeles capped at $135. Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "ad_102 in Los Angeles capped at $135. Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "delivery_1173",
+    "detail": "ad_101 historical delivery: $988.47 spend, 144 qualifying orders (outcome-report_2451), so 144/988.47 outcomes per dollar."
+   },
+   {
+    "source_id": "delivery_1172",
+    "detail": "ad_102 historical delivery: $988.47 spend, 108 qualifying orders (outcome-report_2452, signed review), so 108/988.47 outcomes per dollar."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 54 of 873 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 35 of 595 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "Los Angeles ad_101: 144 qualifying outcomes (reported 2026-07-11)."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "Los Angeles ad_102: 108 qualifying outcomes (reported 2026-07-18)."
+   }
+  ],
+  "rationale": "Both reservations pass the 6.19% and 5.88% cancellation limits, but neither pays back. Reserving ad_101 projects 19 orders and -$35.25 net value; ad_102 projects 14 orders and -$44.00. Leave the $135 unallocated."
+ }
+}

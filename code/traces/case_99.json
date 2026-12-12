@@ -1,0 +1,354 @@
+{
+ "case_id": "case_99",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2004"
+   },
+   "result_chars": 774,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4204"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2065"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4206"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2066"
+   },
+   "result_chars": 204,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2004"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4204"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2065"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4206"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2066"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1111",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_99",
+    "detail": "Request: fulfilled featured multipack orders, objective cost_per_outcome, budget $145, stock-related cancellation rate <= 8%."
+   },
+   {
+    "source_id": "delivery_2004",
+    "detail": "Reference extract for ad_67 in scope_1110 (ineligible). Spend $1328.46 with 112336 impressions and 2338 clicks, but qualifying_outcome is null, outcome and secondary are unavailable, and no settlement date is given. Only landing-session funnel counts exist, which are not qualifying outcomes, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1110",
+    "detail": "Greater London scope with eligible = 0. Evidence only; not fundable."
+   },
+   {
+    "source_id": "scope_1111",
+    "detail": "Eligible Greater London iOS scope, scope cap $145 (equal to the budget). Funds ad_67 at $145."
+   },
+   {
+    "source_id": "scope_1112",
+    "detail": "West Midlands Android scope with eligible = 0. ad_68 there shows $4.23 per outcome (delivery_2003, outcome-report_4208, secondary-report_2067), but it is ineligible and is evidence only."
+   },
+   {
+    "source_id": "delivery_2001",
+    "detail": "ad_67 in scope_1111: spend $1406.72, 252 confirmed fulfilled featured multipack orders, cost $5.58 per order."
+   },
+   {
+    "source_id": "outcome-report_4204",
+    "detail": "ad_67 in scope_1111 (delivery_2001): fulfilled_featured_multipack_order count 252, reported 2026-12-14, no pending settlement, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_2065",
+    "detail": "ad_67 in scope_1111 (delivery_2001): stock-related cancellation 28/630 = 4.44%, 3-day window, reported 2026-12-14, passes <= 8%."
+   },
+   {
+    "source_id": "delivery_2002",
+    "detail": "ad_68 in scope_1111: spend $1406.72, 196 confirmed fulfilled orders, cost $7.18 per order."
+   },
+   {
+    "source_id": "outcome-report_4206",
+    "detail": "ad_68 in scope_1111 (delivery_2002): fulfilled_featured_multipack_order count 196, reported 2026-12-14."
+   },
+   {
+    "source_id": "secondary-report_2066",
+    "detail": "ad_68 in scope_1111 (delivery_2002): stock-related cancellation 42/658 = 6.38%, passes <= 8%. Ranked second, with no scope room left after ad_67."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Red Bull festive multipack creative, copy: 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.' No ad limit is known at cutoff."
+   }
+  ],
+  "rationale": "delivery_2004 is not a usable benchmark: its scope is ineligible and it has no confirmed fulfilled-order count or cancellation result. Fund ad_67 in scope_1111 at the full $145, which gives $5.58 per fulfilled order and 4.44% stock-related cancellations, against $7.18 for ad_68 under the same cap. Nothing else is fundable in the budget."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 705,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2358,
+   "stop_reason": "tool_use",
+   "seconds": 3.39,
+   "request_id": "req_011ChxMSyfxDoqAHpSBpE1KQ",
+   "cost_usd": 0.000731
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1850,
+   "cache_read_input_tokens": 10671,
+   "cache_creation_input_tokens": 1537,
+   "stop_reason": "end_turn",
+   "seconds": 8.1,
+   "request_id": "req_011ChxMTEA6CW1NyvfeiieXJ",
+   "cost_usd": 0.001224
+  }
+ ],
+ "seconds": 11.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 630
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 658
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_99",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "delivery_2004",
+    "detail": "Reference extract for ad_67 in scope_1110 (ineligible). Spend $1328.46 with 112336 impressions and 2338 clicks, but qualifying_outcome is null, outcome and secondary are unavailable, and no settlement date is given. Only landing-session funnel counts exist, which are not qualifying outcomes, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1110",
+    "detail": "Greater London scope with eligible = 0. Evidence only; not fundable."
+   },
+   {
+    "source_id": "scope_1111",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_1112",
+    "detail": "West Midlands Android scope with eligible = 0. ad_68 there shows $4.23 per outcome (delivery_2003, outcome-report_4208, secondary-report_2067), but it is ineligible and is evidence only."
+   },
+   {
+    "source_id": "delivery_2001",
+    "detail": "ad_67 in scope_1111: spend $1406.72, 252 confirmed fulfilled featured multipack orders, cost $5.58 per order."
+   },
+   {
+    "source_id": "outcome-report_4204",
+    "detail": "Greater London ad_67: 252 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_2065",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 28 of 630 over 3 days."
+   },
+   {
+    "source_id": "delivery_2002",
+    "detail": "ad_68 in scope_1111: spend $1406.72, 196 confirmed fulfilled orders, cost $7.18 per order."
+   },
+   {
+    "source_id": "outcome-report_4206",
+    "detail": "Greater London ad_68: 196 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_2066",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 42 of 658 over 3 days."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Red Bull festive multipack creative, copy: 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.' No ad limit is known at cutoff."
+   }
+  ],
+  "rationale": "delivery_2004 is not a usable benchmark: its scope is ineligible and it has no confirmed fulfilled-order count or cancellation result. Fund ad_67 in scope_1111 at the full $145, which gives $5.58 per fulfilled order and 4.44% stock-related cancellations, against $7.18 for ad_68 under the same cap. Nothing else is fundable in the budget."
+ }
+}

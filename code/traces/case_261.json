@@ -1,0 +1,384 @@
+{
+ "case_id": "case_261",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 644,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1553"
+   },
+   "result_chars": 993,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1552"
+   },
+   "result_chars": 997,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1551"
+   },
+   "result_chars": 1131,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1805,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1553"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1552"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1551"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_05"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_804",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_805",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_261",
+    "detail": "Request: cost per confirmed eligible kit request, $120 budget, kit_eligibility_rejection_rate <= 12%, as_of 2026-01-28."
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "New York City dresser-owner scope, eligible, cap $60. ad_05 fills it at $60; ad_01 has no remaining room here."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Chicago dresser-owner scope, eligible, cap $35. Only passing candidate is ad_05, funded at $35."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "ad_05 in scope_804: $328.35 spend, 105 qualifying outcomes (outcome-report_3264), $3.13 per outcome, rejection 45/480 = 9.38% (secondary-report_1621), passes limit."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "ad_05 in scope_805: $348.9 spend, 60 qualifying outcomes (outcome-report_3266), $5.81 per outcome, rejection 55/565 = 9.73% (secondary-report_1622), passes limit."
+   },
+   {
+    "source_id": "delivery_1551",
+    "detail": "ad_01 in scope_804: $328.35 spend, 75 qualifying outcomes (outcome-report_3262), $4.38 per outcome, rejection 70/740 = 9.46% (secondary-report_1620), passes limit but is not funded because scope_804 room is used by ad_05."
+   },
+   {
+    "source_id": "outcome-report_3267",
+    "detail": "Planning-deck funnel line crediting ad_01 with 105 outcomes; it is an internal deck credit, not the qualifying count, so ad_01 is valued at 75."
+   },
+   {
+    "source_id": "ad-limit_234",
+    "detail": "ad_01 in scope_804 limit $60, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_235",
+    "detail": "ad_05 in scope_804 limit $60, in effect at cutoff; binds with the $60 scope cap."
+   }
+  ],
+  "rationale": "Fund ad_05: $60 in New York City at $3.13 per confirmed request (9.38% rejection) and $35 in Chicago at $5.81 (9.73%), both within the 12% limit. This uses all room in both approved scopes. The $25 left unallocated has no passing ad with room, since ad_01 is blocked by the NYC cap and ad_01's deck-credited 105 is not its qualifying count (75 at $4.38)."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 877,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2336,
+   "stop_reason": "tool_use",
+   "seconds": 4.12,
+   "request_id": "req_011ChxMo3JnXk8vTQ1gw6ukU",
+   "cost_usd": 0.000814
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2563,
+   "cache_read_input_tokens": 10649,
+   "cache_creation_input_tokens": 3055,
+   "stop_reason": "end_turn",
+   "seconds": 11.36,
+   "request_id": "req_011ChxMoLuCeWnStfbWahEy1",
+   "cost_usd": 0.00177
+  }
+ ],
+ "seconds": 15.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 740
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "spend_usd": 348.9,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 565
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_261",
+    "detail": "$120 budget, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-28."
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "Eligible placement in New York City (Google Ads google_display, iOS). Spend cap $60."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Eligible placement in Chicago (Google Ads google_display, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "ad_05 in scope_804: $328.35 spend, 105 qualifying outcomes (outcome-report_3264), $3.13 per outcome, rejection 45/480 = 9.38% (secondary-report_1621), passes limit."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "ad_05 in scope_805: $348.9 spend, 60 qualifying outcomes (outcome-report_3266), $5.81 per outcome, rejection 55/565 = 9.73% (secondary-report_1622), passes limit."
+   },
+   {
+    "source_id": "delivery_1551",
+    "detail": "ad_01 in scope_804: $328.35 spend, 75 qualifying outcomes (outcome-report_3262), $4.38 per outcome, rejection 70/740 = 9.46% (secondary-report_1620), passes limit but is not funded because scope_804 room is used by ad_05."
+   },
+   {
+    "source_id": "outcome-report_3267",
+    "detail": "Planning-deck funnel line crediting ad_01 with 105 outcomes; it is an internal deck credit, not the qualifying count, so ad_01 is valued at 75."
+   },
+   {
+    "source_id": "ad-limit_234",
+    "detail": "ad_01 in New York City capped at $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_235",
+    "detail": "ad_05 in New York City capped at $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3262",
+    "detail": "New York City ad_01: 75 qualifying outcomes (reported 2025-03-13)."
+   },
+   {
+    "source_id": "secondary-report_1620",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 70 of 740 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3264",
+    "detail": "New York City ad_05: 105 qualifying outcomes (reported 2025-03-13)."
+   },
+   {
+    "source_id": "secondary-report_1621",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 45 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3266",
+    "detail": "Chicago ad_05: 60 qualifying outcomes (reported 2025-03-13)."
+   },
+   {
+    "source_id": "secondary-report_1622",
+    "detail": "Chicago ad_05 kit_eligibility_rejection_rate: 55 of 565 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_05: $60 in New York City at $3.13 per confirmed request (9.38% rejection) and $35 in Chicago at $5.81 (9.73%), both within the 12% limit. This uses all room in both approved scopes. The $25 left unallocated has no passing ad with room, since ad_01 is blocked by the NYC cap and ad_01's deck-credited 105 is not its qualifying count (75 at $4.38)."
+ }
+}

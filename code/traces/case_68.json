@@ -1,0 +1,478 @@
+{
+ "case_id": "case_68",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-27",
+  "decision_deadline": "2026-09-30",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_1977"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3305,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1974"
+   },
+   "result_chars": 1128,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1975"
+   },
+   "result_chars": 1009,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result_chars": 1586,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result_chars": 1498,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4148"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2041"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4150"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2042"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1091"
+   },
+   "result_chars": 291,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_1977"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1974"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1975"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_92"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_93"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4148"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2041"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4150"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2042"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1091"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_1092",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "offer line in ad copy",
+    "proposed_change": "Test adding a concrete, client-approved offer line to the Air Monarch IV copy, for example a dated price or discount, while keeping the image, CTA and audience fixed.",
+    "reference": "Peer ad_95 copy: \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\"",
+    "reason": "The peer leads with a specific offer and an end date. The peer's outcome (in-store footwear sale) and window are not comparable to this campaign, so this idea is only worth testing against retained Air Monarch IV orders and the 10% return limit.",
+    "source_id": "ad_95"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_68",
+    "detail": "Request: retained eligible Air Monarch IV order is the qualifying outcome, the secondary limit is eligible return rate <= 10%, budget $125 for this review."
+   },
+   {
+    "source_id": "delivery_1977",
+    "detail": "Reference extract named in the request is a New Balance peer delivery (ad_95, scope_1091, $603.54 spend, 1,269 engagement interactions, no qualifying outcome). It is not a delivery of this case, so it cannot set a target for Nike's campaign."
+   },
+   {
+    "source_id": "scope_1091",
+    "detail": "Scope record has case_id null, so it is outside case_68; it is peer evidence only and not fundable."
+   },
+   {
+    "source_id": "outcome-report_4154",
+    "detail": "Engagement interaction count of 1,269 for delivery_1977 (ad_95, New Balance). Engagement is not the qualifying outcome, and the reporting window differs from this case."
+   },
+   {
+    "source_id": "ad_95",
+    "detail": "New Balance peer ad. Copy \"Take up to 40% off select styles...\" with CTA Get Directions; its outcome is verified in-store footwear sales, not retained Air Monarch IV orders."
+   },
+   {
+    "source_id": "scope_1092",
+    "detail": "Eligible California scope, scope cap $125, the only eligible scope with a passing Air Monarch IV result."
+   },
+   {
+    "source_id": "delivery_1974",
+    "detail": "ad_92 delivery in scope_1092: spend $885.82, 195 retained eligible orders (cost per outcome $4.54), 416 placed orders in the funnel."
+   },
+   {
+    "source_id": "outcome-report_4148",
+    "detail": "Confirmed count of 195 retained eligible Air Monarch IV orders for delivery_1974, reported 2026-09-24, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2041",
+    "detail": "Return rate 26/416 = 6.25% over 7 days for delivery_1974, reported 2026-09-23, passes the <= 10% limit."
+   },
+   {
+    "source_id": "delivery_1975",
+    "detail": "ad_93 delivery in scope_1092: spend $885.82, 143 retained orders, cost per outcome $6.19, return rate 60/816 = 7.35%. It is the higher-cost passing option in the same scope, so it does not take the room."
+   },
+   {
+    "source_id": "scope_1093",
+    "detail": "New York scope for ad_93 is ineligible (eligible = 0), so its 325 outcomes at $3.21 cannot be funded."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Ad copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\" with CTA Shop Now; image shows a white Air Monarch IV with no price or offer visible."
+   }
+  ],
+  "rationale": "New Balance delivery_1977 is a peer extract outside this case, so it cannot set a Nike engagement target. Fund ad_92 in California at $125, the scope cap: $4.54 per retained order with a 6.25% return rate, under the 10% limit. The remaining $0 is unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 498,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2049,
+   "stop_reason": "tool_use",
+   "seconds": 2.55,
+   "request_id": "req_011ChxMPTe6H83KHgKtZJiFC",
+   "cost_usd": 0.000589
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1457,
+   "cache_read_input_tokens": 10362,
+   "cache_creation_input_tokens": 4331,
+   "stop_reason": "tool_use",
+   "seconds": 6.9,
+   "request_id": "req_011ChxMPeYRpJk9fEhQ7iBAh",
+   "cost_usd": 0.001374
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2543,
+   "cache_read_input_tokens": 14693,
+   "cache_creation_input_tokens": 2081,
+   "stop_reason": "end_turn",
+   "seconds": 11.68,
+   "request_id": "req_011ChxMQA3x29ofMzxyy2KaD",
+   "cost_usd": 0.001679
+  }
+ ],
+ "seconds": 21.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "spend_usd": 885.82,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 416
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "spend_usd": 885.82,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 816
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "offer line in ad copy",
+    "proposed_change": "Test adding a concrete, client-approved offer line to the Air Monarch IV copy, for example a dated price or discount, while keeping the image, CTA and audience fixed.",
+    "reference": "Peer ad_95 copy: \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\"",
+    "reason": "The peer leads with a specific offer and an end date. The peer's outcome (in-store footwear sale) and window are not comparable to this campaign, so this idea is only worth testing against retained Air Monarch IV orders and the 10% return limit.",
+    "source_id": "ad_95"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_68",
+    "detail": "$125 budget, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-27."
+   },
+   {
+    "source_id": "delivery_1977",
+    "detail": "Reference extract named in the request is a New Balance peer delivery (ad_95, scope_1091, $603.54 spend, 1,269 engagement interactions, no qualifying outcome). It is not a delivery of this case, so it cannot set a target for Nike's campaign."
+   },
+   {
+    "source_id": "scope_1091",
+    "detail": "Scope record has case_id null, so it is outside case_68; it is peer evidence only and not fundable."
+   },
+   {
+    "source_id": "outcome-report_4154",
+    "detail": "Engagement interaction count of 1,269 for delivery_1977 (ad_95, New Balance). Engagement is not the qualifying outcome, and the reporting window differs from this case."
+   },
+   {
+    "source_id": "ad_95",
+    "detail": "New Balance peer ad. Copy \"Take up to 40% off select styles...\" with CTA Get Directions; its outcome is verified in-store footwear sales, not retained Air Monarch IV orders."
+   },
+   {
+    "source_id": "scope_1092",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1974",
+    "detail": "ad_92 delivery in scope_1092: spend $885.82, 195 retained eligible orders (cost per outcome $4.54), 416 placed orders in the funnel."
+   },
+   {
+    "source_id": "outcome-report_4148",
+    "detail": "California ad_92: 195 qualifying outcomes (reported 2026-09-24)."
+   },
+   {
+    "source_id": "secondary-report_2041",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 26 of 416 over 7 days."
+   },
+   {
+    "source_id": "delivery_1975",
+    "detail": "ad_93 delivery in scope_1092: spend $885.82, 143 retained orders, cost per outcome $6.19, return rate 60/816 = 7.35%. It is the higher-cost passing option in the same scope, so it does not take the room."
+   },
+   {
+    "source_id": "scope_1093",
+    "detail": "New York scope for ad_93 is ineligible (eligible = 0), so its 325 outcomes at $3.21 cannot be funded."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Ad copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\" with CTA Shop Now; image shows a white Air Monarch IV with no price or offer visible."
+   },
+   {
+    "source_id": "outcome-report_4150",
+    "detail": "California ad_93: 143 qualifying outcomes (reported 2026-09-24)."
+   },
+   {
+    "source_id": "secondary-report_2042",
+    "detail": "California ad_93 eligible_air_monarch_iv_return_rate: 60 of 816 over 7 days."
+   }
+  ],
+  "rationale": "New Balance delivery_1977 is a peer extract outside this case, so it cannot set a Nike engagement target. Fund ad_92 in California at $125, the scope cap: $4.54 per retained order with a 6.25% return rate, under the 10% limit. The remaining $0 is unallocated."
+ }
+}

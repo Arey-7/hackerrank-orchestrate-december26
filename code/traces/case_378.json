@@ -1,0 +1,491 @@
+{
+ "case_id": "case_378",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_378"
+   },
+   "result_chars": 3788,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_657"
+   },
+   "result_chars": 1012,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_658"
+   },
+   "result_chars": 1014,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2126,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_378"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_657"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_658"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_175"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope_id": "scope_215",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "caption opening line",
+    "proposed_change": "Keep the added opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' ahead of the original copy in any Los Angeles repeat, and leave the image and the rest of the copy unchanged.",
+    "reference": "ad_175 caption: 'Picking up one tiramisu tea? Check which drinks your shop has available.' followed by the original 'Which tiramisu tea are you picking up?' line",
+    "reason": "In the completed randomized test this opening line was the only changed element. It produced 162 fulfilled featured-drink orders at $3.93 each versus 78 at $8.17 for the control, with both arms within the 8% cancellation limit.",
+    "source_id": "ab-test_378"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_378",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the caption (arm_02 ad_175 versus arm_01 ad_102 control)"
+    ],
+    "held_fixed": [
+     "Los Angeles audience eligibility",
+     "Instagram feed placement",
+     "Delivery date 2026-07-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend of $637.14"
+    ],
+    "finding": "Control arm_01 (ad_102, delivery_657, outcome-report_1370, secondary-report_752) had 78 fulfilled featured-drink orders at $8.17 each and 35/530 (6.6%) paid pickup cancellations, which meets the limit. Treatment arm_02 (ad_175, delivery_658, outcome-report_1372, secondary-report_753) had 162 orders at $3.93 each and 40/540 (7.41%) cancellations, which meets the limit. The claim applies to this single run in scope_215 (LA, iOS, 25-34) and is not replicated. Orange County scope_216 is ineligible (Android) and ran a different ad (ad_101), so the result cannot be repeated there under this case.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control: current caption opening with the original line",
+     "Treatment: caption with the added opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.'"
+    ],
+    "varied": [
+     "Caption opening line"
+    ],
+    "held_fixed": [
+     "Los Angeles audience in scope_215",
+     "Instagram feed mobile iOS placement",
+     "Image asset",
+     "Offer",
+     "Original body copy",
+     "CTA (none)",
+     "Equal arm spend",
+     "Delivery window"
+    ],
+    "finding": null,
+    "decision_rule": "Keep the treatment opening if it lowers cost per fulfilled featured-drink order (deduplicated by order ID) versus the control and paid pickup cancellations stay at or below 8% for both arms once the 3-day cancellation window settles. Otherwise do not repeat the edit as a general claim.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Replication is only possible in eligible scope_215; a second run must report before the 2026-07-27 decision deadline to inform the next pickup promotion."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_378",
+    "detail": "Completed randomized test in scope_215 with arm_01 (control, ad_102) and arm_02 (added opening line, ad_175), both at equal spend of 637.14 on 2026-07-12."
+   },
+   {
+    "source_id": "delivery_657",
+    "detail": "Control delivery for ad_102 in scope_215: 78 qualifying fulfilled orders, spend 637.14, cost per outcome 8.17."
+   },
+   {
+    "source_id": "delivery_658",
+    "detail": "Treatment delivery for ad_175 in scope_215: 162 qualifying fulfilled orders, spend 637.14, cost per outcome 3.93."
+   },
+   {
+    "source_id": "outcome-report_1370",
+    "detail": "Qualifying outcome count of 78 for ad_102 in scope_215, reported 2026-07-15, no settlement pending, no measurement definition revision."
+   },
+   {
+    "source_id": "outcome-report_1372",
+    "detail": "Qualifying outcome count of 162 for ad_175 in scope_215, reported 2026-07-15, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_752",
+    "detail": "ad_102 in scope_215: paid pickup cancellation 35/530 = 6.6%, confirmed, meets the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_753",
+    "detail": "ad_175 in scope_215: paid pickup cancellation 40/540 = 7.41%, confirmed, meets the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1369",
+    "detail": "Funnel step only (566 featured drink orders placed for ad_102); not a qualifying outcome and not used."
+   },
+   {
+    "source_id": "outcome-report_1371",
+    "detail": "Funnel step only (550 featured drink orders placed for ad_175); not a qualifying outcome and not used."
+   },
+   {
+    "source_id": "scope_215",
+    "detail": "Eligible Los Angeles Instagram feed iOS 25-34 scope with a 135 USD scope cap; the only scope where ad_175 is funded."
+   },
+   {
+    "source_id": "scope_216",
+    "detail": "Orange County Android scope marked ineligible; cannot be funded, so it is not a repeat location under this case."
+   },
+   {
+    "source_id": "delivery_659",
+    "detail": "ad_101 in ineligible scope_216 (192 outcomes, cancellation 42/606): evidence only, not fundable."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Peer ad listed in peer_ad_ids; not used as a benchmark because its measurement window and audience are not confirmed as comparable."
+   },
+   {
+    "source_id": "case_378",
+    "detail": "Request: budget 135 USD, cost per fulfilled featured-drink order objective, paid pickup cancellation limit at or below 8 percent."
+   }
+  ],
+  "rationale": "Fund ad_175 at 135 USD in LA scope_215, the baseline. Its added opening line gave 162 fulfilled orders at 3.93 USD each versus 8.17 USD for the control, with cancellations at 7.41 percent, inside the 8 percent limit. The claim is limited to this single LA run, and Orange County is ineligible, so repeat only after a confirming test."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 453,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2260,
+   "stop_reason": "tool_use",
+   "seconds": 2.45,
+   "request_id": "req_011ChxN22u6E6KzZ9H6vbjhh",
+   "cost_usd": 0.000593
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4593,
+   "cache_read_input_tokens": 10573,
+   "cache_creation_input_tokens": 4899,
+   "stop_reason": "end_turn",
+   "seconds": 18.92,
+   "request_id": "req_011ChxN2DNsrXVS6sJTDG43u",
+   "cost_usd": 0.003015
+  }
+ ],
+ "seconds": 21.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "spend_usd": 637.14,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 530
+    }
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "spend_usd": 637.14,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 540
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "caption opening line",
+    "proposed_change": "Keep the added opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' ahead of the original copy in any Los Angeles repeat, and leave the image and the rest of the copy unchanged.",
+    "reference": "ad_175 caption: 'Picking up one tiramisu tea? Check which drinks your shop has available.' followed by the original 'Which tiramisu tea are you picking up?' line",
+    "reason": "In the completed randomized test this opening line was the only changed element. It produced 162 fulfilled featured-drink orders at $3.93 each versus 78 at $8.17 for the control, with both arms within the 8% cancellation limit.",
+    "source_id": "ab-test_378"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_378",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the caption (arm_02 ad_175 versus arm_01 ad_102 control)"
+    ],
+    "held_fixed": [
+     "Los Angeles audience eligibility",
+     "Instagram feed placement",
+     "Delivery date 2026-07-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend of $637.14"
+    ],
+    "finding": "Control arm_01 (ad_102, delivery_657, outcome-report_1370, secondary-report_752) had 78 fulfilled featured-drink orders at $8.17 each and 35/530 (6.6%) paid pickup cancellations, which meets the limit. Treatment arm_02 (ad_175, delivery_658, outcome-report_1372, secondary-report_753) had 162 orders at $3.93 each and 40/540 (7.41%) cancellations, which meets the limit. The claim applies to this single run in scope_215 (LA, iOS, 25-34) and is not replicated. Orange County scope_216 is ineligible (Android) and ran a different ad (ad_101), so the result cannot be repeated there under this case."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control: current caption opening with the original line",
+     "Treatment: caption with the added opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.'"
+    ],
+    "varied": [
+     "Caption opening line"
+    ],
+    "held_fixed": [
+     "Los Angeles audience in scope_215",
+     "Instagram feed mobile iOS placement",
+     "Image asset",
+     "Offer",
+     "Original body copy",
+     "CTA (none)",
+     "Equal arm spend",
+     "Delivery window"
+    ],
+    "decision_rule": "Keep the treatment opening if it lowers cost per fulfilled featured-drink order (deduplicated by order ID) versus the control and paid pickup cancellations stay at or below 8% for both arms once the 3-day cancellation window settles. Otherwise do not repeat the edit as a general claim.",
+    "timing_note": "Replication is only possible in eligible scope_215; a second run must report before the 2026-07-27 decision deadline to inform the next pickup promotion."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_378",
+    "detail": "Completed randomized test in scope_215 with arm_01 (control, ad_102) and arm_02 (added opening line, ad_175), both at equal spend of 637.14 on 2026-07-12."
+   },
+   {
+    "source_id": "delivery_657",
+    "detail": "Control delivery for ad_102 in scope_215: 78 qualifying fulfilled orders, spend 637.14, cost per outcome 8.17."
+   },
+   {
+    "source_id": "delivery_658",
+    "detail": "Treatment delivery for ad_175 in scope_215: 162 qualifying fulfilled orders, spend 637.14, cost per outcome 3.93."
+   },
+   {
+    "source_id": "outcome-report_1370",
+    "detail": "Los Angeles ad_102: 78 qualifying outcomes (reported 2026-07-15)."
+   },
+   {
+    "source_id": "outcome-report_1372",
+    "detail": "Los Angeles ad_175: 162 qualifying outcomes (reported 2026-07-15)."
+   },
+   {
+    "source_id": "secondary-report_752",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 35 of 530 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_753",
+    "detail": "Los Angeles ad_175 paid_pickup_cancellation_rate: 40 of 540 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1369",
+    "detail": "Funnel step only (566 featured drink orders placed for ad_102); not a qualifying outcome and not used."
+   },
+   {
+    "source_id": "outcome-report_1371",
+    "detail": "Funnel step only (550 featured drink orders placed for ad_175); not a qualifying outcome and not used."
+   },
+   {
+    "source_id": "scope_215",
+    "detail": "Eligible placement in Los Angeles (Instagram instagram_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_216",
+    "detail": "Orange County Android scope marked ineligible; cannot be funded, so it is not a repeat location under this case."
+   },
+   {
+    "source_id": "delivery_659",
+    "detail": "ad_101 in ineligible scope_216 (192 outcomes, cancellation 42/606): evidence only, not fundable."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Peer ad listed in peer_ad_ids; not used as a benchmark because its measurement window and audience are not confirmed as comparable."
+   },
+   {
+    "source_id": "case_378",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-25."
+   }
+  ],
+  "rationale": "Fund ad_175 at 135 USD in LA scope_215, the baseline. Its added opening line gave 162 fulfilled orders at 3.93 USD each versus 8.17 USD for the control, with cancellations at 7.41 percent, inside the 8 percent limit. The claim is limited to this single LA run, and Orange County is ineligible, so repeat only after a confirming test."
+ }
+}

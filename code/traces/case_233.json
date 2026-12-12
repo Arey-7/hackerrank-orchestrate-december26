@@ -1,0 +1,483 @@
+{
+ "case_id": "case_233",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 215,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 44
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_771"
+   },
+   "result_chars": 975,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_772"
+   },
+   "result_chars": 967,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_841"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_31"
+   },
+   "result_chars": 230,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 1889,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_771"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_772"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_841"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_31"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_28"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_301",
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_302",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "ad copy and image eligibility cue",
+    "proposed_change": "Add a line before the CTA: Requires four unlocked, compatible phones. Check before you transfer your numbers.",
+    "reference": "Ad copy: Bring four eligible phones and see whether your household qualifies. Image text: unlimited starting at $25 mo per line for 4 lines.",
+    "reason": "The current copy names four phones but does not say that unlocked, compatible phones are required. Stating the requirement up front is the test for whether households with fewer phones screen out earlier.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_28 copy",
+     "B: ad_28 copy with the four-unlocked-phone requirement stated before the CTA"
+    ],
+    "varied": [
+     "eligibility requirement line in the ad copy"
+    ],
+    "held_fixed": [
+     "Dallas-Fort Worth audience",
+     "Facebook feed mobile iOS placement",
+     "still image",
+     "CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per household with four distinct lines active and transfers complete within seven days of click is lower than A, and number_transfer_failure_rate stays at or below 10% for both arms once the seven-day windows close. Keep A otherwise.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 44,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "timing_note": "Each arm needs at least 32 dollars, so two arms need 64 dollars against 44 dollars left after rollout allocations of 96 and 75. A test launched March 11 would need seven days for activation windows to close, so results would arrive about March 18, after the March 15 decision deadline. Defer the test until budget and timing allow."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_233",
+    "detail": "Request: fund mature rollout placements in Dallas-Fort Worth and Houston, $215 budget, $32 minimum per test arm, decision deadline 2026-03-15."
+   },
+   {
+    "source_id": "scope_301",
+    "detail": "Dallas-Fort Worth eligible four-line households, Facebook feed mobile iOS, scope cap 114 dollars."
+   },
+   {
+    "source_id": "scope_302",
+    "detail": "Houston eligible four-line households, Facebook feed mobile Android, scope cap 75 dollars."
+   },
+   {
+    "source_id": "ad-limit_31",
+    "detail": "Signed placement clearance effective 2026-03-10 caps ad_28 in scope_301 at 96 dollars; supersedes provisional ad-limit_30 at 106 dollars."
+   },
+   {
+    "source_id": "ad-limit_30",
+    "detail": "Provisional clearance of 106 dollars for ad_28 in scope_301, superseded by ad-limit_31; not used for the cap."
+   },
+   {
+    "source_id": "delivery_771",
+    "detail": "ad_28 in scope_301, delivered 2026-02-27, spend 93 dollars, 26 confirmed qualifying households (outcome-report_1541), 53 switches started."
+   },
+   {
+    "source_id": "outcome-report_1541",
+    "detail": "ad_28 scope_301 qualifying count 26, reported 2026-03-07, settled."
+   },
+   {
+    "source_id": "secondary-report_840",
+    "detail": "ad_28 scope_301 transfer failure 4/53 = 7.55 percent, reported 2026-03-07, settled, passes the 10 percent limit."
+   },
+   {
+    "source_id": "delivery_772",
+    "detail": "ad_29 in scope_302, delivered 2026-02-27, spend 93 dollars, 21 confirmed qualifying households (outcome-report_1543), 51 switches started."
+   },
+   {
+    "source_id": "outcome-report_1543",
+    "detail": "ad_29 scope_302 qualifying count 21, reported 2026-03-07, settled."
+   },
+   {
+    "source_id": "secondary-report_841",
+    "detail": "ad_29 scope_302 transfer failure 4/51 = 7.84 percent, reported 2026-03-07, settled, passes the 10 percent limit."
+   },
+   {
+    "source_id": "outcome-report_1545",
+    "detail": "ad_29 scope_301 has 33 confirmed qualifying households, but secondary-report_842 is 8/61 = 13.11 percent, which fails the limit, so it is not funded."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Copy says bring four eligible phones and review terms; image shows unlimited starting at 25 dollars per month per line for 4 lines, with no CTA visible."
+   }
+  ],
+  "rationale": "Fund ad_28 in Dallas-Fort Worth at 96 dollars, its signed cap, and ad_29 in Houston at 75 dollars, its scope cap, since both pass the 10 percent transfer limit. ad_28 costs 3.58 dollars per household, and ad_29 costs 4.43 in Houston. This leaves 44 dollars unallocated, which is below the 64 dollars two 32-dollar test arms need, so the test waits."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1569,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2533,
+   "stop_reason": "tool_use",
+   "seconds": 6.93,
+   "request_id": "req_011ChxMiuaasg86DpmAPxzMp",
+   "cost_usd": 0.001185
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2851,
+   "cache_read_input_tokens": 10846,
+   "cache_creation_input_tokens": 3502,
+   "stop_reason": "end_turn",
+   "seconds": 11.99,
+   "request_id": "req_011ChxMjRB4vtBy25UKDtTDL",
+   "cost_usd": 0.001972
+  }
+ ],
+ "seconds": 18.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 44,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 53
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 8,
+     "denominator": 61
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 51
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "ad copy and image eligibility cue",
+    "proposed_change": "Add a line before the CTA: Requires four unlocked, compatible phones. Check before you transfer your numbers.",
+    "reference": "Ad copy: Bring four eligible phones and see whether your household qualifies. Image text: unlimited starting at $25 mo per line for 4 lines.",
+    "reason": "The current copy names four phones but does not say that unlocked, compatible phones are required. Stating the requirement up front is the test for whether households with fewer phones screen out earlier.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_28 copy",
+     "B: ad_28 copy with the four-unlocked-phone requirement stated before the CTA"
+    ],
+    "varied": [
+     "eligibility requirement line in the ad copy"
+    ],
+    "held_fixed": [
+     "Dallas-Fort Worth audience",
+     "Facebook feed mobile iOS placement",
+     "still image",
+     "CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per household with four distinct lines active and transfers complete within seven days of click is lower than A, and number_transfer_failure_rate stays at or below 10% for both arms once the seven-day windows close. Keep A otherwise.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 44,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "timing_note": "Each arm needs at least 32 dollars, so two arms need 64 dollars against 44 dollars left after rollout allocations of 96 and 75. A test launched March 11 would need seven days for activation windows to close, so results would arrive about March 18, after the March 15 decision deadline. Defer the test until budget and timing allow."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_233",
+    "detail": "$215 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_301",
+    "detail": "Eligible placement in Dallas–Fort Worth (Facebook facebook_feed, iOS). Spend cap $114."
+   },
+   {
+    "source_id": "scope_302",
+    "detail": "Eligible placement in Houston (Facebook facebook_feed, Android). Spend cap $75."
+   },
+   {
+    "source_id": "ad-limit_31",
+    "detail": "ad_28 in Dallas–Fort Worth capped at $96. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "ad-limit_30",
+    "detail": "Provisional clearance of 106 dollars for ad_28 in scope_301, superseded by ad-limit_31; not used for the cap."
+   },
+   {
+    "source_id": "delivery_771",
+    "detail": "ad_28 in scope_301, delivered 2026-02-27, spend 93 dollars, 26 confirmed qualifying households (outcome-report_1541), 53 switches started."
+   },
+   {
+    "source_id": "outcome-report_1541",
+    "detail": "Dallas–Fort Worth ad_28: 26 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "secondary-report_840",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 4 of 53 over 8 days."
+   },
+   {
+    "source_id": "delivery_772",
+    "detail": "ad_29 in scope_302, delivered 2026-02-27, spend 93 dollars, 21 confirmed qualifying households (outcome-report_1543), 51 switches started."
+   },
+   {
+    "source_id": "outcome-report_1543",
+    "detail": "Houston ad_29: 21 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "secondary-report_841",
+    "detail": "Houston ad_29 number_transfer_failure_rate: 4 of 51 over 8 days."
+   },
+   {
+    "source_id": "outcome-report_1545",
+    "detail": "Dallas–Fort Worth ad_29: 33 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Copy says bring four eligible phones and review terms; image shows unlimited starting at 25 dollars per month per line for 4 lines, with no CTA visible."
+   },
+   {
+    "source_id": "secondary-report_842",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 8 of 61 over 8 days."
+   }
+  ],
+  "rationale": "Fund ad_28 in Dallas-Fort Worth at 96 dollars, its signed cap, and ad_29 in Houston at 75 dollars, its scope cap, since both pass the 10 percent transfer limit. ad_28 costs 3.58 dollars per household, and ad_29 costs 4.43 in Houston. This leaves 44 dollars unallocated, which is below the 64 dollars two 32-dollar test arms need, so the test waits."
+ }
+}

@@ -1,0 +1,324 @@
+{
+ "case_id": "case_225",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1988"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1989"
+   },
+   "result_chars": 270,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_91"
+   },
+   "result_chars": 227,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1040"
+   },
+   "result_chars": 197,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1988"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1989"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_91"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1040"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_432",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_225",
+    "detail": "Request: fund receipt-verified eligible in-store purchases, cost per outcome, invalid campaign code rate <= 10%, minimum 8 confirmed outcomes before funding an unproven option, $150 budget, decision deadline 2026-05-21."
+   },
+   {
+    "source_id": "scope_432",
+    "detail": "Nashik scope, eligible, scope cap $150. ad_71 is funded here."
+   },
+   {
+    "source_id": "scope_431",
+    "detail": "Parbhani scope, eligible, scope cap $150. Only candidate ad_72 is pending on outcomes, so nothing is funded here."
+   },
+   {
+    "source_id": "delivery_971",
+    "detail": "ad_71 delivery in scope_432: spend $67.94, 612 clicks."
+   },
+   {
+    "source_id": "outcome-report_1988",
+    "detail": "ad_71 in delivery_971: 10 verified eligible in-store purchases, reported 2026-05-11, no pending settlement. This clears the 8-outcome proof threshold."
+   },
+   {
+    "source_id": "secondary-report_1040",
+    "detail": "ad_71 in delivery_971: invalid_campaign_code_rate 9/113 = 7.96%, reported 2026-05-12, confirmed. Passes the <=10% limit."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "ad_71 in scope_432: max spend $75, effective 2026-05-18 and in effect at the cutoff. This caps the allocation at $75."
+   },
+   {
+    "source_id": "delivery_970",
+    "detail": "ad_72 delivery in scope_431: spend $67.94, 364 clicks."
+   },
+   {
+    "source_id": "outcome-report_1989",
+    "detail": "ad_72 in delivery_970: verified purchase count null, qualification review open, settles 2026-05-22, one day after the 2026-05-21 decision deadline. Cannot be funded today."
+   },
+   {
+    "source_id": "secondary-report_1039",
+    "detail": "ad_72 in delivery_970: invalid_campaign_code_rate 9/119 = 7.56%, confirmed, passes the limit. The primary result is still pending, so it does not qualify."
+   }
+  ],
+  "rationale": "Fund ad_71 in Nashik at its $75 approved ceiling. It has 10 confirmed verified purchases, a 7.96% invalid-code rate, and about $6.79 per purchase. The Parbhani ad_72 settles May 22, after the deadline, so $75 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 858,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1902,
+   "stop_reason": "tool_use",
+   "seconds": 4.19,
+   "request_id": "req_011ChxMhx5sduRrmeosPLhzJ",
+   "cost_usd": 0.00075
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1210,
+   "cache_read_input_tokens": 10215,
+   "cache_creation_input_tokens": 1359,
+   "stop_reason": "end_turn",
+   "seconds": 4.88,
+   "request_id": "req_011ChxMiFytxoDCLbhQ8FLg7",
+   "cost_usd": 0.000877
+  }
+ ],
+ "seconds": 9.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_431"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 119
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 113
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_225",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-19."
+   },
+   {
+    "source_id": "scope_432",
+    "detail": "Eligible placement in Nashik (Google Ads google_display, Android). Spend cap $150."
+   },
+   {
+    "source_id": "scope_431",
+    "detail": "Eligible placement in Parbhani (Google Ads google_display, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_971",
+    "detail": "ad_71 delivery in scope_432: spend $67.94, 612 clicks."
+   },
+   {
+    "source_id": "outcome-report_1988",
+    "detail": "Nashik ad_71: 10 qualifying outcomes (reported 2026-05-11)."
+   },
+   {
+    "source_id": "secondary-report_1040",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 9 of 113 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "ad_71 in Nashik capped at $75. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_970",
+    "detail": "ad_72 delivery in scope_431: spend $67.94, 364 clicks."
+   },
+   {
+    "source_id": "outcome-report_1989",
+    "detail": "Parbhani ad_72: qualifying outcomes pending until 2026-05-22 (reported 2026-05-16)."
+   },
+   {
+    "source_id": "secondary-report_1039",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 9 of 119 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_71 in Nashik at its $75 approved ceiling. It has 10 confirmed verified purchases, a 7.96% invalid-code rate, and about $6.79 per purchase. The Parbhani ad_72 settles May 22, after the deadline, so $75 stays unallocated."
+ }
+}

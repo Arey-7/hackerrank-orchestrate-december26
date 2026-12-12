@@ -1,0 +1,338 @@
+{
+ "case_id": "case_213",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3154"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1568"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1499"
+   },
+   "result_chars": 1031,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_774"
+   },
+   "result_chars": 322,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1572"
+   },
+   "result_chars": 209,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3154"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1568"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1499"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_774"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1572"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_774",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_213",
+    "detail": "Request: $135 budget, cost_per_outcome objective, two-channel cross-post success event, secondary limit failure rate <= 12%."
+   },
+   {
+    "source_id": "scope_774",
+    "detail": "Only eligible scope in this case (US Eastern, onboarding_after_channel_connection), with a $135 scope cap equal to the budget."
+   },
+   {
+    "source_id": "scope_775",
+    "detail": "Ineligible scope; its ad_58 ($6.97 per outcome) and ad_61 ($3.03 per outcome) are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_776",
+    "detail": "Ineligible scope; its ad_58 ($8.45 per outcome) and ad_61 ($4.25 per outcome) are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_1499",
+    "detail": "ad_58 in scope_774: $209.01 spend, 57 qualifying outcomes, $3.67 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3154",
+    "detail": "Confirmed count of 57 first confirmed two-channel cross-posts for delivery_1499, reported 2026-03-30, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1568",
+    "detail": "Failure rate for delivery_1499: 30/309 = 9.71%, reported 2026-04-03, confirmed and within the 12% limit."
+   },
+   {
+    "source_id": "delivery_1500",
+    "detail": "ad_61 in scope_774: $209.01 spend, 33 qualifying outcomes, $6.33 per outcome; passes at 10.53% (secondary-report_1569), so it is the second-best passing candidate but has no room left in the scope."
+   },
+   {
+    "source_id": "secondary-report_1572",
+    "detail": "Failure rate for delivery_1503 (ineligible scope_776 ad_58): 30/336 = 8.93%, shown only to confirm the ineligible breakdown is excluded from funding."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern onboarding (scope_774) at $135, the full budget and scope cap. It has the lowest cost per confirmed cross-post among eligible candidates, at $3.67 versus $6.33 for ad_61, and its 9.71% failure rate is within the 12% limit. Cheaper rows in ineligible scopes cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 718,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2816,
+   "stop_reason": "tool_use",
+   "seconds": 3.48,
+   "request_id": "req_011ChxMgqN2jYKR17Z1GruKo",
+   "cost_usd": 0.000795
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1278,
+   "cache_read_input_tokens": 11129,
+   "cache_creation_input_tokens": 1707,
+   "stop_reason": "end_turn",
+   "seconds": 5.49,
+   "request_id": "req_011ChxMh6GDiERTq3qdbgsbf",
+   "cost_usd": 0.000964
+  }
+ ],
+ "seconds": 9.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 309
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 171
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_213",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-10."
+   },
+   {
+    "source_id": "scope_774",
+    "detail": "Eligible placement in US Eastern (Fanout onboarding_after_channel_connection, web). Spend cap $135."
+   },
+   {
+    "source_id": "scope_775",
+    "detail": "Ineligible scope; its ad_58 ($6.97 per outcome) and ad_61 ($3.03 per outcome) are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_776",
+    "detail": "Ineligible scope; its ad_58 ($8.45 per outcome) and ad_61 ($4.25 per outcome) are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_1499",
+    "detail": "ad_58 in scope_774: $209.01 spend, 57 qualifying outcomes, $3.67 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3154",
+    "detail": "US Eastern ad_58: 57 qualifying outcomes (reported 2026-03-30)."
+   },
+   {
+    "source_id": "secondary-report_1568",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 30 of 309 over 3 days."
+   },
+   {
+    "source_id": "delivery_1500",
+    "detail": "ad_61 in scope_774: $209.01 spend, 33 qualifying outcomes, $6.33 per outcome; passes at 10.53% (secondary-report_1569), so it is the second-best passing candidate but has no room left in the scope."
+   },
+   {
+    "source_id": "secondary-report_1572",
+    "detail": "Failure rate for delivery_1503 (ineligible scope_776 ad_58): 30/336 = 8.93%, shown only to confirm the ineligible breakdown is excluded from funding."
+   },
+   {
+    "source_id": "outcome-report_3156",
+    "detail": "US Eastern ad_61: 33 qualifying outcomes (reported 2026-03-30)."
+   },
+   {
+    "source_id": "secondary-report_1569",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 18 of 171 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern onboarding (scope_774) at $135, the full budget and scope cap. It has the lowest cost per confirmed cross-post among eligible candidates, at $3.67 versus $6.33 for ad_61, and its 9.71% failure rate is within the 12% limit. Cheaper rows in ineligible scopes cannot be funded."
+ }
+}

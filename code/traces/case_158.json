@@ -1,0 +1,490 @@
+{
+ "case_id": "case_158",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2394"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2395"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5002"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5004"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2383"
+   },
+   "result_chars": 1021,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2384"
+   },
+   "result_chars": 1022,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5001"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5003"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1387"
+   },
+   "result_chars": 315,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "220*22 - 996.93"
+   },
+   "result_chars": 49,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "176*25 - 996.93"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2394"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2395"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5002"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5004"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2383"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2384"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5001"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5003"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1387"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "220*22 - 996.93"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "176*25 - 996.93"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [
+   {
+    "ad_id": "ad_123",
+    "value_usd": 22
+   },
+   {
+    "ad_id": "ad_124",
+    "value_usd": 25
+   }
+  ],
+  "allocation_note": "Overrides the baseline: the $155 booking to ad_123 is withheld because its return-rate denominator is placed orders, not the paid, fulfilled orders the client named, so the secondary limit is unconfirmed for both ads.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_123 Bose Sport Open Earbuds (Coastal Collection)",
+     "ad_124 QuietComfort Headphones (2nd Gen) Coastal Collection"
+    ],
+    "varied": [
+     "Product featured in the ad"
+    ],
+    "held_fixed": [
+     "New York audience",
+     "Instagram Stories placement",
+     "mobile iOS en-US 18+",
+     "spend per arm",
+     "delivery dates",
+     "7-day return window"
+    ],
+    "finding": null,
+    "decision_rule": "Once the return rate is reported on paid, fulfilled orders for both ads, book the ad with the higher retained eligible contribution per dollar (22 x retained orders for ad_123, 25 x retained orders for ad_124, minus spend) if its return rate is at or below 8%. If neither passes, keep the budget unbooked.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "No fulfilled-order return report is visible at the 2026-06-17 cutoff, so nothing can settle before the 2026-06-20 decision deadline from current records; the client must request the re-reported denominator."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_158",
+    "detail": "Request: maximize contribution from retained eligible units, secondary return rate <= 8%, $155 budget, signed unit values $22 (ad_123) and $25 (ad_124)."
+   },
+   {
+    "source_id": "scope_1387",
+    "detail": "Only eligible scope (New York, Instagram Stories, mobile iOS) with scope cap $155."
+   },
+   {
+    "source_id": "delivery_2383",
+    "detail": "ad_123 delivery: spend $996.93, 220 retained eligible orders (outcome-report_5002), 858 coastal_order_placed (outcome-report_5001) used as return-rate denominator."
+   },
+   {
+    "source_id": "delivery_2384",
+    "detail": "ad_124 delivery: spend $996.93, 176 retained eligible orders (outcome-report_5004), 720 coastal_order_placed (outcome-report_5003) used as return-rate denominator."
+   },
+   {
+    "source_id": "secondary-report_2394",
+    "detail": "ad_123 return rate 44/858 = 5.13%, reported 2026-06-09, denominator is placed orders, not paid fulfilled orders."
+   },
+   {
+    "source_id": "secondary-report_2395",
+    "detail": "ad_124 return rate 30/720 = 4.17%, reported 2026-06-10, denominator is placed orders, not paid fulfilled orders."
+   },
+   {
+    "source_id": "outcome-report_5002",
+    "detail": "ad_123 retained eligible Coastal order count 220, reported 2026-06-08, no measurement definition or settlement date."
+   },
+   {
+    "source_id": "outcome-report_5004",
+    "detail": "ad_124 retained eligible Coastal order count 176, reported 2026-06-08, no measurement definition or settlement date."
+   }
+  ],
+  "rationale": "Booking is withheld: both return rates use placed orders (858 and 720) as the denominator, not the paid, fulfilled orders the client named, so the 8% limit is unconfirmed. On signed unit values, ad_123 leads at $3,843.07 net (22 x 220 minus $996.93) versus $3,403.07 for ad_124 (25 x 176 minus $996.93). Re-report the return rate on fulfilled orders before the 2026-06-20 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 898,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1799,
+   "stop_reason": "tool_use",
+   "seconds": 3.61,
+   "request_id": "req_011ChxMaDZZwbmDxtSsVkiwD",
+   "cost_usd": 0.000757
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 956,
+   "cache_read_input_tokens": 10112,
+   "cache_creation_input_tokens": 2327,
+   "stop_reason": "tool_use",
+   "seconds": 4.26,
+   "request_id": "req_011ChxMaUp6EKoEtZFW7w1Qu",
+   "cost_usd": 0.00087
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1605,
+   "cache_read_input_tokens": 12439,
+   "cache_creation_input_tokens": 1337,
+   "stop_reason": "tool_use",
+   "seconds": 7.55,
+   "request_id": "req_011ChxMao6SMzcU5JDiinGuj",
+   "cost_usd": 0.001094
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1297,
+   "cache_read_input_tokens": 13776,
+   "cache_creation_input_tokens": 1705,
+   "stop_reason": "end_turn",
+   "seconds": 5.7,
+   "request_id": "req_011ChxMbMJBacZQEPEARkBPt",
+   "cost_usd": 0.001
+  }
+ ],
+ "seconds": 21.1,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 155,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "spend_usd": 996.93,
+    "qualifying_outcomes": 220,
+    "primary": {
+     "name": "net_value",
+     "value": 3843.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 858
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "spend_usd": 996.93,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 3403.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 720
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_123 Bose Sport Open Earbuds (Coastal Collection)",
+     "ad_124 QuietComfort Headphones (2nd Gen) Coastal Collection"
+    ],
+    "varied": [
+     "Product featured in the ad"
+    ],
+    "held_fixed": [
+     "New York audience",
+     "Instagram Stories placement",
+     "mobile iOS en-US 18+",
+     "spend per arm",
+     "delivery dates",
+     "7-day return window"
+    ],
+    "decision_rule": "Once the return rate is reported on paid, fulfilled orders for both ads, book the ad with the higher retained eligible contribution per dollar (22 x retained orders for ad_123, 25 x retained orders for ad_124, minus spend) if its return rate is at or below 8%. If neither passes, keep the budget unbooked.",
+    "timing_note": "No fulfilled-order return report is visible at the 2026-06-17 cutoff, so nothing can settle before the 2026-06-20 decision deadline from current records; the client must request the re-reported denominator."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_158",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-17."
+   },
+   {
+    "source_id": "scope_1387",
+    "detail": "Eligible placement in New York (Instagram instagram_stories, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2383",
+    "detail": "ad_123 delivery: spend $996.93, 220 retained eligible orders (outcome-report_5002), 858 coastal_order_placed (outcome-report_5001) used as return-rate denominator."
+   },
+   {
+    "source_id": "delivery_2384",
+    "detail": "ad_124 delivery: spend $996.93, 176 retained eligible orders (outcome-report_5004), 720 coastal_order_placed (outcome-report_5003) used as return-rate denominator."
+   },
+   {
+    "source_id": "secondary-report_2394",
+    "detail": "New York ad_123 coastal_collection_return_rate: 44 of 858 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2395",
+    "detail": "New York ad_124 coastal_collection_return_rate: 30 of 720 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5002",
+    "detail": "New York ad_123: 220 qualifying outcomes (reported 2026-06-08)."
+   },
+   {
+    "source_id": "outcome-report_5004",
+    "detail": "New York ad_124: 176 qualifying outcomes (reported 2026-06-08)."
+   }
+  ],
+  "rationale": "Booking is withheld: both return rates use placed orders (858 and 720) as the denominator, not the paid, fulfilled orders the client named, so the 8% limit is unconfirmed. On signed unit values, ad_123 leads at $3,843.07 net (22 x 220 minus $996.93) versus $3,403.07 for ad_124 (25 x 176 minus $996.93). Re-report the return rate on fulfilled orders before the 2026-06-20 deadline."
+ }
+}

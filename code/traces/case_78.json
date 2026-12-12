@@ -1,0 +1,536 @@
+{
+ "case_id": "case_78",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-09-25",
+  "decision_deadline": "2026-09-28",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_78"
+   },
+   "result_chars": 3849,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result_chars": 1562,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result_chars": 1489,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2056"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2057"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5270"
+   },
+   "result_chars": 376,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5271"
+   },
+   "result_chars": 376,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_78"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_219"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_218"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2056"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2057"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5270"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5271"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope_id": "scope_1104",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "product still",
+    "proposed_change": "Do not run the all-black Air Monarch IV still in this California placement. Use the white SKU still (ad_219) as the only approved presentation.",
+    "reference": "media/nike/air-monarch-work-3422506447952881.jpg: single black low-top shoe, black upper, black laces and black outsole. Signed handoff requires a light upper and contrasting Swoosh.",
+    "reason": "The signed trafficking handoff makes the white SKU the only approved display for this placement. The black still fails that rule, even though its return rate passed.",
+    "source_id": "ad-limit_928"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_78",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "SKU presentation: all-black still (ad_218, delivery_1993) versus white still with navy Swoosh (ad_219, delivery_1992)"
+    ],
+    "held_fixed": [
+     "ad copy 'See available sizes for the Nike Air Monarch IV before ordering.'",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "California audience",
+     "Google Ads display mobile iOS placement",
+     "delivery dates",
+     "spend per arm 518.14"
+    ],
+    "finding": "White still (arm_02, ad_219) delivered 93 retained eligible orders at $5.57 each, with 28/399 (7.02%) returns, passing the 10% limit. Black still (arm_01, ad_218) delivered 69 at $7.51, with 23/322 (7.14%) returns, also passing. Only the white still is permitted under the signed handoff (ad-limit_927 and ad-limit_928), so only ad_219 is funded. Outcome reports outcome-report_5270 and outcome-report_5271 are final and settled on 2026-09-25.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "All outcome and return reports are final (settles_on null), so the result is usable for today's booking."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current white still with 'See available sizes for the Nike Air Monarch IV before ordering.'",
+     "B: same white still with 'Check available Air Monarch IV sizes before ordering.'"
+    ],
+    "varied": [
+     "Opening ad copy line (first sentence)"
+    ],
+    "held_fixed": [
+     "White SKU still with light upper and navy Swoosh",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "California audience",
+     "Google Ads display mobile iOS placement",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per retained eligible Air Monarch IV order is below $5.57 and the 7-day eligible return rate stays at or below 10% after both arms settle. Keep A otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Results need the 7-day return window to settle before a switch, so this cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_78",
+    "detail": "Request: budget 125 for this booking, cost per retained eligible Air Monarch IV order, return rate limit 10%, decision deadline 2026-09-28."
+   },
+   {
+    "source_id": "scope_1104",
+    "detail": "California Google Ads display mobile iOS scope, eligible, cap 125."
+   },
+   {
+    "source_id": "scope_1105",
+    "detail": "New York scope is ineligible, so it is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad_219",
+    "detail": "White Air Monarch IV still with navy Swoosh outline, visible AIR unit, Shop Now CTA; approved SKU presentation."
+   },
+   {
+    "source_id": "ad_218",
+    "detail": "All-black Air Monarch IV still, which violates the white-only placement rule and is not funded."
+   },
+   {
+    "source_id": "delivery_1992",
+    "detail": "ad_219 delivery in scope_1104, spend 518.14, 93 retained eligible orders."
+   },
+   {
+    "source_id": "delivery_1993",
+    "detail": "ad_218 delivery in scope_1104, spend 518.14, 69 retained eligible orders; evidence only."
+   },
+   {
+    "source_id": "outcome-report_5270",
+    "detail": "ad_219 retained eligible Air Monarch IV orders: 93, reported 2026-09-25, settles_on null."
+   },
+   {
+    "source_id": "outcome-report_5271",
+    "detail": "ad_218 retained eligible Air Monarch IV orders: 69, reported 2026-09-25, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_2056",
+    "detail": "ad_219 eligible return rate 28/399 = 7.02% over 7 days, reported 2026-08-04, settles_on null; passes limit."
+   },
+   {
+    "source_id": "secondary-report_2057",
+    "detail": "ad_218 eligible return rate 23/322 = 7.14% over 7 days, reported 2026-08-03, settles_on null; passes limit."
+   },
+   {
+    "source_id": "ad-limit_927",
+    "detail": "Signed handoff effective 2026-09-24 for ad_219: white SKU is the only approved presentation with a light upper and contrasting Swoosh; cap 125."
+   },
+   {
+    "source_id": "ad-limit_928",
+    "detail": "Signed handoff effective 2026-09-24 for ad_218: white SKU is the only approved presentation; black still is not approved; cap 125 does not override the presentation rule."
+   },
+   {
+    "source_id": "ad-limit_923",
+    "detail": "Preliminary slot spec for ad_219 dated 2026-09-22, superseded by the signed handoff."
+   },
+   {
+    "source_id": "ad-limit_925",
+    "detail": "Preliminary slot spec for ad_218 dated 2026-09-22, superseded by the signed handoff."
+   },
+   {
+    "source_id": "ab-test_78",
+    "detail": "Completed test of the black and white Air Monarch IV stills in scope_1104; both arms passed the return limit, and only the white arm is approved."
+   }
+  ],
+  "rationale": "Fund ad_219, the white still, at $125 today. It delivered 93 retained orders at $5.57 each, with 7.02% returns against the 10% limit. The black still is blocked by the signed white-only handoff, despite a 7.14% return rate."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 603,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3121,
+   "stop_reason": "tool_use",
+   "seconds": 2.84,
+   "request_id": "req_011ChxMQePXVTdc5EVfUML7D",
+   "cost_usd": 0.000775
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 6761,
+   "cache_read_input_tokens": 11434,
+   "cache_creation_input_tokens": 4056,
+   "stop_reason": "end_turn",
+   "seconds": 28.8,
+   "request_id": "req_011ChxMQrVoAe4S8X9FcArpU",
+   "cost_usd": 0.004002
+  }
+ ],
+ "seconds": 31.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 23,
+     "denominator": 322
+    }
+   },
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 399
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "product still",
+    "proposed_change": "Do not run the all-black Air Monarch IV still in this California placement. Use the white SKU still (ad_219) as the only approved presentation.",
+    "reference": "media/nike/air-monarch-work-3422506447952881.jpg: single black low-top shoe, black upper, black laces and black outsole. Signed handoff requires a light upper and contrasting Swoosh.",
+    "reason": "The signed trafficking handoff makes the white SKU the only approved display for this placement. The black still fails that rule, even though its return rate passed.",
+    "source_id": "ad-limit_928"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_78",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "SKU presentation: all-black still (ad_218, delivery_1993) versus white still with navy Swoosh (ad_219, delivery_1992)"
+    ],
+    "held_fixed": [
+     "ad copy 'See available sizes for the Nike Air Monarch IV before ordering.'",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "California audience",
+     "Google Ads display mobile iOS placement",
+     "delivery dates",
+     "spend per arm 518.14"
+    ],
+    "finding": "White still (arm_02, ad_219) delivered 93 retained eligible orders at $5.57 each, with 28/399 (7.02%) returns, passing the 10% limit. Black still (arm_01, ad_218) delivered 69 at $7.51, with 23/322 (7.14%) returns, also passing. Only the white still is permitted under the signed handoff (ad-limit_927 and ad-limit_928), so only ad_219 is funded. Outcome reports outcome-report_5270 and outcome-report_5271 are final and settled on 2026-09-25.",
+    "timing_note": "All outcome and return reports are final (settles_on null), so the result is usable for today's booking."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current white still with 'See available sizes for the Nike Air Monarch IV before ordering.'",
+     "B: same white still with 'Check available Air Monarch IV sizes before ordering.'"
+    ],
+    "varied": [
+     "Opening ad copy line (first sentence)"
+    ],
+    "held_fixed": [
+     "White SKU still with light upper and navy Swoosh",
+     "Shop Now CTA",
+     "offer",
+     "destination",
+     "California audience",
+     "Google Ads display mobile iOS placement",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per retained eligible Air Monarch IV order is below $5.57 and the 7-day eligible return rate stays at or below 10% after both arms settle. Keep A otherwise.",
+    "timing_note": "Results need the 7-day return window to settle before a switch, so this cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_78",
+    "detail": "$125 budget, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-25."
+   },
+   {
+    "source_id": "scope_1104",
+    "detail": "Eligible placement in California (Google Ads google_display, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1105",
+    "detail": "New York scope is ineligible, so it is evidence only and is not funded."
+   },
+   {
+    "source_id": "ad_219",
+    "detail": "White Air Monarch IV still with navy Swoosh outline, visible AIR unit, Shop Now CTA; approved SKU presentation."
+   },
+   {
+    "source_id": "ad_218",
+    "detail": "All-black Air Monarch IV still, which violates the white-only placement rule and is not funded."
+   },
+   {
+    "source_id": "delivery_1992",
+    "detail": "ad_219 delivery in scope_1104, spend 518.14, 93 retained eligible orders."
+   },
+   {
+    "source_id": "delivery_1993",
+    "detail": "ad_218 delivery in scope_1104, spend 518.14, 69 retained eligible orders; evidence only."
+   },
+   {
+    "source_id": "outcome-report_5270",
+    "detail": "California ad_219: 93 qualifying outcomes (reported 2026-09-25)."
+   },
+   {
+    "source_id": "outcome-report_5271",
+    "detail": "California ad_218: 69 qualifying outcomes (reported 2026-09-25)."
+   },
+   {
+    "source_id": "secondary-report_2056",
+    "detail": "California ad_219 eligible_air_monarch_iv_return_rate: 28 of 399 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2057",
+    "detail": "California ad_218 eligible_air_monarch_iv_return_rate: 23 of 322 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_927",
+    "detail": "ad_219 in California capped at $125. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_928",
+    "detail": "ad_218 in California capped at $125. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_923",
+    "detail": "Preliminary slot spec for ad_219 dated 2026-09-22, superseded by the signed handoff."
+   },
+   {
+    "source_id": "ad-limit_925",
+    "detail": "Preliminary slot spec for ad_218 dated 2026-09-22, superseded by the signed handoff."
+   },
+   {
+    "source_id": "ab-test_78",
+    "detail": "Completed test of the black and white Air Monarch IV stills in scope_1104; both arms passed the return limit, and only the white arm is approved."
+   }
+  ],
+  "rationale": "Fund ad_219, the white still, at $125 today. It delivered 93 retained orders at $5.57 each, with 7.02% returns against the 10% limit. The black still is blocked by the signed white-only handoff, despite a 7.14% return rate."
+ }
+}

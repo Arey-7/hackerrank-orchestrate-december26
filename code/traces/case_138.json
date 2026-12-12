@@ -1,0 +1,521 @@
+{
+ "case_id": "case_138",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 181,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 3977,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_22"
+   },
+   "result_chars": 684,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 181,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 604,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "181 - (58 + 77)"
+   },
+   "result_chars": 44,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "2 * 23"
+   },
+   "result_chars": 35,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_21"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_22"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 181,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "181 - (58 + 77)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "2 * 23"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_295",
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_296",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening seconds (poster prompt)",
+    "proposed_change": "Open with a 1-second on-screen line “Look out for a poster near you” over the static purple Secret Santa frame, before the clerk appears, and keep the rest of the edit unchanged.",
+    "reference": "00:00.0–00:00.6 static purple frame with no clerk; 00:00.6 clerk appears; poster line currently only in ad copy, not on screen",
+    "reason": "The poster prompt is currently absent from the on-screen text, so viewers see it only in the ad copy. Moving it to the opening tests whether an earlier prompt finds more participating posters.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_21 current opening",
+     "B: ad_21 with poster prompt in opening 00:00–00:01"
+    ],
+    "varied": [
+     "Opening seconds: on-screen poster prompt placed before the clerk appears"
+    ],
+    "held_fixed": [
+     "London audience (scope_295, Facebook feed, iOS, mobile)",
+     "Copy and CTA",
+     "Offer and legal lines",
+     "Placement",
+     "Delivery dates from 2026-12-10",
+     "Spend of $23 per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if its cost per confirmed eligible gift claim is lower than A and its rejected-eligible-area claim rate stays at or below 8% after both arms settle on 2026-12-13. Otherwise keep A.",
+    "estimated_cost_usd": 46,
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "fits_deadline": true,
+    "timing_note": "Start 2026-12-10 (day zero); one full delivery day (19 of 24 people fit within the 21-per-arm daily assignment) plus two review days gives settlement on 2026-12-13, which meets the Dec 13 date. The result arrives after the 2026-12-11 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_138",
+    "detail": "Request: budget $181, secondary limit rejected_eligible_area_claim_rate <= 8%, decision deadline 2026-12-11."
+   },
+   {
+    "source_id": "scope_295",
+    "detail": "Greater London, eligible, scope cap $76; ad_21 funded $58 (ad-limit_22 binding cap)."
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "West Midlands, eligible, scope cap $77; ad_23 funded $77 (scope cap binding)."
+   },
+   {
+    "source_id": "ad-limit_22",
+    "detail": "Signed placement clearance effective 2026-12-08 for ad_21 in scope_295 at $58; media $23 per arm, no setup charge, 19 unique people per arm, 21 per arm daily, two review days, start 2026-12-10."
+   },
+   {
+    "source_id": "ad-limit_21",
+    "detail": "Provisional $68 limit superseded by the signed $58 limit ad-limit_22 on 2026-12-08."
+   },
+   {
+    "source_id": "delivery_762",
+    "detail": "ad_21 London: $112 spend, 24 confirmed claims, $4.67 per claim, 3/51 (5.88%) rejected-area rate passing the 8% limit; ad-limit_22 caps funding at $58."
+   },
+   {
+    "source_id": "outcome-report_1523",
+    "detail": "Confirmed 24 qualifying outcomes for ad_21 in scope_295."
+   },
+   {
+    "source_id": "secondary-report_831",
+    "detail": "ad_21 London rejected-area claims 3/51 = 5.88%, meets the limit."
+   },
+   {
+    "source_id": "delivery_764",
+    "detail": "ad_23 London: $112 spend, 31 confirmed claims, but 6/59 (10.17%) rejected-area rate fails the 8% limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_833",
+    "detail": "ad_23 London secondary 6/59 = 10.17%, above the 8% limit."
+   },
+   {
+    "source_id": "delivery_763",
+    "detail": "ad_23 West Midlands: $112 spend, 18 confirmed claims, $6.22 per claim, 3/48 (6.25%) passing; funded at scope cap $77."
+   },
+   {
+    "source_id": "secondary-report_832",
+    "detail": "ad_23 West Midlands rejected-area claims 3/48 = 6.25%, meets the limit."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative: static purple opening frame 00:00.0–00:00.6 with no clerk; clerk appears 00:00.6; 'Send a free gift secretly' sign 00:01.0–00:04.7; poster prompt appears only in ad copy."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Peer ad, benchmark only; not used for funding."
+   }
+  ],
+  "rationale": "Fund ad_21 in London at $58 (signed cap, $4.67 per confirmed claim, 5.88% rejected) and ad_23 in West Midlands at $77 (scope cap, $6.22 per claim, 6.25% rejected). London ad_23 fails the 8% limit at 10.17%. The London poster-prompt test costs $46, leaving $46 unallocated, and settles on Dec 13 but after the Dec 11 decision deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1853,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2609,
+   "stop_reason": "tool_use",
+   "seconds": 8.28,
+   "request_id": "req_011ChxMY3SodHjdyWZgiDa2u",
+   "cost_usd": 0.001336
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 706,
+   "cache_read_input_tokens": 10922,
+   "cache_creation_input_tokens": 4107,
+   "stop_reason": "tool_use",
+   "seconds": 3.8,
+   "request_id": "req_011ChxMYepJQJqyNssAqHqGV",
+   "cost_usd": 0.000976
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1868,
+   "cache_read_input_tokens": 15029,
+   "cache_creation_input_tokens": 797,
+   "stop_reason": "end_turn",
+   "seconds": 7.83,
+   "request_id": "req_011ChxMYw3s3D8keCiNpHGRL",
+   "cost_usd": 0.001184
+  }
+ ],
+ "seconds": 19.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 51
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 10.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 59
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 48
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening seconds (poster prompt)",
+    "proposed_change": "Open with a 1-second on-screen line “Look out for a poster near you” over the static purple Secret Santa frame, before the clerk appears, and keep the rest of the edit unchanged.",
+    "reference": "00:00.0–00:00.6 static purple frame with no clerk; 00:00.6 clerk appears; poster line currently only in ad copy, not on screen",
+    "reason": "The poster prompt is currently absent from the on-screen text, so viewers see it only in the ad copy. Moving it to the opening tests whether an earlier prompt finds more participating posters.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_21 current opening",
+     "B: ad_21 with poster prompt in opening 00:00–00:01"
+    ],
+    "varied": [
+     "Opening seconds: on-screen poster prompt placed before the clerk appears"
+    ],
+    "held_fixed": [
+     "London audience (scope_295, Facebook feed, iOS, mobile)",
+     "Copy and CTA",
+     "Offer and legal lines",
+     "Placement",
+     "Delivery dates from 2026-12-10",
+     "Spend of $23 per arm"
+    ],
+    "decision_rule": "Switch to B if its cost per confirmed eligible gift claim is lower than A and its rejected-eligible-area claim rate stays at or below 8% after both arms settle on 2026-12-13. Otherwise keep A.",
+    "estimated_cost_usd": 46,
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "fits_deadline": true,
+    "timing_note": "Start 2026-12-10 (day zero); one full delivery day (19 of 24 people fit within the 21-per-arm daily assignment) plus two review days gives settlement on 2026-12-13, which meets the Dec 13 date. The result arrives after the 2026-12-11 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_138",
+    "detail": "$181 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_295",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $76."
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "Eligible placement in West Midlands (Facebook facebook_feed, Android). Spend cap $77."
+   },
+   {
+    "source_id": "ad-limit_22",
+    "detail": "ad_21 in Greater London capped at $58. Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+   },
+   {
+    "source_id": "ad-limit_21",
+    "detail": "Provisional $68 limit superseded by the signed $58 limit ad-limit_22 on 2026-12-08."
+   },
+   {
+    "source_id": "delivery_762",
+    "detail": "ad_21 London: $112 spend, 24 confirmed claims, $4.67 per claim, 3/51 (5.88%) rejected-area rate passing the 8% limit; ad-limit_22 caps funding at $58."
+   },
+   {
+    "source_id": "outcome-report_1523",
+    "detail": "Greater London ad_21: 24 qualifying outcomes (reported 2026-12-01)."
+   },
+   {
+    "source_id": "secondary-report_831",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 3 of 51 over 3 days."
+   },
+   {
+    "source_id": "delivery_764",
+    "detail": "ad_23 London: $112 spend, 31 confirmed claims, but 6/59 (10.17%) rejected-area rate fails the 8% limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_833",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 6 of 59 over 3 days."
+   },
+   {
+    "source_id": "delivery_763",
+    "detail": "ad_23 West Midlands: $112 spend, 18 confirmed claims, $6.22 per claim, 3/48 (6.25%) passing; funded at scope cap $77."
+   },
+   {
+    "source_id": "secondary-report_832",
+    "detail": "West Midlands ad_23 rejected_eligible_area_claim_rate: 3 of 48 over 3 days."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative: static purple opening frame 00:00.0–00:00.6 with no clerk; clerk appears 00:00.6; 'Send a free gift secretly' sign 00:01.0–00:04.7; poster prompt appears only in ad copy."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Peer ad, benchmark only; not used for funding."
+   },
+   {
+    "source_id": "outcome-report_1527",
+    "detail": "Greater London ad_23: 31 qualifying outcomes (reported 2026-12-01)."
+   },
+   {
+    "source_id": "outcome-report_1525",
+    "detail": "West Midlands ad_23: 18 qualifying outcomes (reported 2026-12-01)."
+   }
+  ],
+  "rationale": "Fund ad_21 in London at $58 (signed cap, $4.67 per confirmed claim, 5.88% rejected) and ad_23 in West Midlands at $77 (scope cap, $6.22 per claim, 6.25% rejected). London ad_23 fails the 8% limit at 10.17%. The London poster-prompt test costs $46, leaving $46 unallocated, and settles on Dec 13 but after the Dec 11 decision deadline."
+ }
+}

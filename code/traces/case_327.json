@@ -1,0 +1,316 @@
+{
+ "case_id": "case_327",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2205"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2206"
+   },
+   "result_chars": 275,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1134"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_104"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2205"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2206"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1134"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_104"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_492",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_327",
+    "detail": "Request: $120 last budget, decision deadline 2026-11-20, success event first paid delivered eligible app order, at least 11 confirmed outcomes before funding an unproven option, secondary first_order_delivery_failure_rate <= 10%."
+   },
+   {
+    "source_id": "scope_492",
+    "detail": "Eligible Hyderabad/Pune-style Facebook feed scope for new app shoppers, scope cap $120."
+   },
+   {
+    "source_id": "delivery_1065",
+    "detail": "ad_86 delivery: $82.23 spend, 13 qualifying outcomes confirmed, $6.33 per outcome (82.23 / 13)."
+   },
+   {
+    "source_id": "outcome-report_2205",
+    "detail": "ad_86 qualifying count of 13 first paid delivered eligible app orders, reported 2026-11-11, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1134",
+    "detail": "ad_86 delivery failure 6/73 = 8.22%, reported 2026-11-11, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_104",
+    "detail": "ad_86 in scope_492 capped at $60, effective 2026-11-16, in effect at cutoff; blocks any further ad_86 spend."
+   },
+   {
+    "source_id": "delivery_1064",
+    "detail": "ad_85 delivery: $82.23 spend, 0 confirmed outcomes; outcome count null and pending."
+   },
+   {
+    "source_id": "outcome-report_2206",
+    "detail": "ad_85 outcome count pending: qualification review still open, settles 2026-11-21, one day after the 2026-11-20 deadline."
+   },
+   {
+    "source_id": "secondary-report_1133",
+    "detail": "ad_85 delivery failure 8/113 = 7.08%, confirmed, passes the limit, but its primary outcome is unconfirmed so it cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_86 at its $60 cap: 13 confirmed first orders at $6.33 each, with 8.22% delivery failures, under the 10% limit. Ad_85 has only a pending outcome count that settles 2026-11-21, after the 2026-11-20 deadline, so the remaining $60 stays unallocated today."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 739,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1806,
+   "stop_reason": "tool_use",
+   "seconds": 3.34,
+   "request_id": "req_011ChxMvNTAYsJ4TWG3a96NE",
+   "cost_usd": 0.000679
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1388,
+   "cache_read_input_tokens": 10119,
+   "cache_creation_input_tokens": 1248,
+   "stop_reason": "end_turn",
+   "seconds": 5.99,
+   "request_id": "req_011ChxMvcn8MJifC4GKjADYV",
+   "cost_usd": 0.000951
+  }
+ ],
+ "seconds": 9.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 113
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 73
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_327",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-17."
+   },
+   {
+    "source_id": "scope_492",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1065",
+    "detail": "ad_86 delivery: $82.23 spend, 13 qualifying outcomes confirmed, $6.33 per outcome (82.23 / 13)."
+   },
+   {
+    "source_id": "outcome-report_2205",
+    "detail": "Hyderabad ad_86: 13 qualifying outcomes (reported 2026-11-11)."
+   },
+   {
+    "source_id": "secondary-report_1134",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 6 of 73 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_104",
+    "detail": "ad_86 in Hyderabad capped at $60. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1064",
+    "detail": "ad_85 delivery: $82.23 spend, 0 confirmed outcomes; outcome count null and pending."
+   },
+   {
+    "source_id": "outcome-report_2206",
+    "detail": "Hyderabad ad_85: qualifying outcomes pending until 2026-11-21 (reported 2026-11-14)."
+   },
+   {
+    "source_id": "secondary-report_1133",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 8 of 113 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_86 at its $60 cap: 13 confirmed first orders at $6.33 each, with 8.22% delivery failures, under the 10% limit. Ad_85 has only a pending outcome count that settles 2026-11-21, after the 2026-11-20 deadline, so the remaining $60 stays unallocated today."
+ }
+}

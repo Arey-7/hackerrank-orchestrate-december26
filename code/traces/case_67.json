@@ -1,0 +1,360 @@
+{
+ "case_id": "case_67",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1695"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1696"
+   },
+   "result_chars": 348,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_912"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_913"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_843"
+   },
+   "result_chars": 1134,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_844"
+   },
+   "result_chars": 1007,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1695"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1696"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_912"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_913"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_843"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_844"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_349",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_67",
+    "detail": "Request: net value per paid, fulfilled Coastal Collection order after returns, $42 per outcome, return rate must be at or below 8%, $155 budget."
+   },
+   {
+    "source_id": "scope_349",
+    "detail": "New York, eligible, scope cap $155; the only eligible scope with candidates."
+   },
+   {
+    "source_id": "scope_350",
+    "detail": "Osaka, ineligible; ad_123 there (200 outcomes) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_844",
+    "detail": "ad_124 in scope_349: spend $958.08, 190 coastal orders placed (outcome funnel), 112 qualifying outcomes, cost per outcome $8.55, return rate 12/190 = 6.32%."
+   },
+   {
+    "source_id": "outcome-report_1695",
+    "detail": "ad_124 qualifying count 112, reported 2026-06-08, no measurement definition, not a signed review; it may still include returned or unfulfilled orders."
+   },
+   {
+    "source_id": "secondary-report_913",
+    "detail": "ad_124 return rate 12/190 = 6.32% over 7 days, reported 2026-06-11, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_843",
+    "detail": "ad_123 in scope_349: spend $958.08, 488 coastal orders placed, 80 qualifying outcomes after signed review, cost per outcome $11.98, return rate 28/488 = 5.74%."
+   },
+   {
+    "source_id": "outcome-report_1696",
+    "detail": "Signed review replacing the cumulative snapshot for ad_123 only: 80 outcomes, excluding returned, unfulfilled, or other-SKU orders."
+   },
+   {
+    "source_id": "secondary-report_912",
+    "detail": "ad_123 return rate 28/488 = 5.74% over 7 days, reported 2026-06-07, passes the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1692",
+    "detail": "Funnel step for ad_123: 488 coastal orders placed (not a qualifying outcome)."
+   },
+   {
+    "source_id": "outcome-report_1694",
+    "detail": "Funnel step for ad_124: 190 coastal orders placed (not a qualifying outcome)."
+   }
+  ],
+  "rationale": "Book ad_124 in New York for $155. Its 112 outcomes give net value $3,745.92, or $3.91 per dollar, with a 6.32% return rate under the 8% limit. The signed review for ad_123 counts 80 retained orders ($2.51 per dollar), so the disagreement is a counting difference. ad_124's 112 has no measurement definition, so ask for a signed review before the June 22 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 552,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2082,
+   "stop_reason": "tool_use",
+   "seconds": 2.6,
+   "request_id": "req_011ChxMPN21QRENr6AAouVLB",
+   "cost_usd": 0.00062
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2869,
+   "cache_read_input_tokens": 10395,
+   "cache_creation_input_tokens": 2050,
+   "stop_reason": "end_turn",
+   "seconds": 12.0,
+   "request_id": "req_011ChxMPZ6kocruC2qP1bsyj",
+   "cost_usd": 0.001795
+  }
+ ],
+ "seconds": 14.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "spend_usd": 958.08,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "net_value",
+     "value": 2401.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 488
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "spend_usd": 958.08,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 3745.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 190
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_67",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_349",
+    "detail": "Eligible placement in New York (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_350",
+    "detail": "Osaka, ineligible; ad_123 there (200 outcomes) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_844",
+    "detail": "ad_124 in scope_349: spend $958.08, 190 coastal orders placed (outcome funnel), 112 qualifying outcomes, cost per outcome $8.55, return rate 12/190 = 6.32%."
+   },
+   {
+    "source_id": "outcome-report_1695",
+    "detail": "New York ad_124: 112 qualifying outcomes (reported 2026-06-08)."
+   },
+   {
+    "source_id": "secondary-report_913",
+    "detail": "New York ad_124 coastal_collection_return_rate: 12 of 190 over 7 days."
+   },
+   {
+    "source_id": "delivery_843",
+    "detail": "ad_123 in scope_349: spend $958.08, 488 coastal orders placed, 80 qualifying outcomes after signed review, cost per outcome $11.98, return rate 28/488 = 5.74%."
+   },
+   {
+    "source_id": "outcome-report_1696",
+    "detail": "New York ad_123: 80 qualifying outcomes (reported 2026-06-10)."
+   },
+   {
+    "source_id": "secondary-report_912",
+    "detail": "New York ad_123 coastal_collection_return_rate: 28 of 488 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1692",
+    "detail": "Funnel step for ad_123: 488 coastal orders placed (not a qualifying outcome)."
+   },
+   {
+    "source_id": "outcome-report_1694",
+    "detail": "Funnel step for ad_124: 190 coastal orders placed (not a qualifying outcome)."
+   }
+  ],
+  "rationale": "Book ad_124 in New York for $155. Its 112 outcomes give net value $3,745.92, or $3.91 per dollar, with a 6.32% return rate under the 8% limit. The signed review for ad_123 counts 80 retained orders ($2.51 per dollar), so the disagreement is a counting difference. ad_124's 112 has no measurement definition, so ask for a signed review before the June 22 deadline."
+ }
+}

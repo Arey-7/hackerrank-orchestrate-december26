@@ -1,0 +1,495 @@
+{
+ "case_id": "case_452",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1296"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result_chars": 1877,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2084,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4749"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2285"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2260"
+   },
+   "result_chars": 991,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1296",
+      "ad_id": "ad_71"
+     }
+    ],
+    "budget_usd": 150,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 407,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_72"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_71"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4749"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2285"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2260"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1296",
+        "ad_id": "ad_71"
+       }
+      ],
+      "budget_usd": 150,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_1297",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override to baseline: ad_71 in scope_1296 is excluded because its copy and visible address name Nashik/Sambhajinagar rather than Parbhani, so ad_72 in scope_1297 takes the full $150.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "Parbhani parlour wording (ad copy and image headline)",
+    "proposed_change": "Keep the copy line 'Near a participating Amul parlour in Parbhani?' and the image address line 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI' visible in the shipped creative.",
+    "reference": "Copy: 'Near a participating Amul parlour in Parbhani?'. Image text: 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'.",
+    "reason": "These are the placement-approval elements. The ad meets the requirement, and the approved wording should not be edited out.",
+    "source_id": "ad_72"
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "Opening line order (name-first test)",
+    "proposed_change": "Test a version that leads with the parlour name and town, e.g. 'Amul Parlour, Parbhani: near you?', with the storefront kiosk image and CTA unchanged.",
+    "reference": "Ad_71 copy opens with 'In Panchvati, Nashik?' while its image shows a Sambhajinagar address, the location mismatch to fix.",
+    "reason": "Nothing in the records yet shows that naming the parlour first reduces location errors. Test it against the current wording on verified purchases and invalid-code rate.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_72 current copy (location named mid-sentence)",
+     "B: ad_72 with the Parbhani parlour name leading the copy"
+    ],
+    "varied": [
+     "Position of the parlour name and town in the opening copy line"
+    ],
+    "held_fixed": [
+     "Kiosk storefront image",
+     "Parbhani audience",
+     "facebook_feed mobile placement",
+     "Learn more CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per verified eligible in-store purchase is lower than A and invalid campaign code rate stays at or below 10% after both arms settle. Keep A if the result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Both arms need delivery and outcome settlement; no settlement dates are pending for the ad_72 reports, but a new test cannot report before the 2026-05-23 deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_452",
+    "detail": "Request: budget $150, cost per verified eligible in-store purchase, invalid_campaign_code_rate <= 10%, Parbhani placement approval rule."
+   },
+   {
+    "source_id": "scope_1297",
+    "detail": "Parbhani, Facebook feed, mobile iOS, eligible, scope cap $150."
+   },
+   {
+    "source_id": "scope_1296",
+    "detail": "Nashik, Android, eligible, scope cap $150; ad_71 there is excluded for not using Parbhani wording."
+   },
+   {
+    "source_id": "scope_1298",
+    "detail": "Nashik, not eligible; ad_73 is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_2260",
+    "detail": "ad_72 in scope_1297: spend $488.52, 96 verified purchases, cost per outcome $5.09."
+   },
+   {
+    "source_id": "outcome-report_4749",
+    "detail": "ad_72 qualifying count 96, reported 2026-03-01, confirmed, no settlement date, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_2285",
+    "detail": "ad_72 invalid_campaign_code_rate 24/300 = 8.0%, reported 2026-03-01, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Creative card: copy 'Near a participating Amul parlour in Parbhani?'; image headline 'ALL OF AMUL. ALL IN ONE PLACE.' with a Parbhani parlour address and a kiosk storefront."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative card: copy 'In Panchvati, Nashik?'; image address reads Waluj Mahanagar, Sambhajinagar, a location mismatch; fails the Parbhani wording requirement."
+   },
+   {
+    "source_id": "delivery_2259",
+    "detail": "ad_71 in scope_1296: spend $488.52, 96 verified purchases, cost per outcome $5.09, invalid code 24/312 = 7.69%; excluded by placement review."
+   },
+   {
+    "source_id": "outcome-report_4751",
+    "detail": "ad_73 qualifying count 132 in the ineligible Nashik scope; evidence only."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani for the full $150. It is the best passing ad that uses Parbhani wording, at $5.09 per verified purchase (96 purchases on $488.52) and 8.0% invalid codes (24/300), under the 10% limit. Ad_71 is excluded for its Nashik copy and Sambhajinagar address, which fail placement approval."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 807,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2281,
+   "stop_reason": "tool_use",
+   "seconds": 3.68,
+   "request_id": "req_011ChxND234RUSZJu5NPpdd6",
+   "cost_usd": 0.000772
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1083,
+   "cache_read_input_tokens": 10594,
+   "cache_creation_input_tokens": 3232,
+   "stop_reason": "tool_use",
+   "seconds": 5.7,
+   "request_id": "req_011ChxNDHmMwTgzfp5dhwR7E",
+   "cost_usd": 0.001052
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2539,
+   "cache_read_input_tokens": 13826,
+   "cache_creation_input_tokens": 1295,
+   "stop_reason": "end_turn",
+   "seconds": 10.85,
+   "request_id": "req_011ChxNDi9oiovKkF1UcLASF",
+   "cost_usd": 0.00157
+  }
+ ],
+ "seconds": 20.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1297"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1296"
+    },
+    "spend_usd": 488.52,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 312
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1297"
+    },
+    "spend_usd": 488.52,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 300
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "Parbhani parlour wording (ad copy and image headline)",
+    "proposed_change": "Keep the copy line 'Near a participating Amul parlour in Parbhani?' and the image address line 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI' visible in the shipped creative.",
+    "reference": "Copy: 'Near a participating Amul parlour in Parbhani?'. Image text: 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'.",
+    "reason": "These are the placement-approval elements. The ad meets the requirement, and the approved wording should not be edited out.",
+    "source_id": "ad_72"
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "Opening line order (name-first test)",
+    "proposed_change": "Test a version that leads with the parlour name and town, e.g. 'Amul Parlour, Parbhani: near you?', with the storefront kiosk image and CTA unchanged.",
+    "reference": "Ad_71 copy opens with 'In Panchvati, Nashik?' while its image shows a Sambhajinagar address, the location mismatch to fix.",
+    "reason": "Nothing in the records yet shows that naming the parlour first reduces location errors. Test it against the current wording on verified purchases and invalid-code rate.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_72 current copy (location named mid-sentence)",
+     "B: ad_72 with the Parbhani parlour name leading the copy"
+    ],
+    "varied": [
+     "Position of the parlour name and town in the opening copy line"
+    ],
+    "held_fixed": [
+     "Kiosk storefront image",
+     "Parbhani audience",
+     "facebook_feed mobile placement",
+     "Learn more CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per verified eligible in-store purchase is lower than A and invalid campaign code rate stays at or below 10% after both arms settle. Keep A if the result is unclear.",
+    "timing_note": "Both arms need delivery and outcome settlement; no settlement dates are pending for the ad_72 reports, but a new test cannot report before the 2026-05-23 deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_452",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-21."
+   },
+   {
+    "source_id": "scope_1297",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1296",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1298",
+    "detail": "Nashik, not eligible; ad_73 is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_2260",
+    "detail": "ad_72 in scope_1297: spend $488.52, 96 verified purchases, cost per outcome $5.09."
+   },
+   {
+    "source_id": "outcome-report_4749",
+    "detail": "Parbhani ad_72: 96 qualifying outcomes (reported 2026-03-01)."
+   },
+   {
+    "source_id": "secondary-report_2285",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 24 of 300 over 3 days."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Creative card: copy 'Near a participating Amul parlour in Parbhani?'; image headline 'ALL OF AMUL. ALL IN ONE PLACE.' with a Parbhani parlour address and a kiosk storefront."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative card: copy 'In Panchvati, Nashik?'; image address reads Waluj Mahanagar, Sambhajinagar, a location mismatch; fails the Parbhani wording requirement."
+   },
+   {
+    "source_id": "delivery_2259",
+    "detail": "ad_71 in scope_1296: spend $488.52, 96 verified purchases, cost per outcome $5.09, invalid code 24/312 = 7.69%; excluded by placement review."
+   },
+   {
+    "source_id": "outcome-report_4751",
+    "detail": "ad_73 qualifying count 132 in the ineligible Nashik scope; evidence only."
+   },
+   {
+    "source_id": "outcome-report_4747",
+    "detail": "Nashik ad_71: 96 qualifying outcomes (reported 2026-03-01)."
+   },
+   {
+    "source_id": "secondary-report_2284",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 24 of 312 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani for the full $150. It is the best passing ad that uses Parbhani wording, at $5.09 per verified purchase (96 purchases on $488.52) and 8.0% invalid codes (24/300), under the 10% limit. Ad_71 is excluded for its Nashik copy and Sambhajinagar address, which fail placement approval."
+ }
+}

@@ -1,0 +1,334 @@
+{
+ "case_id": "case_133",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2031 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2031"
+   },
+   "result_chars": 767,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2089"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4261"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2028"
+   },
+   "result_chars": 1113,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2090"
+   },
+   "result_chars": 200,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2031"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2089"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4261"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2028"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2090"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1130",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2031",
+    "detail": "Ad_54 delivery in ineligible scope_1129 (Northeast, eligible=0). Spend $260.88 and 375 clicks, but qualifying outcome is null and the secondary is null. Only landing funnel counts (outcome-report_4267, outcome-report_4268) are reported, both pending with no settlement date. Not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1129",
+    "detail": "Ineligible scope; evidence only. Not fundable."
+   },
+   {
+    "source_id": "scope_1131",
+    "detail": "West Coast scope, eligible=0. Ad_55 there shows 90 outcomes at $3.62 (delivery_2030, outcome-report_4265, secondary-report_2091 at 17.89%), but it cannot be funded."
+   },
+   {
+    "source_id": "delivery_2028",
+    "detail": "Ad_54 in eligible scope_1130: spend $276.24, 60 attended qualified demos (outcome-report_4261, reported 2026-01-11, settled), cost per outcome $4.60."
+   },
+   {
+    "source_id": "secondary-report_2089",
+    "detail": "Ad_54 no-show rate 21/114 = 18.42% (reported 2026-01-12, window 3 days), meets the <=20% limit. Denominator is demo_booked count (outcome-report_4260, 114)."
+   },
+   {
+    "source_id": "delivery_2029",
+    "detail": "Ad_55 in eligible scope_1130: spend $276.24, 48 qualifying outcomes (outcome-report_4263), cost per outcome $5.75, no-show 16/102 = 15.69% (secondary-report_2090) meets the limit. Second-best passing candidate."
+   },
+   {
+    "source_id": "scope_1130",
+    "detail": "Eligible scope with max spend $130, which equals the budget. Room for ad_54 is $130."
+   },
+   {
+    "source_id": "case_133",
+    "detail": "Request: budget $130, objective cost_per_outcome, no-show limit <=20%, count one attended demo per qualifying company."
+   }
+  ],
+  "rationale": "Book ad_54 in scope_1130 for the full $130. It has the lowest cost per attended qualified demo among passing candidates at $4.60 versus $5.75 for ad_55, with no-show at 18.42% within the 20% limit. The reference delivery_2031 is in an ineligible scope with no confirmed outcome, so it is not a usable benchmark."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 687,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2382,
+   "stop_reason": "tool_use",
+   "seconds": 3.23,
+   "request_id": "req_011ChxMXU2ddEMHYM3CHPmr6",
+   "cost_usd": 0.000725
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1658,
+   "cache_read_input_tokens": 10695,
+   "cache_creation_input_tokens": 1921,
+   "stop_reason": "end_turn",
+   "seconds": 7.4,
+   "request_id": "req_011ChxMXhqb7V12NhW9WEbFe",
+   "cost_usd": 0.001176
+  }
+ ],
+ "seconds": 10.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "spend_usd": 276.24,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 114
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "spend_usd": 276.24,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 102
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2031",
+    "detail": "Ad_54 delivery in ineligible scope_1129 (Northeast, eligible=0). Spend $260.88 and 375 clicks, but qualifying outcome is null and the secondary is null. Only landing funnel counts (outcome-report_4267, outcome-report_4268) are reported, both pending with no settlement date. Not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1129",
+    "detail": "Ineligible scope; evidence only. Not fundable."
+   },
+   {
+    "source_id": "scope_1131",
+    "detail": "West Coast scope, eligible=0. Ad_55 there shows 90 outcomes at $3.62 (delivery_2030, outcome-report_4265, secondary-report_2091 at 17.89%), but it cannot be funded."
+   },
+   {
+    "source_id": "delivery_2028",
+    "detail": "Ad_54 in eligible scope_1130: spend $276.24, 60 attended qualified demos (outcome-report_4261, reported 2026-01-11, settled), cost per outcome $4.60."
+   },
+   {
+    "source_id": "secondary-report_2089",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 21 of 114 over 3 days."
+   },
+   {
+    "source_id": "delivery_2029",
+    "detail": "Ad_55 in eligible scope_1130: spend $276.24, 48 qualifying outcomes (outcome-report_4263), cost per outcome $5.75, no-show 16/102 = 15.69% (secondary-report_2090) meets the limit. Second-best passing candidate."
+   },
+   {
+    "source_id": "scope_1130",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $130."
+   },
+   {
+    "source_id": "case_133",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-17."
+   },
+   {
+    "source_id": "outcome-report_4261",
+    "detail": "Northeast ad_54: 60 qualifying outcomes (reported 2026-01-11)."
+   },
+   {
+    "source_id": "outcome-report_4263",
+    "detail": "Northeast ad_55: 48 qualifying outcomes (reported 2026-01-11)."
+   },
+   {
+    "source_id": "secondary-report_2090",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 16 of 102 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_54 in scope_1130 for the full $130. It has the lowest cost per attended qualified demo among passing candidates at $4.60 versus $5.75 for ad_55, with no-show at 18.42% within the 20% limit. The reference delivery_2031 is in an ineligible scope with no confirmed outcome, so it is not a usable benchmark."
+ }
+}

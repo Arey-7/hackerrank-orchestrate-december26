@@ -1,0 +1,755 @@
+{
+ "case_id": "case_107",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_107"
+   },
+   "result_chars": 4698,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_574"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_575"
+   },
+   "result_chars": 1005,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_573"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 5902,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1204"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1206"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1202"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1208"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1204"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_666"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "case_107"
+   },
+   "result_chars": 35,
+   "error": "unknown source case_107"
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1207"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1209"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1205"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1203"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ab-test_107"
+   },
+   "result_chars": 38,
+   "error": "unknown source ab-test_107"
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3283,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_107"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_574"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_575"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_573"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_156"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1204"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1206"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1202"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1208"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1204"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_666"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "case_107"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1207"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1209"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1205"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1203"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ab-test_107"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope_id": "scope_160",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_156",
+    "element": "opening caption line",
+    "proposed_change": "Keep the caption line in a clean single-variable rerun against ad_41 in scope_160. Do not add new media or change the body copy, CTA or offer.",
+    "reference": "ad_156 copy opens with 'See what happens to your group chats when you switch to the Fold8.'; video 00:03.0–00:03.5 shows the 'switchers' text and product first visible at 00:07.0.",
+    "reason": "The caption is the only element ab-test_107 isolates, but the lift is not even across the two ad_156 batches: delivery_574 ran at $8.74 per retained order, worse than control, while delivery_575 ran at $1.82. The carry-forward claim needs a replicated rerun.",
+    "source_id": "ab-test_107"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
+    "arms": [
+     "arm_01 (ad_41, original first sentence)",
+     "arm_02 (ad_156, caption added before original first sentence)"
+    ],
+    "varied": [
+     "caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media",
+     "original body copy",
+     "scope_160 California market and Facebook feed",
+     "delivery dates 2026-03-13",
+     "mutually exclusive assignment roster",
+     "matched audit window"
+    ],
+    "finding": "Pooled, arm_02 (ad_156: delivery_574 + delivery_575, spend $582.48) gave 168 retained switcher orders at $3.47 each, and secondary 80/936 = 8.55% passed the 10% limit. Arm_01 (ad_41: delivery_573, spend $582.48) gave 80 at $7.28, and secondary 48/552 = 8.7% passed. Per batch, delivery_574 gave 40 at $8.74 (48/600 = 8.0%) and delivery_575 gave 128 at $1.82 (32/336 = 9.52%). The gain sits in one batch. Both arms passed the limit, all outcome and secondary reports are settled, and no signed revision changed a count. The reconciliation found one eligible assignment per subject and distinct eligible keys across the experiment, so the pooled count is valid. The caption is the only element isolated, but its effect is not yet replicated across batches.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 original first sentence",
+     "B: ad_156 caption before original first sentence"
+    ],
+    "varied": [
+     "caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "media",
+     "original body copy",
+     "CTA and offer",
+     "scope_160 audience and Facebook feed placement",
+     "delivery dates",
+     "spend split per arm",
+     "household eligibility roster with one assignment per subject"
+    ],
+    "finding": null,
+    "decision_rule": "Switch scope_160 to B only if, across two separately reported batches, B's cost per retained eligible Fold8 switcher order is lower than A's in both batches and pooled, and B's eligible_fold8_return_rate stays at or below 10% in each batch. Otherwise keep ad_156 as booked, or keep ad_41 if the pooled and batch results disagree.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The rerun cannot settle before the 2026-03-30 decision deadline, so it cannot change today's $160 booking. It is a follow-up to the campaign's next budget."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_107",
+    "detail": "Request: retained eligible Fold8 switcher order as the outcome; eligible_fold8_return_rate <= 10% limit; $160 budget; decision deadline 2026-03-30."
+   },
+   {
+    "source_id": "scope_160",
+    "detail": "California Facebook feed scope, eligible = 1, scope cap $160. Only scope funded."
+   },
+   {
+    "source_id": "scope_161",
+    "detail": "Texas scope marked ineligible. ad_42 there (delivery_576) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad_156",
+    "detail": "Samsung Fold8 group-chat ad. Pooled at scope_160: 168 retained orders, $3.47 per order, secondary 80/936 = 8.55%, passes the limit, all confirmed and settled. No ad limit known at cutoff, so the $160 scope cap is the only ceiling."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Same video with the original first sentence, at scope_160: 80 retained orders, $7.28 per order, secondary 48/552 = 8.7%, passes. Ranked second among eligible passing candidates."
+   },
+   {
+    "source_id": "ab-test_107",
+    "detail": "Completed test; arm_01 ad_41 vs arm_02 ad_156 caption. Assignment audit: independent roster reconciliation found one eligible assignment per subject, disjoint second batch, distinct eligible keys across the experiment."
+   },
+   {
+    "source_id": "delivery_573",
+    "detail": "ad_41 delivery, scope_160, $582.48 spend, 80 qualifying outcomes (outcome-report_1202, reported 2026-03-21, no settlement pending)."
+   },
+   {
+    "source_id": "delivery_574",
+    "detail": "ad_156 first treatment delivery: $349.44 spend, 40 retained orders at $8.74 (outcome-report_1204), 48/600 return rate = 8.0% (secondary-report_665). Worse than control on its own."
+   },
+   {
+    "source_id": "delivery_575",
+    "detail": "ad_156 second treatment batch: $233.04 spend, 128 retained orders at $1.82 (outcome-report_1206), 32/336 = 9.52% return rate (secondary-report_666). Source of most of the pooled gain."
+   },
+   {
+    "source_id": "delivery_576",
+    "detail": "ad_42 delivery in scope_161, Texas. Evidence only: ineligible scope."
+   },
+   {
+    "source_id": "outcome-report_1202",
+    "detail": "ad_41 retained-order count 80, reported 2026-03-21, measurement_definition null, settles_on null."
+   },
+   {
+    "source_id": "outcome-report_1204",
+    "detail": "ad_156 delivery_574 retained-order count 40, reported 2026-03-21, no revision or settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1206",
+    "detail": "ad_156 delivery_575 retained-order count 128, reported 2026-03-21, no revision or settlement pending."
+   },
+   {
+    "source_id": "secondary-report_664",
+    "detail": "ad_41 return rate 48/552 = 8.7%, reported 2026-03-24, settled."
+   },
+   {
+    "source_id": "secondary-report_665",
+    "detail": "ad_156 delivery_574 return rate 48/600 = 8.0%, reported 2026-03-24, settled."
+   },
+   {
+    "source_id": "secondary-report_666",
+    "detail": "ad_156 delivery_575 return rate 32/336 = 9.52%, reported 2026-03-24, settled."
+   },
+   {
+    "source_id": "outcome-report_1203",
+    "detail": "Funnel only: featured_fold8_order_placed 600 for delivery_574. Not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_1205",
+    "detail": "Funnel only: featured_fold8_order_placed 336 for delivery_575. Not a qualifying count."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Google Pixel peer, different outcome (completed messaging demo / next_step_started), audience 18+ and mixed scopes. Not comparable, so not used as a benchmark."
+   }
+  ],
+  "rationale": "Keep the full $160 on ad_156 in California. It is the best passing candidate at $3.47 per retained order versus $7.28 for ad_41, and its 8.55% return rate passes the 10% limit. The gain sits mostly in one batch, so rerun the caption against ad_41 before carrying it forward."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 543,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2276,
+   "stop_reason": "tool_use",
+   "seconds": 2.69,
+   "request_id": "req_011ChxMU2si8DhGVGPq8NqPY",
+   "cost_usd": 0.00064
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 758,
+   "cache_read_input_tokens": 10589,
+   "cache_creation_input_tokens": 8675,
+   "stop_reason": "tool_use",
+   "seconds": 3.66,
+   "request_id": "req_011ChxMUENGQufcTZ1a4F5x1",
+   "cost_usd": 0.001569
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1348,
+   "cache_read_input_tokens": 19264,
+   "cache_creation_input_tokens": 1499,
+   "stop_reason": "tool_use",
+   "seconds": 5.97,
+   "request_id": "req_011ChxMUW2rQx8zb9C9fvJvz",
+   "cost_usd": 0.001054
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 6189,
+   "cache_read_input_tokens": 20763,
+   "cache_creation_input_tokens": 3289,
+   "stop_reason": "end_turn",
+   "seconds": 26.14,
+   "request_id": "req_011ChxMUwaW5wft6r1JRiHqT",
+   "cost_usd": 0.003713
+  }
+ ],
+ "seconds": 38.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 936
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 552
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_156",
+    "element": "opening caption line",
+    "proposed_change": "Keep the caption line in a clean single-variable rerun against ad_41 in scope_160. Do not add new media or change the body copy, CTA or offer.",
+    "reference": "ad_156 copy opens with 'See what happens to your group chats when you switch to the Fold8.'; video 00:03.0–00:03.5 shows the 'switchers' text and product first visible at 00:07.0.",
+    "reason": "The caption is the only element ab-test_107 isolates, but the lift is not even across the two ad_156 batches: delivery_574 ran at $8.74 per retained order, worse than control, while delivery_575 ran at $1.82. The carry-forward claim needs a replicated rerun.",
+    "source_id": "ab-test_107"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
+    "arms": [
+     "arm_01 (ad_41, original first sentence)",
+     "arm_02 (ad_156, caption added before original first sentence)"
+    ],
+    "varied": [
+     "caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media",
+     "original body copy",
+     "scope_160 California market and Facebook feed",
+     "delivery dates 2026-03-13",
+     "mutually exclusive assignment roster",
+     "matched audit window"
+    ],
+    "finding": "Pooled, arm_02 (ad_156: delivery_574 + delivery_575, spend $582.48) gave 168 retained switcher orders at $3.47 each, and secondary 80/936 = 8.55% passed the 10% limit. Arm_01 (ad_41: delivery_573, spend $582.48) gave 80 at $7.28, and secondary 48/552 = 8.7% passed. Per batch, delivery_574 gave 40 at $8.74 (48/600 = 8.0%) and delivery_575 gave 128 at $1.82 (32/336 = 9.52%). The gain sits in one batch. Both arms passed the limit, all outcome and secondary reports are settled, and no signed revision changed a count. The reconciliation found one eligible assignment per subject and distinct eligible keys across the experiment, so the pooled count is valid. The caption is the only element isolated, but its effect is not yet replicated across batches."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 original first sentence",
+     "B: ad_156 caption before original first sentence"
+    ],
+    "varied": [
+     "caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "media",
+     "original body copy",
+     "CTA and offer",
+     "scope_160 audience and Facebook feed placement",
+     "delivery dates",
+     "spend split per arm",
+     "household eligibility roster with one assignment per subject"
+    ],
+    "decision_rule": "Switch scope_160 to B only if, across two separately reported batches, B's cost per retained eligible Fold8 switcher order is lower than A's in both batches and pooled, and B's eligible_fold8_return_rate stays at or below 10% in each batch. Otherwise keep ad_156 as booked, or keep ad_41 if the pooled and batch results disagree.",
+    "timing_note": "The rerun cannot settle before the 2026-03-30 decision deadline, so it cannot change today's $160 booking. It is a follow-up to the campaign's next budget."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_107",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-27."
+   },
+   {
+    "source_id": "scope_160",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_161",
+    "detail": "Texas scope marked ineligible. ad_42 there (delivery_576) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad_156",
+    "detail": "Samsung Fold8 group-chat ad. Pooled at scope_160: 168 retained orders, $3.47 per order, secondary 80/936 = 8.55%, passes the limit, all confirmed and settled. No ad limit known at cutoff, so the $160 scope cap is the only ceiling."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Same video with the original first sentence, at scope_160: 80 retained orders, $7.28 per order, secondary 48/552 = 8.7%, passes. Ranked second among eligible passing candidates."
+   },
+   {
+    "source_id": "ab-test_107",
+    "detail": "Completed test; arm_01 ad_41 vs arm_02 ad_156 caption. Assignment audit: independent roster reconciliation found one eligible assignment per subject, disjoint second batch, distinct eligible keys across the experiment."
+   },
+   {
+    "source_id": "delivery_573",
+    "detail": "ad_41 delivery, scope_160, $582.48 spend, 80 qualifying outcomes (outcome-report_1202, reported 2026-03-21, no settlement pending)."
+   },
+   {
+    "source_id": "delivery_574",
+    "detail": "ad_156 first treatment delivery: $349.44 spend, 40 retained orders at $8.74 (outcome-report_1204), 48/600 return rate = 8.0% (secondary-report_665). Worse than control on its own."
+   },
+   {
+    "source_id": "delivery_575",
+    "detail": "ad_156 second treatment batch: $233.04 spend, 128 retained orders at $1.82 (outcome-report_1206), 32/336 = 9.52% return rate (secondary-report_666). Source of most of the pooled gain."
+   },
+   {
+    "source_id": "delivery_576",
+    "detail": "ad_42 delivery in scope_161, Texas. Evidence only: ineligible scope."
+   },
+   {
+    "source_id": "outcome-report_1202",
+    "detail": "California ad_41: 80 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "outcome-report_1204",
+    "detail": "California ad_156: 40 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "outcome-report_1206",
+    "detail": "California ad_156: 128 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "secondary-report_664",
+    "detail": "California ad_41 eligible_fold8_return_rate: 48 of 552 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_665",
+    "detail": "California ad_156 eligible_fold8_return_rate: 48 of 600 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_666",
+    "detail": "California ad_156 eligible_fold8_return_rate: 32 of 336 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1203",
+    "detail": "Funnel only: featured_fold8_order_placed 600 for delivery_574. Not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_1205",
+    "detail": "Funnel only: featured_fold8_order_placed 336 for delivery_575. Not a qualifying count."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Google Pixel peer, different outcome (completed messaging demo / next_step_started), audience 18+ and mixed scopes. Not comparable, so not used as a benchmark."
+   }
+  ],
+  "rationale": "Keep the full $160 on ad_156 in California. It is the best passing candidate at $3.47 per retained order versus $7.28 for ad_41, and its 8.55% return rate passes the 10% limit. The gain sits mostly in one batch, so rerun the caption against ad_41 before carrying it forward."
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "case_id": "case_590",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1359"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2712"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1916,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1359"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2712"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_131"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_640",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_590",
+    "detail": "Request: optimize cost per verified first sandbox campaign published, with first sandbox publish failure rate at or below 10%, and $120 to allocate."
+   },
+   {
+    "source_id": "scope_640",
+    "detail": "Texas, eligible, scope cap $120; the only eligible scope in this case."
+   },
+   {
+    "source_id": "scope_641",
+    "detail": "New York, marked ineligible; ad_131 there (delivery_1292, 104 outcomes at $4.77, 9%) is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_1290",
+    "detail": "ad_131 delivery in scope_640: $397.12 spend."
+   },
+   {
+    "source_id": "outcome-report_2712",
+    "detail": "ad_131 in scope_640: 80 verified first sandbox campaigns published, confirmed, settled 2026-08-20; cost per outcome $4.96."
+   },
+   {
+    "source_id": "secondary-report_1359",
+    "detail": "ad_131 in scope_640: 21 failures over 210 first sandbox publish attempts = 10.0%, confirmed; passes the <=10% limit on equality."
+   },
+   {
+    "source_id": "delivery_1291",
+    "detail": "ad_132 delivery in scope_640: $397.12 spend, 60 outcomes at $6.62 each, 8% failure rate (outcome-report_2714, secondary-report_1360); passes but costs more per outcome."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Ad copy: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' CTA Learn More."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Ad copy: '3M+ views and no conversions? Smells a lot like bullspend.' CTA Try the campaign exercise."
+   }
+  ],
+  "rationale": "Fund ad_131 in Texas (scope_640) for the full $120. It has the lowest cost per verified first campaign published among passing candidates at $4.96, versus $6.62 for ad_132. Its 21/210 (10.0%) failure rate meets the 10% limit on equality, and both reports are confirmed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 436,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2015,
+   "stop_reason": "tool_use",
+   "seconds": 2.47,
+   "request_id": "req_011ChxNV5xebMrmi9UvqBLX6",
+   "cost_usd": 0.000553
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1272,
+   "cache_read_input_tokens": 10328,
+   "cache_creation_input_tokens": 1431,
+   "stop_reason": "end_turn",
+   "seconds": 5.82,
+   "request_id": "req_011ChxNVGYdbCyCLdv4p1HSC",
+   "cost_usd": 0.000918
+  }
+ ],
+ "seconds": 8.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 210
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_590",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-29."
+   },
+   {
+    "source_id": "scope_640",
+    "detail": "Eligible placement in Texas (LinkedIn linkedin_feed, Windows). Spend cap $120."
+   },
+   {
+    "source_id": "scope_641",
+    "detail": "New York, marked ineligible; ad_131 there (delivery_1292, 104 outcomes at $4.77, 9%) is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_1290",
+    "detail": "ad_131 delivery in scope_640: $397.12 spend."
+   },
+   {
+    "source_id": "outcome-report_2712",
+    "detail": "Texas ad_131: 80 qualifying outcomes (reported 2026-08-20)."
+   },
+   {
+    "source_id": "secondary-report_1359",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 21 of 210 over 3 days."
+   },
+   {
+    "source_id": "delivery_1291",
+    "detail": "ad_132 delivery in scope_640: $397.12 spend, 60 outcomes at $6.62 each, 8% failure rate (outcome-report_2714, secondary-report_1360); passes but costs more per outcome."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Ad copy: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' CTA Learn More."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Ad copy: '3M+ views and no conversions? Smells a lot like bullspend.' CTA Try the campaign exercise."
+   },
+   {
+    "source_id": "outcome-report_2714",
+    "detail": "Texas ad_132: 60 qualifying outcomes (reported 2026-08-20)."
+   },
+   {
+    "source_id": "secondary-report_1360",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 32 of 400 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_131 in Texas (scope_640) for the full $120. It has the lowest cost per verified first campaign published among passing candidates at $4.96, versus $6.62 for ad_132. Its 21/210 (10.0%) failure rate meets the 10% limit on equality, and both reports are confirmed."
+ }
+}

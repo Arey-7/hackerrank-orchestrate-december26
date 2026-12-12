@@ -1,0 +1,438 @@
+{
+ "case_id": "case_331",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_2187 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2187"
+   },
+   "result_chars": 856,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 5778,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result_chars": 1676,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2184"
+   },
+   "result_chars": 1137,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(2248/44,1)"
+   },
+   "result_chars": 47,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(3262/147,1)"
+   },
+   "result_chars": 48,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(438.52/44,2)"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2187"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_85"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2184"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(2248/44,1)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(3262/147,1)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(438.52/44,2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1243",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "opening copy line",
+    "proposed_change": "Name the actual first-order offer in the first line of the copy, as the Meesho peer does, and keep the PIN-code delivery check. Use only an offer confirmed for Flipkart's welcome offer.",
+    "reference": "Peer ad_91 copy: \"Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns\". ad_85 copy only says \"Check the first-order offer in the app\".",
+    "reason": "The peer leads with a concrete first-order benefit and delivery terms. Ad_85 hides the offer behind a click. Test the edit against cost per qualifying order and the 10% failure limit before changing the live copy.",
+    "source_id": "delivery_2187"
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "image brand cue",
+    "proposed_change": "Replace or overlay the image with a Flipkart-branded first-order visual, since the current frame shows only a Nike logo.",
+    "reference": "Creative card for ad_85: the only on-image text is the NIKE logo on the chest; no Flipkart branding or offer is visible.",
+    "reason": "The brand and offer are absent from the image, so the link to the Flipkart first-order offer rests on copy alone. Client brand must be visible in the creative.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_331",
+    "detail": "Case request: budget 120 USD, objective cost per outcome, success event first paid delivered eligible app order, secondary first order delivery failure rate <= 10%."
+   },
+   {
+    "source_id": "scope_1243",
+    "detail": "Only eligible Hyderabad iOS Facebook feed scope in the case; scope cap 120 USD, which equals the request budget."
+   },
+   {
+    "source_id": "scope_1244",
+    "detail": "Pune Android scope is ineligible, so it is not funded and not used to size spend."
+   },
+   {
+    "source_id": "delivery_2184",
+    "detail": "ad_85 in scope_1243: spend 778.61 USD, 147 qualifying outcomes (cost per outcome 5.30 USD), 2191 outbound clicks, 3262 interactions, 224 first orders started. Interactions per outcome 22.2 (calc)."
+   },
+   {
+    "source_id": "outcome-report_4588",
+    "detail": "Qualifying count of 147 reported 2026-11-15, confirmed; the report carries no measurement definition, so the count is used as the latest report for this delivery only."
+   },
+   {
+    "source_id": "secondary-report_2221",
+    "detail": "first_order_delivery_failure_rate 14/224 = 6.25%, window 3 days, reported 2026-11-15, confirmed, meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_2185",
+    "detail": "ad_86 in scope_1243: 119 outcomes at 6.54 USD each and 28/406 = 6.9% failure, passes but costs more per outcome than ad_85, so it takes no room because the scope cap binds on ad_85."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Meesho reference extract for ad_91 in scope_1242 (not a scope of this case): 2248 clicks, 2696 interactions, 44 outcomes at 9.97 USD each, outcome-report_4595 reported 2026-11-13. Its engagement_interaction event uses a 2026-10-28 to 2026-11-10 window, and it is a different brand and offer, so it cannot set Flipkart's engagement target."
+   },
+   {
+    "source_id": "scope_1242",
+    "detail": "Scope of delivery_2187; not in this case's scopes, so it is peer evidence only."
+   },
+   {
+    "source_id": "ad_88",
+    "detail": "Meesho peer ad with returning-shopper outcome and next-step events in other scopes; not comparable to first-order outcome."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho peer ad copy with a first-order offer and delivery terms, used as the creative idea source."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Creative card: Nike-branded polo on white background, no Flipkart branding or offer visible in the image."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad for $120, the full budget and scope cap, because it has the lowest cost per first delivered order at $5.30 and a 6.25% failure rate under the 10% limit. Meesho's delivery_2187 is a different brand, scope and window, so it cannot set Flipkart's engagement target; use delivery_2184's 22.2 interactions per outcome as the internal reference."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 347,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2075,
+   "stop_reason": "tool_use",
+   "seconds": 2.49,
+   "request_id": "req_011ChxMvmXjTSSQe5nUMiFFU",
+   "cost_usd": 0.000516
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2626,
+   "cache_read_input_tokens": 10388,
+   "cache_creation_input_tokens": 4512,
+   "stop_reason": "tool_use",
+   "seconds": 12.5,
+   "request_id": "req_011ChxMvxDRcZfX3wYJYPbVD",
+   "cost_usd": 0.001981
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2459,
+   "cache_read_input_tokens": 14900,
+   "cache_creation_input_tokens": 2771,
+   "stop_reason": "end_turn",
+   "seconds": 11.31,
+   "request_id": "req_011ChxMwsg6jv8vFArMrga9M",
+   "cost_usd": 0.001725
+  }
+ ],
+ "seconds": 26.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "spend_usd": 778.61,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 224
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "spend_usd": 778.61,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 406
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "opening copy line",
+    "proposed_change": "Name the actual first-order offer in the first line of the copy, as the Meesho peer does, and keep the PIN-code delivery check. Use only an offer confirmed for Flipkart's welcome offer.",
+    "reference": "Peer ad_91 copy: \"Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns\". ad_85 copy only says \"Check the first-order offer in the app\".",
+    "reason": "The peer leads with a concrete first-order benefit and delivery terms. Ad_85 hides the offer behind a click. Test the edit against cost per qualifying order and the 10% failure limit before changing the live copy.",
+    "source_id": "delivery_2187"
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "image brand cue",
+    "proposed_change": "Replace or overlay the image with a Flipkart-branded first-order visual, since the current frame shows only a Nike logo.",
+    "reference": "Creative card for ad_85: the only on-image text is the NIKE logo on the chest; no Flipkart branding or offer is visible.",
+    "reason": "The brand and offer are absent from the image, so the link to the Flipkart first-order offer rests on copy alone. Client brand must be visible in the creative.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_331",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_1243",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1244",
+    "detail": "Pune Android scope is ineligible, so it is not funded and not used to size spend."
+   },
+   {
+    "source_id": "delivery_2184",
+    "detail": "ad_85 in scope_1243: spend 778.61 USD, 147 qualifying outcomes (cost per outcome 5.30 USD), 2191 outbound clicks, 3262 interactions, 224 first orders started. Interactions per outcome 22.2 (calc)."
+   },
+   {
+    "source_id": "outcome-report_4588",
+    "detail": "Hyderabad ad_85: 147 qualifying outcomes (reported 2026-11-15)."
+   },
+   {
+    "source_id": "secondary-report_2221",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 14 of 224 over 3 days."
+   },
+   {
+    "source_id": "delivery_2185",
+    "detail": "ad_86 in scope_1243: 119 outcomes at 6.54 USD each and 28/406 = 6.9% failure, passes but costs more per outcome than ad_85, so it takes no room because the scope cap binds on ad_85."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Meesho reference extract for ad_91 in scope_1242 (not a scope of this case): 2248 clicks, 2696 interactions, 44 outcomes at 9.97 USD each, outcome-report_4595 reported 2026-11-13. Its engagement_interaction event uses a 2026-10-28 to 2026-11-10 window, and it is a different brand and offer, so it cannot set Flipkart's engagement target."
+   },
+   {
+    "source_id": "scope_1242",
+    "detail": "Scope of delivery_2187; not in this case's scopes, so it is peer evidence only."
+   },
+   {
+    "source_id": "ad_88",
+    "detail": "Meesho peer ad with returning-shopper outcome and next-step events in other scopes; not comparable to first-order outcome."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho peer ad copy with a first-order offer and delivery terms, used as the creative idea source."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Creative card: Nike-branded polo on white background, no Flipkart branding or offer visible in the image."
+   },
+   {
+    "source_id": "outcome-report_4590",
+    "detail": "Hyderabad ad_86: 119 qualifying outcomes (reported 2026-11-15)."
+   },
+   {
+    "source_id": "secondary-report_2222",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 28 of 406 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad for $120, the full budget and scope cap, because it has the lowest cost per first delivered order at $5.30 and a 6.25% failure rate under the 10% limit. Meesho's delivery_2187 is a different brand, scope and window, so it cannot set Flipkart's engagement target; use delivery_2184's 22.2 interactions per outcome as the internal reference."
+ }
+}

@@ -1,0 +1,474 @@
+{
+ "case_id": "case_585",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1956"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1954"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1955"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1887"
+   },
+   "result_chars": 1009,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1885"
+   },
+   "result_chars": 1009,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1886"
+   },
+   "result_chars": 1144,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3968"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3964"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3966"
+   },
+   "result_chars": 220,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1956"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1954"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1955"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1887"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1885"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1886"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3968"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3964"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3966"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_1035",
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_1036",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3964",
+    "detail": "ad_118 in scope_1035 (delivery_1885): 234 retained eligible Soundgear Clips orders, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_3968",
+    "detail": "ad_118 in scope_1036 (delivery_1887): 117 retained eligible orders, confirmed; $890.50 spend gives $7.61 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3966",
+    "detail": "ad_117 in scope_1035 (delivery_1886): 156 retained eligible orders, confirmed; $838.11 spend gives $5.37 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3969",
+    "detail": "ad_117 planning_deck_credited_outcomes count of 234 on delivery_1886 is a deck-credited funnel figure, not the qualifying count; it is not used."
+   },
+   {
+    "source_id": "secondary-report_1954",
+    "detail": "ad_118 scope_1035 return rate 22/330 = 6.67%, within the 10% limit, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1955",
+    "detail": "ad_117 scope_1035 return rate 55/725 = 7.59%, within the 10% limit, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1956",
+    "detail": "ad_118 scope_1036 return rate 55/755 = 7.28%, within the 10% limit, confirmed."
+   },
+   {
+    "source_id": "ad-limit_458",
+    "detail": "Ad limit for ad_118 in scope_1035: $75, in effect at 2026-07-15."
+   },
+   {
+    "source_id": "ad-limit_459",
+    "detail": "Ad limit for ad_117 in scope_1035: $75, in effect at 2026-07-15; scope_1035 room is used by ad_118."
+   },
+   {
+    "source_id": "scope_1035",
+    "detail": "California Instagram Stories scope, eligible, cap $75; filled by ad_118 at $75."
+   },
+   {
+    "source_id": "scope_1036",
+    "detail": "Florida Instagram Stories scope, eligible, cap $35; filled by ad_118 at $35. No ad limit record exists for ad_118 here."
+   },
+   {
+    "source_id": "delivery_1885",
+    "detail": "ad_118 delivery in scope_1035: $838.11 spend, 234 outcomes, $3.58 per outcome."
+   },
+   {
+    "source_id": "delivery_1886",
+    "detail": "ad_117 delivery in scope_1035: $838.11 spend, 156 outcomes, $5.37 per outcome."
+   },
+   {
+    "source_id": "delivery_1887",
+    "detail": "ad_118 delivery in scope_1036: $890.50 spend, 117 outcomes, $7.61 per outcome."
+   }
+  ],
+  "rationale": "Fund ad_118: $75 in California (retained-order cost $3.58, return rate 6.67%) and $35 in Florida (cost $7.61, return rate 7.28%), both within the 10% limit. The deck's 234 credited figure for ad_117 is not its qualifying count, which is 156 at $5.37 per outcome. Both eligible scopes are full, so $40 of the $150 budget stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1099,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2372,
+   "stop_reason": "tool_use",
+   "seconds": 4.2,
+   "request_id": "req_011ChxNUGimsTpSYmTsfPURn",
+   "cost_usd": 0.00093
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2365,
+   "cache_read_input_tokens": 10685,
+   "cache_creation_input_tokens": 3317,
+   "stop_reason": "end_turn",
+   "seconds": 9.31,
+   "request_id": "req_011ChxNUafGs36UVojsrwt3A",
+   "cost_usd": 0.001704
+  }
+ ],
+ "seconds": 13.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "spend_usd": 838.11,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 725
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "spend_usd": 838.11,
+    "qualifying_outcomes": 234,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 330
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "spend_usd": 890.5,
+    "qualifying_outcomes": 117,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 755
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3964",
+    "detail": "California ad_118: 234 qualifying outcomes (reported 2026-07-05)."
+   },
+   {
+    "source_id": "outcome-report_3968",
+    "detail": "Florida ad_118: 117 qualifying outcomes (reported 2026-07-05)."
+   },
+   {
+    "source_id": "outcome-report_3966",
+    "detail": "California ad_117: 156 qualifying outcomes (reported 2026-07-05)."
+   },
+   {
+    "source_id": "outcome-report_3969",
+    "detail": "ad_117 planning_deck_credited_outcomes count of 234 on delivery_1886 is a deck-credited funnel figure, not the qualifying count; it is not used."
+   },
+   {
+    "source_id": "secondary-report_1954",
+    "detail": "California ad_118 eligible_soundgear_clips_return_rate: 22 of 330 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1955",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 55 of 725 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1956",
+    "detail": "Florida ad_118 eligible_soundgear_clips_return_rate: 55 of 755 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_458",
+    "detail": "ad_118 in California capped at $75. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_459",
+    "detail": "ad_117 in California capped at $75. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "scope_1035",
+    "detail": "Eligible placement in California (Instagram instagram_stories, iOS). Spend cap $75."
+   },
+   {
+    "source_id": "scope_1036",
+    "detail": "Eligible placement in Florida (Instagram instagram_stories, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1885",
+    "detail": "ad_118 delivery in scope_1035: $838.11 spend, 234 outcomes, $3.58 per outcome."
+   },
+   {
+    "source_id": "delivery_1886",
+    "detail": "ad_117 delivery in scope_1035: $838.11 spend, 156 outcomes, $5.37 per outcome."
+   },
+   {
+    "source_id": "delivery_1887",
+    "detail": "ad_118 delivery in scope_1036: $890.50 spend, 117 outcomes, $7.61 per outcome."
+   },
+   {
+    "source_id": "case_585",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-15."
+   }
+  ],
+  "rationale": "Fund ad_118: $75 in California (retained-order cost $3.58, return rate 6.67%) and $35 in Florida (cost $7.61, return rate 7.28%), both within the 10% limit. The deck's 234 credited figure for ad_117 is not its qualifying count, which is 156 at $5.37 per outcome. Both eligible scopes are full, so $40 of the $150 budget stays unallocated."
+ }
+}

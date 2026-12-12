@@ -1,0 +1,330 @@
+{
+ "case_id": "case_559",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_559",
+  "campaign_id": "campaign_11",
+  "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2650"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2651"
+   },
+   "result_chars": 267,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1332"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_121"
+   },
+   "result_chars": 228,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1263"
+   },
+   "result_chars": 994,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2650"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2651"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1332"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_121"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1263"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_622",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_559",
+    "detail": "Request: $125 budget, net_value objective, $26 outcome value, retained_eligible_playset_order event, late_gift_delivery_rate <= 8%, decision deadline 2026-12-19."
+   },
+   {
+    "source_id": "scope_622",
+    "detail": "Only eligible scope for this case; scope cap $125."
+   },
+   {
+    "source_id": "delivery_1263",
+    "detail": "ad_51 delivery: spend $115.06, 13 qualifying outcomes, cost per outcome $8.85, 88 playset orders placed as the secondary denominator."
+   },
+   {
+    "source_id": "outcome-report_2650",
+    "detail": "ad_51 confirmed count of 13 retained_eligible_playset_order outcomes, reported 2026-12-12, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1332",
+    "detail": "ad_51 late_gift_delivery_rate 5/88 = 5.68%, confirmed, passes the <=8% limit."
+   },
+   {
+    "source_id": "ad-limit_121",
+    "detail": "ad_51 in scope_622 capped at $62, effective 2026-12-15, in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1262",
+    "detail": "ad_50 delivery in scope_622: spend $115.06, not funded."
+   },
+   {
+    "source_id": "outcome-report_2651",
+    "detail": "ad_50 qualifying count is null and pending; qualification review settles 2026-12-20, one day after the 2026-12-19 decision deadline, so it cannot change today's booking. Also only 0 confirmed outcomes against the 11 minimum."
+   },
+   {
+    "source_id": "secondary-report_1331",
+    "detail": "ad_50 late_gift_delivery_rate 6/99 = 6.06%, confirmed and passing, but the primary outcome is unconfirmed so it cannot be funded."
+   }
+  ],
+  "rationale": "Book $62 to ad_51 in scope_622, the only proven option: 13 confirmed retained orders clear the 11-outcome minimum, net value is $222.94 (1.94 per dollar), and late delivery is 5.68% against the 8% limit. The ad limit caps it at $62. The remaining $63 cannot go to ad_50, whose outcome settles 2026-12-20 after the 2026-12-19 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 812,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1912,
+   "stop_reason": "tool_use",
+   "seconds": 3.89,
+   "request_id": "req_011ChxNRaQZeU8z3so1Av95o",
+   "cost_usd": 0.000729
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1574,
+   "cache_read_input_tokens": 10225,
+   "cache_creation_input_tokens": 1793,
+   "stop_reason": "end_turn",
+   "seconds": 7.01,
+   "request_id": "req_011ChxNRs2BwFvTHosT9p1QH",
+   "cost_usd": 0.001114
+  }
+ ],
+ "seconds": 10.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "spend_usd": 115.06,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "net_value",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 99
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "spend_usd": 115.06,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "net_value",
+     "value": 222.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 88
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_559",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_622",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1263",
+    "detail": "ad_51 delivery: spend $115.06, 13 qualifying outcomes, cost per outcome $8.85, 88 playset orders placed as the secondary denominator."
+   },
+   {
+    "source_id": "outcome-report_2650",
+    "detail": "Northeast ad_51: 13 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_1332",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 5 of 88 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_121",
+    "detail": "ad_51 in Northeast capped at $62. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1262",
+    "detail": "ad_50 delivery in scope_622: spend $115.06, not funded."
+   },
+   {
+    "source_id": "outcome-report_2651",
+    "detail": "Northeast ad_50: qualifying outcomes pending until 2026-12-20 (reported 2026-12-13)."
+   },
+   {
+    "source_id": "secondary-report_1331",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 6 of 99 over 3 days."
+   }
+  ],
+  "rationale": "Book $62 to ad_51 in scope_622, the only proven option: 13 confirmed retained orders clear the 11-outcome minimum, net value is $222.94 (1.94 per dollar), and late delivery is 5.68% against the 8% limit. The ad limit caps it at $62. The remaining $63 cannot go to ad_50, whose outcome settles 2026-12-20 after the 2026-12-19 deadline."
+ }
+}

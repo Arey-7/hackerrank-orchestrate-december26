@@ -1,0 +1,378 @@
+{
+ "case_id": "case_196",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_196"
+   },
+   "result_chars": 3720,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_725"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_724"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 3712,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_196"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_725"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_724"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_170"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope_id": "scope_198",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: arm_01 keeps 'Planning dinners for the week?...' and arm_02 opens with 'Check grocery delivery for your ZIP code before building a basket.'"
+    ],
+    "held_fixed": [
+     "Atlanta Instagram feed audience and placement",
+     "delivery date 2026-06-19",
+     "media asset",
+     "offer",
+     "original body copy",
+     "Shop Now CTA",
+     "total arm spend $673.5"
+    ],
+    "finding": "Arm_02 (delivery_632, ad_170) had 132 confirmed fulfilled first orders at $5.10 each, versus 78 at $8.63 for arm_01 (delivery_631, ad_81). Both arms met the substitution limit: ad_170 at 48/528 (9.09%) and ad_81 at 60/678 (8.85%), against a limit of 10%. Both secondary results are settled, and the outcome counts were reported 2026-06-23 with no revision.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_196",
+    "detail": "Completed Atlanta test. Arm_02 (ad_170, opening line added) cost $5.10 per fulfilled first order versus $8.63 for arm_01 (ad_81). Both arms met the 10% substitution limit."
+   },
+   {
+    "source_id": "delivery_632",
+    "detail": "ad_170 in scope_198: spend $673.5, 132 qualifying outcomes, outcome-report_1320, substitution 48/528 = 9.09%."
+   },
+   {
+    "source_id": "delivery_631",
+    "detail": "ad_81 in scope_198: spend $673.5, 78 qualifying outcomes, outcome-report_1318, substitution 60/678 = 8.85%."
+   },
+   {
+    "source_id": "outcome-report_1320",
+    "detail": "ad_170 qualifying count of 132 fulfilled first grocery orders, reported 2026-06-23, settles_on null, no measurement revision."
+   },
+   {
+    "source_id": "outcome-report_1318",
+    "detail": "ad_81 qualifying count of 78 fulfilled first grocery orders, reported 2026-06-23, settles_on null, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_725",
+    "detail": "ad_170 substitution rate 48/528 over a 3-day window, reported 2026-06-29, settled, passes the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_724",
+    "detail": "ad_81 substitution rate 60/678 over a 3-day window, reported 2026-06-29, settled, passes the <=10% limit."
+   },
+   {
+    "source_id": "ad_170",
+    "detail": "Atlanta ad with the winning opening line 'Check grocery delivery for your ZIP code before building a basket.' already in its copy. Shop Now CTA. Its video has no Shop Now button visible."
+   },
+   {
+    "source_id": "scope_198",
+    "detail": "Atlanta Instagram feed scope, eligible, scope cap $160, the only funded scope."
+   },
+   {
+    "source_id": "scope_199",
+    "detail": "Chicago scope, ineligible. Ad_82 there is excluded from funding."
+   }
+  ],
+  "rationale": "Fund ad_170 at $160 in Atlanta. It already carries the tested opening line, which delivered $5.10 per fulfilled first order against $8.63 for the control, and its 9.09% substitution rate passes the 10% limit. The Atlanta edit is therefore already live in the winning ad, and the full $160 budget is used."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 513,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2188,
+   "stop_reason": "tool_use",
+   "seconds": 2.87,
+   "request_id": "req_011ChxMewfVK5DF2aPpM27nT",
+   "cost_usd": 0.000614
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2521,
+   "cache_read_input_tokens": 10501,
+   "cache_creation_input_tokens": 3867,
+   "stop_reason": "end_turn",
+   "seconds": 10.28,
+   "request_id": "req_011ChxMf9wB1Fuo96JrbT79j",
+   "cost_usd": 0.001849
+  }
+ ],
+ "seconds": 13.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 528
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 678
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: arm_01 keeps 'Planning dinners for the week?...' and arm_02 opens with 'Check grocery delivery for your ZIP code before building a basket.'"
+    ],
+    "held_fixed": [
+     "Atlanta Instagram feed audience and placement",
+     "delivery date 2026-06-19",
+     "media asset",
+     "offer",
+     "original body copy",
+     "Shop Now CTA",
+     "total arm spend $673.5"
+    ],
+    "finding": "Arm_02 (delivery_632, ad_170) had 132 confirmed fulfilled first orders at $5.10 each, versus 78 at $8.63 for arm_01 (delivery_631, ad_81). Both arms met the substitution limit: ad_170 at 48/528 (9.09%) and ad_81 at 60/678 (8.85%), against a limit of 10%. Both secondary results are settled, and the outcome counts were reported 2026-06-23 with no revision."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_196",
+    "detail": "Completed Atlanta test. Arm_02 (ad_170, opening line added) cost $5.10 per fulfilled first order versus $8.63 for arm_01 (ad_81). Both arms met the 10% substitution limit."
+   },
+   {
+    "source_id": "delivery_632",
+    "detail": "ad_170 in scope_198: spend $673.5, 132 qualifying outcomes, outcome-report_1320, substitution 48/528 = 9.09%."
+   },
+   {
+    "source_id": "delivery_631",
+    "detail": "ad_81 in scope_198: spend $673.5, 78 qualifying outcomes, outcome-report_1318, substitution 60/678 = 8.85%."
+   },
+   {
+    "source_id": "outcome-report_1320",
+    "detail": "Atlanta ad_170: 132 qualifying outcomes (reported 2026-06-23)."
+   },
+   {
+    "source_id": "outcome-report_1318",
+    "detail": "Atlanta ad_81: 78 qualifying outcomes (reported 2026-06-23)."
+   },
+   {
+    "source_id": "secondary-report_725",
+    "detail": "Atlanta ad_170 substitution_rate: 48 of 528 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_724",
+    "detail": "Atlanta ad_81 substitution_rate: 60 of 678 over 3 days."
+   },
+   {
+    "source_id": "ad_170",
+    "detail": "Atlanta ad with the winning opening line 'Check grocery delivery for your ZIP code before building a basket.' already in its copy. Shop Now CTA. Its video has no Shop Now button visible."
+   },
+   {
+    "source_id": "scope_198",
+    "detail": "Eligible placement in Atlanta (Instagram instagram_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_199",
+    "detail": "Chicago scope, ineligible. Ad_82 there is excluded from funding."
+   },
+   {
+    "source_id": "case_196",
+    "detail": "$160 budget, objective cost_per_outcome, substitution_rate <= 10%, evidence cutoff 2026-07-04."
+   }
+  ],
+  "rationale": "Fund ad_170 at $160 in Atlanta. It already carries the tested opening line, which delivered $5.10 per fulfilled first order against $8.63 for the control, and its 9.09% substitution rate passes the 10% limit. The Atlanta edit is therefore already live in the winning ad, and the full $160 budget is used."
+ }
+}

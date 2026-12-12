@@ -1,0 +1,430 @@
+{
+ "case_id": "case_41",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_41"
+   },
+   "result_chars": 3761,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_147"
+   },
+   "result_chars": 4046,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_634"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_633"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1144"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1142"
+   },
+   "result_chars": 208,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_41"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_147"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_634"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_633"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1144"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1142"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope_id": "scope_140",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opening line “Find a participating Secret Santa poster to start your gift claim.” ahead of the existing copy in the Greater London ad.",
+    "reference": "Ad copy line 1: “Find a participating Secret Santa poster to start your gift claim.”",
+    "reason": "In ab-test_41, the only changed element was this added opening line. It produced 175 confirmed claims at $3.80 each, against 77 claims at $8.64 for the control, at identical spend and audience. Secondary rate 6.86% passes the 8% limit.",
+    "source_id": "ab-test_41"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_41",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy (control opens “What if you could send a free gift…”; treatment opens “Find a participating Secret Santa poster to start your gift claim.”)"
+    ],
+    "held_fixed": [
+     "Greater London audience and scope_140 eligibility",
+     "Facebook feed placement, mobile iOS",
+     "Delivery date 2026-11-23",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA “Learn More”",
+     "Arm spend $665.35"
+    ],
+    "finding": "Arm B (ad_147, delivery_544) produced 175 confirmed claims at $3.80 per claim, with a rejected-eligible-area rate of 49/714 (6.86%, passes the 8% limit). Arm A (ad_21, delivery_543) produced 77 claims at $8.64 per claim, with 56/770 (7.27%, passes). Both outcome and secondary reports were confirmed with no settlement pending. The test isolates the copy edit to Greater London only, from a single delivery day, so the lift is observed in that one test and not yet proven across other markets.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_41",
+    "detail": "Completed test reported 2026-12-02; arm_01 = ad_21 control, arm_02 = ad_147 with added opening line; both on scope_140 on 2026-11-23."
+   },
+   {
+    "source_id": "delivery_544",
+    "detail": "ad_147 in scope_140: spend $665.35, 175 confirmed claims (outcome-report_1144), 49/714 rejected-area rate (secondary-report_634, 6.86%, meets limit)."
+   },
+   {
+    "source_id": "delivery_543",
+    "detail": "ad_21 in scope_140: spend $665.35, 77 confirmed claims (outcome-report_1142), 56/770 rejected-area rate (secondary-report_633, 7.27%, meets limit)."
+   },
+   {
+    "source_id": "outcome-report_1144",
+    "detail": "ad_147 confirmed_eligible_gift_claim count 175, reported 2026-11-26, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1142",
+    "detail": "ad_21 confirmed_eligible_gift_claim count 77, reported 2026-11-26, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_634",
+    "detail": "ad_147 rejected_eligible_area_claim_rate 49/714 = 6.86%, 3-day window, reported 2026-12-03, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_633",
+    "detail": "ad_21 rejected_eligible_area_claim_rate 56/770 = 7.27%, 3-day window, reported 2026-12-03, settles_on null."
+   },
+   {
+    "source_id": "scope_140",
+    "detail": "Greater London, eligible = 1, scope cap $135; the only eligible scope for repeating the edit."
+   },
+   {
+    "source_id": "scope_141",
+    "detail": "West Midlands, eligible = 0; its only candidate ad_23 is ineligible, so the edit cannot be repeated there under this case."
+   },
+   {
+    "source_id": "ad_147",
+    "detail": "Ad with the added opening line; creative card shows the Secret Santa postal clerk and the on-screen line ‘Send a free gift secretly’."
+   },
+   {
+    "source_id": "case_41",
+    "detail": "Request: question, budget $135, cost per confirmed eligible gift claim, 8% rejected-area limit, as_of 2026-12-12."
+   }
+  ],
+  "rationale": "Claim only that the opening-line edit lifted confirmed claims in Greater London: 175 at $3.80 versus 77 at $8.64 in ab-test_41, with the 6.86% rejected-area rate under the 8% limit. Fund ad_147 in scope_140 at the $135 cap. West Midlands is ineligible, so the edit cannot be repeated there and the rest of the budget stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 532,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2317,
+   "stop_reason": "tool_use",
+   "seconds": 3.07,
+   "request_id": "req_011ChxMLajtuD55gM6TwUUZd",
+   "cost_usd": 0.000639
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3323,
+   "cache_read_input_tokens": 10630,
+   "cache_creation_input_tokens": 4287,
+   "stop_reason": "end_turn",
+   "seconds": 14.27,
+   "request_id": "req_011ChxMLoBzqYMmWuvFreaSB",
+   "cost_usd": 0.002304
+  }
+ ],
+ "seconds": 17.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 175,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 714
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 770
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opening line “Find a participating Secret Santa poster to start your gift claim.” ahead of the existing copy in the Greater London ad.",
+    "reference": "Ad copy line 1: “Find a participating Secret Santa poster to start your gift claim.”",
+    "reason": "In ab-test_41, the only changed element was this added opening line. It produced 175 confirmed claims at $3.80 each, against 77 claims at $8.64 for the control, at identical spend and audience. Secondary rate 6.86% passes the 8% limit.",
+    "source_id": "ab-test_41"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_41",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy (control opens “What if you could send a free gift…”; treatment opens “Find a participating Secret Santa poster to start your gift claim.”)"
+    ],
+    "held_fixed": [
+     "Greater London audience and scope_140 eligibility",
+     "Facebook feed placement, mobile iOS",
+     "Delivery date 2026-11-23",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA “Learn More”",
+     "Arm spend $665.35"
+    ],
+    "finding": "Arm B (ad_147, delivery_544) produced 175 confirmed claims at $3.80 per claim, with a rejected-eligible-area rate of 49/714 (6.86%, passes the 8% limit). Arm A (ad_21, delivery_543) produced 77 claims at $8.64 per claim, with 56/770 (7.27%, passes). Both outcome and secondary reports were confirmed with no settlement pending. The test isolates the copy edit to Greater London only, from a single delivery day, so the lift is observed in that one test and not yet proven across other markets."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_41",
+    "detail": "Completed test reported 2026-12-02; arm_01 = ad_21 control, arm_02 = ad_147 with added opening line; both on scope_140 on 2026-11-23."
+   },
+   {
+    "source_id": "delivery_544",
+    "detail": "ad_147 in scope_140: spend $665.35, 175 confirmed claims (outcome-report_1144), 49/714 rejected-area rate (secondary-report_634, 6.86%, meets limit)."
+   },
+   {
+    "source_id": "delivery_543",
+    "detail": "ad_21 in scope_140: spend $665.35, 77 confirmed claims (outcome-report_1142), 56/770 rejected-area rate (secondary-report_633, 7.27%, meets limit)."
+   },
+   {
+    "source_id": "outcome-report_1144",
+    "detail": "Greater London ad_147: 175 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "outcome-report_1142",
+    "detail": "Greater London ad_21: 77 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "secondary-report_634",
+    "detail": "Greater London ad_147 rejected_eligible_area_claim_rate: 49 of 714 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_633",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 56 of 770 over 3 days."
+   },
+   {
+    "source_id": "scope_140",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_141",
+    "detail": "West Midlands, eligible = 0; its only candidate ad_23 is ineligible, so the edit cannot be repeated there under this case."
+   },
+   {
+    "source_id": "ad_147",
+    "detail": "Ad with the added opening line; creative card shows the Secret Santa postal clerk and the on-screen line ‘Send a free gift secretly’."
+   },
+   {
+    "source_id": "case_41",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-12."
+   }
+  ],
+  "rationale": "Claim only that the opening-line edit lifted confirmed claims in Greater London: 175 at $3.80 versus 77 at $8.64 in ab-test_41, with the 6.86% rejected-area rate under the 8% limit. Fund ad_147 in scope_140 at the $135 cap. West Midlands is ineligible, so the edit cannot be repeated there and the rest of the budget stays unallocated."
+ }
+}

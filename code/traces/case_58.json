@@ -1,0 +1,545 @@
+{
+ "case_id": "case_58",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 3,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_58"
+   },
+   "result_chars": 5106,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_697"
+   },
+   "result_chars": 1014,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_698"
+   },
+   "result_chars": 1226,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_699"
+   },
+   "result_chars": 1224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1450"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5213"
+   },
+   "result_chars": 320,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5215"
+   },
+   "result_chars": 320,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1987,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1916,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_58"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_697"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_698"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_699"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1450"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5213"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5215"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_184"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_131"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_241",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Original first sentence (arm_01) versus caption line 'Create a draft in the sandbox, then publish your first test campaign.' added before the original sentence (arm_02)"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media",
+     "original body copy",
+     "Texas market",
+     "LinkedIn feed channel",
+     "delivery dates",
+     "assignment roster",
+     "spend of 615.9 per arm"
+    ],
+    "finding": "arm_01 (ad_131, delivery_697): 55 verified first publications at 11.2 per outcome, 28/315 = 8.89% publish failures, passes the 10% limit, outcome confirmed. arm_02 (ad_184, delivery_698 and delivery_699): verified outcome count null, pending until 2026-09-01 (outcome-report_5213, outcome-report_5215), so no cost per outcome; failure 50/570 = 8.77% passes. Both arms' verified counts are open because migration reconciliation and the publisher check for both treatment batches are still open, and the dashboard rows (25 and 85) keyed to browser sessions are not the qualifying count.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "ad_184's verified count settles 2026-09-01, one day after the 2026-08-31 decision deadline, so it cannot change today's booking. Reconciliation of migrated draft IDs must finish first."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_131 current opening",
+     "B: ad_184 with the sandbox caption line added"
+    ],
+    "varied": [
+     "Caption line placed before the original first sentence, with verified campaign IDs as the only join key"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "LinkedIn feed desktop placement",
+     "offer and CTA",
+     "media",
+     "original body copy",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if, after the publisher check and migrated draft IDs settle, its verified cost per first campaign published is below A's 11.20 and its publish failure rate stays at or below 10%. Keep A if the verified count is unclear or B fails the limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "A rerun cannot produce settled results by 2026-08-31. The earliest settled verified count for the current arms is 2026-09-01, so the decision to fund ad_184 must wait for a later booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_58",
+    "detail": "Request: Texas enrollment decision, cost per outcome objective, failure rate limit 10%, decision deadline 2026-08-31."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Texas LinkedIn feed desktop scope, eligible, scope cap 120; the only funded scope."
+   },
+   {
+    "source_id": "scope_242",
+    "detail": "New York scope, ineligible; ad_132 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "scope_243",
+    "detail": "Unbooked reserve audience scope, ineligible; excluded from this placement."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "Completed comparison: arm_01 ad_131 (delivery_697) versus arm_02 ad_184 (delivery_698, delivery_699); both arms 615.9 spend, 35519 impressions."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "ad_131 in scope_241: 615.9 spend, 55 verified outcomes, cost per outcome 11.2."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "ad_131 verified first sandbox campaign published count 55, reported 2026-05-29, no settlement pending, no signed revision on this delivery."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "ad_131 publish failure 28/315 = 8.89%, confirmed, meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_698",
+    "detail": "ad_184 in scope_241: 369.55 spend, verified count null, settles 2026-09-01, 30/355 failures."
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "ad_184 delivery_698 verified count pending, settles 2026-09-01, migration reconciliation pending."
+   },
+   {
+    "source_id": "secondary-report_796",
+    "detail": "ad_184 delivery_698 publish failure 30/355 = 8.45%, meets limit, but does not offset the pending primary result."
+   },
+   {
+    "source_id": "delivery_699",
+    "detail": "ad_184 in scope_241: 246.35 spend, verified count null, settles 2026-09-01, 20/215 failures."
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "ad_184 delivery_699 verified count pending, settles 2026-09-01, migration reconciliation pending."
+   },
+   {
+    "source_id": "secondary-report_797",
+    "detail": "ad_184 delivery_699 publish failure 20/215 = 9.3%, meets limit."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Ad copy: New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "Ad copy adds Create a draft in the sandbox, then publish your first test campaign. before the original line; opening image shows a headline 'Cut the bull$pend.' with no product interface."
+   }
+  ],
+  "rationale": "Book ad_131 at 120 in Texas: 55 confirmed verified publications at 11.20 per outcome, with 8.89% publish failures under the 10% limit. Do not finance ad_184 today; its verified count settles 2026-09-01, after the 2026-08-31 deadline, so it cannot change this booking. Rerun the comparison keyed to verified campaign IDs once migration reconciliation settles."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 619,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2382,
+   "stop_reason": "tool_use",
+   "seconds": 2.67,
+   "request_id": "req_011ChxMMrDqeiiW6oahrqwPU",
+   "cost_usd": 0.000691
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4256,
+   "cache_read_input_tokens": 10695,
+   "cache_creation_input_tokens": 6338,
+   "stop_reason": "end_turn",
+   "seconds": 17.86,
+   "request_id": "req_011ChxMN3cwigrLDALSDf1Nr",
+   "cost_usd": 0.003027
+  }
+ ],
+ "seconds": 20.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 315
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 570
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Original first sentence (arm_01) versus caption line 'Create a draft in the sandbox, then publish your first test campaign.' added before the original sentence (arm_02)"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media",
+     "original body copy",
+     "Texas market",
+     "LinkedIn feed channel",
+     "delivery dates",
+     "assignment roster",
+     "spend of 615.9 per arm"
+    ],
+    "finding": "arm_01 (ad_131, delivery_697): 55 verified first publications at 11.2 per outcome, 28/315 = 8.89% publish failures, passes the 10% limit, outcome confirmed. arm_02 (ad_184, delivery_698 and delivery_699): verified outcome count null, pending until 2026-09-01 (outcome-report_5213, outcome-report_5215), so no cost per outcome; failure 50/570 = 8.77% passes. Both arms' verified counts are open because migration reconciliation and the publisher check for both treatment batches are still open, and the dashboard rows (25 and 85) keyed to browser sessions are not the qualifying count.",
+    "timing_note": "ad_184's verified count settles 2026-09-01, one day after the 2026-08-31 decision deadline, so it cannot change today's booking. Reconciliation of migrated draft IDs must finish first."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_131 current opening",
+     "B: ad_184 with the sandbox caption line added"
+    ],
+    "varied": [
+     "Caption line placed before the original first sentence, with verified campaign IDs as the only join key"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "LinkedIn feed desktop placement",
+     "offer and CTA",
+     "media",
+     "original body copy",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B only if, after the publisher check and migrated draft IDs settle, its verified cost per first campaign published is below A's 11.20 and its publish failure rate stays at or below 10%. Keep A if the verified count is unclear or B fails the limit.",
+    "fits_deadline": false,
+    "timing_note": "A rerun cannot produce settled results by 2026-08-31. The earliest settled verified count for the current arms is 2026-09-01, so the decision to fund ad_184 must wait for a later booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_58",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible placement in Texas (LinkedIn linkedin_feed, web). Spend cap $120."
+   },
+   {
+    "source_id": "scope_242",
+    "detail": "New York scope, ineligible; ad_132 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "scope_243",
+    "detail": "Unbooked reserve audience scope, ineligible; excluded from this placement."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "Completed comparison: arm_01 ad_131 (delivery_697) versus arm_02 ad_184 (delivery_698, delivery_699); both arms 615.9 spend, 35519 impressions."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "ad_131 in scope_241: 615.9 spend, 55 verified outcomes, cost per outcome 11.2."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "Texas ad_131: 55 qualifying outcomes (reported 2026-05-29)."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 28 of 315 over 3 days."
+   },
+   {
+    "source_id": "delivery_698",
+    "detail": "ad_184 in scope_241: 369.55 spend, verified count null, settles 2026-09-01, 30/355 failures."
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "Texas ad_184: qualifying outcomes pending until 2026-09-01 (reported 2026-08-28)."
+   },
+   {
+    "source_id": "secondary-report_796",
+    "detail": "Texas ad_184 first_sandbox_publish_failure_rate: 30 of 355 over 3 days."
+   },
+   {
+    "source_id": "delivery_699",
+    "detail": "ad_184 in scope_241: 246.35 spend, verified count null, settles 2026-09-01, 20/215 failures."
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "Texas ad_184: qualifying outcomes pending until 2026-09-01 (reported 2026-08-28)."
+   },
+   {
+    "source_id": "secondary-report_797",
+    "detail": "Texas ad_184 first_sandbox_publish_failure_rate: 20 of 215 over 3 days."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Ad copy: New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "Ad copy adds Create a draft in the sandbox, then publish your first test campaign. before the original line; opening image shows a headline 'Cut the bull$pend.' with no product interface."
+   }
+  ],
+  "rationale": "Book ad_131 at 120 in Texas: 55 confirmed verified publications at 11.20 per outcome, with 8.89% publish failures under the 10% limit. Do not finance ad_184 today; its verified count settles 2026-09-01, after the 2026-08-31 deadline, so it cannot change this booking. Rerun the comparison keyed to verified campaign IDs once migration reconciliation settles."
+ }
+}

@@ -1,0 +1,472 @@
+{
+ "case_id": "case_80",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_80"
+   },
+   "result_chars": 3888,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result_chars": 5175,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result_chars": 5101,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_667"
+   },
+   "result_chars": 1017,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_666"
+   },
+   "result_chars": 1018,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_80"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_178"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_107"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_667"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_666"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope_id": "scope_221",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "opening line",
+    "proposed_change": "Add the opening line 'Open the assigned Payment Link in test mode before starting checkout.' above the existing ad_107 copy, and keep the 'Sign Up' CTA, to isolate the copy edit.",
+    "reference": "ad_178 copy, first line: 'Open the assigned Payment Link in test mode before starting checkout.' (CTA 'Learn More' in ad_178 was also changed in ab-test_80)",
+    "reason": "ab-test_80 changed two things at once, the added opening line and the CTA from 'Sign Up' to 'Learn More'. The opening line alone has not been tested, so this arm isolates it while the CTA stays fixed.",
+    "source_id": "ab-test_80"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_80",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the copy and changed CTA from Sign Up to Learn More (two elements changed together)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery dates 2025-12-25",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend $369.9"
+    ],
+    "finding": "Arm A (delivery_666, ad_107) had 42 confirmed test checkouts at $8.81 each, with misrouting 3/303 (0.99%), meeting the 2% limit. Arm B (delivery_667, ad_178) had 84 at $4.40 each, with misrouting 3/315 (0.95%), also passing. Both arms spent $369.9 in US Eastern (scope_221). The drop in cost per checkout cannot be credited to the opening line alone, because the CTA changed too. The result applies only to scope_221, since scope_222 is ineligible.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 current copy with Sign Up",
+     "B: ad_107 with the opening line added and Sign Up"
+    ],
+    "varied": [
+     "Opening line in the ad copy"
+    ],
+    "held_fixed": [
+     "CTA Sign Up",
+     "Media asset",
+     "Audience (small merchants on assigned Payment Link exercise)",
+     "LinkedIn feed desktop placement",
+     "US Eastern scope_221",
+     "Offer",
+     "Dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Credit the opening line if arm B has a lower cost per confirmed test checkout than arm A once both settle, and live-mode misrouting stays at or below 2%. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_80",
+    "detail": "Request: credit a single creative edit for first completed assigned test-mode checkouts; objective cost per outcome; limit misrouting <= 2%."
+   },
+   {
+    "source_id": "ab-test_80",
+    "detail": "Completed test: arm_01 (ad_107 control, Sign Up) vs arm_02 (ad_178, added opening line and Learn More CTA), both in scope_221."
+   },
+   {
+    "source_id": "scope_221",
+    "detail": "US Eastern, LinkedIn feed desktop, eligible, scope cap $140. Only eligible scope where the test ran."
+   },
+   {
+    "source_id": "scope_222",
+    "detail": "US Pacific, ineligible. Ad_108 results there are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_666",
+    "detail": "ad_107 in scope_221: spend $369.9, 42 confirmed qualifying outcomes, $8.81 per outcome."
+   },
+   {
+    "source_id": "delivery_667",
+    "detail": "ad_178 in scope_221: spend $369.9, 84 confirmed qualifying outcomes, $4.40 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1388",
+    "detail": "Qualifying count 42 for ad_107 (delivery_666), no measurement definition, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_1390",
+    "detail": "Qualifying count 84 for ad_178 (delivery_667), no measurement definition, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_761",
+    "detail": "ad_107 live-mode misrouting 3/303 = 0.99%, meets <=2% limit, confirmed."
+   },
+   {
+    "source_id": "secondary-report_762",
+    "detail": "ad_178 live-mode misrouting 3/315 = 0.95%, meets <=2% limit, confirmed."
+   },
+   {
+    "source_id": "ad_178",
+    "detail": "Copy opens with 'Open the assigned Payment Link in test mode before starting checkout.' and CTA Learn More. Video opening scene 00:00.0-00:05.8 is the same as ad_107."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "Control copy starts 'Try the Payment Link workflow in test mode.' with CTA Sign Up."
+   }
+  ],
+  "rationale": "Fund ad_178 at $140 in scope_221, the only eligible scope, with $4.40 per confirmed checkout and 0.95% misrouting. The test changed the opening line and the CTA together, so the claim is the pair halved cost per checkout ($8.81 to $4.40), not the single edit. Repeat only in US Eastern, and run a copy-only test before crediting the line."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 400,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2210,
+   "stop_reason": "tool_use",
+   "seconds": 2.23,
+   "request_id": "req_011ChxMQrBSebFf2Gk5yYoHv",
+   "cost_usd": 0.00056
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3612,
+   "cache_read_input_tokens": 10523,
+   "cache_creation_input_tokens": 7532,
+   "stop_reason": "end_turn",
+   "seconds": 15.31,
+   "request_id": "req_011ChxMR1hwAR6ZTD9LsN2m2",
+   "cost_usd": 0.002853
+  }
+ ],
+ "seconds": 17.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 303
+    }
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 315
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "opening line",
+    "proposed_change": "Add the opening line 'Open the assigned Payment Link in test mode before starting checkout.' above the existing ad_107 copy, and keep the 'Sign Up' CTA, to isolate the copy edit.",
+    "reference": "ad_178 copy, first line: 'Open the assigned Payment Link in test mode before starting checkout.' (CTA 'Learn More' in ad_178 was also changed in ab-test_80)",
+    "reason": "ab-test_80 changed two things at once, the added opening line and the CTA from 'Sign Up' to 'Learn More'. The opening line alone has not been tested, so this arm isolates it while the CTA stays fixed.",
+    "source_id": "ab-test_80"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_80",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the copy and changed CTA from Sign Up to Learn More (two elements changed together)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery dates 2025-12-25",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend $369.9"
+    ],
+    "finding": "Arm A (delivery_666, ad_107) had 42 confirmed test checkouts at $8.81 each, with misrouting 3/303 (0.99%), meeting the 2% limit. Arm B (delivery_667, ad_178) had 84 at $4.40 each, with misrouting 3/315 (0.95%), also passing. Both arms spent $369.9 in US Eastern (scope_221). The drop in cost per checkout cannot be credited to the opening line alone, because the CTA changed too. The result applies only to scope_221, since scope_222 is ineligible."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 current copy with Sign Up",
+     "B: ad_107 with the opening line added and Sign Up"
+    ],
+    "varied": [
+     "Opening line in the ad copy"
+    ],
+    "held_fixed": [
+     "CTA Sign Up",
+     "Media asset",
+     "Audience (small merchants on assigned Payment Link exercise)",
+     "LinkedIn feed desktop placement",
+     "US Eastern scope_221",
+     "Offer",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Credit the opening line if arm B has a lower cost per confirmed test checkout than arm A once both settle, and live-mode misrouting stays at or below 2%. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_80",
+    "detail": "$140 budget, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-24."
+   },
+   {
+    "source_id": "ab-test_80",
+    "detail": "Completed test: arm_01 (ad_107 control, Sign Up) vs arm_02 (ad_178, added opening line and Learn More CTA), both in scope_221."
+   },
+   {
+    "source_id": "scope_221",
+    "detail": "Eligible placement in US Eastern (LinkedIn linkedin_feed, web). Spend cap $140."
+   },
+   {
+    "source_id": "scope_222",
+    "detail": "US Pacific, ineligible. Ad_108 results there are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_666",
+    "detail": "ad_107 in scope_221: spend $369.9, 42 confirmed qualifying outcomes, $8.81 per outcome."
+   },
+   {
+    "source_id": "delivery_667",
+    "detail": "ad_178 in scope_221: spend $369.9, 84 confirmed qualifying outcomes, $4.40 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1388",
+    "detail": "US Eastern ad_107: 42 qualifying outcomes (reported 2025-12-28)."
+   },
+   {
+    "source_id": "outcome-report_1390",
+    "detail": "US Eastern ad_178: 84 qualifying outcomes (reported 2025-12-28)."
+   },
+   {
+    "source_id": "secondary-report_761",
+    "detail": "US Eastern ad_107 live_mode_misrouting_rate: 3 of 303 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_762",
+    "detail": "US Eastern ad_178 live_mode_misrouting_rate: 3 of 315 over 3 days."
+   },
+   {
+    "source_id": "ad_178",
+    "detail": "Copy opens with 'Open the assigned Payment Link in test mode before starting checkout.' and CTA Learn More. Video opening scene 00:00.0-00:05.8 is the same as ad_107."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "Control copy starts 'Try the Payment Link workflow in test mode.' with CTA Sign Up."
+   }
+  ],
+  "rationale": "Fund ad_178 at $140 in scope_221, the only eligible scope, with $4.40 per confirmed checkout and 0.95% misrouting. The test changed the opening line and the CTA together, so the claim is the pair halved cost per checkout ($8.81 to $4.40), not the single edit. Repeat only in US Eastern, and run a copy-only test before crediting the line."
+ }
+}

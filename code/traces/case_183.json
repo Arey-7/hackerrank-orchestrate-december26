@@ -1,0 +1,512 @@
+{
+ "case_id": "case_183",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_183",
+  "campaign_id": "campaign_11",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3074"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3076"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3078"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3080"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1530"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1531"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1532"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1533"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1461"
+   },
+   "result_chars": 987,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1464"
+   },
+   "result_chars": 987,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_750"
+   },
+   "result_chars": 289,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_749"
+   },
+   "result_chars": 290,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3074"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3076"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3078"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3080"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1530"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1531"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1532"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1533"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1461"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1464"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_750"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_749"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_749",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_183",
+    "detail": "Request: $125 budget, net_value objective, $26 outcome value, late_gift_delivery_rate <= 8% limit."
+   },
+   {
+    "source_id": "scope_749",
+    "detail": "Eligible Northeast iOS mobile scope with $125 scope cap; ad_50 funded here at $125."
+   },
+   {
+    "source_id": "delivery_1461",
+    "detail": "ad_50 in scope_749: $606.42 spend, 132 retained eligible playset orders, net value $2,825.58 ($4.66 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_3074",
+    "detail": "Confirmed retained_eligible_playset_order count of 132 for delivery_1461, reported 2026-12-07, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1530",
+    "detail": "late_gift_delivery_rate 12/336 = 3.57% for delivery_1461, passes the 8% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_1462",
+    "detail": "ad_51 in scope_749: 84 outcomes, $1,577.58 net value ($2.60 per dollar); lower value per dollar than ad_50 in the same scope."
+   },
+   {
+    "source_id": "scope_750",
+    "detail": "Eligible Northeast desktop web scope with scope cap $0, so it cannot be funded despite ad_51 returning $5.69 per dollar in delivery_1464 (outcome-report_3080, secondary-report_1533 at 18/396 = 4.55%)."
+   },
+   {
+    "source_id": "scope_751",
+    "detail": "Midwest Android scope is ineligible; ad_50 ($1.41 per dollar) and ad_51 ($3.63 per dollar) there are evidence only."
+   }
+  ],
+  "rationale": "Fund ad_50 in the eligible Northeast iOS mobile scope at the full $125. It returns $4.66 net per dollar, with 132 retained orders and 3.57% late deliveries, under the 8% limit. The desktop scope has a $0 cap, so its stronger ad_51 result cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 718,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3119,
+   "stop_reason": "tool_use",
+   "seconds": 3.44,
+   "request_id": "req_011ChxMdfR9wLmQ2zYRe7GAp",
+   "cost_usd": 0.000832
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 915,
+   "cache_read_input_tokens": 11432,
+   "cache_creation_input_tokens": 1626,
+   "stop_reason": "tool_use",
+   "seconds": 4.82,
+   "request_id": "req_011ChxMdv8C44BFFLJdNC8iX",
+   "cost_usd": 0.000775
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1180,
+   "cache_read_input_tokens": 13058,
+   "cache_creation_input_tokens": 2171,
+   "stop_reason": "end_turn",
+   "seconds": 4.78,
+   "request_id": "req_011ChxMeGigixNQXDiNdc2Zc",
+   "cost_usd": 0.000992
+  }
+ ],
+ "seconds": 13.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "net_value",
+     "value": 2825.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 3.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 336
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "value": 1577.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 306
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_750"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "net_value",
+     "value": 1421.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 996
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_750"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "net_value",
+     "value": 3449.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 396
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_183",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_749",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1461",
+    "detail": "ad_50 in scope_749: $606.42 spend, 132 retained eligible playset orders, net value $2,825.58 ($4.66 per dollar)."
+   },
+   {
+    "source_id": "outcome-report_3074",
+    "detail": "Northeast ad_50: 132 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_1530",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 12 of 336 over 3 days."
+   },
+   {
+    "source_id": "delivery_1462",
+    "detail": "ad_51 in scope_749: 84 outcomes, $1,577.58 net value ($2.60 per dollar); lower value per dollar than ad_50 in the same scope."
+   },
+   {
+    "source_id": "scope_750",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $0."
+   },
+   {
+    "source_id": "scope_751",
+    "detail": "Midwest Android scope is ineligible; ad_50 ($1.41 per dollar) and ad_51 ($3.63 per dollar) there are evidence only."
+   },
+   {
+    "source_id": "outcome-report_3076",
+    "detail": "Northeast ad_51: 84 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_1531",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 18 of 306 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3078",
+    "detail": "Northeast ad_50: 78 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_1532",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 60 of 996 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3080",
+    "detail": "Northeast ad_51: 156 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_1533",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 18 of 396 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_50 in the eligible Northeast iOS mobile scope at the full $125. It returns $4.66 net per dollar, with 132 retained orders and 3.57% late deliveries, under the 8% limit. The desktop scope has a $0 cap, so its stronger ad_51 result cannot be funded."
+ }
+}

@@ -1,0 +1,456 @@
+{
+ "case_id": "case_552",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_552",
+  "campaign_id": "campaign_14",
+  "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 667,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1927"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1928"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1929"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3905"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3907"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3909"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1860"
+   },
+   "result_chars": 1023,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result_chars": 2484,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1927"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1928"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1929"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3905"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3907"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3909"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1860"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_64"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1013",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1014",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_552",
+    "detail": "Request: cost per eligible_attributed_first_app_open, budget $140, install_eligibility_rejection_rate <= 5%, decision deadline 2026-09-18."
+   },
+   {
+    "source_id": "scope_1013",
+    "detail": "Designated area A, Facebook feed, iOS, eligible, scope cap $70. Filled by ad_63 at $70."
+   },
+   {
+    "source_id": "scope_1014",
+    "detail": "Designated area B, Facebook feed, Android, eligible, scope cap $35. Filled by ad_64 at $35."
+   },
+   {
+    "source_id": "delivery_1858",
+    "detail": "ad_63 in scope_1013: spend $1118.74, 210 confirmed outcomes (outcome-report_3905), $5.33 per outcome."
+   },
+   {
+    "source_id": "delivery_1859",
+    "detail": "ad_64 in scope_1013: spend $1118.74, 126 confirmed outcomes (outcome-report_3907), $8.88 per outcome. Not funded there because ad_63 has the better cost and fills the $70 scope cap."
+   },
+   {
+    "source_id": "delivery_1860",
+    "detail": "ad_64 in scope_1014: spend $1188.60, 84 confirmed outcomes (outcome-report_3909), $14.15 per outcome, 14/742 = 1.89% rejection rate."
+   },
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "Qualifying count 210 for delivery_1858, reported 2026-05-30, no settlement pending, no measurement definition change."
+   },
+   {
+    "source_id": "outcome-report_3907",
+    "detail": "Qualifying count 126 for delivery_1859, reported 2026-05-30, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "Qualifying count 84 for delivery_1860, reported 2026-05-30, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1927",
+    "detail": "ad_63 rejection rate 14/546 = 2.56% (delivery_1858), reported 2026-05-31, settled, passes the 5% limit."
+   },
+   {
+    "source_id": "secondary-report_1928",
+    "detail": "ad_64 rejection rate 30/1150 = 2.61% in scope_1013 (delivery_1859), reported 2026-06-01, settled, passes."
+   },
+   {
+    "source_id": "secondary-report_1929",
+    "detail": "ad_64 rejection rate 14/742 = 1.89% in scope_1014 (delivery_1860), reported 2026-06-01, settled, passes."
+   },
+   {
+    "source_id": "ad-limit_424",
+    "detail": "Placement approval capping ad_63 in scope_1013 at $70, effective 2026-09-15, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_425",
+    "detail": "Placement approval capping ad_64 in scope_1013 at $70, effective 2026-09-15, in effect at cutoff. Not binding because the scope cap is $70."
+   }
+  ],
+  "rationale": "Fund ad_63 in designated area A at $70, the best passing cost of $5.33 per first app open with 2.56% rejections. Fund ad_64 in area B at $35, $14.15 per open with 1.89% rejections. Both scope caps are full, so $35 of the $140 stays unallocated, and all results pass the 5% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1101,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2323,
+   "stop_reason": "tool_use",
+   "seconds": 4.61,
+   "request_id": "req_011ChxNQbtaafxE1HSr83omL",
+   "cost_usd": 0.000924
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1859,
+   "cache_read_input_tokens": 10636,
+   "cache_creation_input_tokens": 3318,
+   "stop_reason": "end_turn",
+   "seconds": 7.37,
+   "request_id": "req_011ChxNQwbFHqfYnpbdWTkYg",
+   "cost_usd": 0.001451
+  }
+ ],
+ "seconds": 12.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 546
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 1150
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "spend_usd": 1188.6,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 742
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_552",
+    "detail": "$140 budget, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-16."
+   },
+   {
+    "source_id": "scope_1013",
+    "detail": "Eligible placement in designated area A (Facebook facebook_feed, iOS). Spend cap $70."
+   },
+   {
+    "source_id": "scope_1014",
+    "detail": "Eligible placement in designated area B (Facebook facebook_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1858",
+    "detail": "ad_63 in scope_1013: spend $1118.74, 210 confirmed outcomes (outcome-report_3905), $5.33 per outcome."
+   },
+   {
+    "source_id": "delivery_1859",
+    "detail": "ad_64 in scope_1013: spend $1118.74, 126 confirmed outcomes (outcome-report_3907), $8.88 per outcome. Not funded there because ad_63 has the better cost and fills the $70 scope cap."
+   },
+   {
+    "source_id": "delivery_1860",
+    "detail": "ad_64 in scope_1014: spend $1188.60, 84 confirmed outcomes (outcome-report_3909), $14.15 per outcome, 14/742 = 1.89% rejection rate."
+   },
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "designated area A ad_63: 210 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "outcome-report_3907",
+    "detail": "designated area A ad_64: 126 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "designated area B ad_64: 84 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "secondary-report_1927",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 14 of 546 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1928",
+    "detail": "designated area A ad_64 install_eligibility_rejection_rate: 30 of 1150 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1929",
+    "detail": "designated area B ad_64 install_eligibility_rejection_rate: 14 of 742 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_424",
+    "detail": "ad_63 in designated area A capped at $70. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_425",
+    "detail": "ad_64 in designated area A capped at $70. Placement approval for this variant and segment."
+   }
+  ],
+  "rationale": "Fund ad_63 in designated area A at $70, the best passing cost of $5.33 per first app open with 2.56% rejections. Fund ad_64 in area B at $35, $14.15 per open with 1.89% rejections. Both scope caps are full, so $35 of the $140 stays unallocated, and all results pass the 5% limit."
+ }
+}

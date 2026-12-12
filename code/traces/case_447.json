@@ -1,0 +1,324 @@
+{
+ "case_id": "case_447",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_447",
+  "campaign_id": "campaign_01",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 644,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3650"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1805"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3648"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1804"
+   },
+   "result_chars": 203,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3650"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1805"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3648"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1804"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_930",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_447",
+    "detail": "Request: fund verified eligible kit requests within the $120 budget, with rejection rate at or below 12%."
+   },
+   {
+    "source_id": "scope_930",
+    "detail": "Only eligible scope (NYC desktop/web); scope cap $120 equals the budget."
+   },
+   {
+    "source_id": "scope_929",
+    "detail": "Ineligible (eligible=0); evidence only, not funded."
+   },
+   {
+    "source_id": "scope_931",
+    "detail": "Ineligible (eligible=0, Chicago Android); evidence only, not funded."
+   },
+   {
+    "source_id": "delivery_1736",
+    "detail": "ad_05 in scope_930: $259.88 spend, 84 confirmed eligible kit requests, $3.09 per request."
+   },
+   {
+    "source_id": "outcome-report_3650",
+    "detail": "Confirmed count of 84 for ad_05 in scope_930, reported 2025-12-05, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1805",
+    "detail": "ad_05 in scope_930: 27/258 = 10.47% rejection, within the 12% limit, reported 2025-12-08, no pending settlement."
+   },
+   {
+    "source_id": "delivery_1735",
+    "detail": "ad_01 in scope_930: $259.88 spend, 32 confirmed requests, $8.12 per request, passes the limit at 9.88%."
+   },
+   {
+    "source_id": "outcome-report_3648",
+    "detail": "Confirmed count of 32 for ad_01 in scope_930, reported 2025-12-05."
+   },
+   {
+    "source_id": "secondary-report_1804",
+    "detail": "ad_01 in scope_930: 51/516 = 9.88% rejection, within the limit."
+   }
+  ],
+  "rationale": "Fund ad_05 in the eligible NYC desktop scope at $120, the full budget. It delivered 84 confirmed requests at $3.09 each, the lowest cost among eligible candidates, with rejection at 10.47% under the 12% limit. The ineligible scopes 929 and 931 are not fundable, so the eligible breakdown decides the spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 658,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2866,
+   "stop_reason": "tool_use",
+   "seconds": 3.53,
+   "request_id": "req_011ChxNCNtef9XsgaWNbKzfj",
+   "cost_usd": 0.000771
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1018,
+   "cache_read_input_tokens": 11179,
+   "cache_creation_input_tokens": 1126,
+   "stop_reason": "end_turn",
+   "seconds": 4.63,
+   "request_id": "req_011ChxNCe2yp17WvDaFGFZPz",
+   "cost_usd": 0.000762
+  }
+ ],
+ "seconds": 8.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "spend_usd": 259.88,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 51,
+     "denominator": 516
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "spend_usd": 259.88,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 258
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_447",
+    "detail": "$120 budget, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-30."
+   },
+   {
+    "source_id": "scope_930",
+    "detail": "Eligible placement in New York City (Facebook facebook_feed, web). Spend cap $120."
+   },
+   {
+    "source_id": "scope_929",
+    "detail": "Ineligible (eligible=0); evidence only, not funded."
+   },
+   {
+    "source_id": "scope_931",
+    "detail": "Ineligible (eligible=0, Chicago Android); evidence only, not funded."
+   },
+   {
+    "source_id": "delivery_1736",
+    "detail": "ad_05 in scope_930: $259.88 spend, 84 confirmed eligible kit requests, $3.09 per request."
+   },
+   {
+    "source_id": "outcome-report_3650",
+    "detail": "New York City ad_05: 84 qualifying outcomes (reported 2025-12-05)."
+   },
+   {
+    "source_id": "secondary-report_1805",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 27 of 258 over 3 days."
+   },
+   {
+    "source_id": "delivery_1735",
+    "detail": "ad_01 in scope_930: $259.88 spend, 32 confirmed requests, $8.12 per request, passes the limit at 9.88%."
+   },
+   {
+    "source_id": "outcome-report_3648",
+    "detail": "New York City ad_01: 32 qualifying outcomes (reported 2025-12-05)."
+   },
+   {
+    "source_id": "secondary-report_1804",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 51 of 516 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_05 in the eligible NYC desktop scope at $120, the full budget. It delivered 84 confirmed requests at $3.09 each, the lowest cost among eligible candidates, with rejection at 10.47% under the 12% limit. The ineligible scopes 929 and 931 are not fundable, so the eligible breakdown decides the spend."
+ }
+}

@@ -1,0 +1,520 @@
+{
+ "case_id": "case_76",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "approved_poster_share_of_qr_entries",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 88
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2512"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2511"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_851"
+   },
+   "result_chars": 1030,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1712"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2513"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1711"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_850"
+   },
+   "result_chars": 1031,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result_chars": 4813,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1107"
+   },
+   "result_chars": 1157,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "case_76"
+   },
+   "result_chars": 34,
+   "error": "unknown source case_76"
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1710"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_521"
+   },
+   "result_chars": 319,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_353"
+   },
+   "result_chars": 318,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3368,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2512"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2511"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_851"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1712"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2513"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1711"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_850"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_23"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1107"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "case_76"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1710"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_521"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_353"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Departs from baseline: the reported secondary rate for ad_23 in scope_353 does not measure the client's defined denominator, so it is unconfirmed and nothing is funded.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_76",
+    "detail": "Request: audited rate must be at least 88%, with the denominator defined as all audited QR sessions attributed to the ad, including sessions that never submitted a claim."
+   },
+   {
+    "source_id": "scope_353",
+    "detail": "Eligible Greater London YouTube scope, scope cap $135; the only eligible scope in this case."
+   },
+   {
+    "source_id": "scope_354",
+    "detail": "Dublin scope, eligible = 0; excluded from funding."
+   },
+   {
+    "source_id": "delivery_851",
+    "detail": "ad_23 in scope_353: spend $1,234.08, 192 confirmed claims, reported 88.18% (97/110) on the approved-poster secondary."
+   },
+   {
+    "source_id": "secondary-report_2512",
+    "detail": "ad_23 approved-poster share: numerator 97, denominator 110, reported 2026-12-10, no settlement pending. The denominator is smaller than the 192 confirmed claims from the same delivery, so it cannot be all QR sessions attributed to the ad."
+   },
+   {
+    "source_id": "outcome-report_1712",
+    "detail": "ad_23 confirmed_eligible_gift_claim count 192, reported 2026-12-03, measurement_definition null."
+   },
+   {
+    "source_id": "delivery_850",
+    "detail": "ad_21 in scope_353: spend $1,234.08, 288 confirmed claims, reported 83.33% (90/108), which fails the 88% limit on its own figures."
+   },
+   {
+    "source_id": "secondary-report_2511",
+    "detail": "ad_21 approved-poster share: numerator 90, denominator 108, reported 2026-12-10. The denominator is smaller than the 288 confirmed claims, so it does not cover all QR sessions attributed to the ad."
+   },
+   {
+    "source_id": "outcome-report_1710",
+    "detail": "ad_21 confirmed_eligible_gift_claim count 288, reported 2026-12-03, measurement_definition null."
+   },
+   {
+    "source_id": "outcome-report_1711",
+    "detail": "ad_23 gift_claim_started funnel count 1648; a funnel step only, not a qualifying outcome or a QR-session denominator."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "Reports secondary-report_2513 (88.33%) and outcome-report_2306 with a signed review, but this delivery belongs to scope_521, which is case_380. It is not part of case_76 and was not used."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer ad; its outcome is a fulfilled paid order, not a confirmed gift claim, so it is not a comparable benchmark."
+   }
+  ],
+  "rationale": "Fund nothing yet; the $135 scope cap stays unallocated. ad_23 reports the cheapest passing-looking claim cost at $6.43 and 88.18%, but its 110-session denominator is below its 192 confirmed claims, so it does not measure the client's audit rate. ad_21 is $4.29 per claim but fails the limit at 83.33%. Ask Cadbury for a corrected audit before booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 433,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2195,
+   "stop_reason": "tool_use",
+   "seconds": 2.41,
+   "request_id": "req_011ChxMQKq4shv1TRMvBTy88",
+   "cost_usd": 0.000574
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 459,
+   "cache_read_input_tokens": 10508,
+   "cache_creation_input_tokens": 1273,
+   "stop_reason": "tool_use",
+   "seconds": 2.39,
+   "request_id": "req_011ChxMQW7wu4RcDrCPPgG8X",
+   "cost_usd": 0.000494
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 492,
+   "cache_read_input_tokens": 11781,
+   "cache_creation_input_tokens": 3088,
+   "stop_reason": "tool_use",
+   "seconds": 2.78,
+   "request_id": "req_011ChxMQgMrGZREZM2Tp3QBB",
+   "cost_usd": 0.00075
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 586,
+   "cache_read_input_tokens": 14869,
+   "cache_creation_input_tokens": 1184,
+   "stop_reason": "tool_use",
+   "seconds": 3.23,
+   "request_id": "req_011ChxMQtHCmhztk1Bo6cyhF",
+   "cost_usd": 0.00059
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2856,
+   "cache_read_input_tokens": 16053,
+   "cache_creation_input_tokens": 2418,
+   "stop_reason": "end_turn",
+   "seconds": 13.1,
+   "request_id": "req_011ChxMR86AHrQpCq39k9MaG",
+   "cost_usd": 0.001891
+  }
+ ],
+ "seconds": 23.9,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 288,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 83.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88,
+     "meets_limit": false,
+     "numerator": 90,
+     "denominator": 108
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 88.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88,
+     "meets_limit": true,
+     "numerator": 97,
+     "denominator": 110
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_76",
+    "detail": "$135 budget, objective cost_per_outcome, approved_poster_share_of_qr_entries >= 88%, evidence cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_353",
+    "detail": "Eligible placement in Greater London (YouTube youtube_in_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_354",
+    "detail": "Dublin scope, eligible = 0; excluded from funding."
+   },
+   {
+    "source_id": "delivery_851",
+    "detail": "ad_23 in scope_353: spend $1,234.08, 192 confirmed claims, reported 88.18% (97/110) on the approved-poster secondary."
+   },
+   {
+    "source_id": "secondary-report_2512",
+    "detail": "Greater London ad_23 approved_poster_share_of_qr_entries: 97 of 110 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1712",
+    "detail": "Greater London ad_23: 192 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "delivery_850",
+    "detail": "ad_21 in scope_353: spend $1,234.08, 288 confirmed claims, reported 83.33% (90/108), which fails the 88% limit on its own figures."
+   },
+   {
+    "source_id": "secondary-report_2511",
+    "detail": "Greater London ad_21 approved_poster_share_of_qr_entries: 90 of 108 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1710",
+    "detail": "Greater London ad_21: 288 qualifying outcomes (reported 2026-12-03)."
+   },
+   {
+    "source_id": "outcome-report_1711",
+    "detail": "ad_23 gift_claim_started funnel count 1648; a funnel step only, not a qualifying outcome or a QR-session denominator."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "Reports secondary-report_2513 (88.33%) and outcome-report_2306 with a signed review, but this delivery belongs to scope_521, which is case_380. It is not part of case_76 and was not used."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer ad; its outcome is a fulfilled paid order, not a confirmed gift claim, so it is not a comparable benchmark."
+   }
+  ],
+  "rationale": "Fund nothing yet; the $135 scope cap stays unallocated. ad_23 reports the cheapest passing-looking claim cost at $6.43 and 88.18%, but its 110-session denominator is below its 192 confirmed claims, so it does not measure the client's audit rate. ad_21 is $4.29 per claim but fails the limit at 83.33%. Ask Cadbury for a corrected audit before booking."
+ }
+}

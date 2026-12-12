@@ -1,0 +1,436 @@
+{
+ "case_id": "case_242",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-16",
+  "decision_deadline": "2026-10-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 2109,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1478,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result_chars": 1457,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2158"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4433"
+   },
+   "result_chars": 223,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_97"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_98"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_99"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2158"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4433"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1188",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "headline copy and early-access image",
+    "proposed_change": "Keep the opening line “Looking for early-access drops?” and the early-access image (media/puma/app-early-access-1829335934289583.jpg) unchanged in the shipped placement creative.",
+    "reference": "Ad copy: “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” Media path app-early-access-1829335934289583.jpg.",
+    "reason": "ad_97 is the only candidate whose copy and media both carry early-access drop wording and visuals, as placement approval requires. ad_98 and ad_99 use the exclusive-drops image, and ad_98 copy lacks early-access wording.",
+    "source_id": "ad_97"
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "first-order cue placement",
+    "proposed_change": "Test moving “before placing your first order” from the end of the copy into the opening line, with the early-access headline and image held fixed.",
+    "reference": "Current cue sits in the final clause of the ad copy.",
+    "reason": "The question asks whether an earlier first-order cue reduces low-intent installs. No completed test in the record answers this, so it needs a controlled test.",
+    "source_id": null
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_97 copy (cue at end)",
+     "ad_97 with first-order cue in opening line"
+    ],
+    "varied": [
+     "Position of the first-order cue in the ad copy"
+    ],
+    "held_fixed": [
+     "Early-access headline and image",
+     "Colorado audience (scope_1188)",
+     "Instagram feed placement",
+     "Install Now CTA",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the earlier-cue copy if cost per fulfilled first app order is lower and seven-day uninstall rate stays at or below 10% once both arms settle. Keep the current copy otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "No test prices or settlement dates were given. Any test results would arrive after the Oct 20 decision deadline, so today's booking cannot depend on them."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_242",
+    "detail": "Request: $130 budget, cost per fulfilled first app order objective, seven-day uninstall rate must be at or below 10%, placement approval requires early-access drop wording and visual."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Colorado Instagram feed iOS scope, eligible, scope cap $130, the only eligible scope in the evidence pack."
+   },
+   {
+    "source_id": "scope_1189",
+    "detail": "Texas Android scope, ineligible; ad_99 performance there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2110",
+    "detail": "Delivery of ad_97 in scope_1188: $567.63 spend, 133 confirmed fulfilled first orders, $4.27 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4433",
+    "detail": "Outcome count 133 for delivery_2110, reported 2026-10-05, event fulfilled_first_app_order_from_new_install, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "ad_97 delivery_2110 seven-day uninstall 28/378 = 7.41%, reported 2026-10-09, no pending settlement, passes the 10% limit."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Early-access headline and early-access image; the only candidate meeting placement wording and visual requirements."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy lacks early-access drop wording and uses the exclusive-drops image; fails the placement requirement, not funded in scope_1188."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Exclusive-drops image and copy, no early-access wording; its only scope (scope_1189) is ineligible."
+   }
+  ],
+  "rationale": "Fund ad_97 at $130 in the Colorado scope, which is the full budget and scope cap. It is the only candidate with early-access wording and visual, $4.27 per fulfilled first order, and a 7.41% seven-day uninstall rate under the 10% limit. The earlier-cue question needs a test that cannot settle before Oct 20."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 598,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2124,
+   "stop_reason": "tool_use",
+   "seconds": 3.07,
+   "request_id": "req_011ChxMkJT2gFbsms5W6E7v6",
+   "cost_usd": 0.000648
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 571,
+   "cache_read_input_tokens": 10437,
+   "cache_creation_input_tokens": 2607,
+   "stop_reason": "tool_use",
+   "seconds": 3.26,
+   "request_id": "req_011ChxMkXdYNxEFs9oargLLT",
+   "cost_usd": 0.000716
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2196,
+   "cache_read_input_tokens": 13044,
+   "cache_creation_input_tokens": 809,
+   "stop_reason": "end_turn",
+   "seconds": 9.53,
+   "request_id": "req_011ChxMkmZgoctynKjSaZvTx",
+   "cost_usd": 0.00133
+  }
+ ],
+ "seconds": 15.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 378
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 342
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "headline copy and early-access image",
+    "proposed_change": "Keep the opening line “Looking for early-access drops?” and the early-access image (media/puma/app-early-access-1829335934289583.jpg) unchanged in the shipped placement creative.",
+    "reference": "Ad copy: “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” Media path app-early-access-1829335934289583.jpg.",
+    "reason": "ad_97 is the only candidate whose copy and media both carry early-access drop wording and visuals, as placement approval requires. ad_98 and ad_99 use the exclusive-drops image, and ad_98 copy lacks early-access wording.",
+    "source_id": "ad_97"
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "first-order cue placement",
+    "proposed_change": "Test moving “before placing your first order” from the end of the copy into the opening line, with the early-access headline and image held fixed.",
+    "reference": "Current cue sits in the final clause of the ad copy.",
+    "reason": "The question asks whether an earlier first-order cue reduces low-intent installs. No completed test in the record answers this, so it needs a controlled test."
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_97 copy (cue at end)",
+     "ad_97 with first-order cue in opening line"
+    ],
+    "varied": [
+     "Position of the first-order cue in the ad copy"
+    ],
+    "held_fixed": [
+     "Early-access headline and image",
+     "Colorado audience (scope_1188)",
+     "Instagram feed placement",
+     "Install Now CTA",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the earlier-cue copy if cost per fulfilled first app order is lower and seven-day uninstall rate stays at or below 10% once both arms settle. Keep the current copy otherwise.",
+    "timing_note": "No test prices or settlement dates were given. Any test results would arrive after the Oct 20 decision deadline, so today's booking cannot depend on them."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_242",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-16."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Eligible placement in Colorado (Instagram instagram_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1189",
+    "detail": "Texas Android scope, ineligible; ad_99 performance there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2110",
+    "detail": "Delivery of ad_97 in scope_1188: $567.63 spend, 133 confirmed fulfilled first orders, $4.27 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4433",
+    "detail": "Colorado ad_97: 133 qualifying outcomes (reported 2026-10-05)."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 28 of 378 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Early-access headline and early-access image; the only candidate meeting placement wording and visual requirements."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy lacks early-access drop wording and uses the exclusive-drops image; fails the placement requirement, not funded in scope_1188."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Exclusive-drops image and copy, no early-access wording; its only scope (scope_1189) is ineligible."
+   },
+   {
+    "source_id": "outcome-report_4435",
+    "detail": "Colorado ad_98: 133 qualifying outcomes (reported 2026-10-05)."
+   },
+   {
+    "source_id": "secondary-report_2159",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 24 of 342 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_97 at $130 in the Colorado scope, which is the full budget and scope cap. It is the only candidate with early-access wording and visual, $4.27 per fulfilled first order, and a 7.41% seven-day uninstall rate under the 10% limit. The earlier-cue question needs a test that cannot settle before Oct 20."
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "case_id": "case_548",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2604"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2606"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1311"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1242"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1243"
+   },
+   "result_chars": 997,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2604"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2606"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1311"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1242"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1243"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_609",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1242",
+    "detail": "ad_113 in scope_609: $638.8 spend, 480 starter projects created (funnel), 180 verified first published projects, $3.55 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "ad_113 qualifying count 180 verified first published working projects, reported 2026-01-30, settled, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "ad_113 post-publish verification failures 35/480 = 7.29%, reported 2026-01-29, settled, passes the <=10% limit. Denominator matches the 480 starter projects created."
+   },
+   {
+    "source_id": "delivery_1243",
+    "detail": "ad_114 in scope_609: $638.8 spend, 1000 starter projects created, 120 verified projects, $5.32 per outcome, 7.0% verification failures (70/1000)."
+   },
+   {
+    "source_id": "outcome-report_2606",
+    "detail": "ad_114 qualifying count 120 verified first published working projects, reported 2026-01-30, settled."
+   },
+   {
+    "source_id": "outcome-report_2603",
+    "detail": "ad_113 funnel step starter_project_created = 480 (not a qualifying outcome); explains why created projects exceed verified results."
+   },
+   {
+    "source_id": "outcome-report_2605",
+    "detail": "ad_114 funnel step starter_project_created = 1000 (not a qualifying outcome)."
+   },
+   {
+    "source_id": "scope_609",
+    "detail": "Eligible US Northeast Instagram feed scope; no scope cap."
+   },
+   {
+    "source_id": "scope_610",
+    "detail": "Singapore scope is ineligible; its ad_113 result (90/1188, $2.78 per outcome) is evidence only and was not funded."
+   },
+   {
+    "source_id": "case_548",
+    "detail": "Request case; budget $145, objective cost per verified first published project, limit 10%."
+   }
+  ],
+  "rationale": "Put all $145 on ad_113 in the US Northeast scope. It has the lowest cost per verified first published project at $3.55, versus $5.32 for ad_114. Its verification failure rate is 7.29%, under the 10% limit. The gap between 480 created projects and 180 verified projects is the funnel versus the qualifying count."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 647,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1920,
+   "stop_reason": "tool_use",
+   "seconds": 3.0,
+   "request_id": "req_011ChxNQRTGkpBG7wbqPPjvp",
+   "cost_usd": 0.000647
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1398,
+   "cache_read_input_tokens": 10233,
+   "cache_creation_input_tokens": 1923,
+   "stop_reason": "end_turn",
+   "seconds": 5.91,
+   "request_id": "req_011ChxNQeJwLSEgFrN1p8zL8",
+   "cost_usd": 0.001042
+  }
+ ],
+ "seconds": 8.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 1000
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1242",
+    "detail": "ad_113 in scope_609: $638.8 spend, 480 starter projects created (funnel), 180 verified first published projects, $3.55 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "Northeast ad_113: 180 qualifying outcomes (reported 2026-01-30)."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 35 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_1243",
+    "detail": "ad_114 in scope_609: $638.8 spend, 1000 starter projects created, 120 verified projects, $5.32 per outcome, 7.0% verification failures (70/1000)."
+   },
+   {
+    "source_id": "outcome-report_2606",
+    "detail": "Northeast ad_114: 120 qualifying outcomes (reported 2026-01-30)."
+   },
+   {
+    "source_id": "outcome-report_2603",
+    "detail": "ad_113 funnel step starter_project_created = 480 (not a qualifying outcome); explains why created projects exceed verified results."
+   },
+   {
+    "source_id": "outcome-report_2605",
+    "detail": "ad_114 funnel step starter_project_created = 1000 (not a qualifying outcome)."
+   },
+   {
+    "source_id": "scope_609",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "scope_610",
+    "detail": "Singapore scope is ineligible; its ad_113 result (90/1188, $2.78 per outcome) is evidence only and was not funded."
+   },
+   {
+    "source_id": "case_548",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-06."
+   },
+   {
+    "source_id": "secondary-report_1312",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 70 of 1000 over 3 days."
+   }
+  ],
+  "rationale": "Put all $145 on ad_113 in the US Northeast scope. It has the lowest cost per verified first published project at $3.55, versus $5.32 for ad_114. Its verification failure rate is 7.29%, under the 10% limit. The gap between 480 created projects and 180 verified projects is the funnel versus the qualifying count."
+ }
+}

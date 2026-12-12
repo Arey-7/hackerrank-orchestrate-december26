@@ -1,0 +1,273 @@
+{
+ "case_id": "case_423",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_423",
+  "campaign_id": "campaign_14",
+  "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 667,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_909",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_423",
+    "detail": "Request: fund eligible attributed first app opens, cost per outcome, install_eligibility_rejection_rate <= 5%, budget $140, decision deadline 2026-09-18."
+   },
+   {
+    "source_id": "ad-limit_335",
+    "detail": "ad_63 in scope_908 has a $0 cap effective 2026-09-15, in effect at cutoff; availability is local and cannot be transferred, so ad_63 is blocked."
+   },
+   {
+    "source_id": "ad-limit_334",
+    "detail": "Earlier provisional $140 cap for ad_63 in scope_908, superseded by ad-limit_335; not used."
+   },
+   {
+    "source_id": "ad-limit_336",
+    "detail": "ad_63 in scope_908 $140 cap effective 2026-09-19, reported 2026-09-16 and not in effect at cutoff; it also takes effect after the 2026-09-18 deadline, so it is not bookable."
+   },
+   {
+    "source_id": "ad-limit_337",
+    "detail": "ad_64 in scope_909 has a $70 cap effective 2026-09-15, in effect at cutoff; this is the binding limit for ad_64."
+   },
+   {
+    "source_id": "scope_909",
+    "detail": "Eligible scope, Android, designated area B, max spend $140; room after the ad_64 cap is $70, and no other passing ad is in this scope."
+   },
+   {
+    "source_id": "scope_908",
+    "detail": "Eligible scope, iOS, designated area A; no bookable spend because ad_63 is capped at $0."
+   },
+   {
+    "source_id": "delivery_1706",
+    "detail": "ad_64 in scope_909: $486 spend, 90 qualifying first app opens confirmed, $5.40 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3586",
+    "detail": "Confirmed qualifying count of 90 first app opens for ad_64 in scope_909."
+   },
+   {
+    "source_id": "secondary-report_1775",
+    "detail": "ad_64 in scope_909 install eligibility rejection rate 12/624 = 1.92%, confirmed and within the 5% limit."
+   },
+   {
+    "source_id": "delivery_1705",
+    "detail": "ad_63 in scope_908: $486 spend, 126 qualifying outcomes at $3.86 each, but blocked from new spend by ad-limit_335."
+   },
+   {
+    "source_id": "outcome-report_3584",
+    "detail": "Confirmed qualifying count of 126 first app opens for ad_63 in scope_908."
+   },
+   {
+    "source_id": "secondary-report_1774",
+    "detail": "ad_63 in scope_908 rejection rate 18/708 = 2.54%, confirmed and within limit, but not fundable at cutoff."
+   }
+  ],
+  "rationale": "Fund ad_64 in scope_909 at $70, its active cap, for $5.40 per confirmed first app open and a 1.92% rejection rate, within the 5% limit. Ad_63 is capped at $0 by ad-limit_335, and its $140 replacement starts 2026-09-19, after the deadline, so $70 of the $140 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2118,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2248,
+   "stop_reason": "end_turn",
+   "seconds": 9.07,
+   "request_id": "req_011ChxN9Puaw2ZxByfiaF4mE",
+   "cost_usd": 0.001424
+  }
+ ],
+ "seconds": 9.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_908"
+    },
+    "spend_usd": 486,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 708
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "spend_usd": 486,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 624
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_423",
+    "detail": "$140 budget, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-16."
+   },
+   {
+    "source_id": "ad-limit_335",
+    "detail": "ad_63 in designated area A capped at $0. Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_334",
+    "detail": "Earlier provisional $140 cap for ad_63 in scope_908, superseded by ad-limit_335; not used."
+   },
+   {
+    "source_id": "ad-limit_336",
+    "detail": "ad_63 in scope_908 $140 cap effective 2026-09-19, reported 2026-09-16 and not in effect at cutoff; it also takes effect after the 2026-09-18 deadline, so it is not bookable."
+   },
+   {
+    "source_id": "ad-limit_337",
+    "detail": "ad_64 in designated area B capped at $70. Approved local backup capacity."
+   },
+   {
+    "source_id": "scope_909",
+    "detail": "Eligible placement in designated area B (Facebook facebook_feed, Android). Spend cap $140."
+   },
+   {
+    "source_id": "scope_908",
+    "detail": "Eligible placement in designated area A (Facebook facebook_feed, iOS)."
+   },
+   {
+    "source_id": "delivery_1706",
+    "detail": "ad_64 in scope_909: $486 spend, 90 qualifying first app opens confirmed, $5.40 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3586",
+    "detail": "designated area B ad_64: 90 qualifying outcomes (reported 2026-09-06)."
+   },
+   {
+    "source_id": "secondary-report_1775",
+    "detail": "designated area B ad_64 install_eligibility_rejection_rate: 12 of 624 over 3 days."
+   },
+   {
+    "source_id": "delivery_1705",
+    "detail": "ad_63 in scope_908: $486 spend, 126 qualifying outcomes at $3.86 each, but blocked from new spend by ad-limit_335."
+   },
+   {
+    "source_id": "outcome-report_3584",
+    "detail": "designated area A ad_63: 126 qualifying outcomes (reported 2026-09-06)."
+   },
+   {
+    "source_id": "secondary-report_1774",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 18 of 708 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_64 in scope_909 at $70, its active cap, for $5.40 per confirmed first app open and a 1.92% rejection rate, within the 5% limit. Ad_63 is capped at $0 by ad-limit_335, and its $140 replacement starts 2026-09-19, after the deadline, so $70 of the $140 stays unallocated."
+ }
+}

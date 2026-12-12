@@ -1,0 +1,380 @@
+{
+ "case_id": "case_85",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_85"
+   },
+   "result_chars": 3758,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_chars": 2174,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 2109,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_749"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_748"
+   },
+   "result_chars": 195,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_85"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_174"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_97"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_749"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_748"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_213",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening caption line: control 'Looking for early-access drops?' versus treatment 'Check the PUMA app for products you can order during the drop.' (ad_97 vs ad_174)"
+    ],
+    "held_fixed": [
+     "Colorado Instagram feed audience and placement",
+     "Delivery date 2026-10-02",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Install Now CTA",
+     "Spend of $476.84 per arm"
+    ],
+    "finding": "Treatment ad_174 (delivery_655) had 147 fulfilled first app orders at $3.24 each, versus 84 at $5.68 for control ad_97 (delivery_654). Ad_174's seven-day uninstall report (secondary-report_749) is pending with numerator null and settles 2026-10-22, one day after the 2026-10-21 decision deadline, so ad_174 cannot be booked. Ad_97 passed at 63/665 = 9.47% against the 10% limit and is the only confirmed passing candidate in Colorado.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The edit cannot be applied before the next flight because its uninstall result settles on 2026-10-22, after the 2026-10-21 deadline. Keep ad_97 booked, and re-check ad_174 once secondary-report_749 settles."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_85",
+    "detail": "Completed Colorado A/B test; arm_01 is ad_97 (control) and arm_02 is ad_174 (treatment) with the opening-line edit."
+   },
+   {
+    "source_id": "delivery_654",
+    "detail": "ad_97 in scope_213: $476.84 spend, 84 qualifying outcomes, $5.68 cost per outcome."
+   },
+   {
+    "source_id": "delivery_655",
+    "detail": "ad_174 in scope_213: $476.84 spend, 147 qualifying outcomes, $3.24 cost per outcome; secondary pending."
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "Confirmed qualifying count of 84 for ad_97 (delivery_654), reported 2026-10-10."
+   },
+   {
+    "source_id": "outcome-report_1366",
+    "detail": "Confirmed qualifying count of 147 for ad_174 (delivery_655), reported 2026-10-10."
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "ad_97 seven-day uninstall rate 63/665 = 9.47%, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "ad_174 seven-day uninstall numerator null, denominator 791, reported 2026-10-16, settles 2026-10-22; cannot pass today."
+   },
+   {
+    "source_id": "scope_213",
+    "detail": "Colorado eligible scope with max spend $130, which caps the allocation to ad_97."
+   },
+   {
+    "source_id": "case_85",
+    "detail": "Request: decision deadline 2026-10-21, budget $130, secondary limit seven-day uninstall rate <=10%."
+   }
+  ],
+  "rationale": "Keep ad_97 at the full $130 in Colorado; it is the best passing candidate at $5.68 per fulfilled first order and 9.47% uninstalls, within the 10% limit. The cheaper ad_174 ($3.24) has an uninstall result that settles 2026-10-22, after the 2026-10-21 deadline, so the creative edit cannot be applied before the flight."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 508,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2148,
+   "stop_reason": "tool_use",
+   "seconds": 2.64,
+   "request_id": "req_011ChxMRpS3tXovXvknKEPzu",
+   "cost_usd": 0.000606
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2278,
+   "cache_read_input_tokens": 10461,
+   "cache_creation_input_tokens": 4037,
+   "stop_reason": "end_turn",
+   "seconds": 9.31,
+   "request_id": "req_011ChxMS1rPcp8PuJEeL9Rp5",
+   "cost_usd": 0.001748
+  }
+ ],
+ "seconds": 11.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "settles_on": "2026-10-22"
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 665
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening caption line: control 'Looking for early-access drops?' versus treatment 'Check the PUMA app for products you can order during the drop.' (ad_97 vs ad_174)"
+    ],
+    "held_fixed": [
+     "Colorado Instagram feed audience and placement",
+     "Delivery date 2026-10-02",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Install Now CTA",
+     "Spend of $476.84 per arm"
+    ],
+    "finding": "Treatment ad_174 (delivery_655) had 147 fulfilled first app orders at $3.24 each, versus 84 at $5.68 for control ad_97 (delivery_654). Ad_174's seven-day uninstall report (secondary-report_749) is pending with numerator null and settles 2026-10-22, one day after the 2026-10-21 decision deadline, so ad_174 cannot be booked. Ad_97 passed at 63/665 = 9.47% against the 10% limit and is the only confirmed passing candidate in Colorado.",
+    "timing_note": "The edit cannot be applied before the next flight because its uninstall result settles on 2026-10-22, after the 2026-10-21 deadline. Keep ad_97 booked, and re-check ad_174 once secondary-report_749 settles."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_85",
+    "detail": "Completed Colorado A/B test; arm_01 is ad_97 (control) and arm_02 is ad_174 (treatment) with the opening-line edit."
+   },
+   {
+    "source_id": "delivery_654",
+    "detail": "ad_97 in scope_213: $476.84 spend, 84 qualifying outcomes, $5.68 cost per outcome."
+   },
+   {
+    "source_id": "delivery_655",
+    "detail": "ad_174 in scope_213: $476.84 spend, 147 qualifying outcomes, $3.24 cost per outcome; secondary pending."
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "Colorado ad_97: 84 qualifying outcomes (reported 2026-10-10)."
+   },
+   {
+    "source_id": "outcome-report_1366",
+    "detail": "Colorado ad_174: 147 qualifying outcomes (reported 2026-10-10)."
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 63 of 665 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "Colorado ad_174 seven_day_uninstall_rate: pending until 2026-10-22."
+   },
+   {
+    "source_id": "scope_213",
+    "detail": "Eligible placement in Colorado (Instagram instagram_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "case_85",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-17."
+   }
+  ],
+  "rationale": "Keep ad_97 at the full $130 in Colorado; it is the best passing candidate at $5.68 per fulfilled first order and 9.47% uninstalls, within the 10% limit. The cheaper ad_174 ($3.24) has an uninstall result that settles 2026-10-22, after the 2026-10-21 deadline, so the creative edit cannot be applied before the flight."
+ }
+}

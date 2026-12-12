@@ -1,0 +1,506 @@
+{
+ "case_id": "case_25",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_25",
+  "campaign_id": "campaign_24",
+  "question": "Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in the request and reserve the supported spend. Then calculate the rate if one of the currently verified projects failed review with the cohort size held fixed. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-15",
+  "decision_deadline": "2026-02-18",
+  "budget_usd": 171,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "published_workflow_verification_rate",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 94
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 106
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_462"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_828"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(46/50*100, 2)"
+   },
+   "result_chars": 50,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_462"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_828"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(46/50*100, 2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_94",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_25",
+    "detail": "Request: secondary operator is >= with a 94% limit, so an exact 94.00% passes."
+   },
+   {
+    "source_id": "scope_94",
+    "detail": "US West Coast, eligible, scope cap $65; the only funded room in an eligible scope with a passing result."
+   },
+   {
+    "source_id": "delivery_414",
+    "detail": "Delivery for ad_113 in scope_94: $50 spend, 15 verified first published projects."
+   },
+   {
+    "source_id": "secondary-report_462",
+    "detail": "ad_113 in scope_94: 47 verified of 50 published workflows, 94.00%, confirmed, reported 2026-02-10, no settlement pending. Passes the >= 94 limit on equality."
+   },
+   {
+    "source_id": "outcome-report_828",
+    "detail": "ad_113 in scope_94: 15 verified first published projects, confirmed, reported 2026-02-06, no measurement revision."
+   },
+   {
+    "source_id": "scope_53",
+    "detail": "US Northeast eligible scope with scope cap $0; no spend can be booked there."
+   },
+   {
+    "source_id": "ad_116",
+    "detail": "Scope_94 ad_116 at 9/10 (90.00%) fails the limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_465",
+    "detail": "Source for ad_116 in scope_94 at 90.00%, which fails the 94% floor."
+   },
+   {
+    "source_id": "secondary-report_461",
+    "detail": "Source for ad_115 in scope_94 at 17/21 (80.95%), which fails the floor."
+   },
+   {
+    "source_id": "delivery_415",
+    "detail": "ad_114 in scope_94: secondary result pending, settles 2026-02-16; it cannot change today's booking because it is not yet a confirmed pass."
+   }
+  ],
+  "rationale": "Fund ad_113 in the West Coast scope at the $65 cap; 47/50 (94.00%) passes the >= 94 floor. Its $3.33 cost per verified project (50 spend, 15 outcomes) is the best passing option. If one verified project failed review with the cohort fixed at 50, the rate falls to 46/50 = 92.00%, below the floor. $106 remains unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 925,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5728,
+   "stop_reason": "tool_use",
+   "seconds": 4.61,
+   "request_id": "req_011ChxMEihi2NV76z3CnuVLK",
+   "cost_usd": 0.001262
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1030,
+   "cache_read_input_tokens": 14041,
+   "cache_creation_input_tokens": 1201,
+   "stop_reason": "end_turn",
+   "seconds": 4.7,
+   "request_id": "req_011ChxMF4Uqgru8wuDiQg4EW",
+   "cost_usd": 0.000806
+  }
+ ],
+ "seconds": 9.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 106,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_53"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": 82.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": false,
+     "numerator": 19,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_53"
+    },
+    "spend_usd": 76,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": 90.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": false,
+     "numerator": 10,
+     "denominator": 11
+    }
+   },
+   {
+    "ad_variant_id": "ad_115",
+    "scope": {
+     "scope_id": "scope_53"
+    },
+    "spend_usd": 60,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": 93.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": false,
+     "numerator": 15,
+     "denominator": 16
+    }
+   },
+   {
+    "ad_variant_id": "ad_116",
+    "scope": {
+     "scope_id": "scope_53"
+    },
+    "spend_usd": 54,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": null,
+     "settles_on": "2026-02-16"
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "spend_usd": 50,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": 94.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": true,
+     "numerator": 47,
+     "denominator": 50
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "spend_usd": 57,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": null,
+     "settles_on": "2026-02-16"
+    }
+   },
+   {
+    "ad_variant_id": "ad_115",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "spend_usd": 70,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": 80.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": false,
+     "numerator": 17,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_116",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "spend_usd": 53,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "published_workflow_verification_rate",
+     "value": 90.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 94,
+     "meets_limit": false,
+     "numerator": 9,
+     "denominator": 10
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_25",
+    "detail": "$171 budget, objective cost_per_outcome, published_workflow_verification_rate >= 94%, evidence cutoff 2026-02-15."
+   },
+   {
+    "source_id": "scope_94",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, Android). Spend cap $65."
+   },
+   {
+    "source_id": "delivery_414",
+    "detail": "Delivery for ad_113 in scope_94: $50 spend, 15 verified first published projects."
+   },
+   {
+    "source_id": "secondary-report_462",
+    "detail": "West Coast ad_113 published_workflow_verification_rate: 47 of 50 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_828",
+    "detail": "West Coast ad_113: 15 qualifying outcomes (reported 2026-02-06)."
+   },
+   {
+    "source_id": "scope_53",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "ad_116",
+    "detail": "Scope_94 ad_116 at 9/10 (90.00%) fails the limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_465",
+    "detail": "West Coast ad_116 published_workflow_verification_rate: 9 of 10 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_461",
+    "detail": "West Coast ad_115 published_workflow_verification_rate: 17 of 21 over 3 days."
+   },
+   {
+    "source_id": "delivery_415",
+    "detail": "ad_114 in scope_94: secondary result pending, settles 2026-02-16; it cannot change today's booking because it is not yet a confirmed pass."
+   },
+   {
+    "source_id": "outcome-report_810",
+    "detail": "Northeast ad_113: 19 qualifying outcomes (reported 2026-02-08)."
+   },
+   {
+    "source_id": "secondary-report_452",
+    "detail": "Northeast ad_113 published_workflow_verification_rate: 19 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_816",
+    "detail": "Northeast ad_114: 10 qualifying outcomes (reported 2026-02-07)."
+   },
+   {
+    "source_id": "secondary-report_456",
+    "detail": "Northeast ad_114 published_workflow_verification_rate: 10 of 11 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_812",
+    "detail": "Northeast ad_115: 15 qualifying outcomes (reported 2026-02-08)."
+   },
+   {
+    "source_id": "secondary-report_453",
+    "detail": "Northeast ad_115 published_workflow_verification_rate: 15 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_814",
+    "detail": "Northeast ad_116: 13 qualifying outcomes (reported 2026-02-06)."
+   },
+   {
+    "source_id": "secondary-report_454",
+    "detail": "Northeast ad_116 published_workflow_verification_rate: pending until 2026-02-16."
+   },
+   {
+    "source_id": "outcome-report_830",
+    "detail": "West Coast ad_114: 13 qualifying outcomes (reported 2026-02-07)."
+   },
+   {
+    "source_id": "secondary-report_463",
+    "detail": "West Coast ad_114 published_workflow_verification_rate: pending until 2026-02-16."
+   },
+   {
+    "source_id": "outcome-report_826",
+    "detail": "West Coast ad_115: 17 qualifying outcomes (reported 2026-02-06)."
+   },
+   {
+    "source_id": "outcome-report_832",
+    "detail": "West Coast ad_116: 9 qualifying outcomes (reported 2026-02-07)."
+   }
+  ],
+  "rationale": "Fund ad_113 in the West Coast scope at the $65 cap; 47/50 (94.00%) passes the >= 94 floor. Its $3.33 cost per verified project (50 spend, 15 outcomes) is the best passing option. If one verified project failed review with the cohort fixed at 50, the rate falls to 46/50 = 92.00%, below the floor. $106 remains unallocated."
+ }
+}

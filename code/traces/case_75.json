@@ -1,0 +1,358 @@
+{
+ "case_id": "case_75",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2153,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_641"
+   },
+   "result_chars": 399,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_638"
+   },
+   "result_chars": 340,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_55"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_641"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_638"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1102",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "ownership-breakdown line and dashboard artwork",
+    "proposed_change": "Keep the Learn More button and the line 'See spend by team, project or key where available' on the refreshed art, and keep a team, project or key-level ownership breakdown visible on the dashboard mockup.",
+    "reference": "Image text 'See spend by team, project or key where available' and dashboard mockup with spend cards; ad-limit_638 requires a team, project or key ownership breakdown and the Learn More action.",
+    "reason": "The placement note requires a visible ownership breakdown and Learn More. The ad_54 art and button match. The mockup shows model-level spend (Claude Opus 4.6), so the team, project or key breakdown must survive any refresh.",
+    "source_id": "ad-limit_638"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_75",
+    "detail": "Request: Northeast Ramp demo, budget 130 USD, cost per attended qualified demo, qualified_demo_no_show_rate <= 20%."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible US Northeast LinkedIn feed scope, scope cap 130 USD."
+   },
+   {
+    "source_id": "scope_1103",
+    "detail": "West Coast scope is ineligible; ad_161 there is evidence only."
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 delivery in scope_1102: 503.2 USD spend, 40 confirmed qualifying demos, 503.2/40 = 12.58 USD per demo."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "Confirmed qualifying outcome count of 40 for ad_54 in scope_1102."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "ad_54 no-show rate 22/124 = 17.74%, confirmed, passes the 20% limit."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "Current ad_54 limit 130 USD, effective 2026-01-14: awareness placement for cost ownership; artwork must show a team, project or key-level ownership breakdown; keep the Learn More action."
+   },
+   {
+    "source_id": "ad-limit_637",
+    "detail": "Earlier ad_54 limit of 130 USD (2026-01-11) for the connected-provider demo slot; superseded by ad-limit_638 for the reserved placement."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "ad_55 limit 130 USD, effective 2026-01-14, requires the same ownership breakdown and Learn More action; ad_55 uses Request a demo, so it does not match the placement note."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Scope_1102 alternative: 40 outcomes at 12.58 USD and 16.98% no-show, but its button is Request a demo, not Learn More, and its art shows provider and model breakdown rather than team, project or key."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative card: on-image text 'See spend by team, project or key where available'; CTA Learn More supplied with the copy, not visible on the media."
+   }
+  ],
+  "rationale": "Fund ad_54 at $130 in the Northeast scope: 40 confirmed demos at $12.58 each, with 17.74% no-shows against the 20% limit. It is the only candidate that matches the reserved placement's Learn More button and ownership-breakdown note. The refresh must keep the team, project or key ownership cue."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 707,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2831,
+   "stop_reason": "tool_use",
+   "seconds": 3.39,
+   "request_id": "req_011ChxMQA4T53kDAbegXWHVf",
+   "cost_usd": 0.000791
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2308,
+   "cache_read_input_tokens": 11144,
+   "cache_creation_input_tokens": 2692,
+   "stop_reason": "end_turn",
+   "seconds": 10.17,
+   "request_id": "req_011ChxMQQYb4kCavxWTLZB3A",
+   "cost_usd": 0.001602
+  }
+ ],
+ "seconds": 13.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 124
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 159
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "ownership-breakdown line and dashboard artwork",
+    "proposed_change": "Keep the Learn More button and the line 'See spend by team, project or key where available' on the refreshed art, and keep a team, project or key-level ownership breakdown visible on the dashboard mockup.",
+    "reference": "Image text 'See spend by team, project or key where available' and dashboard mockup with spend cards; ad-limit_638 requires a team, project or key ownership breakdown and the Learn More action.",
+    "reason": "The placement note requires a visible ownership breakdown and Learn More. The ad_54 art and button match. The mockup shows model-level spend (Claude Opus 4.6), so the team, project or key breakdown must survive any refresh.",
+    "source_id": "ad-limit_638"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_75",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, ChromeOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1103",
+    "detail": "West Coast scope is ineligible; ad_161 there is evidence only."
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 delivery in scope_1102: 503.2 USD spend, 40 confirmed qualifying demos, 503.2/40 = 12.58 USD per demo."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "Northeast ad_54: 40 qualifying outcomes (reported 2025-07-22)."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 22 of 124 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "ad_54 in Northeast capped at $130. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+   },
+   {
+    "source_id": "ad-limit_637",
+    "detail": "Earlier ad_54 limit of 130 USD (2026-01-11) for the connected-provider demo slot; superseded by ad-limit_638 for the reserved placement."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "ad_55 in Northeast capped at $130. Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Scope_1102 alternative: 40 outcomes at 12.58 USD and 16.98% no-show, but its button is Request a demo, not Learn More, and its art shows provider and model breakdown rather than team, project or key."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative card: on-image text 'See spend by team, project or key where available'; CTA Learn More supplied with the copy, not visible on the media."
+   },
+   {
+    "source_id": "outcome-report_4182",
+    "detail": "Northeast ad_55: 40 qualifying outcomes (reported 2025-07-22)."
+   },
+   {
+    "source_id": "secondary-report_2054",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 27 of 159 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_54 at $130 in the Northeast scope: 40 confirmed demos at $12.58 each, with 17.74% no-shows against the 20% limit. It is the only candidate that matches the reserved placement's Learn More button and ownership-breakdown note. The refresh must keep the team, project or key ownership cue."
+ }
+}

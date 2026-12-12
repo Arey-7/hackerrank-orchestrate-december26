@@ -1,0 +1,514 @@
+{
+ "case_id": "case_412",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_412"
+   },
+   "result_chars": 4683,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4042,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "result_chars": 995,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_537"
+   },
+   "result_chars": 997,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1130"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1128"
+   },
+   "result_chars": 215,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_412"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_146"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_536"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_537"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1130"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1128"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope_id": "scope_135",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first sentence: arm_02 adds 'Choose a pickup time in the Starbucks app before you leave.' before the original opening line; the video is unchanged"
+    ],
+    "held_fixed": [
+     "Video media",
+     "Original body copy",
+     "Offer and CTA",
+     "Seattle iOS audience (scope_135)",
+     "Facebook feed channel",
+     "Delivery dates",
+     "Spend ($880.16 per arm)"
+    ],
+    "finding": "Pooled arm_01 (ad_13, delivery_535): 104 fulfilled orders at $8.46 each, uninstalls 88/1008 = 8.73%, passes. Pooled arm_02 (ad_146, delivery_536 + delivery_537): 192 orders at $4.58 each, uninstalls 64/720 = 8.89%, passes. The lift is uneven across blocks: delivery_536 alone gave 48 orders at $11.00 with 8.0% uninstalls (worse than control), while delivery_537 alone gave 144 orders at $2.44 with 10.0% uninstalls, exactly at the limit. Both pooled arms are settled. The credit goes to the caption line, not the video opening.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 current video with original caption",
+     "B: ad_146 video with the pickup-time caption line"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Video media and opening scene",
+     "Original body copy",
+     "Offer and CTA",
+     "Seattle iOS audience (scope_135)",
+     "Facebook feed channel",
+     "Delivery window",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Randomly split one audience at the same time between the arms, with no block or sequential assignment. Switch to B if cost per first fulfilled attributed app order is lower and seven-day uninstall rate stays at or below 10% for both arms after settlement. Keep A if the gap is not clear or B fails the uninstall limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_412",
+    "detail": "Request: Seattle pickup ad, $130 budget, cost per first fulfilled attributed app order, seven-day uninstall rate at or below 10%."
+   },
+   {
+    "source_id": "scope_135",
+    "detail": "Seattle iPhone 25-34 Facebook feed scope, eligible, scope cap $130."
+   },
+   {
+    "source_id": "ab-test_412",
+    "detail": "Completed test: arm_01 (ad_13 control) versus arm_02 (ad_146 caption treatment); arm_02 pooled from two delivery blocks; assignment reconciled to disjoint subjects, but arm_02 blocks were a first delivery and a second batch rather than a simultaneous split."
+   },
+   {
+    "source_id": "delivery_535",
+    "detail": "ad_13 control delivery: $880.16 spend, 104 orders, 1030 installs, $8.46 per order."
+   },
+   {
+    "source_id": "delivery_536",
+    "detail": "ad_146 treatment block 1: $528.08 spend, 48 orders, 843 installs, $11.00 per order, uninstalls 32/400 = 8.0%."
+   },
+   {
+    "source_id": "delivery_537",
+    "detail": "ad_146 treatment block 2: $352.08 spend, 144 orders, 592 installs, $2.44 per order, uninstalls 32/320 = 10.0% (at the limit)."
+   },
+   {
+    "source_id": "outcome-report_1126",
+    "detail": "Qualifying count 104 for ad_13 in delivery_535, reported 2025-11-28, settled, no measurement revision."
+   },
+   {
+    "source_id": "outcome-report_1128",
+    "detail": "Qualifying count 48 for ad_146 in delivery_536, reported 2025-11-28, settled."
+   },
+   {
+    "source_id": "outcome-report_1130",
+    "detail": "Qualifying count 144 for ad_146 in delivery_537, reported 2025-11-28, settled."
+   },
+   {
+    "source_id": "secondary-report_625",
+    "detail": "ad_13 uninstalls 88/1008 = 8.73%, reported 2025-12-04, settled, passes."
+   },
+   {
+    "source_id": "secondary-report_626",
+    "detail": "ad_146 delivery_536 uninstalls 32/400 = 8.0%, passes."
+   },
+   {
+    "source_id": "secondary-report_627",
+    "detail": "ad_146 delivery_537 uninstalls 32/320 = 10.0%, passes at the inclusive limit."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Caption adds 'Choose a pickup time in the Starbucks app before you leave.' above the original opening line; video shows the same 10-second clip as ad_13."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Control ad: original copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' with the same video."
+   }
+  ],
+  "rationale": "Promote ad_146 at $130, the full scope cap and budget. Pooled, its caption line beat ad_13: $4.58 versus $8.46 per fulfilled order, with 8.89% uninstalls under the limit. Delivery_536 alone ran $11.00, and delivery_537 sat exactly at 10.0%, so the next test needs a simultaneous random split."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 261,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2340,
+   "stop_reason": "tool_use",
+   "seconds": 1.63,
+   "request_id": "req_011ChxN7jjeETae8NWRyeY7A",
+   "cost_usd": 0.000507
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 980,
+   "cache_read_input_tokens": 10653,
+   "cache_creation_input_tokens": 5649,
+   "stop_reason": "tool_use",
+   "seconds": 4.75,
+   "request_id": "req_011ChxN7riawDdnFdVYtoE2F",
+   "cost_usd": 0.001303
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5440,
+   "cache_read_input_tokens": 16302,
+   "cache_creation_input_tokens": 2178,
+   "stop_reason": "end_turn",
+   "seconds": 23.45,
+   "request_id": "req_011ChxN8D2iKisCaiYoGeuH9",
+   "cost_usd": 0.003155
+  }
+ ],
+ "seconds": 29.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1008
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.1600000000001,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 720
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first sentence: arm_02 adds 'Choose a pickup time in the Starbucks app before you leave.' before the original opening line; the video is unchanged"
+    ],
+    "held_fixed": [
+     "Video media",
+     "Original body copy",
+     "Offer and CTA",
+     "Seattle iOS audience (scope_135)",
+     "Facebook feed channel",
+     "Delivery dates",
+     "Spend ($880.16 per arm)"
+    ],
+    "finding": "Pooled arm_01 (ad_13, delivery_535): 104 fulfilled orders at $8.46 each, uninstalls 88/1008 = 8.73%, passes. Pooled arm_02 (ad_146, delivery_536 + delivery_537): 192 orders at $4.58 each, uninstalls 64/720 = 8.89%, passes. The lift is uneven across blocks: delivery_536 alone gave 48 orders at $11.00 with 8.0% uninstalls (worse than control), while delivery_537 alone gave 144 orders at $2.44 with 10.0% uninstalls, exactly at the limit. Both pooled arms are settled. The credit goes to the caption line, not the video opening."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 current video with original caption",
+     "B: ad_146 video with the pickup-time caption line"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Video media and opening scene",
+     "Original body copy",
+     "Offer and CTA",
+     "Seattle iOS audience (scope_135)",
+     "Facebook feed channel",
+     "Delivery window",
+     "Spend per arm"
+    ],
+    "decision_rule": "Randomly split one audience at the same time between the arms, with no block or sequential assignment. Switch to B if cost per first fulfilled attributed app order is lower and seven-day uninstall rate stays at or below 10% for both arms after settlement. Keep A if the gap is not clear or B fails the uninstall limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_412",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_135",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "ab-test_412",
+    "detail": "Completed test: arm_01 (ad_13 control) versus arm_02 (ad_146 caption treatment); arm_02 pooled from two delivery blocks; assignment reconciled to disjoint subjects, but arm_02 blocks were a first delivery and a second batch rather than a simultaneous split."
+   },
+   {
+    "source_id": "delivery_535",
+    "detail": "ad_13 control delivery: $880.16 spend, 104 orders, 1030 installs, $8.46 per order."
+   },
+   {
+    "source_id": "delivery_536",
+    "detail": "ad_146 treatment block 1: $528.08 spend, 48 orders, 843 installs, $11.00 per order, uninstalls 32/400 = 8.0%."
+   },
+   {
+    "source_id": "delivery_537",
+    "detail": "ad_146 treatment block 2: $352.08 spend, 144 orders, 592 installs, $2.44 per order, uninstalls 32/320 = 10.0% (at the limit)."
+   },
+   {
+    "source_id": "outcome-report_1126",
+    "detail": "Seattle ad_13: 104 qualifying outcomes (reported 2025-11-28)."
+   },
+   {
+    "source_id": "outcome-report_1128",
+    "detail": "Seattle ad_146: 48 qualifying outcomes (reported 2025-11-28)."
+   },
+   {
+    "source_id": "outcome-report_1130",
+    "detail": "Seattle ad_146: 144 qualifying outcomes (reported 2025-11-28)."
+   },
+   {
+    "source_id": "secondary-report_625",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 88 of 1008 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_626",
+    "detail": "Seattle ad_146 seven_day_uninstall_rate: 32 of 400 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_627",
+    "detail": "Seattle ad_146 seven_day_uninstall_rate: 32 of 320 over 7 days."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Caption adds 'Choose a pickup time in the Starbucks app before you leave.' above the original opening line; video shows the same 10-second clip as ad_13."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Control ad: original copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' with the same video."
+   }
+  ],
+  "rationale": "Promote ad_146 at $130, the full scope cap and budget. Pooled, its caption line beat ad_13: $4.58 versus $8.46 per fulfilled order, with 8.89% uninstalls under the limit. Delivery_536 alone ran $11.00, and delivery_537 sat exactly at 10.0%, so the next test needs a simultaneous random split."
+ }
+}

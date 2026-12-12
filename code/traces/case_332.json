@@ -1,0 +1,563 @@
+{
+ "case_id": "case_332",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $105. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5068"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2427"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5070"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2428"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_548"
+   },
+   "result_chars": 238,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2416"
+   },
+   "result_chars": 999,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2417"
+   },
+   "result_chars": 1006,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 105,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 485,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1930,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5068"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2427"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5070"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2428"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_548"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2416"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2417"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 105,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_47"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1411",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_1412",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Changed from baseline: the shared ad_46 and ad_47 cap published and effective 2026-08-18 is $105, which supersedes the 2026-08-12 $128 cap, so ad_47 drops from $50 to $35 and $15 stays unbooked.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "opening line of ad copy",
+    "proposed_change": "Name the audience in the first sentence, for example: \"Data center planners: sizing your next AI deployment? Download the NVIDIA DGX guide.\" Keep the image, CTA and rest of the copy unchanged.",
+    "reference": "Copy line \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" The image shows server racks with no text or audience cue.",
+    "reason": "The draft question asks whether the guide should show its audience more explicitly. The current copy addresses only \"your infrastructure team\" and the image has no audience cue, so the test isolates whether naming the planners lowers cost per confirmed download. Test only after approval.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_47 current sizing copy",
+     "B: ad_47 with first sentence naming data center planners"
+    ],
+    "varied": [
+     "Audience wording in the first sentence of the ad copy"
+    ],
+    "held_fixed": [
+     "Scope scope_1412 targeting and placement",
+     "Image media/nvidia/ai-factory-roi-1124811817134233.jpg",
+     "CTA Download",
+     "Guide offer",
+     "Spend per arm",
+     "Delivery dates",
+     "Shared $105 cap"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to arm B if cost per unique confirmed AI factory guide download is below the arm A figure and failed_guide_delivery_rate stays at or below 8% once both arms settle. Otherwise keep arm A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_332",
+    "detail": "Request: $120 left, decision deadline 2026-08-22, cost per unique confirmed AI factory guide download, failed_guide_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "ad-limit_546",
+    "detail": "ad_46 in scope_1411 capped at $70, effective and reported 2026-08-18, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "ad_47 in scope_1412 capped at $50 per placement, effective and reported 2026-08-18; the shared $105 cap applies on top of this."
+   },
+   {
+    "source_id": "ad-limit_548",
+    "detail": "ad_46 in scope_1411 $120 limit effective 2026-08-23, reported 2026-08-19, not in effect at cutoff and after the 2026-08-22 deadline, so not used."
+   },
+   {
+    "source_id": "ad-limit_545",
+    "detail": "Earlier ad_46 $82 provisional limit superseded by ad-limit_546; not used."
+   },
+   {
+    "source_id": "delivery_2416",
+    "detail": "ad_46 in scope_1411: $464.12 spend, 96 unique confirmed downloads, $4.83 per download, 3.03% failed delivery."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "ad_47 in scope_1412: $464.12 spend, 72 unique confirmed downloads, $6.45 per download, 5.26% failed delivery."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "ad_46 qualifying count 96 unique confirmed downloads, reported 2026-05-30, no pending settlement, no measurement definition change."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "ad_47 qualifying count 72 unique confirmed downloads, reported 2026-05-30, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "ad_46 failed delivery 4/132 = 3.03%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "ad_47 failed delivery 20/380 = 5.26%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Copy and image as shown in the creative card; no audience named in copy or image."
+   },
+   {
+    "source_id": "scope_1411",
+    "detail": "Eligible Northeast scope, max spend $120."
+   },
+   {
+    "source_id": "scope_1412",
+    "detail": "Eligible West Coast scope, max spend $85."
+   }
+  ],
+  "rationale": "Cap the rollout at $105, the shared ad_46 and ad_47 limit effective 2026-08-18, which supersedes the $128 cap. Fund ad_46 at $70 in scope_1411 ($4.83 per confirmed download, 3.03% failed delivery) and ad_47 at $35 in scope_1412 ($6.45, 5.26%), leaving $15 unbooked. The $120 limit takes effect 2026-08-23, after the 2026-08-22 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1231,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2482,
+   "stop_reason": "tool_use",
+   "seconds": 4.62,
+   "request_id": "req_011ChxMvtGYRWkwvGVGxaLXA",
+   "cost_usd": 0.001009
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 527,
+   "cache_read_input_tokens": 10795,
+   "cache_creation_input_tokens": 2787,
+   "stop_reason": "tool_use",
+   "seconds": 2.47,
+   "request_id": "req_011ChxMwE3fwWtTZExnCKnJV",
+   "cost_usd": 0.00072
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 477,
+   "cache_read_input_tokens": 13582,
+   "cache_creation_input_tokens": 782,
+   "stop_reason": "tool_use",
+   "seconds": 2.43,
+   "request_id": "req_011ChxMwQavqC9ZJB61nsked",
+   "cost_usd": 0.000472
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2667,
+   "cache_read_input_tokens": 14364,
+   "cache_creation_input_tokens": 1181,
+   "stop_reason": "end_turn",
+   "seconds": 10.14,
+   "request_id": "req_011ChxMwaxXDqWJrzUKKJavw",
+   "cost_usd": 0.001625
+  }
+ ],
+ "seconds": 19.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 3.03,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 132
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 380
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "opening line of ad copy",
+    "proposed_change": "Name the audience in the first sentence, for example: \"Data center planners: sizing your next AI deployment? Download the NVIDIA DGX guide.\" Keep the image, CTA and rest of the copy unchanged.",
+    "reference": "Copy line \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" The image shows server racks with no text or audience cue.",
+    "reason": "The draft question asks whether the guide should show its audience more explicitly. The current copy addresses only \"your infrastructure team\" and the image has no audience cue, so the test isolates whether naming the planners lowers cost per confirmed download. Test only after approval.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_47 current sizing copy",
+     "B: ad_47 with first sentence naming data center planners"
+    ],
+    "varied": [
+     "Audience wording in the first sentence of the ad copy"
+    ],
+    "held_fixed": [
+     "Scope scope_1412 targeting and placement",
+     "Image media/nvidia/ai-factory-roi-1124811817134233.jpg",
+     "CTA Download",
+     "Guide offer",
+     "Spend per arm",
+     "Delivery dates",
+     "Shared $105 cap"
+    ],
+    "decision_rule": "Switch to arm B if cost per unique confirmed AI factory guide download is below the arm A figure and failed_guide_delivery_rate stays at or below 8% once both arms settle. Otherwise keep arm A."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_332",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-19."
+   },
+   {
+    "source_id": "ad-limit_546",
+    "detail": "ad_46 in Northeast capped at $70. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "ad_47 in West Coast capped at $50. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_548",
+    "detail": "ad_46 in scope_1411 $120 limit effective 2026-08-23, reported 2026-08-19, not in effect at cutoff and after the 2026-08-22 deadline, so not used."
+   },
+   {
+    "source_id": "ad-limit_545",
+    "detail": "Earlier ad_46 $82 provisional limit superseded by ad-limit_546; not used."
+   },
+   {
+    "source_id": "delivery_2416",
+    "detail": "ad_46 in scope_1411: $464.12 spend, 96 unique confirmed downloads, $4.83 per download, 3.03% failed delivery."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "ad_47 in scope_1412: $464.12 spend, 72 unique confirmed downloads, $6.45 per download, 5.26% failed delivery."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "Northeast ad_46: 96 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "West Coast ad_47: 72 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 4 of 132 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "West Coast ad_47 failed_guide_delivery_rate: 20 of 380 over 3 days."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Copy and image as shown in the creative card; no audience named in copy or image."
+   },
+   {
+    "source_id": "scope_1411",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1412",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, Android). Spend cap $85."
+   }
+  ],
+  "rationale": "Cap the rollout at $105, the shared ad_46 and ad_47 limit effective 2026-08-18, which supersedes the $128 cap. Fund ad_46 at $70 in scope_1411 ($4.83 per confirmed download, 3.03% failed delivery) and ad_47 at $35 in scope_1412 ($6.45, 5.26%), leaving $15 unbooked. The $120 limit takes effect 2026-08-23, after the 2026-08-22 deadline."
+ }
+}

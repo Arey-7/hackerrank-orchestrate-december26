@@ -1,0 +1,296 @@
+{
+ "case_id": "case_543",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_543",
+  "campaign_id": "campaign_19",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "761.2/152"
+   },
+   "result_chars": 44,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "761.2/88"
+   },
+   "result_chars": 39,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "761.2/152"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "761.2/88"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1003",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_543",
+    "detail": "Request: first paid, delivered, eligible app order after attributed click; cost_per_outcome objective; budget $120; delivery failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1003",
+    "detail": "Only eligible scope (Hyderabad, Facebook, iOS, en-IN, 25-44); scope cap $120 equals budget."
+   },
+   {
+    "source_id": "delivery_1841",
+    "detail": "ad_85 in scope_1003: spend $761.2, 152 confirmed qualifying outcomes, $5.01 per outcome (761.2/152 = 5.01)."
+   },
+   {
+    "source_id": "outcome-report_3870",
+    "detail": "Confirmed qualifying outcome count of 152 for ad_85 in scope_1003."
+   },
+   {
+    "source_id": "secondary-report_1910",
+    "detail": "ad_85 in scope_1003 delivery failure 72/976 = 7.38%, confirmed, meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_1842",
+    "detail": "ad_86 in scope_1003: spend $761.2, 88 confirmed qualifying outcomes, $8.65 per outcome; failure 39/533 = 7.32%, passes the limit but costs more per outcome."
+   },
+   {
+    "source_id": "outcome-report_3872",
+    "detail": "Confirmed qualifying outcome count of 88 for ad_86 in scope_1003."
+   },
+   {
+    "source_id": "secondary-report_1911",
+    "detail": "ad_86 in scope_1003 delivery failure 39/533 = 7.32%, confirmed."
+   },
+   {
+    "source_id": "scope_1004",
+    "detail": "Android Hyderabad scope, ineligible; ad_85 at $9.52 per outcome is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_1005",
+    "detail": "Pune Android scope, ineligible; ad_85 at $11.53 and ad_86 at $5.80 per outcome are evidence only and cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad iOS scope_1003 at the full $120 budget. It delivers first orders at $5.01 each, versus $8.65 for ad_86 in the same scope, and its 7.38% delivery failure rate passes the 10% limit. The Android and Pune scopes are ineligible, so their cheaper results are evidence only."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1402,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2924,
+   "stop_reason": "tool_use",
+   "seconds": 6.54,
+   "request_id": "req_011ChxNPYGWtvQYRsweQ2ffq",
+   "cost_usd": 0.00115
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 886,
+   "cache_read_input_tokens": 11237,
+   "cache_creation_input_tokens": 1495,
+   "stop_reason": "end_turn",
+   "seconds": 3.83,
+   "request_id": "req_011ChxNQ2GWLcG61AJocc8yU",
+   "cost_usd": 0.000742
+  }
+ ],
+ "seconds": 10.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 976
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 533
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_543",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-20."
+   },
+   {
+    "source_id": "scope_1003",
+    "detail": "Eligible placement in Hyderabad (Facebook app_acquisition, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1841",
+    "detail": "ad_85 in scope_1003: spend $761.2, 152 confirmed qualifying outcomes, $5.01 per outcome (761.2/152 = 5.01)."
+   },
+   {
+    "source_id": "outcome-report_3870",
+    "detail": "Hyderabad ad_85: 152 qualifying outcomes (reported 2026-04-23)."
+   },
+   {
+    "source_id": "secondary-report_1910",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 72 of 976 over 3 days."
+   },
+   {
+    "source_id": "delivery_1842",
+    "detail": "ad_86 in scope_1003: spend $761.2, 88 confirmed qualifying outcomes, $8.65 per outcome; failure 39/533 = 7.32%, passes the limit but costs more per outcome."
+   },
+   {
+    "source_id": "outcome-report_3872",
+    "detail": "Hyderabad ad_86: 88 qualifying outcomes (reported 2026-04-23)."
+   },
+   {
+    "source_id": "secondary-report_1911",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 39 of 533 over 3 days."
+   },
+   {
+    "source_id": "scope_1004",
+    "detail": "Android Hyderabad scope, ineligible; ad_85 at $9.52 per outcome is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_1005",
+    "detail": "Pune Android scope, ineligible; ad_85 at $11.53 and ad_86 at $5.80 per outcome are evidence only and cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad iOS scope_1003 at the full $120 budget. It delivers first orders at $5.01 each, versus $8.65 for ad_86 in the same scope, and its 7.38% delivery failure rate passes the 10% limit. The Android and Pune scopes are ineligible, so their cheaper results are evidence only."
+ }
+}

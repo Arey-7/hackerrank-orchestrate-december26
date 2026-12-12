@@ -1,0 +1,430 @@
+{
+ "case_id": "case_176",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2064 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-28",
+  "decision_deadline": "2026-03-31",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2064"
+   },
+   "result_chars": 625,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3283,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 5294,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2116"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4331"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4337"
+   },
+   "result_chars": 306,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2064"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_42"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2116"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4331"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4337"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1154",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "opening line of ad copy",
+    "proposed_change": "Test a variant whose first line names the messaging apps the switch keeps working in, as the Pixel peer does, while keeping the group-chat hook and the Learn More CTA.",
+    "reference": "Peer ad_44 copy opens with 'Your inner circle just got brighter' and names Google Messages and WhatsApp; ad_41 copy opens with 'Curious what happens to your group chats when you switch?'",
+    "reason": "The peer line names concrete apps, which gives a specific, checkable promise. Fund only if the variant keeps cost per retained order and the 10% return limit after it settles.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_176",
+    "detail": "Request: retained eligible Fold8 switcher order, cost_per_outcome objective, eligible_fold8_return_rate <= 10%, budget 160."
+   },
+   {
+    "source_id": "scope_1154",
+    "detail": "Eligible California iOS Facebook feed scope with a 160 scope cap; the only scope where a passing candidate can be funded."
+   },
+   {
+    "source_id": "scope_1155",
+    "detail": "Texas Android scope, ineligible; ad_42 there (delivery_2063, 195 confirmed-scope rows excluded) is evidence only."
+   },
+   {
+    "source_id": "delivery_2061",
+    "detail": "ad_41 delivery in scope_1154: spend 1205.36, 195 qualifying outcomes, cost per outcome 6.18."
+   },
+   {
+    "source_id": "outcome-report_4331",
+    "detail": "Confirmed retained_eligible_fold8_switcher_order count of 195 for delivery_2061, reported 2026-03-25, settles_on null, no measurement definition attached."
+   },
+   {
+    "source_id": "secondary-report_2116",
+    "detail": "delivery_2061 eligible_fold8_return_rate 39/507 = 7.69%, 7-day window, reported 2026-03-26, confirmed; passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_2062",
+    "detail": "ad_42 delivery in scope_1154: spend 1205.36, 143 qualifying outcomes, cost per outcome 8.43, passes the limit; not funded because ad_41 has the lower cost per outcome and fills the scope cap."
+   },
+   {
+    "source_id": "outcome-report_4333",
+    "detail": "Qualifying outcome report for ad_42 delivery_2062 in scope_1154 with 143 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2117",
+    "detail": "ad_42 delivery_2062 secondary result 55/693 = 7.94%, confirmed; passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Reference extract: peer ad_44 in scope_1153 (not a case scope). Reports 6210 engagement_interaction counts through 2026-03-17 with no qualifying outcome and no secondary result, so it cannot set a retained-order or return-rate target."
+   },
+   {
+    "source_id": "outcome-report_4337",
+    "detail": "Funnel-stage engagement_interaction count 6210 for delivery_2064, window 2026-03-04 to 2026-03-17, measurement definition counts clicks and reactions; not a qualifying outcome."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Google Pixel peer ad copy naming Google Messages and WhatsApp; used only as a creative idea, not as a benchmark."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Samsung ad copy and 15-second video; product first visible at 00:07.0; creative card reviewed."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Samsung Quick Share ad; passing candidate in scope_1154 but not funded at the cap."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1154 at the full $160: it has the lowest cost per retained order that passes, $6.18 over 195 outcomes, against $8.43 for ad_42. Its eligible return rate is 39/507, or 7.69%, under the 10% limit. Pixel's delivery_2064 has only engagement counts, so it cannot set a retained-order target."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 574,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2095,
+   "stop_reason": "tool_use",
+   "seconds": 2.58,
+   "request_id": "req_011ChxMcdYWhQNYPa4qbpm84",
+   "cost_usd": 0.000632
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 793,
+   "cache_read_input_tokens": 10408,
+   "cache_creation_input_tokens": 6890,
+   "stop_reason": "tool_use",
+   "seconds": 3.9,
+   "request_id": "req_011ChxMcpc2cgHFJWc7mseX1",
+   "cost_usd": 0.001362
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2629,
+   "cache_read_input_tokens": 17298,
+   "cache_creation_input_tokens": 1178,
+   "stop_reason": "end_turn",
+   "seconds": 11.31,
+   "request_id": "req_011ChxMd7G8vtGYqnGqJoq34",
+   "cost_usd": 0.001635
+  }
+ ],
+ "seconds": 17.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 507
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 693
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "opening line of ad copy",
+    "proposed_change": "Test a variant whose first line names the messaging apps the switch keeps working in, as the Pixel peer does, while keeping the group-chat hook and the Learn More CTA.",
+    "reference": "Peer ad_44 copy opens with 'Your inner circle just got brighter' and names Google Messages and WhatsApp; ad_41 copy opens with 'Curious what happens to your group chats when you switch?'",
+    "reason": "The peer line names concrete apps, which gives a specific, checkable promise. Fund only if the variant keeps cost per retained order and the 10% return limit after it settles.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_176",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-28."
+   },
+   {
+    "source_id": "scope_1154",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1155",
+    "detail": "Texas Android scope, ineligible; ad_42 there (delivery_2063, 195 confirmed-scope rows excluded) is evidence only."
+   },
+   {
+    "source_id": "delivery_2061",
+    "detail": "ad_41 delivery in scope_1154: spend 1205.36, 195 qualifying outcomes, cost per outcome 6.18."
+   },
+   {
+    "source_id": "outcome-report_4331",
+    "detail": "California ad_41: 195 qualifying outcomes (reported 2026-03-25)."
+   },
+   {
+    "source_id": "secondary-report_2116",
+    "detail": "California ad_41 eligible_fold8_return_rate: 39 of 507 over 7 days."
+   },
+   {
+    "source_id": "delivery_2062",
+    "detail": "ad_42 delivery in scope_1154: spend 1205.36, 143 qualifying outcomes, cost per outcome 8.43, passes the limit; not funded because ad_41 has the lower cost per outcome and fills the scope cap."
+   },
+   {
+    "source_id": "outcome-report_4333",
+    "detail": "California ad_42: 143 qualifying outcomes (reported 2026-03-25)."
+   },
+   {
+    "source_id": "secondary-report_2117",
+    "detail": "California ad_42 eligible_fold8_return_rate: 55 of 693 over 7 days."
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Reference extract: peer ad_44 in scope_1153 (not a case scope). Reports 6210 engagement_interaction counts through 2026-03-17 with no qualifying outcome and no secondary result, so it cannot set a retained-order or return-rate target."
+   },
+   {
+    "source_id": "outcome-report_4337",
+    "detail": "Funnel-stage engagement_interaction count 6210 for delivery_2064, window 2026-03-04 to 2026-03-17, measurement definition counts clicks and reactions; not a qualifying outcome."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Google Pixel peer ad copy naming Google Messages and WhatsApp; used only as a creative idea, not as a benchmark."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Samsung ad copy and 15-second video; product first visible at 00:07.0; creative card reviewed."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Samsung Quick Share ad; passing candidate in scope_1154 but not funded at the cap."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1154 at the full $160: it has the lowest cost per retained order that passes, $6.18 over 195 outcomes, against $8.43 for ad_42. Its eligible return rate is 39/507, or 7.69%, under the 10% limit. Pixel's delivery_2064 has only engagement counts, so it cannot set a retained-order target."
+ }
+}

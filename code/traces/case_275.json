@@ -1,0 +1,428 @@
+{
+ "case_id": "case_275",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1820,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1553,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 4143,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_817"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result_chars": 1771,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result_chars": 1842,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_817"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_78"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_77"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_257",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "New still image: scene and subject",
+    "proposed_change": "Show a Kangoo E-Tech Electric panel van parked on a London street with rear doors open and a tradesperson carrying a box of tools or parcels out of the cargo area. Keep the Renault diamond logo and the headline 'KANGOO E-TECH ELECTRIC' in white at upper left, as on ad_76.",
+    "reference": "ad_78 (Ford Pro UK peer still) shows two people unloading boxes from an E-Transit Custom at its open rear doors; ad_76 shows the Kangoo E-Tech parked with no people or cargo visible.",
+    "reason": "The Ford still makes van use visible in the frame. Ad_76's still shows only the parked van, so a worker loading it would show the small-fleet use case the copy describes.",
+    "source_id": "ad_78"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "New still image: copy and CTA",
+    "proposed_change": "Copy: 'Run a small London fleet? See the Kangoo E-Tech loaded and on your route. Book a test drive with a participating Renault dealer.' CTA: Book Now. Do not add a grant or price claim unless the dealer confirms it applies to the Kangoo E-Tech.",
+    "reference": "ad_76 copy: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer...' with CTA 'Book Now'.",
+    "reason": "Ad_76 is the only current Renault ad that passes the no-show limit, and its copy and Book Now CTA lead to the booking action. The Ford grant line is not visible on its artwork and does not apply to Renault in the evidence.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_275",
+    "detail": "Request: Greater London Kangoo E-Tech test drive, $155 budget, primary cost per attended eligible test drive, dealer_no_show_rate <= 18%, as of 2026-04-26."
+   },
+   {
+    "source_id": "scope_257",
+    "detail": "Eligible Greater London Facebook feed iOS scope, scope cap $130; the only eligible scope in the case."
+   },
+   {
+    "source_id": "scope_258",
+    "detail": "West Midlands scope, ineligible; excluded from funding and not used for allocation."
+   },
+   {
+    "source_id": "delivery_720",
+    "detail": "ad_76 delivery in scope_257: $120 spend, 19 qualifying outcomes, $6.32 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1496",
+    "detail": "Confirmed qualifying count of 19 attended test drives for ad_76 in scope_257."
+   },
+   {
+    "source_id": "secondary-report_817",
+    "detail": "ad_76 in scope_257: dealer no-shows 3 of 22 booked appointments, 13.64%, reported 2026-04-24, settled; passes the 18% limit."
+   },
+   {
+    "source_id": "delivery_719",
+    "detail": "ad_75 delivery in scope_257: $120 spend, 12 qualifying outcomes, $10.00 per outcome."
+   },
+   {
+    "source_id": "secondary-report_816",
+    "detail": "ad_75 in scope_257: dealer no-shows 6 of 18, 33.33%, fails the 18% limit, so it is not funded."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Current Renault ad: studio shot of a white Kangoo Van on a grey backdrop, no people or work setting; copy says 'Could the Kangoo E-Tech electric work for your next route?'"
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Current Renault ad: van parked on a London-style street, text 'RENAULT KANGOO / E-TECH ELECTRIC', no people visible, CTA Book Now."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "Ford Pro UK peer still: two people unloading boxes from an E-Transit Custom at night with 'CLOCK IN, FULLY CHARGED'. Grant copy is not on the image. Peer only, different van and event."
+   },
+   {
+    "source_id": "ad_77",
+    "detail": "Ford Pro UK peer: Ranger Plug-In Hybrid '72hr test drive' headline; peer only, its outcome event is attended_ranger_test_drive and it has no confirmed result in this case."
+   },
+   {
+    "source_id": "outcome-report_1061",
+    "detail": "Peer ad_77 delivery_730 reports next_step_started only; not comparable to the Kangoo qualifying outcome, so not used as a benchmark."
+   }
+  ],
+  "rationale": "Keep the baseline: $130 to ad_76 in scope_257, the only eligible passing candidate, at $6.32 per attended test drive and 13.64% no-shows against the 18% limit. ad_75 fails at 33.33%. The remaining $25 stays unallocated because no other eligible passing candidate exists."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 675,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2083,
+   "stop_reason": "tool_use",
+   "seconds": 3.36,
+   "request_id": "req_011ChxMpYefaDdHVGuWCx5bS",
+   "cost_usd": 0.000681
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1069,
+   "cache_read_input_tokens": 10396,
+   "cache_creation_input_tokens": 3991,
+   "stop_reason": "tool_use",
+   "seconds": 5.94,
+   "request_id": "req_011ChxMpnzd4VcgdYdWVkMb5",
+   "cost_usd": 0.001138
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3225,
+   "cache_read_input_tokens": 14387,
+   "cache_creation_input_tokens": 2636,
+   "stop_reason": "end_turn",
+   "seconds": 14.46,
+   "request_id": "req_011ChxMqETZLSQivtTUjeqE2",
+   "cost_usd": 0.002086
+  }
+ ],
+ "seconds": 23.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 33.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 13.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 22
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "New still image: scene and subject",
+    "proposed_change": "Show a Kangoo E-Tech Electric panel van parked on a London street with rear doors open and a tradesperson carrying a box of tools or parcels out of the cargo area. Keep the Renault diamond logo and the headline 'KANGOO E-TECH ELECTRIC' in white at upper left, as on ad_76.",
+    "reference": "ad_78 (Ford Pro UK peer still) shows two people unloading boxes from an E-Transit Custom at its open rear doors; ad_76 shows the Kangoo E-Tech parked with no people or cargo visible.",
+    "reason": "The Ford still makes van use visible in the frame. Ad_76's still shows only the parked van, so a worker loading it would show the small-fleet use case the copy describes.",
+    "source_id": "ad_78"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "New still image: copy and CTA",
+    "proposed_change": "Copy: 'Run a small London fleet? See the Kangoo E-Tech loaded and on your route. Book a test drive with a participating Renault dealer.' CTA: Book Now. Do not add a grant or price claim unless the dealer confirms it applies to the Kangoo E-Tech.",
+    "reference": "ad_76 copy: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer...' with CTA 'Book Now'.",
+    "reason": "Ad_76 is the only current Renault ad that passes the no-show limit, and its copy and Book Now CTA lead to the booking action. The Ford grant line is not visible on its artwork and does not apply to Renault in the evidence.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_275",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-26."
+   },
+   {
+    "source_id": "scope_257",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_258",
+    "detail": "West Midlands scope, ineligible; excluded from funding and not used for allocation."
+   },
+   {
+    "source_id": "delivery_720",
+    "detail": "ad_76 delivery in scope_257: $120 spend, 19 qualifying outcomes, $6.32 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1496",
+    "detail": "Greater London ad_76: 19 qualifying outcomes (reported 2026-04-24)."
+   },
+   {
+    "source_id": "secondary-report_817",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 3 of 22 over 4 days."
+   },
+   {
+    "source_id": "delivery_719",
+    "detail": "ad_75 delivery in scope_257: $120 spend, 12 qualifying outcomes, $10.00 per outcome."
+   },
+   {
+    "source_id": "secondary-report_816",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 6 of 18 over 4 days."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Current Renault ad: studio shot of a white Kangoo Van on a grey backdrop, no people or work setting; copy says 'Could the Kangoo E-Tech electric work for your next route?'"
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Current Renault ad: van parked on a London-style street, text 'RENAULT KANGOO / E-TECH ELECTRIC', no people visible, CTA Book Now."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "Ford Pro UK peer still: two people unloading boxes from an E-Transit Custom at night with 'CLOCK IN, FULLY CHARGED'. Grant copy is not on the image. Peer only, different van and event."
+   },
+   {
+    "source_id": "ad_77",
+    "detail": "Ford Pro UK peer: Ranger Plug-In Hybrid '72hr test drive' headline; peer only, its outcome event is attended_ranger_test_drive and it has no confirmed result in this case."
+   },
+   {
+    "source_id": "outcome-report_1061",
+    "detail": "Peer ad_77 delivery_730 reports next_step_started only; not comparable to the Kangoo qualifying outcome, so not used as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_1494",
+    "detail": "Greater London ad_75: 12 qualifying outcomes (reported 2026-04-24)."
+   }
+  ],
+  "rationale": "Keep the baseline: $130 to ad_76 in scope_257, the only eligible passing candidate, at $6.32 per attended test drive and 13.64% no-shows against the 18% limit. ad_75 fails at 33.33%. The remaining $25 stays unallocated because no other eligible passing candidate exists."
+ }
+}

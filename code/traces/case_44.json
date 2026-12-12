@@ -1,0 +1,438 @@
+{
+ "case_id": "case_44",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4984"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4986"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2385"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2386"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 4483,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4302,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_50",
+      "value_usd": 22
+     },
+     {
+      "ad_id": "ad_51",
+      "value_usd": 25
+     }
+    ],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 125,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 414,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4984"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4986"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2385"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2386"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_50"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_51"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_50",
+        "value_usd": 22
+       },
+       {
+        "ad_id": "ad_51",
+        "value_usd": 25
+       }
+      ],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 125,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_1380",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [
+   {
+    "ad_id": "ad_50",
+    "value_usd": 22
+   },
+   {
+    "ad_id": "ad_51",
+    "value_usd": 25
+   }
+  ],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_44",
+    "detail": "Request: one $125 block, net value on retained eligible playset orders, late_gift_delivery_rate <= 8%, signed contribution $22 (ad_50) and $25 (ad_51) effective 2026-12-15."
+   },
+   {
+    "source_id": "scope_1380",
+    "detail": "Only eligible scope (Northeast Instagram feed, iOS, 18+), scope cap $125, so the full block fits."
+   },
+   {
+    "source_id": "delivery_2374",
+    "detail": "ad_50 delivery: spend $775.1, 200 retained eligible playset orders (outcome-report_4984, reported 2026-12-09, confirmed, no revision)."
+   },
+   {
+    "source_id": "delivery_2375",
+    "detail": "ad_51 delivery: spend $775.1, 160 retained eligible playset orders (outcome-report_4986, reported 2026-12-09, confirmed, no revision)."
+   },
+   {
+    "source_id": "secondary-report_2385",
+    "detail": "ad_50 late gift delivery: 18/420 = 4.29%, reported 2026-12-05, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2386",
+    "detail": "ad_51 late gift delivery: 24/496 = 4.84%, reported 2026-12-09, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4984",
+    "detail": "ad_50 contribution: 200 x $22 - $775.1 spend = $3,624.9 net value, 5.68 per dollar in the what_if ranking."
+   },
+   {
+    "source_id": "outcome-report_4986",
+    "detail": "ad_51 contribution: 160 x $25 - $775.1 spend = $3,224.9 net value, 5.16 per dollar in the what_if ranking."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "ad_50 creative card: 15-second Red Roof Cozy Cottage video, product visible from the opening frame, Shop now CTA. Qualifying data sits in the delivery-level reports, so no creative change is proposed."
+   }
+  ],
+  "rationale": "Lead with ad_50 (Cozy Cottage) at the full $125. It delivers $3,624.9 net value versus $3,224.9 for ad_51, and 5.68 versus 5.16 per dollar. Its late gift delivery rate is 4.29%, under the 8% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[creative_ad_50]: unknown source_id creative_ad_50"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 791,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1857,
+   "stop_reason": "tool_use",
+   "seconds": 4.0,
+   "request_id": "req_011ChxMLaT2mFKapPUuxuLWA",
+   "cost_usd": 0.000711
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 657,
+   "cache_read_input_tokens": 10170,
+   "cache_creation_input_tokens": 4685,
+   "stop_reason": "tool_use",
+   "seconds": 3.3,
+   "request_id": "req_011ChxMLs98a3a1DRSHnS2ur",
+   "cost_usd": 0.001016
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1110,
+   "cache_read_input_tokens": 14855,
+   "cache_creation_input_tokens": 881,
+   "stop_reason": "end_turn",
+   "seconds": 4.87,
+   "request_id": "req_011ChxMM7R7ZycHCucAW79Bw",
+   "cost_usd": 0.000814
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1132,
+   "cache_read_input_tokens": 15736,
+   "cache_creation_input_tokens": 1183,
+   "stop_reason": "end_turn",
+   "seconds": 4.31,
+   "request_id": "req_011ChxMMU55qBiePbcb76wUz",
+   "cost_usd": 0.000872
+  }
+ ],
+ "seconds": 16.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "value": 3624.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 3224.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 496
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_44",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1380",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2374",
+    "detail": "ad_50 delivery: spend $775.1, 200 retained eligible playset orders (outcome-report_4984, reported 2026-12-09, confirmed, no revision)."
+   },
+   {
+    "source_id": "delivery_2375",
+    "detail": "ad_51 delivery: spend $775.1, 160 retained eligible playset orders (outcome-report_4986, reported 2026-12-09, confirmed, no revision)."
+   },
+   {
+    "source_id": "secondary-report_2385",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 18 of 420 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2386",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 24 of 496 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4984",
+    "detail": "Northeast ad_50: 200 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "outcome-report_4986",
+    "detail": "Northeast ad_51: 160 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "ad_50 creative card: 15-second Red Roof Cozy Cottage video, product visible from the opening frame, Shop now CTA. Qualifying data sits in the delivery-level reports, so no creative change is proposed."
+   }
+  ],
+  "rationale": "Lead with ad_50 (Cozy Cottage) at the full $125. It delivers $3,624.9 net value versus $3,224.9 for ad_51, and 5.68 versus 5.16 per dollar. Its late gift delivery rate is 4.29%, under the 8% limit."
+ }
+}

@@ -1,0 +1,544 @@
+{
+ "case_id": "case_123",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_123"
+   },
+   "result_chars": 3864,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2134,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_661"
+   },
+   "result_chars": 1013,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_660"
+   },
+   "result_chars": 1012,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_123"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_176"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_661"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_660"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope_id": "scope_217",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "opening line and CTA (changed together, not isolated)",
+    "proposed_change": "Do not credit the opening line alone. Keep ad_176 as booked and run the single-edit test below to separate the opening line from the Learn More CTA.",
+    "reference": "ab-test_123 arm_02 changed the caption opening to 'Picking up one tiramisu tea? Check which drinks your shop has available.' and added a Learn More button; arm_01 had no CTA label.",
+    "reason": "Both changes appeared in the treatment, so the 3.74 vs 7.77 cost per fulfilled order cannot be attributed to one edit.",
+    "source_id": "ab-test_123"
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "element": "opening line only",
+    "proposed_change": "Test the new opening line against the original caption opening, with Learn More CTA on in both arms.",
+    "reference": "Caption opener 'Picking up one tiramisu tea? Check which drinks your shop has available.' versus the original 'Which tiramisu tea are you picking up?'",
+    "reason": "Isolates the copy edit while the CTA is held fixed, the first step in testing the claim.",
+    "source_id": "ab-test_123"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_123",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line to caption",
+     "CTA changed from no label to Learn More"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement",
+     "delivery date 2026-07-12",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend $606.06"
+    ],
+    "finding": "arm_01 (ad_102, delivery_660): 78 fulfilled orders, $7.77 per order, 28/424 = 6.6% cancellations (passes). arm_02 (ad_176, delivery_661): 162 fulfilled orders, $3.74 per order, 36/480 = 7.5% cancellations (passes). Both arms were pending nothing; both reports settle null. The treatment changed two elements, so the lift cannot be credited to the opening line alone.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_176 original opener with Learn More",
+     "B: ad_176 with 'Picking up one tiramisu tea? Check which drinks your shop has available.' opener and Learn More"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "Learn More CTA",
+     "Los Angeles Instagram feed audience scope_217",
+     "image asset",
+     "offer",
+     "body copy",
+     "dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Keep the new opener if cost per fulfilled featured-drink order is lower than arm A and paid pickup cancellations stay at or below 8% for both arms after reports settle. Otherwise keep the original opener.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "C: ad_176 with Learn More CTA",
+     "D: ad_176 with no CTA label"
+    ],
+    "varied": [
+     "CTA label"
+    ],
+    "held_fixed": [
+     "new opener",
+     "Los Angeles Instagram feed audience scope_217",
+     "image asset",
+     "offer",
+     "body copy",
+     "dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Keep Learn More if cost per fulfilled featured-drink order is lower than the no-CTA arm and paid pickup cancellations stay at or below 8% for both arms after reports settle. Otherwise drop the CTA.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_123",
+    "detail": "Request: credit claim for single creative edit; fulfilled paid featured tiramisu drink orders; limit 8% paid pickup cancellations; budget 135."
+   },
+   {
+    "source_id": "ab-test_123",
+    "detail": "Completed Los Angeles test. arm_01 ad_102 (control, no CTA) vs arm_02 ad_176 (new opener plus Learn More). Two elements changed together."
+   },
+   {
+    "source_id": "delivery_660",
+    "detail": "ad_102 in scope_217, spend $606.06, 78 qualifying outcomes, $7.77 per outcome, 459 orders placed funnel count (not qualifying)."
+   },
+   {
+    "source_id": "delivery_661",
+    "detail": "ad_176 in scope_217, spend $606.06, 162 qualifying outcomes, $3.74 per outcome, 480 orders placed funnel count (not qualifying)."
+   },
+   {
+    "source_id": "outcome-report_1376",
+    "detail": "ad_102 / delivery_660 qualifying count 78, reported 2026-07-15, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1378",
+    "detail": "ad_176 / delivery_661 qualifying count 162, reported 2026-07-15, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_755",
+    "detail": "ad_102 / delivery_660 paid pickup cancellation 28/424 = 6.6%, reported 2026-07-22, passes 8% limit."
+   },
+   {
+    "source_id": "secondary-report_756",
+    "detail": "ad_176 / delivery_661 paid pickup cancellation 36/480 = 7.5%, reported 2026-07-22, passes 8% limit; denominator equals orders placed."
+   },
+   {
+    "source_id": "scope_217",
+    "detail": "Los Angeles, eligible, scope cap $135; the only fundable scope for the booking."
+   },
+   {
+    "source_id": "scope_218",
+    "detail": "Orange County, eligible = 0, so it cannot be funded or used as a repeat location in this plan."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Orange County (scope_218) ad with 192 outcomes at $2.68, ineligible; evidence only."
+   },
+   {
+    "source_id": "ad_176",
+    "detail": "Creative card: caption opener 'Picking up one tiramisu tea?' and Learn More CTA; the variant with the better result."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative card: original caption 'Which tiramisu tea are you picking up?' with no CTA label."
+   }
+  ],
+  "rationale": "Book ad_176 in Los Angeles for $135, the only eligible passing ad: $3.74 per fulfilled order and 7.5% cancellations against the 8% limit. The test changed both the opener and the CTA, so the claim cannot be credited to one edit. Orange County is ineligible, so repeat only after a single-edit test in scope_217."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 458,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2263,
+   "stop_reason": "tool_use",
+   "seconds": 2.33,
+   "request_id": "req_011ChxMW82abWhhK91tE5CZE",
+   "cost_usd": 0.000595
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3887,
+   "cache_read_input_tokens": 10576,
+   "cache_creation_input_tokens": 4932,
+   "stop_reason": "end_turn",
+   "seconds": 15.9,
+   "request_id": "req_011ChxMWHz7MHWhg4LJ8mW2W",
+   "cost_usd": 0.002666
+  }
+ ],
+ "seconds": 18.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "spend_usd": 606.06,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 424
+    }
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "spend_usd": 606.06,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 480
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "opening line and CTA (changed together, not isolated)",
+    "proposed_change": "Do not credit the opening line alone. Keep ad_176 as booked and run the single-edit test below to separate the opening line from the Learn More CTA.",
+    "reference": "ab-test_123 arm_02 changed the caption opening to 'Picking up one tiramisu tea? Check which drinks your shop has available.' and added a Learn More button; arm_01 had no CTA label.",
+    "reason": "Both changes appeared in the treatment, so the 3.74 vs 7.77 cost per fulfilled order cannot be attributed to one edit.",
+    "source_id": "ab-test_123"
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "element": "opening line only",
+    "proposed_change": "Test the new opening line against the original caption opening, with Learn More CTA on in both arms.",
+    "reference": "Caption opener 'Picking up one tiramisu tea? Check which drinks your shop has available.' versus the original 'Which tiramisu tea are you picking up?'",
+    "reason": "Isolates the copy edit while the CTA is held fixed, the first step in testing the claim.",
+    "source_id": "ab-test_123"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_123",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line to caption",
+     "CTA changed from no label to Learn More"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement",
+     "delivery date 2026-07-12",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend $606.06"
+    ],
+    "finding": "arm_01 (ad_102, delivery_660): 78 fulfilled orders, $7.77 per order, 28/424 = 6.6% cancellations (passes). arm_02 (ad_176, delivery_661): 162 fulfilled orders, $3.74 per order, 36/480 = 7.5% cancellations (passes). Both arms were pending nothing; both reports settle null. The treatment changed two elements, so the lift cannot be credited to the opening line alone."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_176 original opener with Learn More",
+     "B: ad_176 with 'Picking up one tiramisu tea? Check which drinks your shop has available.' opener and Learn More"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "Learn More CTA",
+     "Los Angeles Instagram feed audience scope_217",
+     "image asset",
+     "offer",
+     "body copy",
+     "dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Keep the new opener if cost per fulfilled featured-drink order is lower than arm A and paid pickup cancellations stay at or below 8% for both arms after reports settle. Otherwise keep the original opener."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "C: ad_176 with Learn More CTA",
+     "D: ad_176 with no CTA label"
+    ],
+    "varied": [
+     "CTA label"
+    ],
+    "held_fixed": [
+     "new opener",
+     "Los Angeles Instagram feed audience scope_217",
+     "image asset",
+     "offer",
+     "body copy",
+     "dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Keep Learn More if cost per fulfilled featured-drink order is lower than the no-CTA arm and paid pickup cancellations stay at or below 8% for both arms after reports settle. Otherwise drop the CTA."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_123",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-25."
+   },
+   {
+    "source_id": "ab-test_123",
+    "detail": "Completed Los Angeles test. arm_01 ad_102 (control, no CTA) vs arm_02 ad_176 (new opener plus Learn More). Two elements changed together."
+   },
+   {
+    "source_id": "delivery_660",
+    "detail": "ad_102 in scope_217, spend $606.06, 78 qualifying outcomes, $7.77 per outcome, 459 orders placed funnel count (not qualifying)."
+   },
+   {
+    "source_id": "delivery_661",
+    "detail": "ad_176 in scope_217, spend $606.06, 162 qualifying outcomes, $3.74 per outcome, 480 orders placed funnel count (not qualifying)."
+   },
+   {
+    "source_id": "outcome-report_1376",
+    "detail": "Los Angeles ad_102: 78 qualifying outcomes (reported 2026-07-15)."
+   },
+   {
+    "source_id": "outcome-report_1378",
+    "detail": "Los Angeles ad_176: 162 qualifying outcomes (reported 2026-07-15)."
+   },
+   {
+    "source_id": "secondary-report_755",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 28 of 424 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_756",
+    "detail": "Los Angeles ad_176 paid_pickup_cancellation_rate: 36 of 480 over 3 days."
+   },
+   {
+    "source_id": "scope_217",
+    "detail": "Eligible placement in Los Angeles (Instagram instagram_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_218",
+    "detail": "Orange County, eligible = 0, so it cannot be funded or used as a repeat location in this plan."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Orange County (scope_218) ad with 192 outcomes at $2.68, ineligible; evidence only."
+   },
+   {
+    "source_id": "ad_176",
+    "detail": "Creative card: caption opener 'Picking up one tiramisu tea?' and Learn More CTA; the variant with the better result."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative card: original caption 'Which tiramisu tea are you picking up?' with no CTA label."
+   }
+  ],
+  "rationale": "Book ad_176 in Los Angeles for $135, the only eligible passing ad: $3.74 per fulfilled order and 7.5% cancellations against the 8% limit. The test changed both the opener and the CTA, so the claim cannot be credited to one edit. Orange County is ineligible, so repeat only after a single-edit test in scope_217."
+ }
+}

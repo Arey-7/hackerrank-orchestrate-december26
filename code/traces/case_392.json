@@ -1,0 +1,572 @@
+{
+ "case_id": "case_392",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_392",
+  "campaign_id": "campaign_05",
+  "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-18",
+  "decision_deadline": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5088"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5090"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2437"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2438"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_566"
+   },
+   "result_chars": 231,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_567"
+   },
+   "result_chars": 231,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2047,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 1885,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 125,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 485,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5088"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5090"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2437"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2438"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_566"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_567"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_24"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_25"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 125,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_1421",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_1422",
+    "allocation_usd": 45
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Shared-cap override: the $125 cap published and effective 2026-02-17 covers ad_24 and ad_25 together, so ad_25 drops from the baseline $60 to $45 while ad_24 stays at $80 (total $125, $15 of the $140 left unbooked).",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "call-to-action text",
+    "proposed_change": "Make the ad copy and the button agree. Either change the copy's 'Download' to 'Read the guide' or change the button to 'Download'.",
+    "reference": "Ad copy says 'Download', but the visible on-image button reads 'Read the guide'.",
+    "reason": "A mismatch between the ask and the button can make the download path unclear. Fix it before the next test so the comparison measures the finance example, not CTA confusion.",
+    "source_id": "ad_24"
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "element": "call-to-action text",
+    "proposed_change": "Align the ad copy and the button, as on ad_24.",
+    "reference": "Ad copy says 'Download', but the visible on-image button reads 'Read the guide'.",
+    "reason": "Same mismatch as ad_24. Ad_25 is already the finance-specific version, so its CTA should be consistent with it.",
+    "source_id": "ad_25"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: generic guide ad (current ad_24 creative)",
+     "B: same ad with a finance-specific example in the image and copy"
+    ],
+    "varied": [
+     "finance-specific example in the image and copy"
+    ],
+    "held_fixed": [
+     "API owners who visited the governance guide page audience",
+     "LinkedIn feed placement",
+     "mobile iOS/Android targeting per arm",
+     "guide delivered",
+     "CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per unique confirmed intended guide download is lower than A after both arms settle, and failed guide delivery rate stays at or below 8%. Keep A if the result is unclear or B fails the 8% limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test is awaiting approval and is not part of today's booking. Results cannot arrive before the 2026-02-21 decision deadline, so the current allocation stands."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_392",
+    "detail": "Request: $140 left, shared cap covers ad_24 and ad_25, cost per unique confirmed intended guide download, failed_guide_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "ad-limit_568",
+    "detail": "Ad limit for ad_24 at scope_1421 of $140 is effective 2026-02-22, after the cutoff, so it was not used."
+   },
+   {
+    "source_id": "ad-limit_565",
+    "detail": "Earlier $92 ad_24 limit at scope_1421 was superseded by ad-limit_566 ($80, effective 2026-02-17)."
+   },
+   {
+    "source_id": "ad-limit_566",
+    "detail": "Current signed $80 spend clearance for ad_24 at scope_1421, effective 2026-02-17, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_567",
+    "detail": "Current signed $60 spend clearance for ad_25 at scope_1422, effective 2026-02-17. The $125 shared cap (effective 2026-02-17) further limits ad_25 to $45 alongside ad_24."
+   },
+   {
+    "source_id": "scope_1421",
+    "detail": "US LinkedIn iOS mobile scope for API owners who visited the governance guide page, eligible, scope cap $115."
+   },
+   {
+    "source_id": "scope_1422",
+    "detail": "Canada LinkedIn Android mobile scope for the same audience, eligible, scope cap $140."
+   },
+   {
+    "source_id": "delivery_2426",
+    "detail": "ad_24 delivery at scope_1421: $797.3 spend, 140 unique confirmed downloads, $5.69 per download."
+   },
+   {
+    "source_id": "delivery_2427",
+    "detail": "ad_25 delivery at scope_1422: $797.3 spend, 98 unique confirmed downloads, $8.14 per download."
+   },
+   {
+    "source_id": "outcome-report_5088",
+    "detail": "ad_24 confirmed unique intended guide download count of 140, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_5090",
+    "detail": "ad_25 confirmed unique intended guide download count of 98, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2437",
+    "detail": "ad_24 failed guide delivery 16/348 = 4.6%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2438",
+    "detail": "ad_25 failed guide delivery 30/528 = 5.68%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Generic platform engineering guide ad; on-image button reads 'Read the guide' while ad copy says 'Download'."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Finance-specific guide ad; on-image button reads 'Read the guide' while ad copy says 'Download'."
+   }
+  ],
+  "rationale": "Book $80 on ad_24 and $45 on ad_25, the most that the $125 shared cap allows. ad_24 costs $5.69 per confirmed download against $8.14 for ad_25, and both pass the 8% failed-delivery limit at 4.6% and 5.68%. The finance-example question should be tested after approval, and the CTA mismatch should be fixed first."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1172,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2545,
+   "stop_reason": "tool_use",
+   "seconds": 4.62,
+   "request_id": "req_011ChxN4nBQBSButqzj63y1U",
+   "cost_usd": 0.000988
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1912,
+   "cache_read_input_tokens": 10858,
+   "cache_creation_input_tokens": 3414,
+   "stop_reason": "tool_use",
+   "seconds": 8.38,
+   "request_id": "req_011ChxN57vnxNzErQr3mgYb1",
+   "cost_usd": 0.001492
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2705,
+   "cache_read_input_tokens": 14272,
+   "cache_creation_input_tokens": 2167,
+   "stop_reason": "end_turn",
+   "seconds": 10.46,
+   "request_id": "req_011ChxN5jm565VMsyMoC7eKs",
+   "cost_usd": 0.001766
+  }
+ ],
+ "seconds": 23.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "spend_usd": 797.3,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 348
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "spend_usd": 797.3,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 528
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "call-to-action text",
+    "proposed_change": "Make the ad copy and the button agree. Either change the copy's 'Download' to 'Read the guide' or change the button to 'Download'.",
+    "reference": "Ad copy says 'Download', but the visible on-image button reads 'Read the guide'.",
+    "reason": "A mismatch between the ask and the button can make the download path unclear. Fix it before the next test so the comparison measures the finance example, not CTA confusion.",
+    "source_id": "ad_24"
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "element": "call-to-action text",
+    "proposed_change": "Align the ad copy and the button, as on ad_24.",
+    "reference": "Ad copy says 'Download', but the visible on-image button reads 'Read the guide'.",
+    "reason": "Same mismatch as ad_24. Ad_25 is already the finance-specific version, so its CTA should be consistent with it.",
+    "source_id": "ad_25"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: generic guide ad (current ad_24 creative)",
+     "B: same ad with a finance-specific example in the image and copy"
+    ],
+    "varied": [
+     "finance-specific example in the image and copy"
+    ],
+    "held_fixed": [
+     "API owners who visited the governance guide page audience",
+     "LinkedIn feed placement",
+     "mobile iOS/Android targeting per arm",
+     "guide delivered",
+     "CTA",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per unique confirmed intended guide download is lower than A after both arms settle, and failed guide delivery rate stays at or below 8%. Keep A if the result is unclear or B fails the 8% limit.",
+    "timing_note": "The test is awaiting approval and is not part of today's booking. Results cannot arrive before the 2026-02-21 decision deadline, so the current allocation stands."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_392",
+    "detail": "$140 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-18."
+   },
+   {
+    "source_id": "ad-limit_568",
+    "detail": "Ad limit for ad_24 at scope_1421 of $140 is effective 2026-02-22, after the cutoff, so it was not used."
+   },
+   {
+    "source_id": "ad-limit_565",
+    "detail": "Earlier $92 ad_24 limit at scope_1421 was superseded by ad-limit_566 ($80, effective 2026-02-17)."
+   },
+   {
+    "source_id": "ad-limit_566",
+    "detail": "ad_24 in United States capped at $80. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_567",
+    "detail": "ad_25 in Canada capped at $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "scope_1421",
+    "detail": "Eligible placement in United States (LinkedIn linkedin_feed, iOS). Spend cap $115."
+   },
+   {
+    "source_id": "scope_1422",
+    "detail": "Eligible placement in Canada (LinkedIn linkedin_feed, Android). Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2426",
+    "detail": "ad_24 delivery at scope_1421: $797.3 spend, 140 unique confirmed downloads, $5.69 per download."
+   },
+   {
+    "source_id": "delivery_2427",
+    "detail": "ad_25 delivery at scope_1422: $797.3 spend, 98 unique confirmed downloads, $8.14 per download."
+   },
+   {
+    "source_id": "outcome-report_5088",
+    "detail": "United States ad_24: 140 qualifying outcomes (reported 2025-09-30)."
+   },
+   {
+    "source_id": "outcome-report_5090",
+    "detail": "Canada ad_25: 98 qualifying outcomes (reported 2025-09-30)."
+   },
+   {
+    "source_id": "secondary-report_2437",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 16 of 348 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2438",
+    "detail": "Canada ad_25 failed_guide_delivery_rate: 30 of 528 over 3 days."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Generic platform engineering guide ad; on-image button reads 'Read the guide' while ad copy says 'Download'."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Finance-specific guide ad; on-image button reads 'Read the guide' while ad copy says 'Download'."
+   }
+  ],
+  "rationale": "Book $80 on ad_24 and $45 on ad_25, the most that the $125 shared cap allows. ad_24 costs $5.69 per confirmed download against $8.14 for ad_25, and both pass the 8% failed-delivery limit at 4.6% and 5.68%. The finance-example question should be tested after approval, and the CTA mismatch should be fixed first."
+ }
+}

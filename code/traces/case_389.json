@@ -1,0 +1,330 @@
+{
+ "case_id": "case_389",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "question": "Sales signed off on a minimum share of relevant companies in the booking sample. Which Northeast Ramp ad should get the next budget at the lowest cost per attended qualifying demo? Each eligible company counts once after attendance. The audited rate must be at least 75%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "target_company_share_of_booked_demos",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 75
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2509"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2327"
+   },
+   "result_chars": 338,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2510"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2326"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1116"
+   },
+   "result_chars": 1124,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2509"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2327"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2510"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2326"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1116"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_527",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_389",
+    "detail": "Request: $130 budget, cost per attended qualified demo, secondary target-company share must be at least 75%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_527",
+    "detail": "US Northeast LinkedIn feed scope, eligible, scope cap $130."
+   },
+   {
+    "source_id": "scope_528",
+    "detail": "Singapore scope, ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "delivery_1116",
+    "detail": "ad_54 delivery in scope_527: spend $187.77, 45 qualifying outcomes, 60/80 secondary bookings, meets the 75% limit."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "Signed review for delivery_1116 (ad_54, scope_527): 45 attended qualified demos after duplicate, unsupported-provider and no-show exclusions; confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "ad_54 in scope_527: 60 of 80 audited bookings, 75.0%, equal to the 75% limit, which passes under the inclusive >= operator; confirmed, 7-day window, no settlement pending."
+   },
+   {
+    "source_id": "delivery_1117",
+    "detail": "ad_55 delivery in scope_527: spend $187.77, 57 qualifying outcomes, 72/100 secondary, fails the limit."
+   },
+   {
+    "source_id": "outcome-report_2326",
+    "detail": "ad_55 in scope_527: 57 attended qualified demos, confirmed, measurement definition null, reported 2026-01-06."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "ad_55 in scope_527: 72 of 100 = 72.0%, below the 75% limit; not funded."
+   }
+  ],
+  "rationale": "Fund ad_54 in US Northeast at the full $130 budget. It is the best passing option at $4.17 per attended qualified demo ($187.77 for 45 demos) and meets the 75% limit at 60/80 (75.0%, inclusive). ad_55 is cheaper at $3.29 but its 72% share fails the limit, so it is not funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 473,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2093,
+   "stop_reason": "tool_use",
+   "seconds": 2.51,
+   "request_id": "req_011ChxN49gw17FzrpkdvsrMF",
+   "cost_usd": 0.000582
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2311,
+   "cache_read_input_tokens": 10406,
+   "cache_creation_input_tokens": 1503,
+   "stop_reason": "end_turn",
+   "seconds": 10.23,
+   "request_id": "req_011ChxN4LNsLkMTfkZ8L1cxC",
+   "cost_usd": 0.001448
+  }
+ ],
+ "seconds": 12.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 75.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 80
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 72.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75,
+     "meets_limit": false,
+     "numerator": 72,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_389",
+    "detail": "$130 budget, objective cost_per_outcome, target_company_share_of_booked_demos >= 75%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_527",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, Windows). Spend cap $130."
+   },
+   {
+    "source_id": "scope_528",
+    "detail": "Singapore scope, ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "delivery_1116",
+    "detail": "ad_54 delivery in scope_527: spend $187.77, 45 qualifying outcomes, 60/80 secondary bookings, meets the 75% limit."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "Northeast ad_54: 45 qualifying outcomes (reported 2026-01-11)."
+   },
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "Northeast ad_54 target_company_share_of_booked_demos: 60 of 80 over 7 days."
+   },
+   {
+    "source_id": "delivery_1117",
+    "detail": "ad_55 delivery in scope_527: spend $187.77, 57 qualifying outcomes, 72/100 secondary, fails the limit."
+   },
+   {
+    "source_id": "outcome-report_2326",
+    "detail": "Northeast ad_55: 57 qualifying outcomes (reported 2026-01-06)."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "Northeast ad_55 target_company_share_of_booked_demos: 72 of 100 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_54 in US Northeast at the full $130 budget. It is the best passing option at $4.17 per attended qualified demo ($187.77 for 45 demos) and meets the 75% limit at 60/80 (75.0%, inclusive). ad_55 is cheaper at $3.29 but its 72% share fails the limit, so it is not funded."
+ }
+}

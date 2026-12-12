@@ -1,0 +1,442 @@
+{
+ "case_id": "case_172",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1903"
+   },
+   "result_chars": 272,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1901"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1001"
+   },
+   "result_chars": 191,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1002"
+   },
+   "result_chars": 191,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_932"
+   },
+   "result_chars": 1156,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_933"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1553,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1903"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1901"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1001"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1002"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_932"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_933"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_75"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_406",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image",
+    "proposed_change": "Replace the studio product shot with a Kangoo E-Tech in a trades or fleet-route setting, showing a tradesperson's van on a work route, and keep the CTA Learn More for the follow-up test.",
+    "reference": "Current image is a white Kangoo Van on a grey studio gradient with the headline RENAULT KANGOO VAN; no person, no route, no CTA visible on the image. Copy reads 'discover Renault Kangoo Kangoo', which is not on the image.",
+    "reason": "The settled cohort for ad_75 in scope_406 has 0 attended eligible test drives from 448.88 spend, so the current still is not converting. Test a work-context image against the current still.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 current studio shot",
+     "B: ad_75 with van shown on a trades work route"
+    ],
+    "varied": [
+     "Image only (studio product shot versus work-route scene)"
+    ],
+    "held_fixed": [
+     "Copy",
+     "CTA Learn More",
+     "Greater London tradespeople audience (scope_406)",
+     "Instagram stories placement",
+     "Offer",
+     "Delivery dates",
+     "Equal spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if it produces attended eligible test drives at a lower cost per outcome than ad_76's $12.11 once both arms settle, and dealer no-show rate stays at or below 18%. Keep A if B gets no settled attended outcomes or fails the no-show limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_172",
+    "detail": "Request: attended eligible Kangoo E-Tech test drive, cost per outcome, dealer no-show rate <= 18%, budget $155, as of 2026-04-22."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible Greater London scope, scope cap $155."
+   },
+   {
+    "source_id": "scope_407",
+    "detail": "West Midlands scope is ineligible; ad_75 there (8 outcomes, outcome-report_1905) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_932",
+    "detail": "ad_75 in scope_406, spend $448.88, 244 test drives booked."
+   },
+   {
+    "source_id": "outcome-report_1903",
+    "detail": "ad_75 in delivery_932: final reconciled count 0 attended eligible test drives, reported 2026-04-21, settles_on null (settled zero)."
+   },
+   {
+    "source_id": "secondary-report_1001",
+    "detail": "ad_75 in delivery_932: dealer no-show 38/244 = 15.57%, confirmed, meets the 18% limit."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "ad_76 in scope_406, spend $533.04, 452 test drives booked, cost per outcome $12.11."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "ad_76 in delivery_933: 44 attended eligible test drives, reported 2026-04-17, confirmed, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "ad_76 in delivery_933: dealer no-show 72/452 = 15.93%, confirmed, meets the 18% limit."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "ad_76 in scope_406 capped at $77, effective 2026-04-21, in effect at cutoff."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Ad copy 'Could the Kangoo E-Tech electric work for your next route?' with Learn More CTA; image is a studio product shot with no person or CTA visible."
+   }
+  ],
+  "rationale": "Fund ad_76 at $77 in scope_406, its ad-limit ceiling: 44 attended test drives at $12.11 each and 15.93% no-shows, within the 18% limit. ad_75 has zero settled attended outcomes, so it cannot be ranked or funded. Its creative follow-up test is approved; $78 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 808,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2200,
+   "stop_reason": "tool_use",
+   "seconds": 3.88,
+   "request_id": "req_011ChxMcGdB1yb9UY5WhqN8W",
+   "cost_usd": 0.000763
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3651,
+   "cache_read_input_tokens": 10513,
+   "cache_creation_input_tokens": 2945,
+   "stop_reason": "end_turn",
+   "seconds": 15.52,
+   "request_id": "req_011ChxMcZDKCaskPeZmUb2dD",
+   "cost_usd": 0.002299
+  }
+ ],
+ "seconds": 19.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 448.88,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 38,
+     "denominator": 244
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 533.04,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 452
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image",
+    "proposed_change": "Replace the studio product shot with a Kangoo E-Tech in a trades or fleet-route setting, showing a tradesperson's van on a work route, and keep the CTA Learn More for the follow-up test.",
+    "reference": "Current image is a white Kangoo Van on a grey studio gradient with the headline RENAULT KANGOO VAN; no person, no route, no CTA visible on the image. Copy reads 'discover Renault Kangoo Kangoo', which is not on the image.",
+    "reason": "The settled cohort for ad_75 in scope_406 has 0 attended eligible test drives from 448.88 spend, so the current still is not converting. Test a work-context image against the current still.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 current studio shot",
+     "B: ad_75 with van shown on a trades work route"
+    ],
+    "varied": [
+     "Image only (studio product shot versus work-route scene)"
+    ],
+    "held_fixed": [
+     "Copy",
+     "CTA Learn More",
+     "Greater London tradespeople audience (scope_406)",
+     "Instagram stories placement",
+     "Offer",
+     "Delivery dates",
+     "Equal spend per arm"
+    ],
+    "decision_rule": "Switch to B if it produces attended eligible test drives at a lower cost per outcome than ad_76's $12.11 once both arms settle, and dealer no-show rate stays at or below 18%. Keep A if B gets no settled attended outcomes or fails the no-show limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_172",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible placement in Greater London (Instagram instagram_stories, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_407",
+    "detail": "West Midlands scope is ineligible; ad_75 there (8 outcomes, outcome-report_1905) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_932",
+    "detail": "ad_75 in scope_406, spend $448.88, 244 test drives booked."
+   },
+   {
+    "source_id": "outcome-report_1903",
+    "detail": "Greater London ad_75: 0 qualifying outcomes (reported 2026-04-21)."
+   },
+   {
+    "source_id": "secondary-report_1001",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 38 of 244 over 3 days."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "ad_76 in scope_406, spend $533.04, 452 test drives booked, cost per outcome $12.11."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "Greater London ad_76: 44 qualifying outcomes (reported 2026-04-17)."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 72 of 452 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "ad_76 in Greater London capped at $77. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Ad copy 'Could the Kangoo E-Tech electric work for your next route?' with Learn More CTA; image is a studio product shot with no person or CTA visible."
+   }
+  ],
+  "rationale": "Fund ad_76 at $77 in scope_406, its ad-limit ceiling: 44 attended test drives at $12.11 each and 15.93% no-shows, within the 18% limit. ad_75 has zero settled attended outcomes, so it cannot be ranked or funded. Its creative follow-up test is approved; $78 stays unallocated."
+ }
+}

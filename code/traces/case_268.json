@@ -1,0 +1,643 @@
+{
+ "case_id": "case_268",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_268"
+   },
+   "result_chars": 3883,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "result_chars": 7146,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "result_chars": 7146,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2122"
+   },
+   "result_chars": 802,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2123"
+   },
+   "result_chars": 803,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1196",
+      "ad_id": "ad_203"
+     }
+    ],
+    "budget_usd": 130,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 410,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_268"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_202"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_203"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2122"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2123"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1196",
+        "ad_id": "ad_203"
+       }
+      ],
+      "budget_usd": 130,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope_id": "scope_1196",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override to baseline: excluded ad_203 in scope_1196 because its served cut (00:08.7–00:11.6) shows only generated output and no setup dialog, which the onboarding slot requires, so ad_202 takes the $130 (what_if confirmed).",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_202",
+    "element": "onboarding slot screen (keep)",
+    "proposed_change": "Keep the automation setup dialog with the Name, Trigger Weekly, Time 10:00 AM and Day Friday fields on screen, and keep the Changelog Draft prompt typing as the lead-in.",
+    "reference": "00:03.0–00:03.8 New automation dialog with trigger fields; served playback 00:02.7–00:06.2 (video-segment_570, video-segment_571, video-segment_572)",
+    "reason": "This is the only served window that fills the signed onboarding slot, and it is the part of ad_202 that passes the slot requirement.",
+    "source_id": "video-segment_571"
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "closing frame",
+    "proposed_change": "Trim the agent-thinking steps between 00:07.0 and 00:10.8 and add the release-notes Highlights frame as the final beat, so the verified output is visible after the dialog. Keep the Download CTA and the copy unchanged.",
+    "reference": "00:10.8–00:11.6 Highlights section of the release-notes draft; ad_202 served playback ended at 00:06.2 and never reached this frame",
+    "reason": "The copy promises verification in the practice organization, but the served cut ended before the generated draft appeared. The closing frame adds the output while keeping the required dialog.",
+    "source_id": "video-segment_572"
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "element": "onboarding slot cut",
+    "proposed_change": "Do not run the current ad_203 cut in the onboarding slot. Use it only as an output-verification cut if the slot spec changes.",
+    "reference": "Served playback 00:08.7–00:11.6 (release-notes draft with Highlights); the dialog at 00:03.0–00:03.8 did not play in this placement",
+    "reason": "The signed handoff says generated notes alone cannot fill the onboarding slot, and the ad_203 served footage shows only generated output.",
+    "source_id": "video-segment_567"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_268",
+    "arms": [
+     "arm_01 (ad_203, delivery_2123: output-only served cut)",
+     "arm_02 (ad_202, delivery_2122: setup-dialog served cut)"
+    ],
+    "varied": [
+     "Served cut of the same release-notes asset: setup dialog present (ad_202) versus output-only playback window (ad_203)"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience",
+     "Scope scope_1196 placement (YouTube in-feed, iOS, en-US)",
+     "Delivery dates 2026-10-27",
+     "Offer",
+     "Destination",
+     "Download CTA",
+     "Spend $419.46 per arm"
+    ],
+    "finding": "arm_01 (ad_203): $419.46 spend, 64 confirmed outcomes, $6.55 per outcome, 24/294 (8.16%) verification failures, meets the 12% limit, but its played footage shows only generated output, so it does not fill the onboarding slot. arm_02 (ad_202): $419.46 spend, 47 outcomes, $8.92 per outcome, 25/305 (8.2%) failures, meets the limit, and its footage includes the setup dialog at 00:03.0–00:03.8. Both outcome reports are final (reported 2026-11-13, no settlement pending). Both arms are the same spend and placement, so the gap reflects the served cut. The test did not isolate a single element.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_202 cut (setup dialog, no output frame)",
+     "B: ad_202 with Highlights frame appended after the dialog"
+    ],
+    "varied": [
+     "Closing output frame (release-notes Highlights at 00:10.8–00:11.6)"
+    ],
+    "held_fixed": [
+     "Setup dialog 00:03.0–00:03.8 with trigger fields",
+     "Opening headline and product shot",
+     "Copy 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.'",
+     "Download CTA",
+     "Destination",
+     "Audience (Northeast, New Copilot app users checking first workflow)",
+     "YouTube in-feed iOS placement",
+     "Offer",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per first verified assigned workflow after install is lower than A and the verification failure rate stays at or below 12% after both arms settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not funded from the $130 rollout allocation. Results would not settle before the 2026-11-16 decision deadline, so the test cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_268",
+    "detail": "Request: Northeast Copilot verification slot, cost per first verified assigned workflow, failure limit <=12%, $130 budget, decision deadline 2026-11-16."
+   },
+   {
+    "source_id": "scope_1196",
+    "detail": "Eligible Northeast iOS YouTube in-feed scope, scope cap $130; funded scope."
+   },
+   {
+    "source_id": "scope_1197",
+    "detail": "West Coast Android scope is ineligible (eligible=0); ad_141 there is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_2122",
+    "detail": "ad_202 delivery in scope_1196, spend $419.46, 47 confirmed outcomes, $8.92 per outcome; served playback 00:02.7–00:06.2 includes the setup dialog."
+   },
+   {
+    "source_id": "delivery_2123",
+    "detail": "ad_203 delivery in scope_1196, spend $419.46, 64 confirmed outcomes, $6.55 per outcome; served playback 00:08.7–00:11.6 is output only."
+   },
+   {
+    "source_id": "outcome-report_5238",
+    "detail": "Confirmed final outcome for ad_202 in scope_1196: 47 outcomes, reported 2026-11-13, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_5239",
+    "detail": "Confirmed final outcome for ad_203 in scope_1196: 64 outcomes, reported 2026-11-13, no settlement pending; not funded because its served cut fails the onboarding slot."
+   },
+   {
+    "source_id": "secondary-report_2170",
+    "detail": "ad_202 verification failure 25/305 = 8.2% over 3 days, meets the <=12% limit, final."
+   },
+   {
+    "source_id": "secondary-report_2171",
+    "detail": "ad_203 verification failure 24/294 = 8.16%, meets the limit, final."
+   },
+   {
+    "source_id": "ad-limit_831",
+    "detail": "ad_202 onboarding-slot limit, $130, effective 2026-11-12: slot needs the actual automation setup dialog and trigger fields; applies to footage that played."
+   },
+   {
+    "source_id": "ad-limit_832",
+    "detail": "ad_203 onboarding-slot limit, $130, effective 2026-11-12: the same requirement; generated notes alone cannot fill it, so ad_203's output-only playback fails the slot."
+   },
+   {
+    "source_id": "ad-limit_827",
+    "detail": "ad_202 earlier output-verification limit ($130, effective 2026-11-10), superseded by the signed handoff ad-limit_831 for the onboarding slot."
+   },
+   {
+    "source_id": "ad-limit_829",
+    "detail": "ad_203 earlier output-verification limit ($130, effective 2026-11-10), superseded by the signed handoff ad-limit_832."
+   },
+   {
+    "source_id": "ab-test_268",
+    "detail": "Completed comparison of two served cuts of the same asset: arm_01 ad_203 $6.55 per outcome versus arm_02 ad_202 $8.92 per outcome; both 8.2% or lower failure rates, both meet the limit."
+   },
+   {
+    "source_id": "video-segment_570",
+    "detail": "ad_202 delivery_2122 window 00:02.7–00:03.8: 6,659 starts, retention 78.99%, 26 CTA clicks, covers the dialog opening."
+   },
+   {
+    "source_id": "video-segment_571",
+    "detail": "ad_202 delivery_2122 window 00:03.8–00:05.2: 5,260 playbacks at start, 44 CTA clicks, covers the Changelog Draft name and prompt fields."
+   },
+   {
+    "source_id": "video-segment_572",
+    "detail": "ad_202 delivery_2122 window 00:05.2–00:06.2: 4,128 starts, retention 88.71%, 35 CTA clicks, the last window played before the output."
+   },
+   {
+    "source_id": "video-segment_567",
+    "detail": "ad_203 delivery_2123 window 00:08.7–00:09.6: 7,468 starts, 30 CTA clicks; output-only footage."
+   },
+   {
+    "source_id": "video-segment_568",
+    "detail": "ad_203 delivery_2123 window 00:09.6–00:10.8: 5,899 starts, 50 CTA clicks; release-notes draft, no setup dialog."
+   },
+   {
+    "source_id": "video-segment_569",
+    "detail": "ad_203 delivery_2123 window 00:10.8–00:11.6: 4,630 starts, 40 CTA clicks; Highlights frame."
+   },
+   {
+    "source_id": "ad_202",
+    "detail": "Creative card: GitHub Copilot app Automations dialog at 00:03.0–00:03.8 with Weekly, 10:00 AM, Friday trigger fields; release-notes Highlights at 00:10.8–00:12.0; no CTA button on screen."
+   },
+   {
+    "source_id": "ad_203",
+    "detail": "Creative card: same asset as ad_202, so the dialog is in the file but did not play in the delivered window."
+   }
+  ],
+  "rationale": "Fund ad_202 at $130 in scope_1196: its served cut shows the required setup dialog at 00:03.0–00:03.8, $8.92 per verified workflow, and 8.2% verification failures against the 12% limit. Cheaper ad_203 ($6.55) fails the onboarding slot because its played footage is output only. West Coast scope_1197 is ineligible, so no other budget is placed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 437,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3095,
+   "stop_reason": "tool_use",
+   "seconds": 2.33,
+   "request_id": "req_011ChxMokfwgzsdX5hJKsEm2",
+   "cost_usd": 0.000689
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3445,
+   "cache_read_input_tokens": 11408,
+   "cache_creation_input_tokens": 8292,
+   "stop_reason": "tool_use",
+   "seconds": 14.66,
+   "request_id": "req_011ChxMovdEFTyg6Ln2kdTBa",
+   "cost_usd": 0.002873
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4641,
+   "cache_read_input_tokens": 19700,
+   "cache_creation_input_tokens": 3657,
+   "stop_reason": "end_turn",
+   "seconds": 18.42,
+   "request_id": "req_011ChxMq1JJBg7hVg7C6xFPe",
+   "cost_usd": 0.002975
+  }
+ ],
+ "seconds": 35.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 305
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 294
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_202",
+    "element": "onboarding slot screen (keep)",
+    "proposed_change": "Keep the automation setup dialog with the Name, Trigger Weekly, Time 10:00 AM and Day Friday fields on screen, and keep the Changelog Draft prompt typing as the lead-in.",
+    "reference": "00:03.0–00:03.8 New automation dialog with trigger fields; served playback 00:02.7–00:06.2 (video-segment_570, video-segment_571, video-segment_572)",
+    "reason": "This is the only served window that fills the signed onboarding slot, and it is the part of ad_202 that passes the slot requirement.",
+    "source_id": "video-segment_571"
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "closing frame",
+    "proposed_change": "Trim the agent-thinking steps between 00:07.0 and 00:10.8 and add the release-notes Highlights frame as the final beat, so the verified output is visible after the dialog. Keep the Download CTA and the copy unchanged.",
+    "reference": "00:10.8–00:11.6 Highlights section of the release-notes draft; ad_202 served playback ended at 00:06.2 and never reached this frame",
+    "reason": "The copy promises verification in the practice organization, but the served cut ended before the generated draft appeared. The closing frame adds the output while keeping the required dialog.",
+    "source_id": "video-segment_572"
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "element": "onboarding slot cut",
+    "proposed_change": "Do not run the current ad_203 cut in the onboarding slot. Use it only as an output-verification cut if the slot spec changes.",
+    "reference": "Served playback 00:08.7–00:11.6 (release-notes draft with Highlights); the dialog at 00:03.0–00:03.8 did not play in this placement",
+    "reason": "The signed handoff says generated notes alone cannot fill the onboarding slot, and the ad_203 served footage shows only generated output.",
+    "source_id": "video-segment_567"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_268",
+    "arms": [
+     "arm_01 (ad_203, delivery_2123: output-only served cut)",
+     "arm_02 (ad_202, delivery_2122: setup-dialog served cut)"
+    ],
+    "varied": [
+     "Served cut of the same release-notes asset: setup dialog present (ad_202) versus output-only playback window (ad_203)"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience",
+     "Scope scope_1196 placement (YouTube in-feed, iOS, en-US)",
+     "Delivery dates 2026-10-27",
+     "Offer",
+     "Destination",
+     "Download CTA",
+     "Spend $419.46 per arm"
+    ],
+    "finding": "arm_01 (ad_203): $419.46 spend, 64 confirmed outcomes, $6.55 per outcome, 24/294 (8.16%) verification failures, meets the 12% limit, but its played footage shows only generated output, so it does not fill the onboarding slot. arm_02 (ad_202): $419.46 spend, 47 outcomes, $8.92 per outcome, 25/305 (8.2%) failures, meets the limit, and its footage includes the setup dialog at 00:03.0–00:03.8. Both outcome reports are final (reported 2026-11-13, no settlement pending). Both arms are the same spend and placement, so the gap reflects the served cut. The test did not isolate a single element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_202 cut (setup dialog, no output frame)",
+     "B: ad_202 with Highlights frame appended after the dialog"
+    ],
+    "varied": [
+     "Closing output frame (release-notes Highlights at 00:10.8–00:11.6)"
+    ],
+    "held_fixed": [
+     "Setup dialog 00:03.0–00:03.8 with trigger fields",
+     "Opening headline and product shot",
+     "Copy 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.'",
+     "Download CTA",
+     "Destination",
+     "Audience (Northeast, New Copilot app users checking first workflow)",
+     "YouTube in-feed iOS placement",
+     "Offer",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per first verified assigned workflow after install is lower than A and the verification failure rate stays at or below 12% after both arms settle. Otherwise keep A.",
+    "timing_note": "Not funded from the $130 rollout allocation. Results would not settle before the 2026-11-16 decision deadline, so the test cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_268",
+    "detail": "$130 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_1196",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1197",
+    "detail": "West Coast Android scope is ineligible (eligible=0); ad_141 there is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_2122",
+    "detail": "ad_202 delivery in scope_1196, spend $419.46, 47 confirmed outcomes, $8.92 per outcome; served playback 00:02.7–00:06.2 includes the setup dialog."
+   },
+   {
+    "source_id": "delivery_2123",
+    "detail": "ad_203 delivery in scope_1196, spend $419.46, 64 confirmed outcomes, $6.55 per outcome; served playback 00:08.7–00:11.6 is output only."
+   },
+   {
+    "source_id": "outcome-report_5238",
+    "detail": "Northeast ad_202: 47 qualifying outcomes (reported 2026-11-13)."
+   },
+   {
+    "source_id": "outcome-report_5239",
+    "detail": "Northeast ad_203: 64 qualifying outcomes (reported 2026-11-13)."
+   },
+   {
+    "source_id": "secondary-report_2170",
+    "detail": "Northeast ad_202 workflow_verification_failure_rate: 25 of 305 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2171",
+    "detail": "Northeast ad_203 workflow_verification_failure_rate: 24 of 294 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_831",
+    "detail": "ad_202 in Northeast capped at $130. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_832",
+    "detail": "ad_203 in Northeast capped at $130. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_827",
+    "detail": "ad_202 earlier output-verification limit ($130, effective 2026-11-10), superseded by the signed handoff ad-limit_831 for the onboarding slot."
+   },
+   {
+    "source_id": "ad-limit_829",
+    "detail": "ad_203 earlier output-verification limit ($130, effective 2026-11-10), superseded by the signed handoff ad-limit_832."
+   },
+   {
+    "source_id": "ab-test_268",
+    "detail": "Completed comparison of two served cuts of the same asset: arm_01 ad_203 $6.55 per outcome versus arm_02 ad_202 $8.92 per outcome; both 8.2% or lower failure rates, both meet the limit."
+   },
+   {
+    "source_id": "video-segment_570",
+    "detail": "ad_202 delivery_2122 window 00:02.7–00:03.8: 6,659 starts, retention 78.99%, 26 CTA clicks, covers the dialog opening."
+   },
+   {
+    "source_id": "video-segment_571",
+    "detail": "ad_202 delivery_2122 window 00:03.8–00:05.2: 5,260 playbacks at start, 44 CTA clicks, covers the Changelog Draft name and prompt fields."
+   },
+   {
+    "source_id": "video-segment_572",
+    "detail": "ad_202 delivery_2122 window 00:05.2–00:06.2: 4,128 starts, retention 88.71%, 35 CTA clicks, the last window played before the output."
+   },
+   {
+    "source_id": "video-segment_567",
+    "detail": "ad_203 delivery_2123 window 00:08.7–00:09.6: 7,468 starts, 30 CTA clicks; output-only footage."
+   },
+   {
+    "source_id": "video-segment_568",
+    "detail": "ad_203 delivery_2123 window 00:09.6–00:10.8: 5,899 starts, 50 CTA clicks; release-notes draft, no setup dialog."
+   },
+   {
+    "source_id": "video-segment_569",
+    "detail": "ad_203 delivery_2123 window 00:10.8–00:11.6: 4,630 starts, 40 CTA clicks; Highlights frame."
+   },
+   {
+    "source_id": "ad_202",
+    "detail": "Creative card: GitHub Copilot app Automations dialog at 00:03.0–00:03.8 with Weekly, 10:00 AM, Friday trigger fields; release-notes Highlights at 00:10.8–00:12.0; no CTA button on screen."
+   },
+   {
+    "source_id": "ad_203",
+    "detail": "Creative card: same asset as ad_202, so the dialog is in the file but did not play in the delivered window."
+   }
+  ],
+  "rationale": "Fund ad_202 at $130 in scope_1196: its served cut shows the required setup dialog at 00:03.0–00:03.8, $8.92 per verified workflow, and 8.2% verification failures against the 12% limit. Cheaper ad_203 ($6.55) fails the onboarding slot because its played footage is output only. West Coast scope_1197 is ineligible, so no other budget is placed."
+ }
+}

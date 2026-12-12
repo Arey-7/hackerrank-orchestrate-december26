@@ -1,0 +1,344 @@
+{
+ "case_id": "case_480",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_480",
+  "campaign_id": "campaign_13",
+  "question": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-08",
+  "decision_deadline": "2026-04-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1842"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3726"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_379"
+   },
+   "result_chars": 318,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1843"
+   },
+   "result_chars": 209,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1842"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3726"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_379"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1843"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_955",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_480",
+    "detail": "Request: first confirmed two-channel cross-post, cost per outcome, budget $135, failure rate limit <=12%, decision deadline 2026-04-11."
+   },
+   {
+    "source_id": "scope_955",
+    "detail": "US Eastern, eligible, scope cap $135."
+   },
+   {
+    "source_id": "scope_956",
+    "detail": "US Pacific, eligible, scope cap $135; ad_61 ad cap $67 leaves no budget after ad_58 is funded."
+   },
+   {
+    "source_id": "delivery_1773",
+    "detail": "ad_58 in scope_955: spend $392.72, 76 confirmed qualifying outcomes, $5.17 per outcome."
+   },
+   {
+    "source_id": "delivery_1774",
+    "detail": "ad_61 in scope_956: spend $392.72, 52 confirmed qualifying outcomes, $7.55 per outcome, passes limit at 9.21%."
+   },
+   {
+    "source_id": "outcome-report_3726",
+    "detail": "ad_58 delivery_1773: 76 confirmed first_confirmed_two_channel_cross_post, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1842",
+    "detail": "ad_58 delivery_1773: failure rate 28/320 = 8.75%, confirmed, passes the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_1843",
+    "detail": "ad_61 delivery_1774: failure rate 28/304 = 9.21%, confirmed, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_379",
+    "detail": "ad_58 in scope_955 capped at $135, in effect at cutoff (effective 2026-04-07). Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_380",
+    "detail": "ad_58 in scope_955 next release of $135, effective 2026-04-12 and not in effect at cutoff; cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_381",
+    "detail": "ad_61 in scope_956 capped at $67, in effect at cutoff; it is a backup that does not beat ad_58 on cost and the budget is already used."
+   },
+   {
+    "source_id": "ad-limit_378",
+    "detail": "Superseded provisional ad_58 scope_955 limit, replaced by ad-limit_379."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at $135, the full budget. It has the lowest cost per confirmed cross-post at $5.17 versus $7.55 for ad_61, and its 8.75% failure rate passes the 12% limit. Ad_61's backup capacity in US Pacific gets nothing because the budget is used up, and the $135 is not short of the scope cap."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 726,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2225,
+   "stop_reason": "tool_use",
+   "seconds": 3.99,
+   "request_id": "req_011ChxNH3J5TMKnNojuFkQPd",
+   "cost_usd": 0.000725
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1237,
+   "cache_read_input_tokens": 10538,
+   "cache_creation_input_tokens": 1236,
+   "stop_reason": "end_turn",
+   "seconds": 5.58,
+   "request_id": "req_011ChxNHLK1mZnQJtmqEjmGw",
+   "cost_usd": 0.000879
+  }
+ ],
+ "seconds": 9.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "spend_usd": 392.72,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 320
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_956"
+    },
+    "spend_usd": 392.72,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 304
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_480",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-08."
+   },
+   {
+    "source_id": "scope_955",
+    "detail": "Eligible placement in US Eastern (Fanout composer_setup_prompt, web). Spend cap $135."
+   },
+   {
+    "source_id": "scope_956",
+    "detail": "Eligible placement in US Pacific (Fanout composer_setup_prompt, web). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1773",
+    "detail": "ad_58 in scope_955: spend $392.72, 76 confirmed qualifying outcomes, $5.17 per outcome."
+   },
+   {
+    "source_id": "delivery_1774",
+    "detail": "ad_61 in scope_956: spend $392.72, 52 confirmed qualifying outcomes, $7.55 per outcome, passes limit at 9.21%."
+   },
+   {
+    "source_id": "outcome-report_3726",
+    "detail": "US Eastern ad_58: 76 qualifying outcomes (reported 2025-08-03)."
+   },
+   {
+    "source_id": "secondary-report_1842",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 28 of 320 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1843",
+    "detail": "US Pacific ad_61 two_channel_publication_failure_rate: 28 of 304 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_379",
+    "detail": "ad_58 in US Eastern capped at $135. Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_380",
+    "detail": "ad_58 in scope_955 next release of $135, effective 2026-04-12 and not in effect at cutoff; cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_381",
+    "detail": "ad_61 in US Pacific capped at $67. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_378",
+    "detail": "Superseded provisional ad_58 scope_955 limit, replaced by ad-limit_379."
+   },
+   {
+    "source_id": "outcome-report_3728",
+    "detail": "US Pacific ad_61: 52 qualifying outcomes (reported 2025-08-03)."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at $135, the full budget. It has the lowest cost per confirmed cross-post at $5.17 versus $7.55 for ad_61, and its 8.75% failure rate passes the 12% limit. Ad_61's backup capacity in US Pacific gets nothing because the budget is used up, and the $135 is not short of the scope cap."
+ }
+}

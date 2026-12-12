@@ -1,0 +1,332 @@
+{
+ "case_id": "case_606",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2352 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2352"
+   },
+   "result_chars": 630,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4933"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2362"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2349"
+   },
+   "result_chars": 1115,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2352"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4933"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2362"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2349"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_1364",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_606",
+    "detail": "Request: net_value objective, $26 outcome value, $125 budget, late_gift_delivery_rate <= 8%, retained eligible playset order as the success event."
+   },
+   {
+    "source_id": "delivery_2352",
+    "detail": "Reference extract: ad_50 in ineligible scope_1363, $1,247.2 spend, 2,130 outbound clicks, qualifying_outcome null and outcome unavailable. Not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1363",
+    "detail": "Ineligible Northeast Facebook iOS scope; evidence only, not fundable."
+   },
+   {
+    "source_id": "scope_1364",
+    "detail": "Eligible Northeast Facebook iOS scope with a $125 scope cap."
+   },
+   {
+    "source_id": "delivery_2349",
+    "detail": "ad_50 in scope_1364: $1,320.5 spend, 270 playset orders placed, cost_per_outcome $7.34."
+   },
+   {
+    "source_id": "outcome-report_4933",
+    "detail": "ad_50 in scope_1364: 180 retained eligible playset orders, confirmed on 2026-12-16, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2362",
+    "detail": "ad_50 in scope_1364: late gift delivery 12/270 = 4.44%, within the 8% limit, reported 2026-12-14."
+   },
+   {
+    "source_id": "delivery_2350",
+    "detail": "ad_51 in scope_1364: $1,320.5 spend, 140 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_4935",
+    "detail": "ad_51 in scope_1364: 140 outcomes confirmed."
+   },
+   {
+    "source_id": "secondary-report_2363",
+    "detail": "ad_51 in scope_1364: late gift delivery 27/414 = 6.52%, within the 8% limit."
+   },
+   {
+    "source_id": "scope_1365",
+    "detail": "Ineligible Midwest Facebook Android scope; ad_51 there (3.68 net per dollar) is evidence only and cannot be funded."
+   }
+  ],
+  "rationale": "The reference extract delivery_2352 is in an ineligible scope with no qualifying outcome, so it cannot benchmark this client. Within eligible scope_1364, ad_50 returns $3,359.50 net (180 × $26 − $1,320.50), or $2.54 per dollar, and passes the limit at 4.44%. The $125 budget goes entirely to ad_50, the best passing candidate."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 788,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2528,
+   "stop_reason": "tool_use",
+   "seconds": 4.26,
+   "request_id": "req_011ChxNXKakQRrPpWAgk4UXA",
+   "cost_usd": 0.000794
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1655,
+   "cache_read_input_tokens": 10841,
+   "cache_creation_input_tokens": 1860,
+   "stop_reason": "end_turn",
+   "seconds": 7.4,
+   "request_id": "req_011ChxNXdq6wSznXk2TAZxFt",
+   "cost_usd": 0.001169
+  }
+ ],
+ "seconds": 11.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "spend_usd": 1320.5,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "net_value",
+     "value": 3359.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 270
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "spend_usd": 1320.5,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "net_value",
+     "value": 2319.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 414
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_606",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "delivery_2352",
+    "detail": "Reference extract: ad_50 in ineligible scope_1363, $1,247.2 spend, 2,130 outbound clicks, qualifying_outcome null and outcome unavailable. Not a usable benchmark."
+   },
+   {
+    "source_id": "scope_1363",
+    "detail": "Ineligible Northeast Facebook iOS scope; evidence only, not fundable."
+   },
+   {
+    "source_id": "scope_1364",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2349",
+    "detail": "ad_50 in scope_1364: $1,320.5 spend, 270 playset orders placed, cost_per_outcome $7.34."
+   },
+   {
+    "source_id": "outcome-report_4933",
+    "detail": "Northeast ad_50: 180 qualifying outcomes (reported 2026-12-16)."
+   },
+   {
+    "source_id": "secondary-report_2362",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 12 of 270 over 3 days."
+   },
+   {
+    "source_id": "delivery_2350",
+    "detail": "ad_51 in scope_1364: $1,320.5 spend, 140 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_4935",
+    "detail": "Northeast ad_51: 140 qualifying outcomes (reported 2026-12-16)."
+   },
+   {
+    "source_id": "secondary-report_2363",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 27 of 414 over 3 days."
+   },
+   {
+    "source_id": "scope_1365",
+    "detail": "Ineligible Midwest Facebook Android scope; ad_51 there (3.68 net per dollar) is evidence only and cannot be funded."
+   }
+  ],
+  "rationale": "The reference extract delivery_2352 is in an ineligible scope with no qualifying outcome, so it cannot benchmark this client. Within eligible scope_1364, ad_50 returns $3,359.50 net (180 × $26 − $1,320.50), or $2.54 per dollar, and passes the limit at 4.44%. The $125 budget goes entirely to ad_50, the best passing candidate."
+ }
+}

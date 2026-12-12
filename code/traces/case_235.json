@@ -1,0 +1,431 @@
+{
+ "case_id": "case_235",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1056"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2025"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2026"
+   },
+   "result_chars": 270,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1055"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_94"
+   },
+   "result_chars": 227,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "130 - 65"
+   },
+   "result_chars": 37,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "493.1 / 50"
+   },
+   "result_chars": 42,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1056"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2025"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2026"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1055"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_94"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "130 - 65"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "493.1 / 50"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_442",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_235",
+    "detail": "Request: attended qualified Token Spend Management demo, cost per outcome, no-show rate <= 20%, budget $130, decision deadline 2026-01-17, and the account note requiring a settled zero count before any ad_54 follow-up test."
+   },
+   {
+    "source_id": "scope_442",
+    "detail": "Eligible US Northeast Facebook feed scope with no scope cap; the only funded scope."
+   },
+   {
+    "source_id": "scope_443",
+    "detail": "West Coast scope is ineligible; ad_54 there (delivery_988, outcome-report_2029, $207.60, 10 outcomes) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_987",
+    "detail": "ad_55 delivery in scope_442: $493.10 spend, 50 attended qualified demos."
+   },
+   {
+    "source_id": "outcome-report_2025",
+    "detail": "ad_55 qualifying count of 50 attended demos, reported 2026-01-07, confirmed, no settlement pending; cost per outcome $9.86 (493.10/50)."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "ad_55 no-show rate 52/288 = 18.06%, reported 2026-01-05, confirmed; passes the 20% limit."
+   },
+   {
+    "source_id": "ad-limit_94",
+    "detail": "ad_55 in scope_442 capped at $65.00, effective 2026-01-12 and in effect at cutoff; limits the booking to $65."
+   },
+   {
+    "source_id": "delivery_986",
+    "detail": "ad_54 delivery in scope_442: $415.25 spend; attended-demo count is null and pending."
+   },
+   {
+    "source_id": "outcome-report_2026",
+    "detail": "ad_54 attended-demo count pending: null count, qualification review open, settles 2026-01-18, one day after the 2026-01-17 decision deadline, so it cannot be used today."
+   },
+   {
+    "source_id": "secondary-report_1055",
+    "detail": "ad_54 in scope_442 no-show rate 30/170 = 17.65%, confirmed and within the limit, but its primary outcome is unconfirmed so it cannot be funded."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "ad_54 creative card: dashboard headline 'AI costs. Clearer ownership.'; no CTA button visible on the media. Reviewed for context only; no creative change is recommended because the account-note condition is not met."
+   }
+  ],
+  "rationale": "Fund ad_55 in scope_442 at its $65 ceiling: $9.86 per attended qualified demo and an 18.06% no-show rate that passes the 20% limit. Ad_54's count settles Jan 18, after the Jan 17 deadline, so it cannot be funded and the account-note test condition is not met. Hold the remaining $65 until ad_54 settles."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/ramp/ai-cost-ownership-2699190287187759.jpg]: unknown source_id media/ramp/ai-cost-ownership-2699190287187759.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 788,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2171,
+   "stop_reason": "tool_use",
+   "seconds": 3.18,
+   "request_id": "req_011ChxMjFkXduHiPqaL1FTVM",
+   "cost_usd": 0.000749
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 853,
+   "cache_read_input_tokens": 10484,
+   "cache_creation_input_tokens": 2154,
+   "stop_reason": "tool_use",
+   "seconds": 4.35,
+   "request_id": "req_011ChxMjVPpX64Nbcd6FufYK",
+   "cost_usd": 0.000801
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1016,
+   "cache_read_input_tokens": 12638,
+   "cache_creation_input_tokens": 943,
+   "stop_reason": "end_turn",
+   "seconds": 4.25,
+   "request_id": "req_011ChxMjozG5rFJFxrUj9UnZ",
+   "cost_usd": 0.000752
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1164,
+   "cache_read_input_tokens": 13581,
+   "cache_creation_input_tokens": 1127,
+   "stop_reason": "end_turn",
+   "seconds": 4.0,
+   "request_id": "req_011ChxMk89AUh2deXCNMspXL",
+   "cost_usd": 0.000859
+  }
+ ],
+ "seconds": 15.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 415.25,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 170
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 493.1,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 288
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_235",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_442",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web)."
+   },
+   {
+    "source_id": "scope_443",
+    "detail": "West Coast scope is ineligible; ad_54 there (delivery_988, outcome-report_2029, $207.60, 10 outcomes) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_987",
+    "detail": "ad_55 delivery in scope_442: $493.10 spend, 50 attended qualified demos."
+   },
+   {
+    "source_id": "outcome-report_2025",
+    "detail": "Northeast ad_55: 50 qualifying outcomes (reported 2026-01-07)."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 52 of 288 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_94",
+    "detail": "ad_55 in Northeast capped at $65. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_986",
+    "detail": "ad_54 delivery in scope_442: $415.25 spend; attended-demo count is null and pending."
+   },
+   {
+    "source_id": "outcome-report_2026",
+    "detail": "Northeast ad_54: qualifying outcomes pending until 2026-01-18 (reported 2026-01-10)."
+   },
+   {
+    "source_id": "secondary-report_1055",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 30 of 170 over 3 days."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "ad_54 creative card: dashboard headline 'AI costs. Clearer ownership.'; no CTA button visible on the media. Reviewed for context only; no creative change is recommended because the account-note condition is not met."
+   }
+  ],
+  "rationale": "Fund ad_55 in scope_442 at its $65 ceiling: $9.86 per attended qualified demo and an 18.06% no-show rate that passes the 20% limit. Ad_54's count settles Jan 18, after the Jan 17 deadline, so it cannot be funded and the account-note test condition is not met. Hold the remaining $65 until ad_54 settles."
+ }
+}

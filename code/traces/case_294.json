@@ -1,0 +1,509 @@
+{
+ "case_id": "case_294",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_294"
+   },
+   "result_chars": 3909,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_649"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_648"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1174"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1172"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result_chars": 1959,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 1889,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_294"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_649"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_648"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1174"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1172"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_152"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_28"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope_id": "scope_150",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "opening caption line and CTA (confounded, not a single edit)",
+    "proposed_change": "Keep ad_152 funded. Do not credit the opening line alone. Run a follow-up in scope_150 that adds only the opening line 'Check all four devices before you start switching your household.' while keeping the 'Shop Now' CTA from ad_28.",
+    "reference": "ad_152 caption opening 'Check all four devices before you start switching your household.' and CTA 'Learn More' versus ad_28 CTA 'Shop Now'",
+    "reason": "The completed test changed both the opening line and the CTA, so the lift cannot be assigned to the copy edit. The cited lift is ad_152 at $3.84 per outcome versus ad_28 at $7.97, and both pass the 10% limit.",
+    "source_id": "ab-test_294"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening caption line",
+     "CTA changed from Shop Now to Learn More"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement",
+     "delivery date 2026-03-01",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend $621.54"
+    ],
+    "finding": "arm_01 (ad_28, delivery_558): 78 qualifying outcomes at $7.97 each, transfer failure 21/245 = 8.57% (secondary-report_648, passes). arm_02 (ad_152, delivery_559): 162 outcomes at $3.84 each, transfer failure 33/381 = 8.66% (secondary-report_649, passes). Both outcome reports have no measurement definition and no settlement date, and the secondary reports settle on null. The result is a full-ad comparison, so it cannot isolate the opening line from the CTA change.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_28 copy with Shop Now CTA",
+     "B: ad_28 copy with added opening line 'Check all four devices before you start switching your household.' and Shop Now CTA"
+    ],
+    "varied": [
+     "opening caption line only"
+    ],
+    "held_fixed": [
+     "CTA Shop Now",
+     "audience (Dallas-Fort Worth households checking four unlocked phones)",
+     "Instagram feed placement",
+     "offer",
+     "media asset",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to arm B if it lowers cost per four-line household below arm A on the same spend and transfer failure stays at or below 10% (<=10) once both arms' secondary reports settle. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not requested with test prices or a use-by date. Outcome and secondary reports for this window are still open or unsettled at cutoff."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_294",
+    "detail": "Request: four distinct lines active and ports complete, cost per outcome, transfer failure <=10%, budget $145."
+   },
+   {
+    "source_id": "scope_150",
+    "detail": "Eligible scope Dallas-Fort Worth Instagram feed, scope cap $145, the only fundable scope."
+   },
+   {
+    "source_id": "scope_151",
+    "detail": "Houston scope, not eligible for this case (ad_29 there is ineligible), so the copy change cannot be repeated there under this case."
+   },
+   {
+    "source_id": "ad_152",
+    "detail": "Allocated ad: opening line 'Check all four devices...' and CTA Learn More. Best passing cost per outcome in scope_150 at $3.84."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Passing comparator in scope_150 at $7.97 per outcome with CTA Shop Now and no opening line."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Video ad in Houston (scope_151), ineligible; evidence only."
+   },
+   {
+    "source_id": "delivery_559",
+    "detail": "ad_152 delivery in scope_150 on 2026-03-01, spend $621.54, 162 outcomes."
+   },
+   {
+    "source_id": "delivery_558",
+    "detail": "ad_28 delivery in scope_150 on 2026-03-01, spend $621.54, 78 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1174",
+    "detail": "ad_152 outcome count 162, reported 2026-03-09, no settlement date, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1172",
+    "detail": "ad_28 outcome count 78, reported 2026-03-09, no settlement date, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_649",
+    "detail": "ad_152 transfer failure 33/381 = 8.66%, passes <=10%, reported 2026-03-12."
+   },
+   {
+    "source_id": "secondary-report_648",
+    "detail": "ad_28 transfer failure 21/245 = 8.57%, passes <=10%, reported 2026-03-12."
+   },
+   {
+    "source_id": "ab-test_294",
+    "detail": "Completed test: both arms changed opening line and CTA together, so the edit is not isolated."
+   }
+  ],
+  "rationale": "Fund ad_152 at $145 in Dallas-Fort Worth, the only eligible scope; it has the lowest passing cost per outcome at $3.84 and 8.66% transfer failure, under the 10% limit. The test changed the opening line and CTA together, so credit the full ad, not one edit. Repeat only by testing the opening line alone with Shop Now in scope_150, since Houston is ineligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 586,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2311,
+   "stop_reason": "tool_use",
+   "seconds": 2.82,
+   "request_id": "req_011ChxMrRapb5HZy89VuNfy4",
+   "cost_usd": 0.000665
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3250,
+   "cache_read_input_tokens": 10624,
+   "cache_creation_input_tokens": 4281,
+   "stop_reason": "end_turn",
+   "seconds": 13.97,
+   "request_id": "req_011ChxMrderR4RPkPbbdK4yU",
+   "cost_usd": 0.002267
+  }
+ ],
+ "seconds": 16.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 381
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 245
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "opening caption line and CTA (confounded, not a single edit)",
+    "proposed_change": "Keep ad_152 funded. Do not credit the opening line alone. Run a follow-up in scope_150 that adds only the opening line 'Check all four devices before you start switching your household.' while keeping the 'Shop Now' CTA from ad_28.",
+    "reference": "ad_152 caption opening 'Check all four devices before you start switching your household.' and CTA 'Learn More' versus ad_28 CTA 'Shop Now'",
+    "reason": "The completed test changed both the opening line and the CTA, so the lift cannot be assigned to the copy edit. The cited lift is ad_152 at $3.84 per outcome versus ad_28 at $7.97, and both pass the 10% limit.",
+    "source_id": "ab-test_294"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening caption line",
+     "CTA changed from Shop Now to Learn More"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement",
+     "delivery date 2026-03-01",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend $621.54"
+    ],
+    "finding": "arm_01 (ad_28, delivery_558): 78 qualifying outcomes at $7.97 each, transfer failure 21/245 = 8.57% (secondary-report_648, passes). arm_02 (ad_152, delivery_559): 162 outcomes at $3.84 each, transfer failure 33/381 = 8.66% (secondary-report_649, passes). Both outcome reports have no measurement definition and no settlement date, and the secondary reports settle on null. The result is a full-ad comparison, so it cannot isolate the opening line from the CTA change."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_28 copy with Shop Now CTA",
+     "B: ad_28 copy with added opening line 'Check all four devices before you start switching your household.' and Shop Now CTA"
+    ],
+    "varied": [
+     "opening caption line only"
+    ],
+    "held_fixed": [
+     "CTA Shop Now",
+     "audience (Dallas-Fort Worth households checking four unlocked phones)",
+     "Instagram feed placement",
+     "offer",
+     "media asset",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to arm B if it lowers cost per four-line household below arm A on the same spend and transfer failure stays at or below 10% (<=10) once both arms' secondary reports settle. Otherwise keep the current copy.",
+    "timing_note": "Not requested with test prices or a use-by date. Outcome and secondary reports for this window are still open or unsettled at cutoff."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_294",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_150",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_151",
+    "detail": "Houston scope, not eligible for this case (ad_29 there is ineligible), so the copy change cannot be repeated there under this case."
+   },
+   {
+    "source_id": "ad_152",
+    "detail": "Allocated ad: opening line 'Check all four devices...' and CTA Learn More. Best passing cost per outcome in scope_150 at $3.84."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Passing comparator in scope_150 at $7.97 per outcome with CTA Shop Now and no opening line."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Video ad in Houston (scope_151), ineligible; evidence only."
+   },
+   {
+    "source_id": "delivery_559",
+    "detail": "ad_152 delivery in scope_150 on 2026-03-01, spend $621.54, 162 outcomes."
+   },
+   {
+    "source_id": "delivery_558",
+    "detail": "ad_28 delivery in scope_150 on 2026-03-01, spend $621.54, 78 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1174",
+    "detail": "Dallas–Fort Worth ad_152: 162 qualifying outcomes (reported 2026-03-09)."
+   },
+   {
+    "source_id": "outcome-report_1172",
+    "detail": "Dallas–Fort Worth ad_28: 78 qualifying outcomes (reported 2026-03-09)."
+   },
+   {
+    "source_id": "secondary-report_649",
+    "detail": "Dallas–Fort Worth ad_152 number_transfer_failure_rate: 33 of 381 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_648",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 21 of 245 over 3 days."
+   },
+   {
+    "source_id": "ab-test_294",
+    "detail": "Completed test: both arms changed opening line and CTA together, so the edit is not isolated."
+   }
+  ],
+  "rationale": "Fund ad_152 at $145 in Dallas-Fort Worth, the only eligible scope; it has the lowest passing cost per outcome at $3.84 and 8.66% transfer failure, under the 10% limit. The test changed the opening line and CTA together, so credit the full ad, not one edit. Repeat only by testing the opening line alone with Shop Now in scope_150, since Houston is ineligible."
+ }
+}

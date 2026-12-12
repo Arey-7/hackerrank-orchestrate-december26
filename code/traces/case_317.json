@@ -1,0 +1,460 @@
+{
+ "case_id": "case_317",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_317"
+   },
+   "result_chars": 3829,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_646"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_645"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1168"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1166"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result_chars": 1957,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 1889,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_317"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_646"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_645"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1168"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1166"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_151"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_28"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope_id": "scope_148",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_151",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opening line \"Check all four devices before you start switching your household.\" in ad_151 and use it as the copy opener for DFW reruns; do not claim it for the image or CTA, which were unchanged.",
+    "reference": "Ad copy first line: \"Check all four devices before you start switching your household.\" versus control opener \"Bring four eligible phones and see whether your household qualifies...\"",
+    "reason": "In ab-test_317 this line was the only changed element. It produced 108 qualifying households versus 52 at the same spend, at $4.40 versus $9.15 each, and both arms passed the transfer-failure limit.",
+    "source_id": "ab-test_317"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to ad copy: control opens \"Bring four eligible phones...\"; treatment opens \"Check all four devices before you start switching your household.\""
+    ],
+    "held_fixed": [
+     "Audience (Households checking whether four unlocked phones can switch)",
+     "Instagram feed placement, Dallas–Fort Worth scope_148",
+     "Delivery date 2026-02-27",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA Shop Now",
+     "Total arm spend $475.56"
+    ],
+    "finding": "Arm A (ad_28, delivery_555) had 52 qualifying households at $9.15 each, with transfer failure 24/280 = 8.57%, within the 10% limit. Arm B (ad_151, delivery_556) had 108 at $4.40 each, with transfer failure 44/504 = 8.73%, within the limit. Both outcome reports (outcome-report_1166, outcome-report_1168) and both secondary reports are confirmed with no settlement pending. The lift is attributable to the opening line only, in DFW only, over one delivery per arm. Transfer failure is measured over a 3-day window in the reports, not the 7-day outcome window.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_317",
+    "detail": "Completed test, reported 2026-03-09. arm_01 is ad_28 in scope_148 at $475.56, 52 outcomes, $9.15 each, 24/280 transfer failures (8.57%). arm_02 is ad_151 in scope_148 at $475.56, 108 outcomes, $4.40 each, 44/504 transfer failures (8.73%). Only the opening line differs."
+   },
+   {
+    "source_id": "delivery_556",
+    "detail": "ad_151 in scope_148, the arm_02 delivery: spend $475.56, 1346 clicks, 108 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_555",
+    "detail": "ad_28 in scope_148, the arm_01 control delivery: spend $475.56, 1233 clicks, 52 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_1168",
+    "detail": "Qualifying count of 108 four-line households with transfers complete for delivery_556 (ad_151), reported 2026-03-07, settles_on null, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1166",
+    "detail": "Qualifying count of 52 four-line households with transfers complete for delivery_555 (ad_28), reported 2026-03-07, settles_on null, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_646",
+    "detail": "ad_151 transfer failure 44/504 = 8.73%, 3-day window, reported 2026-03-10, settles_on null, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_645",
+    "detail": "ad_28 transfer failure 24/280 = 8.57%, 3-day window, reported 2026-03-10, settles_on null, meets the <=10% limit."
+   },
+   {
+    "source_id": "scope_148",
+    "detail": "Eligible DFW Instagram feed scope, max spend $145, the only eligible scope for funding."
+   },
+   {
+    "source_id": "scope_149",
+    "detail": "Houston scope is eligible=0, so the opening-line result cannot be funded there and is not evidence for this booking."
+   },
+   {
+    "source_id": "ad_151",
+    "detail": "Ad with the opening-line change. Cost per outcome $4.40 over 108 households, transfer failure 8.73%. Baseline booking of $145 in scope_148."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Control ad with the earlier opening line. Cost per outcome $9.15 over 52 households, transfer failure 8.57%."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Ad in ineligible Houston scope_149, 128 outcomes, cost per outcome 3.16 but not fundable. Excluded as evidence only; it is a different video ad, not the opening-line edit."
+   },
+   {
+    "source_id": "case_317",
+    "detail": "Request: cost per outcome, budget $145, transfer failure <=10%, outcome counted once per household within seven days of ad click, decision deadline 2026-03-18."
+   }
+  ],
+  "rationale": "Claim only that the opening line \"Check all four devices before you start switching your household.\" lifted DFW four-line households from 52 to 108 at equal $475.56 spend, $9.15 to $4.40 each. Both arms passed the 10% transfer-failure limit at 8.57% and 8.73%. Fund ad_151 in scope_148 at $145, the baseline; Houston is ineligible, so repeat there only after it is eligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 590,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2312,
+   "stop_reason": "tool_use",
+   "seconds": 2.37,
+   "request_id": "req_011ChxMuAQqpQn1rTjTtfAW1",
+   "cost_usd": 0.000668
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4514,
+   "cache_read_input_tokens": 10625,
+   "cache_creation_input_tokens": 4253,
+   "stop_reason": "end_turn",
+   "seconds": 19.41,
+   "request_id": "req_011ChxMuLZHYmvPZYYMeTeY5",
+   "cost_usd": 0.002895
+  }
+ ],
+ "seconds": 21.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 504
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 280
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_151",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opening line \"Check all four devices before you start switching your household.\" in ad_151 and use it as the copy opener for DFW reruns; do not claim it for the image or CTA, which were unchanged.",
+    "reference": "Ad copy first line: \"Check all four devices before you start switching your household.\" versus control opener \"Bring four eligible phones and see whether your household qualifies...\"",
+    "reason": "In ab-test_317 this line was the only changed element. It produced 108 qualifying households versus 52 at the same spend, at $4.40 versus $9.15 each, and both arms passed the transfer-failure limit.",
+    "source_id": "ab-test_317"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to ad copy: control opens \"Bring four eligible phones...\"; treatment opens \"Check all four devices before you start switching your household.\""
+    ],
+    "held_fixed": [
+     "Audience (Households checking whether four unlocked phones can switch)",
+     "Instagram feed placement, Dallas–Fort Worth scope_148",
+     "Delivery date 2026-02-27",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA Shop Now",
+     "Total arm spend $475.56"
+    ],
+    "finding": "Arm A (ad_28, delivery_555) had 52 qualifying households at $9.15 each, with transfer failure 24/280 = 8.57%, within the 10% limit. Arm B (ad_151, delivery_556) had 108 at $4.40 each, with transfer failure 44/504 = 8.73%, within the limit. Both outcome reports (outcome-report_1166, outcome-report_1168) and both secondary reports are confirmed with no settlement pending. The lift is attributable to the opening line only, in DFW only, over one delivery per arm. Transfer failure is measured over a 3-day window in the reports, not the 7-day outcome window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_317",
+    "detail": "Completed test, reported 2026-03-09. arm_01 is ad_28 in scope_148 at $475.56, 52 outcomes, $9.15 each, 24/280 transfer failures (8.57%). arm_02 is ad_151 in scope_148 at $475.56, 108 outcomes, $4.40 each, 44/504 transfer failures (8.73%). Only the opening line differs."
+   },
+   {
+    "source_id": "delivery_556",
+    "detail": "ad_151 in scope_148, the arm_02 delivery: spend $475.56, 1346 clicks, 108 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_555",
+    "detail": "ad_28 in scope_148, the arm_01 control delivery: spend $475.56, 1233 clicks, 52 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_1168",
+    "detail": "Dallas–Fort Worth ad_151: 108 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "outcome-report_1166",
+    "detail": "Dallas–Fort Worth ad_28: 52 qualifying outcomes (reported 2026-03-07)."
+   },
+   {
+    "source_id": "secondary-report_646",
+    "detail": "Dallas–Fort Worth ad_151 number_transfer_failure_rate: 44 of 504 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_645",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 24 of 280 over 3 days."
+   },
+   {
+    "source_id": "scope_148",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_149",
+    "detail": "Houston scope is eligible=0, so the opening-line result cannot be funded there and is not evidence for this booking."
+   },
+   {
+    "source_id": "ad_151",
+    "detail": "Ad with the opening-line change. Cost per outcome $4.40 over 108 households, transfer failure 8.73%. Baseline booking of $145 in scope_148."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Control ad with the earlier opening line. Cost per outcome $9.15 over 52 households, transfer failure 8.57%."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Ad in ineligible Houston scope_149, 128 outcomes, cost per outcome 3.16 but not fundable. Excluded as evidence only; it is a different video ad, not the opening-line edit."
+   },
+   {
+    "source_id": "case_317",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-14."
+   }
+  ],
+  "rationale": "Claim only that the opening line \"Check all four devices before you start switching your household.\" lifted DFW four-line households from 52 to 108 at equal $475.56 spend, $9.15 to $4.40 each. Both arms passed the 10% transfer-failure limit at 8.57% and 8.73%. Fund ad_151 in scope_148 at $145, the baseline; Houston is ineligible, so repeat there only after it is eligible."
+ }
+}

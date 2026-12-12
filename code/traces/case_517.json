@@ -1,0 +1,292 @@
+{
+ "case_id": "case_517",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_517",
+  "campaign_id": "campaign_07",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2304 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-17",
+  "decision_deadline": "2026-05-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2304"
+   },
+   "result_chars": 762,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2301"
+   },
+   "result_chars": 1112,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2304"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2301"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1328",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_517",
+    "detail": "Request for retained eligible Stack Leatherette case orders, $150 budget, cost per outcome objective, eligible case return rate at or below 10%."
+   },
+   {
+    "source_id": "delivery_2304",
+    "detail": "Reference extract for ad_33 in scope_1327 (Mumbai, eligible=0). Qualifying outcome is null, secondary is null, and only landing-session funnel counts (outcome-report_4839 with 324 engaged sessions, outcome-report_4840 with 12,258 landing sessions) are present. It cannot serve as a benchmark for this client."
+   },
+   {
+    "source_id": "scope_1327",
+    "detail": "Mumbai scope with eligible=0 and no scope cap. Evidence only, not fundable."
+   },
+   {
+    "source_id": "scope_1329",
+    "detail": "Delhi NCR scope with eligible=0. Its ad_34 result (270 outcomes at 7.48%, delivery_2303) is evidence only and not fundable."
+   },
+   {
+    "source_id": "scope_1328",
+    "detail": "Eligible Mumbai scope with max_spend_usd 150, which is the binding limit on today's booking."
+   },
+   {
+    "source_id": "delivery_2301",
+    "detail": "ad_33 in scope_1328: spend 658.62, 180 qualifying outcomes confirmed (outcome-report_4833, no measurement definition), cost per outcome 3.66."
+   },
+   {
+    "source_id": "secondary-report_2320",
+    "detail": "ad_33 in scope_1328: return rate 18/297 = 6.06% over 7 days, reported 2026-05-15, settled, passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_2302",
+    "detail": "ad_34 in scope_1328: spend 658.62, 144 qualifying outcomes confirmed (outcome-report_4835), cost per outcome 4.57, return rate 27/396 = 6.82% (secondary-report_2321), passes the limit but costs more per outcome than ad_33."
+   }
+  ],
+  "rationale": "Fund ad_33 in scope_1328 at the $150 scope cap, which is also the full budget. It has the lowest cost per retained eligible order among passing candidates at $3.66 (180 outcomes) with a 6.06% return rate under the 10% limit. The 2304 report is from an ineligible scope with no qualifying outcome or return rate, so it is not a usable benchmark."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 551,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2676,
+   "stop_reason": "tool_use",
+   "seconds": 3.07,
+   "request_id": "req_011ChxNLe4SagNp5tjGxVkkB",
+   "cost_usd": 0.000694
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1312,
+   "cache_read_input_tokens": 10989,
+   "cache_creation_input_tokens": 1458,
+   "stop_reason": "end_turn",
+   "seconds": 5.94,
+   "request_id": "req_011ChxNLsDDTk5w8uTemYkoe",
+   "cost_usd": 0.000948
+  }
+ ],
+ "seconds": 9.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "spend_usd": 658.62,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 297
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "spend_usd": 658.62,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 396
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_517",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-17."
+   },
+   {
+    "source_id": "delivery_2304",
+    "detail": "Reference extract for ad_33 in scope_1327 (Mumbai, eligible=0). Qualifying outcome is null, secondary is null, and only landing-session funnel counts (outcome-report_4839 with 324 engaged sessions, outcome-report_4840 with 12,258 landing sessions) are present. It cannot serve as a benchmark for this client."
+   },
+   {
+    "source_id": "scope_1327",
+    "detail": "Mumbai scope with eligible=0 and no scope cap. Evidence only, not fundable."
+   },
+   {
+    "source_id": "scope_1329",
+    "detail": "Delhi NCR scope with eligible=0. Its ad_34 result (270 outcomes at 7.48%, delivery_2303) is evidence only and not fundable."
+   },
+   {
+    "source_id": "scope_1328",
+    "detail": "Eligible placement in Mumbai (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2301",
+    "detail": "ad_33 in scope_1328: spend 658.62, 180 qualifying outcomes confirmed (outcome-report_4833, no measurement definition), cost per outcome 3.66."
+   },
+   {
+    "source_id": "secondary-report_2320",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 18 of 297 over 7 days."
+   },
+   {
+    "source_id": "delivery_2302",
+    "detail": "ad_34 in scope_1328: spend 658.62, 144 qualifying outcomes confirmed (outcome-report_4835), cost per outcome 4.57, return rate 27/396 = 6.82% (secondary-report_2321), passes the limit but costs more per outcome than ad_33."
+   },
+   {
+    "source_id": "outcome-report_4833",
+    "detail": "Mumbai ad_33: 180 qualifying outcomes (reported 2026-05-13)."
+   },
+   {
+    "source_id": "outcome-report_4835",
+    "detail": "Mumbai ad_34: 144 qualifying outcomes (reported 2026-05-13)."
+   },
+   {
+    "source_id": "secondary-report_2321",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 27 of 396 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_33 in scope_1328 at the $150 scope cap, which is also the full budget. It has the lowest cost per retained eligible order among passing candidates at $3.66 (180 outcomes) with a 6.06% return rate under the 10% limit. The 2304 report is from an ineligible scope with no qualifying outcome or return rate, so it is not a usable benchmark."
+ }
+}

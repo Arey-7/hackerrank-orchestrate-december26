@@ -1,0 +1,424 @@
+{
+ "case_id": "case_47",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_47"
+   },
+   "result_chars": 3731,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_162"
+   },
+   "result_chars": 248,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result_chars": 189,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_600"
+   },
+   "result_chars": 1017,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_599"
+   },
+   "result_chars": 1014,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_47"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_162"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_58"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_600"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_599"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope_id": "scope_177",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "caption opening line",
+    "proposed_change": "Keep the opening line “Open the preview and check both publishing destinations.” and use it as the standard first line for other cross-post ads.",
+    "reference": "Ad copy line 1: “Open the preview and check both publishing destinations.” Arm B added this line to the existing copy, and the CTA stayed “Schedule a test post.”",
+    "reason": "In the only randomized comparison, this line was the one changed element. It produced 104 confirmed cross-posts at $4.36 each, versus 48 at $9.44 for the control. Both arms passed the 12% failure limit.",
+    "source_id": "ab-test_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_47",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line: control 'Schedule a test post' versus 'Open the preview and check both publishing destinations.'"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend of $453.12"
+    ],
+    "finding": "Both arms ran in US Eastern (scope_177) on 2025-10-11 with $453.12 spend each. The control, ad_58, had 48 confirmed cross-posts at $9.44 each and a 40/356 failure rate (11.24%). The treatment, ad_162, had 104 at $4.36 each and 40/372 (10.75%). Both pass the 12% limit and nothing is pending. The credit goes to the opening line only. US Pacific (scope_178) is ineligible, so the result cannot be repeated there under this plan.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_47",
+    "detail": "Request: cost per first confirmed two-channel cross-post, failure rate limit 12%, budget $135, as of 2026-04-10."
+   },
+   {
+    "source_id": "scope_177",
+    "detail": "US Eastern, eligible, scope cap $135. The only eligible scope."
+   },
+   {
+    "source_id": "scope_178",
+    "detail": "US Pacific, ineligible. Not fundable and not a repeat target under this plan."
+   },
+   {
+    "source_id": "ab-test_47",
+    "detail": "Completed test. Arm_01 (ad_58, delivery_599) versus arm_02 (ad_162, delivery_600). Only the caption opening line changed."
+   },
+   {
+    "source_id": "delivery_600",
+    "detail": "ad_162 in scope_177: spend $453.12, 104 qualifying outcomes (outcome-report_1256), cost $4.36, failure 40/372 = 10.75% (secondary-report_692)."
+   },
+   {
+    "source_id": "delivery_599",
+    "detail": "ad_58 in scope_177: spend $453.12, 48 qualifying outcomes (outcome-report_1254), cost $9.44, failure 40/356 = 11.24% (secondary-report_691)."
+   },
+   {
+    "source_id": "outcome-report_1256",
+    "detail": "ad_162 qualifying count 104, reported 2025-10-14, no settlement pending, no measurement definition given."
+   },
+   {
+    "source_id": "outcome-report_1254",
+    "detail": "ad_58 qualifying count 48, reported 2025-10-14, no settlement pending, no measurement definition given."
+   },
+   {
+    "source_id": "secondary-report_692",
+    "detail": "ad_162 failure rate 40/372 = 10.75%, reported 2025-10-21, confirmed, passes the <=12% limit."
+   },
+   {
+    "source_id": "secondary-report_691",
+    "detail": "ad_58 failure rate 40/356 = 11.24%, reported 2025-10-21, confirmed, passes the <=12% limit."
+   },
+   {
+    "source_id": "ad_162",
+    "detail": "Opening line 'Open the preview and check both publishing destinations.' Funded ad with the best cost per outcome among passing candidates."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ineligible US Pacific ad (delivery_601, outcome-report_1258, secondary-report_693: 124 outcomes at $3.11, 44/396 = 11.11%). Evidence only, not funded."
+   }
+  ],
+  "rationale": "Fund ad_162 with the full $135 in US Eastern. It delivered 104 confirmed cross-posts at $4.36 each versus $9.44 for ad_58 in the randomized test, and passes the failure limit at 10.75%. The credit applies to the opening line only, and repeating it is limited to eligible scopes."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 573,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2059,
+   "stop_reason": "tool_use",
+   "seconds": 3.39,
+   "request_id": "req_011ChxMLazXN169n8rXkj6S4",
+   "cost_usd": 0.000627
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2961,
+   "cache_read_input_tokens": 10372,
+   "cache_creation_input_tokens": 3386,
+   "stop_reason": "end_turn",
+   "seconds": 12.34,
+   "request_id": "req_011ChxMLpXNXA1mfZRP3oDX3",
+   "cost_usd": 0.002008
+  }
+ ],
+ "seconds": 15.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 372
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 11.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 356
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "caption opening line",
+    "proposed_change": "Keep the opening line “Open the preview and check both publishing destinations.” and use it as the standard first line for other cross-post ads.",
+    "reference": "Ad copy line 1: “Open the preview and check both publishing destinations.” Arm B added this line to the existing copy, and the CTA stayed “Schedule a test post.”",
+    "reason": "In the only randomized comparison, this line was the one changed element. It produced 104 confirmed cross-posts at $4.36 each, versus 48 at $9.44 for the control. Both arms passed the 12% failure limit.",
+    "source_id": "ab-test_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_47",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line: control 'Schedule a test post' versus 'Open the preview and check both publishing destinations.'"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend of $453.12"
+    ],
+    "finding": "Both arms ran in US Eastern (scope_177) on 2025-10-11 with $453.12 spend each. The control, ad_58, had 48 confirmed cross-posts at $9.44 each and a 40/356 failure rate (11.24%). The treatment, ad_162, had 104 at $4.36 each and 40/372 (10.75%). Both pass the 12% limit and nothing is pending. The credit goes to the opening line only. US Pacific (scope_178) is ineligible, so the result cannot be repeated there under this plan."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_47",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-10."
+   },
+   {
+    "source_id": "scope_177",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_home_prompt, web). Spend cap $135."
+   },
+   {
+    "source_id": "scope_178",
+    "detail": "US Pacific, ineligible. Not fundable and not a repeat target under this plan."
+   },
+   {
+    "source_id": "ab-test_47",
+    "detail": "Completed test. Arm_01 (ad_58, delivery_599) versus arm_02 (ad_162, delivery_600). Only the caption opening line changed."
+   },
+   {
+    "source_id": "delivery_600",
+    "detail": "ad_162 in scope_177: spend $453.12, 104 qualifying outcomes (outcome-report_1256), cost $4.36, failure 40/372 = 10.75% (secondary-report_692)."
+   },
+   {
+    "source_id": "delivery_599",
+    "detail": "ad_58 in scope_177: spend $453.12, 48 qualifying outcomes (outcome-report_1254), cost $9.44, failure 40/356 = 11.24% (secondary-report_691)."
+   },
+   {
+    "source_id": "outcome-report_1256",
+    "detail": "US Eastern ad_162: 104 qualifying outcomes (reported 2025-10-14)."
+   },
+   {
+    "source_id": "outcome-report_1254",
+    "detail": "US Eastern ad_58: 48 qualifying outcomes (reported 2025-10-14)."
+   },
+   {
+    "source_id": "secondary-report_692",
+    "detail": "US Eastern ad_162 two_channel_publication_failure_rate: 40 of 372 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_691",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 40 of 356 over 3 days."
+   },
+   {
+    "source_id": "ad_162",
+    "detail": "Opening line 'Open the preview and check both publishing destinations.' Funded ad with the best cost per outcome among passing candidates."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ineligible US Pacific ad (delivery_601, outcome-report_1258, secondary-report_693: 124 outcomes at $3.11, 44/396 = 11.11%). Evidence only, not funded."
+   }
+  ],
+  "rationale": "Fund ad_162 with the full $135 in US Eastern. It delivered 104 confirmed cross-posts at $4.36 each versus $9.44 for ad_58 in the randomized test, and passes the failure limit at 10.75%. The credit applies to the opening line only, and repeating it is limited to eligible scopes."
+ }
+}

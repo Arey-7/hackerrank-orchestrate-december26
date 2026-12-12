@@ -1,0 +1,467 @@
+{
+ "case_id": "case_631",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_631",
+  "campaign_id": "campaign_21",
+  "question": "How should we split $130 across the two approved markets for fulfilled first app orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘does moving the first-order cue earlier reduce low-intent installs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 2109,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1478,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_97"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_98"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1451",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_1452",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad copy, first-order cue position",
+    "proposed_change": "In the proposed comparison only, move the first-order cue into the opening line, for example: Place your first PUMA app order to unlock early-access drops. Keep the image, CTA and spend unchanged.",
+    "reference": "Current copy places the cue at the end: Check what is available in the PUMA app before placing your first order.",
+    "reason": "The draft question is about the cue's timing, so the test should vary only where the cue appears. It does not change today's booking.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_97 current copy, cue at end",
+     "B: ad_97 copy with first-order cue in opening line"
+    ],
+    "varied": [
+     "Position of the first-order cue in the ad copy"
+    ],
+    "held_fixed": [
+     "Colorado scope_1451 audience and Instagram feed placement",
+     "Image media/puma/app-early-access-1829335934289583.jpg",
+     "Install Now CTA",
+     "Offer",
+     "Dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per fulfilled first app order is lower than A and seven-day uninstall rate stays at or below 10% for both arms once results settle. Keep A if the result is unclear or B fails the uninstall limit. The test does not change today's spend and must not be funded from the current allocation.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test awaits approval and needs delivery plus seven-day uninstall settlement, so it cannot report before the 2026-10-18 decision deadline. Today's booking stays on the qualifying evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_631",
+    "detail": "Request case; budget 130 USD, cutoff 2026-10-14, deadline 2026-10-18."
+   },
+   {
+    "source_id": "scope_1451",
+    "detail": "Colorado, eligible, no scope cap; holds ad_97 at 80 USD."
+   },
+   {
+    "source_id": "scope_1452",
+    "detail": "Texas, eligible, scope cap 110 USD; holds ad_98 at 50 USD (remaining budget after ad_97)."
+   },
+   {
+    "source_id": "delivery_2465",
+    "detail": "ad_97 in scope_1451: spend 642.6 USD, 120 confirmed fulfilled first orders, cost per outcome 5.36 USD."
+   },
+   {
+    "source_id": "outcome-report_5166",
+    "detail": "Confirmed qualifying outcome count of 120 for ad_97 in scope_1451."
+   },
+   {
+    "source_id": "secondary-report_2476",
+    "detail": "ad_97 seven-day uninstalls 18/234 = 7.69%, meets the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_622",
+    "detail": "ad_97 in scope_1451 limit 80 USD, effective 2026-10-13, in effect at cutoff; binds the allocation."
+   },
+   {
+    "source_id": "ad-limit_621",
+    "detail": "Earlier 60 USD provisional limit for ad_97 in scope_1451, superseded by ad-limit_622."
+   },
+   {
+    "source_id": "ad-limit_624",
+    "detail": "130 USD limit for ad_97 in scope_1451 effective 2026-10-19, not in effect at cutoff; not used."
+   },
+   {
+    "source_id": "delivery_2466",
+    "detail": "ad_98 in scope_1452: spend 642.6 USD, 78 confirmed outcomes, cost per outcome 8.24 USD."
+   },
+   {
+    "source_id": "outcome-report_5168",
+    "detail": "Confirmed qualifying outcome count of 78 for ad_98 in scope_1452."
+   },
+   {
+    "source_id": "secondary-report_2477",
+    "detail": "ad_98 seven-day uninstalls 30/444 = 6.76%, meets the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_623",
+    "detail": "ad_98 in scope_1452 limit 75 USD, effective 2026-10-13; ad allocation of 50 is below it."
+   },
+   {
+    "source_id": "delivery_2467",
+    "detail": "ad_99 in scope_1451: 168 outcomes at 3.83 USD, but 60/400 = 15.0% uninstalls fails the 10% limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_2478",
+    "detail": "ad_99 seven-day uninstall 15.0% fails the limit."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative card: static image, no timestamps; first-order cue appears only at the end of the copy."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Creative card: static image; first-order cue is in the second sentence of the copy."
+   }
+  ],
+  "rationale": "Keep the baseline: 80 USD to ad_97 in Colorado at 5.36 USD per fulfilled first order with 7.69% uninstalls, and 50 USD to ad_98 in Texas at 8.24 USD with 6.76%, using the full 130 USD. ad_99 fails the uninstall limit at 15.0% and is not funded. The cue-timing test is awaiting approval, has no settled results, and cannot change today's spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1022,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2719,
+   "stop_reason": "tool_use",
+   "seconds": 4.98,
+   "request_id": "req_011ChxNaK7Jx6bEvLHpUmEEz",
+   "cost_usd": 0.000934
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2952,
+   "cache_read_input_tokens": 11032,
+   "cache_creation_input_tokens": 2441,
+   "stop_reason": "end_turn",
+   "seconds": 12.09,
+   "request_id": "req_011ChxNagPiuRqcq8LZFF81e",
+   "cost_usd": 0.001892
+  }
+ ],
+ "seconds": 17.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 234
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 60,
+     "denominator": 400
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 444
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad copy, first-order cue position",
+    "proposed_change": "In the proposed comparison only, move the first-order cue into the opening line, for example: Place your first PUMA app order to unlock early-access drops. Keep the image, CTA and spend unchanged.",
+    "reference": "Current copy places the cue at the end: Check what is available in the PUMA app before placing your first order.",
+    "reason": "The draft question is about the cue's timing, so the test should vary only where the cue appears. It does not change today's booking.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_97 current copy, cue at end",
+     "B: ad_97 copy with first-order cue in opening line"
+    ],
+    "varied": [
+     "Position of the first-order cue in the ad copy"
+    ],
+    "held_fixed": [
+     "Colorado scope_1451 audience and Instagram feed placement",
+     "Image media/puma/app-early-access-1829335934289583.jpg",
+     "Install Now CTA",
+     "Offer",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per fulfilled first app order is lower than A and seven-day uninstall rate stays at or below 10% for both arms once results settle. Keep A if the result is unclear or B fails the uninstall limit. The test does not change today's spend and must not be funded from the current allocation.",
+    "timing_note": "The test awaits approval and needs delivery plus seven-day uninstall settlement, so it cannot report before the 2026-10-18 decision deadline. Today's booking stays on the qualifying evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_631",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_1451",
+    "detail": "Eligible placement in Colorado (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "scope_1452",
+    "detail": "Eligible placement in Texas (Instagram instagram_feed, Android). Spend cap $110."
+   },
+   {
+    "source_id": "delivery_2465",
+    "detail": "ad_97 in scope_1451: spend 642.6 USD, 120 confirmed fulfilled first orders, cost per outcome 5.36 USD."
+   },
+   {
+    "source_id": "outcome-report_5166",
+    "detail": "Colorado ad_97: 120 qualifying outcomes (reported 2026-10-07)."
+   },
+   {
+    "source_id": "secondary-report_2476",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 18 of 234 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_622",
+    "detail": "ad_97 in Colorado capped at $80. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_621",
+    "detail": "Earlier 60 USD provisional limit for ad_97 in scope_1451, superseded by ad-limit_622."
+   },
+   {
+    "source_id": "ad-limit_624",
+    "detail": "130 USD limit for ad_97 in scope_1451 effective 2026-10-19, not in effect at cutoff; not used."
+   },
+   {
+    "source_id": "delivery_2466",
+    "detail": "ad_98 in scope_1452: spend 642.6 USD, 78 confirmed outcomes, cost per outcome 8.24 USD."
+   },
+   {
+    "source_id": "outcome-report_5168",
+    "detail": "Texas ad_98: 78 qualifying outcomes (reported 2026-10-07)."
+   },
+   {
+    "source_id": "secondary-report_2477",
+    "detail": "Texas ad_98 seven_day_uninstall_rate: 30 of 444 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_623",
+    "detail": "ad_98 in Texas capped at $75. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2467",
+    "detail": "ad_99 in scope_1451: 168 outcomes at 3.83 USD, but 60/400 = 15.0% uninstalls fails the 10% limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_2478",
+    "detail": "Colorado ad_99 seven_day_uninstall_rate: 60 of 400 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative card: static image, no timestamps; first-order cue appears only at the end of the copy."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Creative card: static image; first-order cue is in the second sentence of the copy."
+   },
+   {
+    "source_id": "outcome-report_5170",
+    "detail": "Colorado ad_99: 168 qualifying outcomes (reported 2026-10-07)."
+   }
+  ],
+  "rationale": "Keep the baseline: 80 USD to ad_97 in Colorado at 5.36 USD per fulfilled first order with 7.69% uninstalls, and 50 USD to ad_98 in Texas at 8.24 USD with 6.76%, using the full 130 USD. ad_99 fails the uninstall limit at 15.0% and is not funded. The cue-timing test is awaiting approval, has no settled results, and cannot change today's spend."
+ }
+}

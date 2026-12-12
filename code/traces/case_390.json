@@ -1,0 +1,389 @@
+{
+ "case_id": "case_390",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2333"
+   },
+   "result_chars": 275,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2332"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1189"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1188"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_107"
+   },
+   "result_chars": 229,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2333"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2332"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1189"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1188"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_107"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_529",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline: ad_118 is funded to its $75 ad limit (ad-limit_107), and the remaining $75 stays unallocated because ad_117's outcome is pending until 2026-07-18.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_118 training-setting clip (current, funded)",
+     "ad_117 fit-guide clip (unproven)"
+    ],
+    "varied": [
+     "ad creative and copy (fit-guide vs everyday walk/workout setting)"
+    ],
+    "held_fixed": [
+     "scope_529 audience",
+     "Instagram feed placement",
+     "mobile iOS en-US",
+     "CTA Shop now",
+     "offer",
+     "delivery dates",
+     "per-arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "After outcome-report_2333 settles on 2026-07-18 and at least 9 confirmed retained orders exist for ad_117, shift the held $75 to ad_117 only if its cost per retained order is below $7.46 (ad_118's confirmed value) and its eligible return rate stays at or below 10%. Otherwise keep the $75 unbooked or with ad_118 if its limit is raised.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Outcome for ad_117 settles 2026-07-18, one day after the 2026-07-17 decision deadline, so this test cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_390",
+    "detail": "Request: commit last $150, success event retained eligible Soundgear Clips order, 9-outcome minimum for unproven options, return rate <= 10%, deadline 2026-07-17."
+   },
+   {
+    "source_id": "scope_529",
+    "detail": "Eligible California Instagram feed scope, scope cap $150."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Ad copy 'Heading out for a walk or a workout?' with Shop now CTA; 11 confirmed retained outcomes in delivery_1120 at $82.11 spend, $7.46 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2332",
+    "detail": "delivery_1120 (ad_118): retained eligible Soundgear Clips order count 11, reported 2026-07-10, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1189",
+    "detail": "delivery_1120 (ad_118): eligible return rate 4/50 = 8.0% over 7-day window, reported 2026-07-10, passes <= 10% limit."
+   },
+   {
+    "source_id": "ad-limit_107",
+    "detail": "Ad limit for ad_118 in scope_529: max spend $75, effective 2026-07-13, in effect at cutoff; binding cap for allocation."
+   },
+   {
+    "source_id": "delivery_1119",
+    "detail": "ad_117 delivery in scope_529: spend $82.11, 6368 impressions, 148 clicks."
+   },
+   {
+    "source_id": "outcome-report_2333",
+    "detail": "delivery_1119 (ad_117): retained order count null, qualification review open, settles 2026-07-18 after the 2026-07-17 deadline, so ad_117 is unproven and unfundable today."
+   },
+   {
+    "source_id": "secondary-report_1188",
+    "detail": "delivery_1119 (ad_117): eligible return rate 3/42 = 7.14% over 7-day window, reported 2026-07-12; passes limit but cannot offset the pending outcome."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Ad copy 'Curious what open-ear clips look like on?' with Shop now CTA; no confirmed outcomes at cutoff."
+   }
+  ],
+  "rationale": "Commit $75 to ad_118 in scope_529: 11 confirmed retained orders at $7.46 each, with an 8.0% return rate under the 10% limit, capped by ad-limit_107. Only $75 of the $150 can be committed today because ad_117's retained-order count is pending until 2026-07-18, after the 2026-07-17 deadline, and it has no confirmed outcomes to meet the 9-outcome test."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 814,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1805,
+   "stop_reason": "tool_use",
+   "seconds": 3.56,
+   "request_id": "req_011ChxN4V6VT8qriuQ9VJgTP",
+   "cost_usd": 0.000716
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2724,
+   "cache_read_input_tokens": 10118,
+   "cache_creation_input_tokens": 1443,
+   "stop_reason": "end_turn",
+   "seconds": 11.71,
+   "request_id": "req_011ChxN4kKHQVYnBNjRzE9pY",
+   "cost_usd": 0.001644
+  }
+ ],
+ "seconds": 15.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "spend_usd": 82.11,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 42
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "spend_usd": 82.11,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 50
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_118 training-setting clip (current, funded)",
+     "ad_117 fit-guide clip (unproven)"
+    ],
+    "varied": [
+     "ad creative and copy (fit-guide vs everyday walk/workout setting)"
+    ],
+    "held_fixed": [
+     "scope_529 audience",
+     "Instagram feed placement",
+     "mobile iOS en-US",
+     "CTA Shop now",
+     "offer",
+     "delivery dates",
+     "per-arm spend"
+    ],
+    "decision_rule": "After outcome-report_2333 settles on 2026-07-18 and at least 9 confirmed retained orders exist for ad_117, shift the held $75 to ad_117 only if its cost per retained order is below $7.46 (ad_118's confirmed value) and its eligible return rate stays at or below 10%. Otherwise keep the $75 unbooked or with ad_118 if its limit is raised.",
+    "timing_note": "Outcome for ad_117 settles 2026-07-18, one day after the 2026-07-17 decision deadline, so this test cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_390",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-14."
+   },
+   {
+    "source_id": "scope_529",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Ad copy 'Heading out for a walk or a workout?' with Shop now CTA; 11 confirmed retained outcomes in delivery_1120 at $82.11 spend, $7.46 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2332",
+    "detail": "California ad_118: 11 qualifying outcomes (reported 2026-07-10)."
+   },
+   {
+    "source_id": "secondary-report_1189",
+    "detail": "California ad_118 eligible_soundgear_clips_return_rate: 4 of 50 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_107",
+    "detail": "ad_118 in California capped at $75. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1119",
+    "detail": "ad_117 delivery in scope_529: spend $82.11, 6368 impressions, 148 clicks."
+   },
+   {
+    "source_id": "outcome-report_2333",
+    "detail": "California ad_117: qualifying outcomes pending until 2026-07-18 (reported 2026-07-11)."
+   },
+   {
+    "source_id": "secondary-report_1188",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 3 of 42 over 7 days."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Ad copy 'Curious what open-ear clips look like on?' with Shop now CTA; no confirmed outcomes at cutoff."
+   }
+  ],
+  "rationale": "Commit $75 to ad_118 in scope_529: 11 confirmed retained orders at $7.46 each, with an 8.0% return rate under the 10% limit, capped by ad-limit_107. Only $75 of the $150 can be committed today because ad_117's retained-order count is pending until 2026-07-18, after the 2026-07-17 deadline, and it has no confirmed outcomes to meet the 9-outcome test."
+ }
+}

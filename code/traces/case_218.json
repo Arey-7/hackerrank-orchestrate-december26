@@ -1,0 +1,352 @@
+{
+ "case_id": "case_218",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1036"
+   },
+   "result_chars": 189,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1037"
+   },
+   "result_chars": 189,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1981"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1983"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_967"
+   },
+   "result_chars": 995,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_968"
+   },
+   "result_chars": 992,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1036"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1037"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1981"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1983"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_967"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_968"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_429",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_218",
+    "detail": "Request: optimize cost per fulfilled first grocery order, substitution rate <= 10%, budget $160, as of 2026-07-05."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Eligible Atlanta Instagram Reels scope with scope cap $160; the only eligible scope in the case. scope_430 is ineligible and was not funded."
+   },
+   {
+    "source_id": "delivery_967",
+    "detail": "ad_81 delivery in scope_429: spend $691.2, 136 qualifying fulfilled first orders, $5.08 per outcome, 2,149 clicks."
+   },
+   {
+    "source_id": "outcome-report_1981",
+    "detail": "ad_81 qualifying count of 136 fulfilled eligible first grocery orders, reported 2026-06-20, confirmed with no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1036",
+    "detail": "ad_81 substitution rate 73/730 = 10.0%, 3-day window, reported 2026-06-19, confirmed; equals the 10% limit, which passes under the inclusive <= rule."
+   },
+   {
+    "source_id": "delivery_968",
+    "detail": "ad_82 delivery in scope_429: spend $691.2, 96 qualifying fulfilled first orders, $7.20 per outcome, 2,440 clicks."
+   },
+   {
+    "source_id": "outcome-report_1983",
+    "detail": "ad_82 qualifying count of 96 fulfilled eligible first grocery orders, reported 2026-06-20, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1037",
+    "detail": "ad_82 substitution rate 64/800 = 8.0%, 3-day window, reported 2026-06-20, confirmed and within the limit."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Amazon grocery feeding-a-household video ad with the copy planning dinners for the week; no ad limit applies."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Amazon grocery fiber staples video ad; passes the limit but costs more per fulfilled order than ad_81."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta with the full $160. It delivered fulfilled first orders at $5.08 each, versus $7.20 for ad_82. Its 10.0% substitution rate (73/730) meets the inclusive 10% limit, with no margin, and the budget is fully used."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 635,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1985,
+   "stop_reason": "tool_use",
+   "seconds": 2.58,
+   "request_id": "req_011ChxMhKs2auEFshhrKoY5J",
+   "cost_usd": 0.000649
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1582,
+   "cache_read_input_tokens": 10298,
+   "cache_creation_input_tokens": 2039,
+   "stop_reason": "end_turn",
+   "seconds": 6.8,
+   "request_id": "req_011ChxMhWuYsK3zo1AczhPCe",
+   "cost_usd": 0.001149
+  }
+ ],
+ "seconds": 9.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 73,
+     "denominator": 730
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 800
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_218",
+    "detail": "$160 budget, objective cost_per_outcome, substitution_rate <= 10%, evidence cutoff 2026-07-05."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Eligible placement in Atlanta (Instagram instagram_reels, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_967",
+    "detail": "ad_81 delivery in scope_429: spend $691.2, 136 qualifying fulfilled first orders, $5.08 per outcome, 2,149 clicks."
+   },
+   {
+    "source_id": "outcome-report_1981",
+    "detail": "Atlanta ad_81: 136 qualifying outcomes (reported 2026-06-20)."
+   },
+   {
+    "source_id": "secondary-report_1036",
+    "detail": "Atlanta ad_81 substitution_rate: 73 of 730 over 3 days."
+   },
+   {
+    "source_id": "delivery_968",
+    "detail": "ad_82 delivery in scope_429: spend $691.2, 96 qualifying fulfilled first orders, $7.20 per outcome, 2,440 clicks."
+   },
+   {
+    "source_id": "outcome-report_1983",
+    "detail": "Atlanta ad_82: 96 qualifying outcomes (reported 2026-06-20)."
+   },
+   {
+    "source_id": "secondary-report_1037",
+    "detail": "Atlanta ad_82 substitution_rate: 64 of 800 over 3 days."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Amazon grocery feeding-a-household video ad with the copy planning dinners for the week; no ad limit applies."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Amazon grocery fiber staples video ad; passes the limit but costs more per fulfilled order than ad_81."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta with the full $160. It delivered fulfilled first orders at $5.08 each, versus $7.20 for ad_82. Its 10.0% substitution rate (73/730) meets the inclusive 10% limit, with no margin, and the budget is fully used."
+ }
+}

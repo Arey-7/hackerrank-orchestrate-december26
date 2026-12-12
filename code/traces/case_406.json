@@ -1,0 +1,310 @@
+{
+ "case_id": "case_406",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2350"
+   },
+   "result_chars": 276,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_108"
+   },
+   "result_chars": 229,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1127"
+   },
+   "result_chars": 1158,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2350"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_108"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1127"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_534",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_406",
+    "detail": "Request: $145 budget, cost per verified first published project, post-publish verification failure rate <= 10%, decision deadline 2026-02-07."
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "Eligible US Northeast LinkedIn iOS scope with $145 scope cap; the only eligible scope in the pack."
+   },
+   {
+    "source_id": "scope_535",
+    "detail": "West Coast Android scope marked ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "Ad limit for ad_114 in scope_534 at $72 in effect at cutoff, reported 2026-02-03."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "ad_114 delivery in scope_534: $418.50 spend, 50 confirmed qualifying outcomes, $8.37 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "Confirmed qualifying count of 50 for ad_114 delivery_1128."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "ad_114 verification failure rate 24/321 = 7.48%, passes the <= 10% limit."
+   },
+   {
+    "source_id": "delivery_1127",
+    "detail": "ad_113 delivery in scope_534: $352.45 spend, 459 starter projects created, 34/459 = 7.41% verification failures, outcome count null and pending."
+   },
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "ad_113 qualifying count is null (pending); qualification review open; settles 2026-02-08, one day after the 2026-02-07 decision deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "ad_113 secondary result 34/459 = 7.41%, confirmed and passing, but the primary outcome is unconfirmed so ad_113 is not fundable."
+   }
+  ],
+  "rationale": "Book ad_114 at $72, its approved ceiling, in the eligible Northeast scope, with $8.37 cost per verified project and 7.48% verification failures. The $73 remainder stays unallocated because ad_113's verified count is still pending until Feb 8, after the Feb 7 deadline. No follow-up creative test is recommended: ad_113's settled count is not zero, it is pending."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 678,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2115,
+   "stop_reason": "tool_use",
+   "seconds": 3.68,
+   "request_id": "req_011ChxN6iKnHLAHvzjwcH3Uc",
+   "cost_usd": 0.000687
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1428,
+   "cache_read_input_tokens": 10428,
+   "cache_creation_input_tokens": 1477,
+   "stop_reason": "end_turn",
+   "seconds": 6.66,
+   "request_id": "req_011ChxN6z3b3Z4VYE7AwJ9ac",
+   "cost_usd": 0.001003
+  }
+ ],
+ "seconds": 10.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 352.45,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 459
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 418.5,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 321
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_406",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "scope_535",
+    "detail": "West Coast Android scope marked ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "ad_114 in Northeast capped at $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "ad_114 delivery in scope_534: $418.50 spend, 50 confirmed qualifying outcomes, $8.37 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "Northeast ad_114: 50 qualifying outcomes (reported 2026-01-28)."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 24 of 321 over 3 days."
+   },
+   {
+    "source_id": "delivery_1127",
+    "detail": "ad_113 delivery in scope_534: $352.45 spend, 459 starter projects created, 34/459 = 7.41% verification failures, outcome count null and pending."
+   },
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "Northeast ad_113: qualifying outcomes pending until 2026-02-08 (reported 2026-02-01)."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 34 of 459 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_114 at $72, its approved ceiling, in the eligible Northeast scope, with $8.37 cost per verified project and 7.48% verification failures. The $73 remainder stays unallocated because ad_113's verified count is still pending until Feb 8, after the Feb 7 deadline. No follow-up creative test is recommended: ad_113's settled count is not zero, it is pending."
+ }
+}

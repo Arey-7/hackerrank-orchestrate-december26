@@ -1,0 +1,434 @@
+{
+ "case_id": "case_265",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3280"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3278"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3276"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1559"
+   },
+   "result_chars": 994,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1558"
+   },
+   "result_chars": 992,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(554.58+589.23)/(126+99)"
+   },
+   "result_chars": 57,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3280"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3278"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3276"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1559"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1558"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(554.58+589.23)/(126+99)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_808",
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_809",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_265",
+    "detail": "Request: retained eligible Stack case orders, cost per outcome, return rate <= 10%, budget $150, as of 2026-05-14."
+   },
+   {
+    "source_id": "scope_808",
+    "detail": "Mumbai Instagram feed scope, eligible, scope cap $75; fully used by ad_33."
+   },
+   {
+    "source_id": "scope_809",
+    "detail": "Delhi NCR Instagram feed scope, eligible, scope cap $35; fully used by ad_34."
+   },
+   {
+    "source_id": "delivery_1558",
+    "detail": "ad_33 in Mumbai: spend $554.58, 180 confirmed retained orders, $3.08 per outcome, return rate 108/1431 = 7.55% (secondary-report_1627), meets limit."
+   },
+   {
+    "source_id": "outcome-report_3278",
+    "detail": "Count of 180 retained eligible orders for delivery_1558 (ad_33), reported 2025-11-27, no settlement pending."
+   },
+   {
+    "source_id": "delivery_1557",
+    "detail": "ad_34 in Mumbai: spend $554.58, 126 confirmed outcomes, $4.40 per outcome, return rate 36/423 = 8.51%, meets limit; ad_34 Mumbai is more expensive than ad_33 Mumbai."
+   },
+   {
+    "source_id": "outcome-report_3276",
+    "detail": "Count of 126 retained eligible orders for delivery_1557 (ad_34, Mumbai), reported 2025-11-27."
+   },
+   {
+    "source_id": "delivery_1559",
+    "detail": "ad_34 in Delhi NCR: spend $589.23, 99 confirmed outcomes, $5.95 per outcome, return rate 162/2088 = 7.76% (secondary-report_1628), meets limit; only candidate for scope_809."
+   },
+   {
+    "source_id": "outcome-report_3280",
+    "detail": "Count of 99 retained eligible orders for delivery_1559 (ad_34, Delhi NCR), reported 2025-11-27, no settlement pending."
+   },
+   {
+    "source_id": "ad-limit_239",
+    "detail": "ad_33 limit $75 in scope_808, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_238",
+    "detail": "ad_34 limit $75 in scope_808, in effect at cutoff; does not add room because scope_808 cap is $75."
+   }
+  ],
+  "rationale": "Fund ad_33 in Mumbai at $75, the best passing cost per outcome ($3.08) and within the 10% return limit at 7.55%. Fund ad_34 in Delhi NCR at $35, the only passing candidate there, filling that scope cap. The deck's pooled ad_34 cost of $5.08 across both markets is worse than ad_33. Both scopes are full, so $40 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1205,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2645,
+   "stop_reason": "tool_use",
+   "seconds": 5.27,
+   "request_id": "req_011ChxMoYJ4QUGnGrceC6xfg",
+   "cost_usd": 0.001017
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 619,
+   "cache_read_input_tokens": 10958,
+   "cache_creation_input_tokens": 2518,
+   "stop_reason": "tool_use",
+   "seconds": 3.46,
+   "request_id": "req_011ChxMovotknAqKMA1afNwa",
+   "cost_usd": 0.000734
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1058,
+   "cache_read_input_tokens": 13476,
+   "cache_creation_input_tokens": 653,
+   "stop_reason": "end_turn",
+   "seconds": 4.58,
+   "request_id": "req_011ChxMpBeNKrGVEXMBCRAcP",
+   "cost_usd": 0.000746
+  }
+ ],
+ "seconds": 13.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 108,
+     "denominator": 1431
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 423
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "spend_usd": 589.23,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 162,
+     "denominator": 2088
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_265",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-14."
+   },
+   {
+    "source_id": "scope_808",
+    "detail": "Eligible placement in Mumbai (Instagram instagram_feed, iOS). Spend cap $75."
+   },
+   {
+    "source_id": "scope_809",
+    "detail": "Eligible placement in Delhi NCR (Instagram instagram_feed, iOS). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1558",
+    "detail": "ad_33 in Mumbai: spend $554.58, 180 confirmed retained orders, $3.08 per outcome, return rate 108/1431 = 7.55% (secondary-report_1627), meets limit."
+   },
+   {
+    "source_id": "outcome-report_3278",
+    "detail": "Mumbai ad_33: 180 qualifying outcomes (reported 2025-11-27)."
+   },
+   {
+    "source_id": "delivery_1557",
+    "detail": "ad_34 in Mumbai: spend $554.58, 126 confirmed outcomes, $4.40 per outcome, return rate 36/423 = 8.51%, meets limit; ad_34 Mumbai is more expensive than ad_33 Mumbai."
+   },
+   {
+    "source_id": "outcome-report_3276",
+    "detail": "Mumbai ad_34: 126 qualifying outcomes (reported 2025-11-27)."
+   },
+   {
+    "source_id": "delivery_1559",
+    "detail": "ad_34 in Delhi NCR: spend $589.23, 99 confirmed outcomes, $5.95 per outcome, return rate 162/2088 = 7.76% (secondary-report_1628), meets limit; only candidate for scope_809."
+   },
+   {
+    "source_id": "outcome-report_3280",
+    "detail": "Delhi NCR ad_34: 99 qualifying outcomes (reported 2025-11-27)."
+   },
+   {
+    "source_id": "ad-limit_239",
+    "detail": "ad_33 in Mumbai capped at $75. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_238",
+    "detail": "ad_34 in Mumbai capped at $75. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1627",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 108 of 1431 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1626",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 36 of 423 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_1628",
+    "detail": "Delhi NCR ad_34 eligible_case_return_rate: 162 of 2088 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_33 in Mumbai at $75, the best passing cost per outcome ($3.08) and within the 10% return limit at 7.55%. Fund ad_34 in Delhi NCR at $35, the only passing candidate there, filling that scope cap. The deck's pooled ad_34 cost of $5.08 across both markets is worse than ad_33. Both scopes are full, so $40 stays unallocated."
+ }
+}

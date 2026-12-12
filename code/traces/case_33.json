@@ -1,0 +1,414 @@
+{
+ "case_id": "case_33",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_33",
+  "campaign_id": "campaign_19",
+  "question": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision. Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark. Propose an approved delivery-message test alongside the client-funded booking. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "budget_usd": 50,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 1,
+  "candidates": 1,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 1,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 5778,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result_chars": 1676,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_519"
+   },
+   "result_chars": 971,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result_chars": 1860,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_85"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_519"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_91"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_124",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "ad copy, second sentence (delivery message)",
+    "proposed_change": "Add a delivery line to the copy, for example \"Free delivery to your PIN code,\" only if the app's first-order offer confirms free delivery in serviceable pin codes. Keep the image, CTA and first-order line unchanged.",
+    "reference": "Ad copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" The image is a plain Nike polo on white with no offer or delivery text.",
+    "reason": "The peer ad_91 pairs its first-order offer with explicit Free Delivery, but ad_85 only says styles can be delivered to the PIN code. Testing an explicit delivery message isolates whether that wording moves first orders without changing the offer.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current copy (ad_85)",
+     "Copy with explicit free-delivery line"
+    ],
+    "varied": [
+     "Delivery message in the ad copy"
+    ],
+    "held_fixed": [
+     "Hyderabad eligible first-time app shoppers audience (scope_124)",
+     "Facebook feed, iOS, en-IN",
+     "Product image",
+     "Shop Now CTA",
+     "First-order offer in the app",
+     "Delivery window",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the free-delivery copy if cost per first_paid_delivered_eligible_app_order is lower than the current copy and first_order_delivery_failure_rate stays at or below 10% once both arms settle. Keep the current copy if the result is unclear or the failure rate exceeds 10%.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Deadline 2026-11-21 is three days after the 2026-11-18 cutoff. Current outcome and secondary reports for ad_85 settle with no pending date, but a two-arm test cannot read out within that window. Use it as the next test after the booking, not as a basis for today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_124",
+    "detail": "Hyderabad, eligible first-time app shoppers, Facebook feed, iOS, en-IN, eligible=1, scope cap $50."
+   },
+   {
+    "source_id": "delivery_519",
+    "detail": "ad_85 in scope_124: $40 spend, 6,000 impressions, 150 clicks, 50 first_app_order_started."
+   },
+   {
+    "source_id": "outcome-report_1038",
+    "detail": "ad_85 in delivery_519: 10 qualifying first paid delivered eligible app orders, reported 2026-11-16, no pending date. Measurement definition is null, but this is the only delivery of ad_85, so its latest count stands."
+   },
+   {
+    "source_id": "secondary-report_580",
+    "detail": "ad_85 in delivery_519: first_order_delivery_failure_rate 2/50 = 4.0%, 4-day window, reported 2026-11-18, meets the <=10% limit."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Flipkart ad copy and CTA; creative card shows a Nike polo on white with no on-image offer or delivery text."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho peer copy bundles up to 35% off first order, Free Delivery, cash-on-delivery and easy returns. Peer only, not funded."
+   },
+   {
+    "source_id": "delivery_736",
+    "detail": "Peer ad_91 in scope_273 (Hyderabad, eligible first-time app shoppers, en): $68 spend, 13 outcomes, cost per outcome 5.23, secondary null. Outcome definition omits the attributed ad click."
+   },
+   {
+    "source_id": "outcome-report_1074",
+    "detail": "Peer count of 13 for delivery_736, reported 2026-11-15, measurement definition \"first paid app order delivered to an eligible new shopper\"."
+   },
+   {
+    "source_id": "delivery_737",
+    "detail": "Peer ad_91 in scope_274 (Pune, Instagram, Android): $913.95 spend, 45 outcomes, cost per outcome 20.31, secondary null. Different platform and region from the client scope."
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Peer ad_91 in scope_1096 (Hyderabad, Facebook iOS, en-IN, audience browsing clothes with the welcome offer): $1,387.82 spend, 154 outcomes, cost per outcome 9.01, secondary null. Audience differs from the client's."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Peer ad_91 in scope_1242 (Hyderabad, Facebook iOS, en-IN, same welcome-offer browsing audience): $438.52 spend, 44 outcomes, cost per outcome 9.97, secondary null."
+   },
+   {
+    "source_id": "delivery_734",
+    "detail": "Peer ad_88 in scope_271 (Hyderabad, returning app shoppers): $353.96 spend, no qualifying outcome, only next_step_started 232. Different audience and outcome."
+   },
+   {
+    "source_id": "delivery_735",
+    "detail": "Peer ad_88 in scope_272 (Pune, returning app shoppers, Instagram): $424.88 spend, no qualifying outcome, only next_step_started 464. Different audience and outcome."
+   },
+   {
+    "source_id": "case_33",
+    "detail": "Request: $50 decision, cost per first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <=10%, deadline 2026-11-21."
+   }
+  ],
+  "rationale": "Keep the $50 on ad_85 in Hyderabad. It has 10 confirmed first orders at $4.00 each and a 4.0% delivery failure rate (2/50), within the 10% limit. Peer ad_91 bundles a 35% discount and Free Delivery, and its outcome lacks the ad-click requirement and any delivery-failure result, so it is not a fair benchmark."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 197,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1342,
+   "stop_reason": "tool_use",
+   "seconds": 1.19,
+   "request_id": "req_011ChxMFrWngxcKZKU97jp9M",
+   "cost_usd": 0.00035
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 988,
+   "cache_read_input_tokens": 9655,
+   "cache_creation_input_tokens": 3890,
+   "stop_reason": "tool_use",
+   "seconds": 4.8,
+   "request_id": "req_011ChxMFwf6qRWN3NYCdLfJC",
+   "cost_usd": 0.001077
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2851,
+   "cache_read_input_tokens": 13545,
+   "cache_creation_input_tokens": 1737,
+   "stop_reason": "end_turn",
+   "seconds": 11.69,
+   "request_id": "req_011ChxMGJ9tX8ux1eUefpwRh",
+   "cost_usd": 0.001778
+  }
+ ],
+ "seconds": 17.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "spend_usd": 40,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 50
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "ad copy, second sentence (delivery message)",
+    "proposed_change": "Add a delivery line to the copy, for example \"Free delivery to your PIN code,\" only if the app's first-order offer confirms free delivery in serviceable pin codes. Keep the image, CTA and first-order line unchanged.",
+    "reference": "Ad copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" The image is a plain Nike polo on white with no offer or delivery text.",
+    "reason": "The peer ad_91 pairs its first-order offer with explicit Free Delivery, but ad_85 only says styles can be delivered to the PIN code. Testing an explicit delivery message isolates whether that wording moves first orders without changing the offer.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current copy (ad_85)",
+     "Copy with explicit free-delivery line"
+    ],
+    "varied": [
+     "Delivery message in the ad copy"
+    ],
+    "held_fixed": [
+     "Hyderabad eligible first-time app shoppers audience (scope_124)",
+     "Facebook feed, iOS, en-IN",
+     "Product image",
+     "Shop Now CTA",
+     "First-order offer in the app",
+     "Delivery window",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the free-delivery copy if cost per first_paid_delivered_eligible_app_order is lower than the current copy and first_order_delivery_failure_rate stays at or below 10% once both arms settle. Keep the current copy if the result is unclear or the failure rate exceeds 10%.",
+    "timing_note": "Deadline 2026-11-21 is three days after the 2026-11-18 cutoff. Current outcome and secondary reports for ad_85 settle with no pending date, but a two-arm test cannot read out within that window. Use it as the next test after the booking, not as a basis for today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_124",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $50."
+   },
+   {
+    "source_id": "delivery_519",
+    "detail": "ad_85 in scope_124: $40 spend, 6,000 impressions, 150 clicks, 50 first_app_order_started."
+   },
+   {
+    "source_id": "outcome-report_1038",
+    "detail": "Hyderabad ad_85: 10 qualifying outcomes (reported 2026-11-16)."
+   },
+   {
+    "source_id": "secondary-report_580",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 2 of 50 over 4 days."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Flipkart ad copy and CTA; creative card shows a Nike polo on white with no on-image offer or delivery text."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho peer copy bundles up to 35% off first order, Free Delivery, cash-on-delivery and easy returns. Peer only, not funded."
+   },
+   {
+    "source_id": "delivery_736",
+    "detail": "Peer ad_91 in scope_273 (Hyderabad, eligible first-time app shoppers, en): $68 spend, 13 outcomes, cost per outcome 5.23, secondary null. Outcome definition omits the attributed ad click."
+   },
+   {
+    "source_id": "outcome-report_1074",
+    "detail": "Peer count of 13 for delivery_736, reported 2026-11-15, measurement definition \"first paid app order delivered to an eligible new shopper\"."
+   },
+   {
+    "source_id": "delivery_737",
+    "detail": "Peer ad_91 in scope_274 (Pune, Instagram, Android): $913.95 spend, 45 outcomes, cost per outcome 20.31, secondary null. Different platform and region from the client scope."
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Peer ad_91 in scope_1096 (Hyderabad, Facebook iOS, en-IN, audience browsing clothes with the welcome offer): $1,387.82 spend, 154 outcomes, cost per outcome 9.01, secondary null. Audience differs from the client's."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Peer ad_91 in scope_1242 (Hyderabad, Facebook iOS, en-IN, same welcome-offer browsing audience): $438.52 spend, 44 outcomes, cost per outcome 9.97, secondary null."
+   },
+   {
+    "source_id": "delivery_734",
+    "detail": "Peer ad_88 in scope_271 (Hyderabad, returning app shoppers): $353.96 spend, no qualifying outcome, only next_step_started 232. Different audience and outcome."
+   },
+   {
+    "source_id": "delivery_735",
+    "detail": "Peer ad_88 in scope_272 (Pune, returning app shoppers, Instagram): $424.88 spend, no qualifying outcome, only next_step_started 464. Different audience and outcome."
+   },
+   {
+    "source_id": "case_33",
+    "detail": "$50 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-18."
+   }
+  ],
+  "rationale": "Keep the $50 on ad_85 in Hyderabad. It has 10 confirmed first orders at $4.00 each and a 4.0% delivery failure rate (2/50), within the 10% limit. Peer ad_91 bundles a 35% discount and Free Delivery, and its outcome lacks the ad-click requirement and any delivery-failure result, so it is not a fair benchmark."
+ }
+}

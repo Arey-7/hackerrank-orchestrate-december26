@@ -1,0 +1,509 @@
+{
+ "case_id": "case_313",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5044"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2415"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5046"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2416"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result_chars": 3643,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result_chars": 4410,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 160,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 606,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5044"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2415"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5046"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2416"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_81"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_82"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 160,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_1403",
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_1404",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current basket example opening (ad_81)",
+     "ZIP availability check opening before the basket example"
+    ],
+    "varied": [
+     "Order of the ZIP availability check and the basket example in the opening"
+    ],
+    "held_fixed": [
+     "Atlanta audience (scope_1403)",
+     "Instagram feed placement",
+     "Copy",
+     "CTA",
+     "Offer",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the ZIP-check-first opening only if cost per fulfilled eligible first grocery order is lower than the basket-first arm and substitution rate stays at or below 10% after both arms settle. Otherwise keep the basket-first opening.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test is awaiting approval and cannot change today's $160 split. Its orders must settle before any switch, so it cannot inform the 2026-07-05 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_313",
+    "detail": "Request: split $160 across approved markets by cost per fulfilled eligible first grocery order; substitution rate must be at or below 10%."
+   },
+   {
+    "source_id": "scope_1403",
+    "detail": "Atlanta Instagram feed scope, eligible, scope cap $160."
+   },
+   {
+    "source_id": "scope_1404",
+    "detail": "Chicago Instagram feed scope, eligible, scope cap $100."
+   },
+   {
+    "source_id": "delivery_2404",
+    "detail": "ad_81 in scope_1403: 322 confirmed fulfilled first grocery orders, $4.10 per outcome, substitution 42/630 = 6.67%."
+   },
+   {
+    "source_id": "outcome-report_5044",
+    "detail": "ad_81 / delivery_2404 outcome count 322, reported 2026-06-24, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2415",
+    "detail": "ad_81 / delivery_2404 substitution 42 of 630, reported 2026-06-24, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_530",
+    "detail": "ad_81 in scope_1403 capped at $95, effective 2026-06-30, in effect at cutoff; supersedes provisional ad-limit_529 ($75)."
+   },
+   {
+    "source_id": "ad-limit_532",
+    "detail": "ad_81 in scope_1403 $160 limit effective 2026-07-06, not in effect at cutoff, so not used."
+   },
+   {
+    "source_id": "delivery_2405",
+    "detail": "ad_82 in scope_1404: 224 confirmed fulfilled first grocery orders, $5.90 per outcome, substitution 75/950 = 7.89%."
+   },
+   {
+    "source_id": "outcome-report_5046",
+    "detail": "ad_82 / delivery_2405 outcome count 224, reported 2026-06-24, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2416",
+    "detail": "ad_82 / delivery_2405 substitution 75 of 950, reported 2026-06-23, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_531",
+    "detail": "ad_82 in scope_1404 capped at $90, effective 2026-06-30, in effect at cutoff; the $65 allocation is limited by remaining budget, not the cap."
+   },
+   {
+    "source_id": "delivery_2406",
+    "detail": "ad_84 in scope_1403 is excluded: substitution 192/1284 = 14.95% fails the 10% limit (secondary-report_2417)."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Creative card: opening frame shows the Amazon Grocery bags and app; closing shot at 00:12.0-00:14.0 shows a produce bag labelled Spend less. Smile more.; ZIP-check line is in the ad copy, not on screen."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta at $95, the best passing cost per outcome at $4.10 with 6.67% substitution. Fund ad_82 in Chicago at $65, the remaining budget, at $5.90 with 7.89% substitution. The $160 is fully allocated. The ZIP-check test is awaiting approval and cannot change today's split."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1224,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2808,
+   "stop_reason": "tool_use",
+   "seconds": 4.85,
+   "request_id": "req_011ChxMtqeUpAW572v7idxpN",
+   "cost_usd": 0.001047
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2941,
+   "cache_read_input_tokens": 11121,
+   "cache_creation_input_tokens": 5296,
+   "stop_reason": "end_turn",
+   "seconds": 12.66,
+   "request_id": "req_011ChxMuCNf8BGWmb4a1TJjU",
+   "cost_usd": 0.002244
+  }
+ ],
+ "seconds": 17.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 322,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 630
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 434,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 14.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 192,
+     "denominator": 1284
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 75,
+     "denominator": 950
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current basket example opening (ad_81)",
+     "ZIP availability check opening before the basket example"
+    ],
+    "varied": [
+     "Order of the ZIP availability check and the basket example in the opening"
+    ],
+    "held_fixed": [
+     "Atlanta audience (scope_1403)",
+     "Instagram feed placement",
+     "Copy",
+     "CTA",
+     "Offer",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the ZIP-check-first opening only if cost per fulfilled eligible first grocery order is lower than the basket-first arm and substitution rate stays at or below 10% after both arms settle. Otherwise keep the basket-first opening.",
+    "timing_note": "The test is awaiting approval and cannot change today's $160 split. Its orders must settle before any switch, so it cannot inform the 2026-07-05 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_313",
+    "detail": "$160 budget, objective cost_per_outcome, substitution_rate <= 10%, evidence cutoff 2026-07-01."
+   },
+   {
+    "source_id": "scope_1403",
+    "detail": "Eligible placement in Atlanta (Instagram instagram_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1404",
+    "detail": "Eligible placement in Chicago (Instagram instagram_feed, Android). Spend cap $100."
+   },
+   {
+    "source_id": "delivery_2404",
+    "detail": "ad_81 in scope_1403: 322 confirmed fulfilled first grocery orders, $4.10 per outcome, substitution 42/630 = 6.67%."
+   },
+   {
+    "source_id": "outcome-report_5044",
+    "detail": "Atlanta ad_81: 322 qualifying outcomes (reported 2026-06-24)."
+   },
+   {
+    "source_id": "secondary-report_2415",
+    "detail": "Atlanta ad_81 substitution_rate: 42 of 630 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_530",
+    "detail": "ad_81 in Atlanta capped at $95. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_532",
+    "detail": "ad_81 in scope_1403 $160 limit effective 2026-07-06, not in effect at cutoff, so not used."
+   },
+   {
+    "source_id": "delivery_2405",
+    "detail": "ad_82 in scope_1404: 224 confirmed fulfilled first grocery orders, $5.90 per outcome, substitution 75/950 = 7.89%."
+   },
+   {
+    "source_id": "outcome-report_5046",
+    "detail": "Chicago ad_82: 224 qualifying outcomes (reported 2026-06-24)."
+   },
+   {
+    "source_id": "secondary-report_2416",
+    "detail": "Chicago ad_82 substitution_rate: 75 of 950 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_531",
+    "detail": "ad_82 in Chicago capped at $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2406",
+    "detail": "ad_84 in scope_1403 is excluded: substitution 192/1284 = 14.95% fails the 10% limit (secondary-report_2417)."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Creative card: opening frame shows the Amazon Grocery bags and app; closing shot at 00:12.0-00:14.0 shows a produce bag labelled Spend less. Smile more.; ZIP-check line is in the ad copy, not on screen."
+   },
+   {
+    "source_id": "outcome-report_5048",
+    "detail": "Atlanta ad_84: 434 qualifying outcomes (reported 2026-06-24)."
+   },
+   {
+    "source_id": "secondary-report_2417",
+    "detail": "Atlanta ad_84 substitution_rate: 192 of 1284 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta at $95, the best passing cost per outcome at $4.10 with 6.67% substitution. Fund ad_82 in Chicago at $65, the remaining budget, at $5.90 with 7.89% substitution. The $160 is fully allocated. The ZIP-check test is awaiting approval and cannot change today's split."
+ }
+}

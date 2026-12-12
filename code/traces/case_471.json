@@ -1,0 +1,502 @@
+{
+ "case_id": "case_471",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_471"
+   },
+   "result_chars": 3702,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_652"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_651"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1180"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1178"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 11330,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_562"
+   },
+   "result_chars": 986,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1180"
+   },
+   "result_chars": 214,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_471"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_652"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_651"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1180"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1178"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_153"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_562"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1180"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope_id": "scope_152",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opener \"Check your iPhone model before choosing a Stack Leatherette color.\" as the first line of the Mumbai copy and keep the rest of the copy unchanged.",
+    "reference": "ad_153 copy line 1: \"Check your iPhone model before choosing a Stack Leatherette color.\"",
+    "reason": "In the completed Mumbai test this opener was the only changed element. It produced 184 retained eligible orders at $5.33 each versus 112 at $8.76 for the control, and both arms passed the 10% return limit. Applying it needs no new test before the 2026-05-18 deadline.",
+    "source_id": "ab-test_471"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: control has no opener; treatment opens with \"Check your iPhone model before choosing a Stack Leatherette color.\""
+    ],
+    "held_fixed": [
+     "Audience (iPhone owners browsing Stack Leatherette colors)",
+     "Platform and placement (Instagram feed, Mumbai)",
+     "Delivery dates (2025-12-14)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend ($981.6 each)"
+    ],
+    "finding": "Arm A (control, delivery_561, ad_33): $981.6 spend, 112 retained eligible orders, $8.76 per order, return rate 72/824 = 8.74%, passes the 10% limit. Arm B (treatment, delivery_562, ad_153): $981.6 spend, 184 retained eligible orders, $5.33 per order, return rate 64/696 = 9.2%, passes the limit. Both outcome reports were reported 2025-12-21 and both secondary reports 2025-12-24, with no pending settlements. The treatment has the lower cost per retained eligible order and is the best passing candidate. Neither report has a signed measurement definition, so the counts are the latest reports on or before the cutoff.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The test has already settled, so the creative edit can be applied in Mumbai before the 2026-05-18 deadline with no waiting period. The results are from December 2025 deliveries, so the Mumbai edit should be checked against current returns once the next flight reports."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_471",
+    "detail": "Request: retained eligible Stack Leatherette order cost per outcome, return rate limit <=10%, budget $150, as of 2026-05-16, decision deadline 2026-05-18."
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Mumbai Instagram feed scope, eligible = 1, scope cap $150. Only funded scope."
+   },
+   {
+    "source_id": "scope_153",
+    "detail": "Delhi NCR scope, eligible = 0. Not funded; evidence only."
+   },
+   {
+    "source_id": "ab-test_471",
+    "detail": "Completed Mumbai copy test. Arm A is ad_33 in delivery_561 and arm B is ad_153 in delivery_562. The changed element is the opening line only. Both arms spent $981.6."
+   },
+   {
+    "source_id": "delivery_562",
+    "detail": "ad_153 in scope_152: spend $981.6, 184 retained eligible orders, 1568 case orders placed (funnel only, not qualifying), 2025-12-14 delivery."
+   },
+   {
+    "source_id": "delivery_561",
+    "detail": "ad_33 in scope_152: spend $981.6, 112 retained eligible orders, cost per outcome $8.76, 2025-12-14 delivery."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "ad_153 (delivery_562) retained eligible stack case order count 184, reported 2025-12-21, settles_on null, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "ad_33 (delivery_561) retained eligible stack case order count 112, reported 2025-12-21, settles_on null, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "ad_153 (delivery_562) eligible case return rate 64/696 = 9.2%, 7-day window, reported 2025-12-24, settled, passes the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "ad_33 (delivery_561) eligible case return rate 72/824 = 8.74%, 7-day window, reported 2025-12-24, settled, passes the limit."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Ad copy opens with \"Check your iPhone model before choosing a Stack Leatherette color.\" No CTA label. Eight media images in the set."
+   }
+  ],
+  "rationale": "Fund ad_153 in Mumbai for the full $150 budget. It has the lowest cost per retained eligible order among passing ads at $5.33, against $8.76 for ad_33. Its return rate is 9.2% against the 10% limit. The opener change came from a completed, settled test."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg]: unknown source_id media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 515,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2752,
+   "stop_reason": "tool_use",
+   "seconds": 2.55,
+   "request_id": "req_011ChxNGGCBtitxmAz5j4BYS",
+   "cost_usd": 0.000685
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 970,
+   "cache_read_input_tokens": 11065,
+   "cache_creation_input_tokens": 6772,
+   "stop_reason": "tool_use",
+   "seconds": 5.23,
+   "request_id": "req_011ChxNGT62h4GCbWQrYAb4R",
+   "cost_usd": 0.001442
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2833,
+   "cache_read_input_tokens": 17837,
+   "cache_creation_input_tokens": 1567,
+   "stop_reason": "end_turn",
+   "seconds": 11.66,
+   "request_id": "req_011ChxNGqSBxLQGvCpn6hAeK",
+   "cost_usd": 0.001791
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1865,
+   "cache_read_input_tokens": 19404,
+   "cache_creation_input_tokens": 2966,
+   "stop_reason": "end_turn",
+   "seconds": 5.5,
+   "request_id": "req_011ChxNHhK4kwQGDX2cDPjaS",
+   "cost_usd": 0.001498
+  }
+ ],
+ "seconds": 24.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 9.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 696
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 824
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opener \"Check your iPhone model before choosing a Stack Leatherette color.\" as the first line of the Mumbai copy and keep the rest of the copy unchanged.",
+    "reference": "ad_153 copy line 1: \"Check your iPhone model before choosing a Stack Leatherette color.\"",
+    "reason": "In the completed Mumbai test this opener was the only changed element. It produced 184 retained eligible orders at $5.33 each versus 112 at $8.76 for the control, and both arms passed the 10% return limit. Applying it needs no new test before the 2026-05-18 deadline.",
+    "source_id": "ab-test_471"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: control has no opener; treatment opens with \"Check your iPhone model before choosing a Stack Leatherette color.\""
+    ],
+    "held_fixed": [
+     "Audience (iPhone owners browsing Stack Leatherette colors)",
+     "Platform and placement (Instagram feed, Mumbai)",
+     "Delivery dates (2025-12-14)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend ($981.6 each)"
+    ],
+    "finding": "Arm A (control, delivery_561, ad_33): $981.6 spend, 112 retained eligible orders, $8.76 per order, return rate 72/824 = 8.74%, passes the 10% limit. Arm B (treatment, delivery_562, ad_153): $981.6 spend, 184 retained eligible orders, $5.33 per order, return rate 64/696 = 9.2%, passes the limit. Both outcome reports were reported 2025-12-21 and both secondary reports 2025-12-24, with no pending settlements. The treatment has the lower cost per retained eligible order and is the best passing candidate. Neither report has a signed measurement definition, so the counts are the latest reports on or before the cutoff.",
+    "timing_note": "The test has already settled, so the creative edit can be applied in Mumbai before the 2026-05-18 deadline with no waiting period. The results are from December 2025 deliveries, so the Mumbai edit should be checked against current returns once the next flight reports."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_471",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-16."
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Eligible placement in Mumbai (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_153",
+    "detail": "Delhi NCR scope, eligible = 0. Not funded; evidence only."
+   },
+   {
+    "source_id": "ab-test_471",
+    "detail": "Completed Mumbai copy test. Arm A is ad_33 in delivery_561 and arm B is ad_153 in delivery_562. The changed element is the opening line only. Both arms spent $981.6."
+   },
+   {
+    "source_id": "delivery_562",
+    "detail": "ad_153 in scope_152: spend $981.6, 184 retained eligible orders, 1568 case orders placed (funnel only, not qualifying), 2025-12-14 delivery."
+   },
+   {
+    "source_id": "delivery_561",
+    "detail": "ad_33 in scope_152: spend $981.6, 112 retained eligible orders, cost per outcome $8.76, 2025-12-14 delivery."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "Mumbai ad_153: 184 qualifying outcomes (reported 2025-12-21)."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "Mumbai ad_33: 112 qualifying outcomes (reported 2025-12-21)."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "Mumbai ad_153 eligible_case_return_rate: 64 of 696 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 72 of 824 over 7 days."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Ad copy opens with \"Check your iPhone model before choosing a Stack Leatherette color.\" No CTA label. Eight media images in the set."
+   }
+  ],
+  "rationale": "Fund ad_153 in Mumbai for the full $150 budget. It has the lowest cost per retained eligible order among passing ads at $5.33, against $8.76 for ad_33. Its return rate is 9.2% against the 10% limit. The opener change came from a completed, settled test."
+ }
+}

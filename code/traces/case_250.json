@@ -1,0 +1,464 @@
+{
+ "case_id": "case_250",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_250"
+   },
+   "result_chars": 3776,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result_chars": 1881,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "8.82 - 3.88"
+   },
+   "result_chars": 42,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_250"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_161"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "8.82 - 3.88"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope_id": "scope_175",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption and CTA changed from Learn More to See Details (two edits delivered together, so the opening line alone cannot be credited)"
+    ],
+    "held_fixed": [
+     "Northeast audience eligibility",
+     "LinkedIn feed placement",
+     "delivery date 2025-10-03",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend of $291.06"
+    ],
+    "finding": "arm_01 (ad_54, delivery_596, Learn More): $291.06 spend, 33 qualifying attended demos, $8.82 per demo, no-show 39/208 = 18.75%, passes the 20% limit. arm_02 (ad_161, delivery_597, See Details with the new opening line): $291.06 spend, 75 qualifying attended demos, $3.88 per demo, no-show 21/110 = 19.09%, passes the limit. Both results are settled. The $4.94 per-demo gap is for the full edited ad, not for the opening line alone.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_161 caption with See Details CTA",
+     "ad_161 opening line removed, See Details CTA kept"
+    ],
+    "varied": [
+     "Opening line only"
+    ],
+    "held_fixed": [
+     "Northeast LinkedIn feed audience and placement",
+     "media asset",
+     "CTA See Details",
+     "original body copy",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Credit the opening line only if its arm keeps cost per attended qualified demo below the other arm and no-show rate stays at or below 20%. If the no-show limit fails, keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed Northeast test; arm_01 is ad_54 and arm_02 is ad_161, both at $291.06 with the changed opening line and CTA bundled in arm_02."
+   },
+   {
+    "source_id": "delivery_596",
+    "detail": "ad_54 in scope_175, $291.06 spend, 33 qualifying outcomes, $8.82 per outcome."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "ad_161 in scope_175, $291.06 spend, 75 qualifying outcomes, $3.88 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "ad_54 qualifying count of 33, reported 2025-10-08, settled, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "ad_161 qualifying count of 75, reported 2025-10-08, settled, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "ad_54 no-show 39/208 = 18.75%, reported 2025-10-13, passes the 20% limit."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "ad_161 no-show 21/110 = 19.09%, reported 2025-10-13, passes the 20% limit."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Northeast finance-lead LinkedIn feed scope, eligible, $130 scope cap; the only eligible scope where the edit was tested and where it is funded."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "West Coast scope, ineligible for this case, so it cannot be funded and is not a repeat location."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Ad in ineligible scope_176 (West Coast), not part of the Northeast test and not evidence for the West Coast."
+   },
+   {
+    "source_id": "ad_161",
+    "detail": "Edited ad (See Details CTA, opening line 'See which team owns a charge before your next AI-spend review.'); the card shows no opening scene and no CTA on the media."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Control ad (Learn More CTA, original copy)."
+   },
+   {
+    "source_id": "case_250",
+    "detail": "Request: attended qualified Token Spend Management demos, $130 budget, no-show rate <= 20%."
+   }
+  ],
+  "rationale": "Credit the full ad change, not the opening line alone: ad_161 cost $3.88 per attended demo versus $8.82 for ad_54 at equal spend, and both pass the 20% no-show limit. Repeat only in the eligible Northeast scope_175. Fund ad_161 with the full $130, and isolate the opening line before scaling elsewhere."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 397,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2205,
+   "stop_reason": "tool_use",
+   "seconds": 1.74,
+   "request_id": "req_011ChxMmURLczBeckkBYnDv7",
+   "cost_usd": 0.000558
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1590,
+   "cache_read_input_tokens": 10518,
+   "cache_creation_input_tokens": 3576,
+   "stop_reason": "tool_use",
+   "seconds": 7.54,
+   "request_id": "req_011ChxMmbnqwbBCj2wkSx7iD",
+   "cost_usd": 0.001347
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1659,
+   "cache_read_input_tokens": 14094,
+   "cache_creation_input_tokens": 1617,
+   "stop_reason": "end_turn",
+   "seconds": 6.59,
+   "request_id": "req_011ChxMnA25ScQCzdidxhhkK",
+   "cost_usd": 0.001173
+  }
+ ],
+ "seconds": 15.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 110
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 208
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption and CTA changed from Learn More to See Details (two edits delivered together, so the opening line alone cannot be credited)"
+    ],
+    "held_fixed": [
+     "Northeast audience eligibility",
+     "LinkedIn feed placement",
+     "delivery date 2025-10-03",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend of $291.06"
+    ],
+    "finding": "arm_01 (ad_54, delivery_596, Learn More): $291.06 spend, 33 qualifying attended demos, $8.82 per demo, no-show 39/208 = 18.75%, passes the 20% limit. arm_02 (ad_161, delivery_597, See Details with the new opening line): $291.06 spend, 75 qualifying attended demos, $3.88 per demo, no-show 21/110 = 19.09%, passes the limit. Both results are settled. The $4.94 per-demo gap is for the full edited ad, not for the opening line alone."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_161 caption with See Details CTA",
+     "ad_161 opening line removed, See Details CTA kept"
+    ],
+    "varied": [
+     "Opening line only"
+    ],
+    "held_fixed": [
+     "Northeast LinkedIn feed audience and placement",
+     "media asset",
+     "CTA See Details",
+     "original body copy",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Credit the opening line only if its arm keeps cost per attended qualified demo below the other arm and no-show rate stays at or below 20%. If the no-show limit fails, keep the current copy."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed Northeast test; arm_01 is ad_54 and arm_02 is ad_161, both at $291.06 with the changed opening line and CTA bundled in arm_02."
+   },
+   {
+    "source_id": "delivery_596",
+    "detail": "ad_54 in scope_175, $291.06 spend, 33 qualifying outcomes, $8.82 per outcome."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "ad_161 in scope_175, $291.06 spend, 75 qualifying outcomes, $3.88 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "Northeast ad_54: 33 qualifying outcomes (reported 2025-10-08)."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "Northeast ad_161: 75 qualifying outcomes (reported 2025-10-08)."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 39 of 208 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "Northeast ad_161 qualified_demo_no_show_rate: 21 of 110 over 3 days."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, web). Spend cap $130."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "West Coast scope, ineligible for this case, so it cannot be funded and is not a repeat location."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Ad in ineligible scope_176 (West Coast), not part of the Northeast test and not evidence for the West Coast."
+   },
+   {
+    "source_id": "ad_161",
+    "detail": "Edited ad (See Details CTA, opening line 'See which team owns a charge before your next AI-spend review.'); the card shows no opening scene and no CTA on the media."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Control ad (Learn More CTA, original copy)."
+   },
+   {
+    "source_id": "case_250",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-16."
+   }
+  ],
+  "rationale": "Credit the full ad change, not the opening line alone: ad_161 cost $3.88 per attended demo versus $8.82 for ad_54 at equal spend, and both pass the 20% no-show limit. Repeat only in the eligible Northeast scope_175. Fund ad_161 with the full $130, and isolate the opening line before scaling elsewhere."
+ }
+}

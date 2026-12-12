@@ -1,0 +1,454 @@
+{
+ "case_id": "case_581",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 4049,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 4193,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2325"
+   },
+   "result_chars": 1005,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2326"
+   },
+   "result_chars": 1005,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2325"
+   },
+   "result_chars": 82,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2326"
+   },
+   "result_chars": 82,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_67"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_68"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2325"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2326"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2325"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2326"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1344",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Featured multipack visibility",
+    "proposed_change": "Show the featured multipack pack itself in the end frame and add on-screen text naming it, so the shipped video visibly uses the festive get-together multipack. Keep the Christmas scene and the pink sleigh product shot.",
+    "reference": "00:05.0–00:06.0 shows single Red Bull Zero and Pink Edition cans on the sleigh; no multipack pack appears in any frame, and the video has no retailer text.",
+    "reason": "Placement approval requires the shipped creative to use the festive get-together multipack video. The current frames show single cans, so the approval condition is not visibly met. Ad_67 is still the closest fit because its copy ('Getting together over the holidays?') and Christmas scene match the get-together theme, while ad_68's copy is about weekend pickups.",
+    "source_id": "outcome-report_4883"
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Retailer availability vs festive montage order",
+    "proposed_change": "Do not move retailer availability ahead of the montage on the evidence available. Test a version that adds a retailer-availability line in the first 2 seconds, before the festive montage, against the current order.",
+    "reference": "00:00.0–00:02.0 is the festive montage with no on-screen text; the product first appears at 00:02.0; the copy's retailer line ('at a participating retailer') is not shown in the frames.",
+    "reason": "No video segment or A/B result exists for retailer-first ordering, so the question cannot be answered from current records. The current opener carries no retailer message at all.",
+    "source_id": "delivery_2325"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current order (festive montage opens, product at 00:02.0)",
+     "B: retailer-availability line in 00:00.0–00:02.0 before the montage"
+    ],
+    "varied": [
+     "Opening 2 seconds: retailer availability line before the festive montage"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_1344)",
+     "Facebook feed mobile iOS placement",
+     "Ad copy and CTA",
+     "Featured multipack offer",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per fulfilled featured multipack order is lower than A and stock-related cancellation rate stays at or below 8% after both arms settle. Keep A if cost per order is not lower or the cancellation limit fails.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1344",
+    "detail": "Greater London, eligible, scope cap $145; the only eligible scope with a passing candidate."
+   },
+   {
+    "source_id": "delivery_2325",
+    "detail": "ad_67 in scope_1344: spend $609.76, 136 qualifying outcomes, $4.48 per outcome, 1556 clicks, 6.02s festive video with no multipack shown."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "ad_67 qualifying count 136, reported 2026-12-07, confirmed, no settlement date, no revision."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "ad_67 stock-related cancellations 24/480 = 5.0% over 3 days, meets the 8% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_2326",
+    "detail": "ad_68 in scope_1344: same $609.76 spend and 136 outcomes ($4.48), but secondary 24/400 = 6.0%; passes, but copy is about weekend pickups rather than get-together."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "ad_68 qualifying count 136, reported 2026-12-07, confirmed."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "ad_68 stock-related cancellations 24/400 = 6.0%, meets the 8% limit, confirmed."
+   },
+   {
+    "source_id": "outcome-report_4882",
+    "detail": "ad_67 retailer_order_started funnel count 480; not a qualifying outcome, used only as the secondary denominator."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "West Midlands is ineligible; ad_70 there (cost per outcome $3.94) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative card: Christmas scene 00:00.0–00:02.0, product first visible 00:02.0, tagline at 00:05.0–00:06.0."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative card: festive scene with reindeer and angel wings; copy about weekend pickups; no retailer text on screen."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief: primary metric cost per verified multipack order; budget USD 720 total; request budget USD 145."
+   }
+  ],
+  "rationale": "Fund ad_67 in Greater London at the full $145 scope cap. It ties ad_68 at $4.48 per fulfilled order, but its stock-related cancellations are 5.0% versus 6.0%, both under the 8% limit. The multipack is not visible in the video, so the placement approval condition needs a creative fix."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 705,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2121,
+   "stop_reason": "tool_use",
+   "seconds": 3.32,
+   "request_id": "req_011ChxNTv8mc7YShfrWE4oQq",
+   "cost_usd": 0.000701
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3520,
+   "cache_read_input_tokens": 10434,
+   "cache_creation_input_tokens": 5185,
+   "stop_reason": "end_turn",
+   "seconds": 15.06,
+   "request_id": "req_011ChxNUAKod5Tuuv51fnSLw",
+   "cost_usd": 0.002513
+  }
+ ],
+ "seconds": 18.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 400
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Featured multipack visibility",
+    "proposed_change": "Show the featured multipack pack itself in the end frame and add on-screen text naming it, so the shipped video visibly uses the festive get-together multipack. Keep the Christmas scene and the pink sleigh product shot.",
+    "reference": "00:05.0–00:06.0 shows single Red Bull Zero and Pink Edition cans on the sleigh; no multipack pack appears in any frame, and the video has no retailer text.",
+    "reason": "Placement approval requires the shipped creative to use the festive get-together multipack video. The current frames show single cans, so the approval condition is not visibly met. Ad_67 is still the closest fit because its copy ('Getting together over the holidays?') and Christmas scene match the get-together theme, while ad_68's copy is about weekend pickups.",
+    "source_id": "outcome-report_4883"
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Retailer availability vs festive montage order",
+    "proposed_change": "Do not move retailer availability ahead of the montage on the evidence available. Test a version that adds a retailer-availability line in the first 2 seconds, before the festive montage, against the current order.",
+    "reference": "00:00.0–00:02.0 is the festive montage with no on-screen text; the product first appears at 00:02.0; the copy's retailer line ('at a participating retailer') is not shown in the frames.",
+    "reason": "No video segment or A/B result exists for retailer-first ordering, so the question cannot be answered from current records. The current opener carries no retailer message at all.",
+    "source_id": "delivery_2325"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current order (festive montage opens, product at 00:02.0)",
+     "B: retailer-availability line in 00:00.0–00:02.0 before the montage"
+    ],
+    "varied": [
+     "Opening 2 seconds: retailer availability line before the festive montage"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_1344)",
+     "Facebook feed mobile iOS placement",
+     "Ad copy and CTA",
+     "Featured multipack offer",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to B if cost per fulfilled featured multipack order is lower than A and stock-related cancellation rate stays at or below 8% after both arms settle. Keep A if cost per order is not lower or the cancellation limit fails."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1344",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2325",
+    "detail": "ad_67 in scope_1344: spend $609.76, 136 qualifying outcomes, $4.48 per outcome, 1556 clicks, 6.02s festive video with no multipack shown."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "Greater London ad_67: 136 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 24 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_2326",
+    "detail": "ad_68 in scope_1344: same $609.76 spend and 136 outcomes ($4.48), but secondary 24/400 = 6.0%; passes, but copy is about weekend pickups rather than get-together."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "Greater London ad_68: 136 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 24 of 400 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4882",
+    "detail": "ad_67 retailer_order_started funnel count 480; not a qualifying outcome, used only as the secondary denominator."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "West Midlands is ineligible; ad_70 there (cost per outcome $3.94) is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative card: Christmas scene 00:00.0–00:02.0, product first visible 00:02.0, tagline at 00:05.0–00:06.0."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative card: festive scene with reindeer and angel wings; copy about weekend pickups; no retailer text on screen."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief: primary metric cost per verified multipack order; budget USD 720 total; request budget USD 145."
+   },
+   {
+    "source_id": "case_581",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-18."
+   }
+  ],
+  "rationale": "Fund ad_67 in Greater London at the full $145 scope cap. It ties ad_68 at $4.48 per fulfilled order, but its stock-related cancellations are 5.0% versus 6.0%, both under the 8% limit. The multipack is not visible in the video, so the placement approval condition needs a creative fix."
+ }
+}

@@ -1,0 +1,352 @@
+{
+ "case_id": "case_362",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_362",
+  "campaign_id": "campaign_08",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in estimates? Explain which breakdown matters. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 701,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1725"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3483"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1726"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3485"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1656"
+   },
+   "result_chars": 988,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result_chars": 1710,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1725"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3483"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1726"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3485"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1656"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_37"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_874",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_362",
+    "detail": "Request: $155 budget, cost per first completed eligible trade-in estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "scope_874",
+    "detail": "Only eligible scope in the case (California, iOS mobile, facebook_feed), scope cap $155, the full budget."
+   },
+   {
+    "source_id": "delivery_1656",
+    "detail": "ad_37 in scope_874: $684.08 spend, 120 confirmed qualifying estimates, $5.70 per outcome, 705 started estimates."
+   },
+   {
+    "source_id": "outcome-report_3483",
+    "detail": "Confirmed count of 120 first completed eligible trade-in estimates for delivery_1656, reported 2026-10-26, no pending settlement, no measurement definition published."
+   },
+   {
+    "source_id": "secondary-report_1725",
+    "detail": "invalid_estimate_rate 40/705 = 5.67% for delivery_1656, reported 2026-10-26, settled, passes the 8% limit. Denominator matches the 705 trade_in_estimate_started funnel count."
+   },
+   {
+    "source_id": "delivery_1657",
+    "detail": "ad_38 in scope_874: 56 confirmed estimates on $684.08, $12.22 per outcome, 28/546 = 5.13% invalid. Passes but costs more per outcome than ad_37."
+   },
+   {
+    "source_id": "outcome-report_3485",
+    "detail": "Confirmed count of 56 qualifying estimates for delivery_1657."
+   },
+   {
+    "source_id": "secondary-report_1726",
+    "detail": "invalid_estimate_rate 28/546 = 5.13% for delivery_1657, settled."
+   },
+   {
+    "source_id": "scope_875",
+    "detail": "California desktop web scope, eligible = 0. Its ad_38 is cheaper per outcome ($4.50) but is not fundable."
+   },
+   {
+    "source_id": "scope_876",
+    "detail": "New York Android mobile scope, eligible = 0. Its ad_38 is cheap per outcome ($5.98) but is not fundable. Evidence only."
+   }
+  ],
+  "rationale": "Fund ad_37 in California iOS mobile scope_874 for the full $155, which is the scope cap and the budget. It returns $5.70 per completed estimate, against $12.22 for ad_38 in the same scope. Its invalid rate is 5.67%, within the 8% limit. The cheaper ineligible scopes are evidence only, so the eligible scope breakdown decides the buy."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 812,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2866,
+   "stop_reason": "tool_use",
+   "seconds": 3.81,
+   "request_id": "req_011ChxMzR7GizbY2Dja1Kxx1",
+   "cost_usd": 0.000848
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2092,
+   "cache_read_input_tokens": 11179,
+   "cache_creation_input_tokens": 2393,
+   "stop_reason": "end_turn",
+   "seconds": 9.52,
+   "request_id": "req_011ChxMzhPojfotUTteMT4sY",
+   "cost_usd": 0.001457
+  }
+ ],
+ "seconds": 13.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "spend_usd": 684.08,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 705
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "spend_usd": 684.08,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 546
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_362",
+    "detail": "$155 budget, objective cost_per_outcome, invalid_estimate_rate <= 8%, evidence cutoff 2026-11-07."
+   },
+   {
+    "source_id": "scope_874",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "delivery_1656",
+    "detail": "ad_37 in scope_874: $684.08 spend, 120 confirmed qualifying estimates, $5.70 per outcome, 705 started estimates."
+   },
+   {
+    "source_id": "outcome-report_3483",
+    "detail": "California ad_37: 120 qualifying outcomes (reported 2026-10-26)."
+   },
+   {
+    "source_id": "secondary-report_1725",
+    "detail": "California ad_37 invalid_estimate_rate: 40 of 705 over 3 days."
+   },
+   {
+    "source_id": "delivery_1657",
+    "detail": "ad_38 in scope_874: 56 confirmed estimates on $684.08, $12.22 per outcome, 28/546 = 5.13% invalid. Passes but costs more per outcome than ad_37."
+   },
+   {
+    "source_id": "outcome-report_3485",
+    "detail": "California ad_38: 56 qualifying outcomes (reported 2026-10-26)."
+   },
+   {
+    "source_id": "secondary-report_1726",
+    "detail": "California ad_38 invalid_estimate_rate: 28 of 546 over 3 days."
+   },
+   {
+    "source_id": "scope_875",
+    "detail": "California desktop web scope, eligible = 0. Its ad_38 is cheaper per outcome ($4.50) but is not fundable."
+   },
+   {
+    "source_id": "scope_876",
+    "detail": "New York Android mobile scope, eligible = 0. Its ad_38 is cheap per outcome ($5.98) but is not fundable. Evidence only."
+   }
+  ],
+  "rationale": "Fund ad_37 in California iOS mobile scope_874 for the full $155, which is the scope cap and the budget. It returns $5.70 per completed estimate, against $12.22 for ad_38 in the same scope. Its invalid rate is 5.67%, within the 8% limit. The cheaper ineligible scopes are evidence only, so the eligible scope breakdown decides the buy."
+ }
+}

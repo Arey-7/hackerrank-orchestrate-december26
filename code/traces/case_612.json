@@ -1,0 +1,575 @@
+{
+ "case_id": "case_612",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_612"
+   },
+   "result_chars": 3986,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4058,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4056,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2360"
+   },
+   "result_chars": 801,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2361"
+   },
+   "result_chars": 805,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_801"
+   },
+   "result_chars": 535,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_802"
+   },
+   "result_chars": 535,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_612"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_196"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_197"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2360"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2361"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_801"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_802"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope_id": "scope_1371",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "price and four-line qualifier end cut",
+    "proposed_change": "Keep the delivered 00:07.2–00:11.6 cut with the Shop Now CTA and do not alter the price or qualifier frames.",
+    "reference": "00:08.0–00:08.6 'AT&T unlimited starting at $25 mo per line'; 00:08.6–00:11.0 'for 4 lines'",
+    "reason": "This is the only delivered footage that shows the starting monthly price and four-line qualifier, which the signed price-led slot limit requires. It also had the lower cost per household (23.07) and passed the transfer-failure limit.",
+    "source_id": "ad-limit_802"
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "opening cut shown in delivery_2360",
+    "proposed_change": "Do not reserve ad_196 in its current form. Its played window 00:01.7–00:05.4 shows only the 'Same phones. New plan.' headline and phone fan, so the price and four-line qualifier never appear. Any reuse needs the price and qualifier inside that window.",
+    "reference": "00:01.7–00:05.4 'Same phones. New plan.' with phones fanned out; price text first appears at 00:07.2",
+    "reason": "Under ad-limit_801 the price-led slot is cleared only when the price and qualifier are legible on the footage that actually played. That footage fails the test.",
+    "source_id": "ad-limit_801"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Played cut of the same asset: arm_01 ad_197 played 00:07.2–00:11.6 (price and four-line offer); arm_02 ad_196 played 00:01.7–00:05.4 (headline and phones only)",
+     "CTA: arm_01 Shop Now; arm_02 Learn More"
+    ],
+    "held_fixed": [
+     "Audience (Dallas–Fort Worth, households keeping four phones)",
+     "Placement (Instagram feed, mobile iOS)",
+     "Delivery dates",
+     "Copy",
+     "Offer",
+     "Destination",
+     "Spend $599.76 per arm"
+    ],
+    "finding": "arm_01 (ad_197, delivery_2361): 26 qualifying households at $23.07 each, 24/372 = 6.45% transfer failures, passes the 10% limit (outcome-report_5229, secondary-report_2372). arm_02 (ad_196, delivery_2360): 19 households at $31.57 each, 25/340 = 7.35%, passes the limit (outcome-report_5228, secondary-report_2371). Both outcomes are final and settled. The result cannot separate the cut from the CTA because both changed together.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_197 with Shop Now CTA (current)",
+     "B: same 00:07.2–00:11.6 cut with Learn More CTA"
+    ],
+    "varied": [
+     "CTA label only"
+    ],
+    "held_fixed": [
+     "Video cut 00:07.2–00:11.6",
+     "Copy 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+     "Dallas–Fort Worth audience",
+     "Instagram feed placement",
+     "Offer",
+     "Destination",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if cost per qualifying household is lower than arm A and transfer failure stays at or below 10% once both arms settle. Otherwise keep Shop Now.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Both arms must settle before the 7-day activation window closes; no test price was given, so no budget check."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_612",
+    "detail": "Request: AT&T Dallas–Fort Worth four-line placement, $145 budget, as_of 2026-03-13, cost_per_outcome with transfer failure <=10%."
+   },
+   {
+    "source_id": "scope_1371",
+    "detail": "Eligible Dallas–Fort Worth Instagram feed scope, cap $145, the only eligible scope in this case."
+   },
+   {
+    "source_id": "ab-test_612",
+    "detail": "Completed pilot comparison: arm_01 ad_197 (delivery_2361) at $23.07 per household versus arm_02 ad_196 (delivery_2360) at $31.57, both at $599.76 spend."
+   },
+   {
+    "source_id": "delivery_2361",
+    "detail": "ad_197 delivery, spend $599.76, 26 qualifying households, played 00:07.2–00:11.6."
+   },
+   {
+    "source_id": "delivery_2360",
+    "detail": "ad_196 delivery, spend $599.76, 19 qualifying households, played 00:01.7–00:05.4."
+   },
+   {
+    "source_id": "outcome-report_5229",
+    "detail": "ad_197 final attributed outcome: 26 households, reported 2026-03-13, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_5228",
+    "detail": "ad_196 final attributed outcome: 19 households, reported 2026-03-13, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2372",
+    "detail": "ad_197 transfer failure 24/372 = 6.45%, meets the 10% limit, confirmed."
+   },
+   {
+    "source_id": "secondary-report_2371",
+    "detail": "ad_196 transfer failure 25/340 = 7.35%, meets the 10% limit, confirmed."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "detail": "ad_197 limit $145, effective 2026-03-12: price-led slot cleared only if the $25 starting price and four-line qualifier are legible on the played footage. Met at 00:08.0–00:11.0."
+   },
+   {
+    "source_id": "ad-limit_801",
+    "detail": "ad_196 limit $145, effective 2026-03-12, same clearance rule. Played footage 00:01.7–00:05.4 has no price or qualifier, so the slot is not cleared and ad_196 cannot be funded."
+   },
+   {
+    "source_id": "ad-limit_797",
+    "detail": "Superseded 2026-03-10 limit for ad_196 (bring-your-own-phone only); replaced by ad-limit_801."
+   },
+   {
+    "source_id": "ad-limit_799",
+    "detail": "Superseded 2026-03-10 limit for ad_197 (bring-your-own-phone only); replaced by ad-limit_802."
+   },
+   {
+    "source_id": "video-segment_537",
+    "detail": "ad_197 00:07.2–00:08.6 'AT&T unlimited starting at' and price; CTA clicks per 100 starts 0.32."
+   },
+   {
+    "source_id": "video-segment_538",
+    "detail": "ad_197 00:08.6–00:10.3 'for 4 lines' qualifier and fine print; 0.67 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_539",
+    "detail": "ad_197 00:10.3–00:11.6 offer held; 0.68 CTA clicks per 100 starts, the highest of the ad_197 windows."
+   },
+   {
+    "source_id": "video-segment_540",
+    "detail": "ad_196 00:01.7–00:02.9 'Same phones. New plan.' headline; 0.3 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_541",
+    "detail": "ad_196 00:02.9–00:04.3 phone fan-out; 0.64 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_542",
+    "detail": "ad_196 00:04.3–00:05.4 last played window; no price or four-line qualifier shown; 0.65 CTA clicks per 100 starts."
+   }
+  ],
+  "rationale": "Fund ad_197 at the full $145 scope cap: it is the cheapest passing household result at $23.07 with 6.45% transfer failures. The price and four-line qualifier appear only in its played footage, which clears the signed slot limit. Ad_196 is blocked because its played footage lacks the price, and the CTA-only follow-up isolates the Shop Now label."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 566,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3257,
+   "stop_reason": "tool_use",
+   "seconds": 2.77,
+   "request_id": "req_011ChxNXuG3o662ahib7pokn",
+   "cost_usd": 0.000774
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 7528,
+   "cache_read_input_tokens": 11570,
+   "cache_creation_input_tokens": 6853,
+   "stop_reason": "end_turn",
+   "seconds": 31.03,
+   "request_id": "req_011ChxNY76CBoc2VYY9gryAo",
+   "cost_usd": 0.004737
+  }
+ ],
+ "seconds": 33.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 340
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 372
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "price and four-line qualifier end cut",
+    "proposed_change": "Keep the delivered 00:07.2–00:11.6 cut with the Shop Now CTA and do not alter the price or qualifier frames.",
+    "reference": "00:08.0–00:08.6 'AT&T unlimited starting at $25 mo per line'; 00:08.6–00:11.0 'for 4 lines'",
+    "reason": "This is the only delivered footage that shows the starting monthly price and four-line qualifier, which the signed price-led slot limit requires. It also had the lower cost per household (23.07) and passed the transfer-failure limit.",
+    "source_id": "ad-limit_802"
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "opening cut shown in delivery_2360",
+    "proposed_change": "Do not reserve ad_196 in its current form. Its played window 00:01.7–00:05.4 shows only the 'Same phones. New plan.' headline and phone fan, so the price and four-line qualifier never appear. Any reuse needs the price and qualifier inside that window.",
+    "reference": "00:01.7–00:05.4 'Same phones. New plan.' with phones fanned out; price text first appears at 00:07.2",
+    "reason": "Under ad-limit_801 the price-led slot is cleared only when the price and qualifier are legible on the footage that actually played. That footage fails the test.",
+    "source_id": "ad-limit_801"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Played cut of the same asset: arm_01 ad_197 played 00:07.2–00:11.6 (price and four-line offer); arm_02 ad_196 played 00:01.7–00:05.4 (headline and phones only)",
+     "CTA: arm_01 Shop Now; arm_02 Learn More"
+    ],
+    "held_fixed": [
+     "Audience (Dallas–Fort Worth, households keeping four phones)",
+     "Placement (Instagram feed, mobile iOS)",
+     "Delivery dates",
+     "Copy",
+     "Offer",
+     "Destination",
+     "Spend $599.76 per arm"
+    ],
+    "finding": "arm_01 (ad_197, delivery_2361): 26 qualifying households at $23.07 each, 24/372 = 6.45% transfer failures, passes the 10% limit (outcome-report_5229, secondary-report_2372). arm_02 (ad_196, delivery_2360): 19 households at $31.57 each, 25/340 = 7.35%, passes the limit (outcome-report_5228, secondary-report_2371). Both outcomes are final and settled. The result cannot separate the cut from the CTA because both changed together."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_197 with Shop Now CTA (current)",
+     "B: same 00:07.2–00:11.6 cut with Learn More CTA"
+    ],
+    "varied": [
+     "CTA label only"
+    ],
+    "held_fixed": [
+     "Video cut 00:07.2–00:11.6",
+     "Copy 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+     "Dallas–Fort Worth audience",
+     "Instagram feed placement",
+     "Offer",
+     "Destination",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B only if cost per qualifying household is lower than arm A and transfer failure stays at or below 10% once both arms settle. Otherwise keep Shop Now.",
+    "timing_note": "Both arms must settle before the 7-day activation window closes; no test price was given, so no budget check."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_612",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_1371",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "ab-test_612",
+    "detail": "Completed pilot comparison: arm_01 ad_197 (delivery_2361) at $23.07 per household versus arm_02 ad_196 (delivery_2360) at $31.57, both at $599.76 spend."
+   },
+   {
+    "source_id": "delivery_2361",
+    "detail": "ad_197 delivery, spend $599.76, 26 qualifying households, played 00:07.2–00:11.6."
+   },
+   {
+    "source_id": "delivery_2360",
+    "detail": "ad_196 delivery, spend $599.76, 19 qualifying households, played 00:01.7–00:05.4."
+   },
+   {
+    "source_id": "outcome-report_5229",
+    "detail": "Dallas–Fort Worth ad_197: 26 qualifying outcomes (reported 2026-03-13)."
+   },
+   {
+    "source_id": "outcome-report_5228",
+    "detail": "Dallas–Fort Worth ad_196: 19 qualifying outcomes (reported 2026-03-13)."
+   },
+   {
+    "source_id": "secondary-report_2372",
+    "detail": "Dallas–Fort Worth ad_197 number_transfer_failure_rate: 24 of 372 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2371",
+    "detail": "Dallas–Fort Worth ad_196 number_transfer_failure_rate: 25 of 340 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "detail": "ad_197 in Dallas–Fort Worth capped at $145. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_801",
+    "detail": "ad_196 in Dallas–Fort Worth capped at $145. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_797",
+    "detail": "Superseded 2026-03-10 limit for ad_196 (bring-your-own-phone only); replaced by ad-limit_801."
+   },
+   {
+    "source_id": "ad-limit_799",
+    "detail": "Superseded 2026-03-10 limit for ad_197 (bring-your-own-phone only); replaced by ad-limit_802."
+   },
+   {
+    "source_id": "video-segment_537",
+    "detail": "ad_197 00:07.2–00:08.6 'AT&T unlimited starting at' and price; CTA clicks per 100 starts 0.32."
+   },
+   {
+    "source_id": "video-segment_538",
+    "detail": "ad_197 00:08.6–00:10.3 'for 4 lines' qualifier and fine print; 0.67 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_539",
+    "detail": "ad_197 00:10.3–00:11.6 offer held; 0.68 CTA clicks per 100 starts, the highest of the ad_197 windows."
+   },
+   {
+    "source_id": "video-segment_540",
+    "detail": "ad_196 00:01.7–00:02.9 'Same phones. New plan.' headline; 0.3 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_541",
+    "detail": "ad_196 00:02.9–00:04.3 phone fan-out; 0.64 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_542",
+    "detail": "ad_196 00:04.3–00:05.4 last played window; no price or four-line qualifier shown; 0.65 CTA clicks per 100 starts."
+   }
+  ],
+  "rationale": "Fund ad_197 at the full $145 scope cap: it is the cheapest passing household result at $23.07 with 6.45% transfer failures. The price and four-line qualifier appear only in its played footage, which clears the signed slot limit. Ad_196 is blocked because its played footage lacks the price, and the CTA-only follow-up isolates the Shop Now label."
+ }
+}

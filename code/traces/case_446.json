@@ -1,0 +1,467 @@
+{
+ "case_id": "case_446",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 176,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "allocation_usd": 51
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 54
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 1908,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_804"
+   },
+   "result_chars": 988,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_805"
+   },
+   "result_chars": 995,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_804"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_805"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_323",
+    "allocation_usd": 51
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_324",
+    "allocation_usd": 71
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "product crop",
+    "proposed_change": "Make a tighter-crop version of the still so the tall CHAGEE milk tea cup fills most of the left photo; keep the headline, copy, and layout unchanged.",
+    "reference": "Left photo: tall frosted CHAGEE cup with cocoa-dusted cap; the creative card for ad_102 (tiramisu-teas-1-1714832280077078-01.jpg) shows the cup as a small element beside the Da Hong Pao photo.",
+    "reason": "The test asks whether a larger product crop helps, so the crop is the single changed element; the cup is already the featured drink in the still.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_102 still at current crop",
+     "B: ad_102 still with larger product crop"
+    ],
+    "varied": [
+     "Size of the product crop in the still"
+    ],
+    "held_fixed": [
+     "Ad copy and headline",
+     "Offer",
+     "Los Angeles adults in pickup areas audience (scope_323)",
+     "Facebook feed mobile iOS placement",
+     "Delivery dates",
+     "USD 27 media per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if its cost per fulfilled featured-drink order is lower than A's and its paid pickup cancellation rate stays at or below 8% after both arms settle; otherwise keep A.",
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 54,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "Delivery_804 ran 2026-07-11 and its outcome and cancellation reports were filed 2026-07-14, a three-day lag. A test starting at the earliest 2026-07-23 would not settle before the 2026-07-24 decision deadline, so it can inform the next pickup flight but not today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_323",
+    "detail": "Los Angeles scope, eligible, scope cap $86; ad_102 funded here at $51, ad_101 fails the limit."
+   },
+   {
+    "source_id": "scope_324",
+    "detail": "Orange County scope, eligible, scope cap $71; ad_101 funded here at its full $71 cap."
+   },
+   {
+    "source_id": "delivery_804",
+    "detail": "ad_102 in scope_323: spend $106, 21 confirmed fulfilled outcomes at $5.05 each, 2 of 48 paid pickups cancelled (4.17%), reports filed 2026-07-14."
+   },
+   {
+    "source_id": "delivery_805",
+    "detail": "ad_101 in scope_324: spend $106, 15 confirmed outcomes at $7.07 each, 3 of 45 cancelled (6.67%), reports filed 2026-07-14."
+   },
+   {
+    "source_id": "outcome-report_1607",
+    "detail": "Confirmed qualifying count of 21 for ad_102 in scope_323."
+   },
+   {
+    "source_id": "outcome-report_1609",
+    "detail": "Confirmed qualifying count of 15 for ad_101 in scope_324."
+   },
+   {
+    "source_id": "secondary-report_873",
+    "detail": "ad_102 in scope_323: paid pickup cancellation 2/48 = 4.17%, meets the 8% limit, not pending."
+   },
+   {
+    "source_id": "secondary-report_874",
+    "detail": "ad_101 in scope_324: paid pickup cancellation 3/45 = 6.67%, meets the 8% limit, not pending."
+   },
+   {
+    "source_id": "secondary-report_875",
+    "detail": "ad_101 in scope_323: paid pickup cancellation 6/56 = 10.71%, fails the 8% limit, so it is not funded."
+   },
+   {
+    "source_id": "ad-limit_64",
+    "detail": "Signed placement clearance, max $51 for ad_102 in scope_323, effective 2026-07-21; it supersedes the provisional ad-limit_63 ($78)."
+   },
+   {
+    "source_id": "ad-limit_63",
+    "detail": "Provisional $78 limit for ad_102 in scope_323, superseded by ad-limit_64 on 2026-07-21."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Still of the tall milk tea cup with cocoa cap and Da Hong Pao photo; basis for the larger-crop proposal."
+   },
+   {
+    "source_id": "case_446",
+    "detail": "Request: $176 budget, $27 minimum per test arm, 2026-07-24 decision deadline."
+   }
+  ],
+  "rationale": "Keep the baseline: ad_102 in Los Angeles at its signed $51 cap and ad_101 in Orange County at its $71 cap use $122 of $176, leaving $54 unallocated. That balance funds two $27 arms exactly, but the three-day settlement lag means results land after the 2026-07-24 deadline, so the test informs the next flight only. The Los Angeles ad_101 misses the 8% cancellation limit at 10.71%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1029,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2475,
+   "stop_reason": "tool_use",
+   "seconds": 4.86,
+   "request_id": "req_011ChxNCKBf5nxoiJwR4Q26x",
+   "cost_usd": 0.000907
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3992,
+   "cache_read_input_tokens": 10788,
+   "cache_creation_input_tokens": 3692,
+   "stop_reason": "end_turn",
+   "seconds": 16.8,
+   "request_id": "req_011ChxNCfwpv8vxtXdu1TmoU",
+   "cost_usd": 0.002566
+  }
+ ],
+ "seconds": 21.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "allocation_usd": 51
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 54,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 56
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 48
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 45
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "product crop",
+    "proposed_change": "Make a tighter-crop version of the still so the tall CHAGEE milk tea cup fills most of the left photo; keep the headline, copy, and layout unchanged.",
+    "reference": "Left photo: tall frosted CHAGEE cup with cocoa-dusted cap; the creative card for ad_102 (tiramisu-teas-1-1714832280077078-01.jpg) shows the cup as a small element beside the Da Hong Pao photo.",
+    "reason": "The test asks whether a larger product crop helps, so the crop is the single changed element; the cup is already the featured drink in the still.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_102 still at current crop",
+     "B: ad_102 still with larger product crop"
+    ],
+    "varied": [
+     "Size of the product crop in the still"
+    ],
+    "held_fixed": [
+     "Ad copy and headline",
+     "Offer",
+     "Los Angeles adults in pickup areas audience (scope_323)",
+     "Facebook feed mobile iOS placement",
+     "Delivery dates",
+     "USD 27 media per arm"
+    ],
+    "decision_rule": "Switch to B if its cost per fulfilled featured-drink order is lower than A's and its paid pickup cancellation rate stays at or below 8% after both arms settle; otherwise keep A.",
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 54,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "Delivery_804 ran 2026-07-11 and its outcome and cancellation reports were filed 2026-07-14, a three-day lag. A test starting at the earliest 2026-07-23 would not settle before the 2026-07-24 decision deadline, so it can inform the next pickup flight but not today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_323",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $86."
+   },
+   {
+    "source_id": "scope_324",
+    "detail": "Eligible placement in Orange County (Facebook facebook_feed, Android). Spend cap $71."
+   },
+   {
+    "source_id": "delivery_804",
+    "detail": "ad_102 in scope_323: spend $106, 21 confirmed fulfilled outcomes at $5.05 each, 2 of 48 paid pickups cancelled (4.17%), reports filed 2026-07-14."
+   },
+   {
+    "source_id": "delivery_805",
+    "detail": "ad_101 in scope_324: spend $106, 15 confirmed outcomes at $7.07 each, 3 of 45 cancelled (6.67%), reports filed 2026-07-14."
+   },
+   {
+    "source_id": "outcome-report_1607",
+    "detail": "Los Angeles ad_102: 21 qualifying outcomes (reported 2026-07-14)."
+   },
+   {
+    "source_id": "outcome-report_1609",
+    "detail": "Orange County ad_101: 15 qualifying outcomes (reported 2026-07-14)."
+   },
+   {
+    "source_id": "secondary-report_873",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 2 of 48 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_874",
+    "detail": "Orange County ad_101 paid_pickup_cancellation_rate: 3 of 45 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_875",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 6 of 56 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_64",
+    "detail": "ad_102 in Los Angeles capped at $51. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "ad-limit_63",
+    "detail": "Provisional $78 limit for ad_102 in scope_323, superseded by ad-limit_64 on 2026-07-21."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Still of the tall milk tea cup with cocoa cap and Da Hong Pao photo; basis for the larger-crop proposal."
+   },
+   {
+    "source_id": "case_446",
+    "detail": "$176 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-22."
+   },
+   {
+    "source_id": "outcome-report_1611",
+    "detail": "Los Angeles ad_101: 28 qualifying outcomes (reported 2026-07-14)."
+   }
+  ],
+  "rationale": "Keep the baseline: ad_102 in Los Angeles at its signed $51 cap and ad_101 in Orange County at its $71 cap use $122 of $176, leaving $54 unallocated. That balance funds two $27 arms exactly, but the three-day settlement lag means results land after the 2026-07-24 deadline, so the test informs the next flight only. The Los Angeles ad_101 misses the 8% cancellation limit at 10.71%."
+ }
+}

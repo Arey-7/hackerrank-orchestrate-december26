@@ -1,0 +1,506 @@
+{
+ "case_id": "case_103",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "question": "Finance wants to reserve the Northeast Ramp follow-up before the review closes. Which supplied ad is actually eligible for that slot and what should remain in the artwork? Check the current sign-off against both the artwork and CTA. Count an attended Token Spend Management demo once per qualifying company.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2153,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2072"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2071"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_644"
+   },
+   "result_chars": 358,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_647"
+   },
+   "result_chars": 417,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1116"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1115",
+      "ad_id": "ad_54"
+     }
+    ],
+    "budget_usd": 130,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 286,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_55"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2072"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2071"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_644"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_647"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1116"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1115",
+        "ad_id": "ad_54"
+       }
+      ],
+      "budget_usd": 130,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_1115",
+    "allocation_usd": 108
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Changed from baseline: the baseline's ad_54 at $130 is removed because its artwork and Learn More CTA fail the current sign-off (ad-limit_647), so only ad_55 at its $108 limit is funded and $22 stays unallocated.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "artwork headline and subhead",
+    "proposed_change": "Keep the 'AI spend changed. Know why.' headline and the 'Trace changes by provider and model.' subhead unchanged in the reserved artwork.",
+    "reference": "Image text: 'Trace changes by provider and model.'",
+    "reason": "The sign-off requires provider and model as the explicit tracing dimensions, and ad_55 is the only supplied Northeast ad that shows them.",
+    "source_id": "ad-limit_644"
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "call to action",
+    "proposed_change": "Keep the CTA as 'Request a demo' to match the reserved destination.",
+    "reference": "CTA: Request a demo; ad copy: 'Explore it in a demo.'",
+    "reason": "The sign-off requires the Request a demo destination, and ad_54's Learn More CTA does not meet it.",
+    "source_id": "ad-limit_644"
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "artwork and CTA",
+    "proposed_change": "Do not reserve ad_54 until its artwork names provider and model as the tracing dimensions and its CTA is changed to Request a demo.",
+    "reference": "Image text: 'AI costs. Clearer ownership.' and 'See spend by team, project or key where available.'; CTA: Learn More.",
+    "reason": "The current sign-off for ad_54 requires provider and model artwork and a Request a demo CTA, and the creative shows neither.",
+    "source_id": "ad-limit_647"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_103",
+    "detail": "Request: Northeast Ramp follow-up reservation, $130 budget, qualified_demo_no_show_rate <= 20%, decision deadline 2026-01-19."
+   },
+   {
+    "source_id": "ad-limit_644",
+    "detail": "ad_55 in scope_1115: $108 limit effective 2026-01-14; requires provider and model tracing artwork and Request a demo destination."
+   },
+   {
+    "source_id": "ad-limit_647",
+    "detail": "ad_54 in scope_1115: $130 limit effective 2026-01-14 with the same provider/model and Request a demo sign-off, which ad_54's artwork and Learn More CTA do not meet."
+   },
+   {
+    "source_id": "ad-limit_646",
+    "detail": "ad_54 earlier $130 limit from 2026-01-11 describes the ownership-awareness Learn More placement; superseded for sign-off by ad-limit_647."
+   },
+   {
+    "source_id": "ad-limit_643",
+    "detail": "ad_55 earlier $130 limit from 2026-01-11 describes the ownership-awareness Learn More placement; superseded by ad-limit_644."
+   },
+   {
+    "source_id": "scope_1115",
+    "detail": "Eligible Northeast LinkedIn scope with $130 scope cap."
+   },
+   {
+    "source_id": "scope_1116",
+    "detail": "West Coast scope is ineligible and was not funded."
+   },
+   {
+    "source_id": "delivery_2009",
+    "detail": "ad_55 delivery in scope_1115: $315.6 spend, 24 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_4221",
+    "detail": "Confirmed qualifying outcome count of 24 for ad_55 in scope_1115, giving $13.15 per attended qualified demo."
+   },
+   {
+    "source_id": "secondary-report_2072",
+    "detail": "ad_55 no-show rate 18/106 = 16.98%, passes the 20% limit; settled, with no pending date."
+   },
+   {
+    "source_id": "secondary-report_2071",
+    "detail": "ad_54 no-show rate 11/62 = 17.74%, passes the numeric limit but ad_54 fails the artwork and CTA sign-off, so it is not funded."
+   },
+   {
+    "source_id": "delivery_2008",
+    "detail": "ad_54 delivery in scope_1115: $315.6 spend, 24 confirmed qualifying outcomes, not funded because of the sign-off failure."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Creative card: headline 'AI spend changed. Know why.', subhead 'Trace changes by provider and model.', CTA Request a demo."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative card: headline 'AI costs. Clearer ownership.', text 'See spend by team, project or key where available.', CTA Learn More; no provider or model tracing dimension."
+   },
+   {
+    "source_id": "ad_161",
+    "detail": "Ad in ineligible scope_1116; excluded from funding."
+   }
+  ],
+  "rationale": "Fund ad_55 at its $108 limit in the Northeast scope; it is the only supplied ad whose artwork and Request a demo CTA meet the current sign-off. Its confirmed cost is $13.15 per attended qualified demo, with a 16.98% no-show rate under the 20% limit. The $22 remainder has no eligible passing ad to take it, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 984,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2844,
+   "stop_reason": "tool_use",
+   "seconds": 4.05,
+   "request_id": "req_011ChxMTU7ySS9T2pM1TZ53G",
+   "cost_usd": 0.000931
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 954,
+   "cache_read_input_tokens": 11157,
+   "cache_creation_input_tokens": 3209,
+   "stop_reason": "tool_use",
+   "seconds": 4.26,
+   "request_id": "req_011ChxMTmRnDPPcrwXK2UbqM",
+   "cost_usd": 0.00099
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2182,
+   "cache_read_input_tokens": 14366,
+   "cache_creation_input_tokens": 1105,
+   "stop_reason": "end_turn",
+   "seconds": 8.51,
+   "request_id": "req_011ChxMU5gt6ACkNDBsSBTN1",
+   "cost_usd": 0.001373
+  }
+ ],
+ "seconds": 16.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 108
+   }
+  ],
+  "unallocated_budget_usd": 22,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 62
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 106
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "artwork headline and subhead",
+    "proposed_change": "Keep the 'AI spend changed. Know why.' headline and the 'Trace changes by provider and model.' subhead unchanged in the reserved artwork.",
+    "reference": "Image text: 'Trace changes by provider and model.'",
+    "reason": "The sign-off requires provider and model as the explicit tracing dimensions, and ad_55 is the only supplied Northeast ad that shows them.",
+    "source_id": "ad-limit_644"
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "call to action",
+    "proposed_change": "Keep the CTA as 'Request a demo' to match the reserved destination.",
+    "reference": "CTA: Request a demo; ad copy: 'Explore it in a demo.'",
+    "reason": "The sign-off requires the Request a demo destination, and ad_54's Learn More CTA does not meet it.",
+    "source_id": "ad-limit_644"
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "artwork and CTA",
+    "proposed_change": "Do not reserve ad_54 until its artwork names provider and model as the tracing dimensions and its CTA is changed to Request a demo.",
+    "reference": "Image text: 'AI costs. Clearer ownership.' and 'See spend by team, project or key where available.'; CTA: Learn More.",
+    "reason": "The current sign-off for ad_54 requires provider and model artwork and a Request a demo CTA, and the creative shows neither.",
+    "source_id": "ad-limit_647"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_103",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "ad-limit_644",
+    "detail": "ad_55 in Northeast capped at $108. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo."
+   },
+   {
+    "source_id": "ad-limit_647",
+    "detail": "ad_54 in Northeast capped at $130. Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo."
+   },
+   {
+    "source_id": "ad-limit_646",
+    "detail": "ad_54 earlier $130 limit from 2026-01-11 describes the ownership-awareness Learn More placement; superseded for sign-off by ad-limit_647."
+   },
+   {
+    "source_id": "ad-limit_643",
+    "detail": "ad_55 earlier $130 limit from 2026-01-11 describes the ownership-awareness Learn More placement; superseded by ad-limit_644."
+   },
+   {
+    "source_id": "scope_1115",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, ChromeOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1116",
+    "detail": "West Coast scope is ineligible and was not funded."
+   },
+   {
+    "source_id": "delivery_2009",
+    "detail": "ad_55 delivery in scope_1115: $315.6 spend, 24 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_4221",
+    "detail": "Northeast ad_55: 24 qualifying outcomes (reported 2025-07-27)."
+   },
+   {
+    "source_id": "secondary-report_2072",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 18 of 106 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2071",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 11 of 62 over 3 days."
+   },
+   {
+    "source_id": "delivery_2008",
+    "detail": "ad_54 delivery in scope_1115: $315.6 spend, 24 confirmed qualifying outcomes, not funded because of the sign-off failure."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Creative card: headline 'AI spend changed. Know why.', subhead 'Trace changes by provider and model.', CTA Request a demo."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative card: headline 'AI costs. Clearer ownership.', text 'See spend by team, project or key where available.', CTA Learn More; no provider or model tracing dimension."
+   },
+   {
+    "source_id": "ad_161",
+    "detail": "Ad in ineligible scope_1116; excluded from funding."
+   },
+   {
+    "source_id": "outcome-report_4219",
+    "detail": "Northeast ad_54: 24 qualifying outcomes (reported 2025-07-27)."
+   }
+  ],
+  "rationale": "Fund ad_55 at its $108 limit in the Northeast scope; it is the only supplied ad whose artwork and Request a demo CTA meet the current sign-off. Its confirmed cost is $13.15 per attended qualified demo, with a 16.98% no-show rate under the 20% limit. The $22 remainder has no eligible passing ad to take it, so it stays unallocated."
+ }
+}

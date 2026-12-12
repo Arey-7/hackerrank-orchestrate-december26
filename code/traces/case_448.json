@@ -1,0 +1,374 @@
+{
+ "case_id": "case_448",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2255 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2255"
+   },
+   "result_chars": 628,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2252"
+   },
+   "result_chars": 1120,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2253"
+   },
+   "result_chars": 1000,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4733"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2278"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4735"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2279"
+   },
+   "result_chars": 197,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2255"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2252"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2253"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4733"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2278"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4735"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2279"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1292",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_448",
+    "detail": "Request: fulfilled first app order from a new install as the primary metric, seven-day uninstall rate at or below 10%, budget $130."
+   },
+   {
+    "source_id": "delivery_2255",
+    "detail": "Past reference extract for ad_97 in scope_1291 (Colorado, ineligible). It has 777.2 spend, 79,390 impressions and 2,980 outbound clicks, but its only report is outbound_click (outcome-report_4739). It has no qualifying outcome count and no secondary result, so it cannot give a cost per fulfilled first order."
+   },
+   {
+    "source_id": "scope_1291",
+    "detail": "Ineligible Colorado scope, so delivery_2255 is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_1292",
+    "detail": "Eligible Colorado scope with a $130 scope cap, which is the whole budget."
+   },
+   {
+    "source_id": "delivery_2252",
+    "detail": "ad_97 in scope_1292: 822.9 spend, 140 fulfilled first app orders (outcome-report_4733, no revision), $5.88 per order, 40/470 seven-day uninstalls = 8.51%, passes the limit (secondary-report_2278)."
+   },
+   {
+    "source_id": "outcome-report_4733",
+    "detail": "Confirmed count of 140 fulfilled_first_app_order_from_new_install for delivery_2252, reported 2026-10-11, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_2278",
+    "detail": "seven_day_uninstall_rate 40/470 = 8.51% for delivery_2252, reported 2026-10-15, settles_on null."
+   },
+   {
+    "source_id": "delivery_2253",
+    "detail": "ad_98 in scope_1292: 822.9 spend, 100 fulfilled first app orders (outcome-report_4735), $8.23 per order, 28/357 uninstalls = 7.84%, passes the limit (secondary-report_2279). It ranks second on cost per order."
+   },
+   {
+    "source_id": "outcome-report_4735",
+    "detail": "Confirmed count of 100 fulfilled_first_app_order_from_new_install for delivery_2253, reported 2026-10-11."
+   },
+   {
+    "source_id": "secondary-report_2279",
+    "detail": "seven_day_uninstall_rate 28/357 = 7.84% for delivery_2253, reported 2026-10-17."
+   },
+   {
+    "source_id": "delivery_2254",
+    "detail": "ad_98 in scope_1293 (Texas, ineligible): $4.04 per order on 240 confirmed outcomes. Evidence only, not fundable in this case."
+   }
+  ],
+  "rationale": "delivery_2255 is not a usable benchmark: its scope is ineligible and it has no fulfilled-order count, only outbound clicks. Book the full $130 to ad_97 in Colorado scope_1292, the best passing option at $5.88 per fulfilled first order with 8.51% seven-day uninstalls, under the 10% limit. ad_98 costs $8.23 there, and the Texas result is ineligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 863,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2339,
+   "stop_reason": "tool_use",
+   "seconds": 4.09,
+   "request_id": "req_011ChxNCa8aZVGa7i1vtQkNg",
+   "cost_usd": 0.000807
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1928,
+   "cache_read_input_tokens": 10652,
+   "cache_creation_input_tokens": 2645,
+   "stop_reason": "end_turn",
+   "seconds": 8.09,
+   "request_id": "req_011ChxNCsbJvYJFigTKAvVKn",
+   "cost_usd": 0.001401
+  }
+ ],
+ "seconds": 12.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 470
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 357
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_448",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-18."
+   },
+   {
+    "source_id": "delivery_2255",
+    "detail": "Past reference extract for ad_97 in scope_1291 (Colorado, ineligible). It has 777.2 spend, 79,390 impressions and 2,980 outbound clicks, but its only report is outbound_click (outcome-report_4739). It has no qualifying outcome count and no secondary result, so it cannot give a cost per fulfilled first order."
+   },
+   {
+    "source_id": "scope_1291",
+    "detail": "Ineligible Colorado scope, so delivery_2255 is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_1292",
+    "detail": "Eligible placement in Colorado (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2252",
+    "detail": "ad_97 in scope_1292: 822.9 spend, 140 fulfilled first app orders (outcome-report_4733, no revision), $5.88 per order, 40/470 seven-day uninstalls = 8.51%, passes the limit (secondary-report_2278)."
+   },
+   {
+    "source_id": "outcome-report_4733",
+    "detail": "Colorado ad_97: 140 qualifying outcomes (reported 2026-10-11)."
+   },
+   {
+    "source_id": "secondary-report_2278",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 40 of 470 over 7 days."
+   },
+   {
+    "source_id": "delivery_2253",
+    "detail": "ad_98 in scope_1292: 822.9 spend, 100 fulfilled first app orders (outcome-report_4735), $8.23 per order, 28/357 uninstalls = 7.84%, passes the limit (secondary-report_2279). It ranks second on cost per order."
+   },
+   {
+    "source_id": "outcome-report_4735",
+    "detail": "Colorado ad_98: 100 qualifying outcomes (reported 2026-10-11)."
+   },
+   {
+    "source_id": "secondary-report_2279",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 28 of 357 over 7 days."
+   },
+   {
+    "source_id": "delivery_2254",
+    "detail": "ad_98 in scope_1293 (Texas, ineligible): $4.04 per order on 240 confirmed outcomes. Evidence only, not fundable in this case."
+   }
+  ],
+  "rationale": "delivery_2255 is not a usable benchmark: its scope is ineligible and it has no fulfilled-order count, only outbound clicks. Book the full $130 to ad_97 in Colorado scope_1292, the best passing option at $5.88 per fulfilled first order with 8.51% seven-day uninstalls, under the 10% limit. ad_98 costs $8.23 there, and the Texas result is ineligible."
+ }
+}

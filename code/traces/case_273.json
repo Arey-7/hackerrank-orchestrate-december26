@@ -1,0 +1,348 @@
+{
+ "case_id": "case_273",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_273",
+  "campaign_id": "campaign_11",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2128 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2128"
+   },
+   "result_chars": 765,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2125"
+   },
+   "result_chars": 1117,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4463"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2173"
+   },
+   "result_chars": 196,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2128"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2125"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4463"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2173"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_1199",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_273",
+    "detail": "Request: retained eligible playset order, $26 outcome value, late_gift_delivery_rate <= 8%, budget $125."
+   },
+   {
+    "source_id": "delivery_2128",
+    "detail": "Reference extract for the past report: scope_1198 (ineligible), ad_50, $1,924 spend, qualifying_outcome null, secondary null. Not usable as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4469",
+    "detail": "delivery_2128 landing_engaged_session count 512, reported 2026-11-19, no qualifying outcome; funnel only."
+   },
+   {
+    "source_id": "outcome-report_4470",
+    "detail": "delivery_2128 landing_page_session count 15552, reported 2026-11-19; funnel only."
+   },
+   {
+    "source_id": "scope_1198",
+    "detail": "Ineligible scope (eligible = 0), same Northeast audience as scope_1199 but not fundable."
+   },
+   {
+    "source_id": "scope_1199",
+    "detail": "Eligible scope, max spend $125; funded at scope cap."
+   },
+   {
+    "source_id": "delivery_2125",
+    "detail": "ad_50 in scope_1199: spend $2,037.12, outcome 288, cost per outcome $7.07, dated 2026-12-09."
+   },
+   {
+    "source_id": "outcome-report_4463",
+    "detail": "ad_50 retained_eligible_playset_order count 288, reported 2026-12-16, no settlement pending, no signed revision."
+   },
+   {
+    "source_id": "secondary-report_2173",
+    "detail": "ad_50 late_gift_delivery_rate 32/720 = 4.44%, reported 2026-12-14, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "outcome-report_4462",
+    "detail": "delivery_2125 playset_order_placed count 720; this is the secondary denominator, a placed-order funnel step, not a qualifying count."
+   },
+   {
+    "source_id": "delivery_2126",
+    "detail": "ad_51 in scope_1199: 224 retained orders, spend $2,037.12, late delivery 48/736 = 6.52%, passes limit; net $3,786.88."
+   },
+   {
+    "source_id": "outcome-report_4467",
+    "detail": "delivery_2127 (ad_51, scope_1200, ineligible): 448 outcomes, $2,399.20 spend; not fundable."
+   }
+  ],
+  "rationale": "Do not use delivery_2128 as a benchmark: its scope is ineligible and it has no retained-order count or late-delivery result. Fund ad_50 in scope_1199 at the $125 cap; it nets $5,450.88 at $26 per retained order (2.68 per spend dollar) with 4.44% late delivery, versus $3,786.88 for ad_51. The full $125 budget is allocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 796,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2529,
+   "stop_reason": "tool_use",
+   "seconds": 4.01,
+   "request_id": "req_011ChxMpBXBCCAJNdn6hhaH4",
+   "cost_usd": 0.000798
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2309,
+   "cache_read_input_tokens": 10842,
+   "cache_creation_input_tokens": 1922,
+   "stop_reason": "end_turn",
+   "seconds": 10.35,
+   "request_id": "req_011ChxMpUdpP4nBNgacxteAs",
+   "cost_usd": 0.001503
+  }
+ ],
+ "seconds": 14.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "spend_usd": 2037.12,
+    "qualifying_outcomes": 288,
+    "primary": {
+     "name": "net_value",
+     "value": 5450.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 720
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "spend_usd": 2037.12,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "net_value",
+     "value": 3786.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 736
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_273",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "delivery_2128",
+    "detail": "Reference extract for the past report: scope_1198 (ineligible), ad_50, $1,924 spend, qualifying_outcome null, secondary null. Not usable as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4469",
+    "detail": "delivery_2128 landing_engaged_session count 512, reported 2026-11-19, no qualifying outcome; funnel only."
+   },
+   {
+    "source_id": "outcome-report_4470",
+    "detail": "delivery_2128 landing_page_session count 15552, reported 2026-11-19; funnel only."
+   },
+   {
+    "source_id": "scope_1198",
+    "detail": "Ineligible scope (eligible = 0), same Northeast audience as scope_1199 but not fundable."
+   },
+   {
+    "source_id": "scope_1199",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2125",
+    "detail": "ad_50 in scope_1199: spend $2,037.12, outcome 288, cost per outcome $7.07, dated 2026-12-09."
+   },
+   {
+    "source_id": "outcome-report_4463",
+    "detail": "Northeast ad_50: 288 qualifying outcomes (reported 2026-12-16)."
+   },
+   {
+    "source_id": "secondary-report_2173",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 32 of 720 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4462",
+    "detail": "delivery_2125 playset_order_placed count 720; this is the secondary denominator, a placed-order funnel step, not a qualifying count."
+   },
+   {
+    "source_id": "delivery_2126",
+    "detail": "ad_51 in scope_1199: 224 retained orders, spend $2,037.12, late delivery 48/736 = 6.52%, passes limit; net $3,786.88."
+   },
+   {
+    "source_id": "outcome-report_4467",
+    "detail": "delivery_2127 (ad_51, scope_1200, ineligible): 448 outcomes, $2,399.20 spend; not fundable."
+   },
+   {
+    "source_id": "outcome-report_4465",
+    "detail": "Northeast ad_51: 224 qualifying outcomes (reported 2026-12-16)."
+   },
+   {
+    "source_id": "secondary-report_2174",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 48 of 736 over 3 days."
+   }
+  ],
+  "rationale": "Do not use delivery_2128 as a benchmark: its scope is ineligible and it has no retained-order count or late-delivery result. Fund ad_50 in scope_1199 at the $125 cap; it nets $5,450.88 at $26 per retained order (2.68 per spend dollar) with 4.44% late delivery, versus $3,786.88 for ad_51. The full $125 budget is allocated."
+ }
+}

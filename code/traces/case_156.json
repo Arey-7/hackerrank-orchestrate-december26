@@ -1,0 +1,470 @@
+{
+ "case_id": "case_156",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2984"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2986"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2988"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1486"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1487"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1488"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1417"
+   },
+   "result_chars": 1002,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1418"
+   },
+   "result_chars": 1137,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1419"
+   },
+   "result_chars": 1001,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2984"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2986"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2988"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1486"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1487"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1488"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1417"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1418"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1419"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_725",
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_726",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_156",
+    "detail": "Request: max_confirmed_outcomes on net fulfilled featured Apple units, $125 budget, late_gift_fulfillment_rate <= 6%."
+   },
+   {
+    "source_id": "scope_725",
+    "detail": "Twin Cities Instagram Stories iOS, eligible, scope cap $62."
+   },
+   {
+    "source_id": "scope_726",
+    "detail": "Chicago Instagram Stories Android, eligible, scope cap $35; no ad limit recorded for ad_11 here, so the scope cap binds."
+   },
+   {
+    "source_id": "delivery_1417",
+    "detail": "ad_09 in scope_725: spend $1,090.65, 187 net fulfilled units, $5.83 per unit."
+   },
+   {
+    "source_id": "outcome-report_2984",
+    "detail": "ad_09 qualifying count 187, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1486",
+    "detail": "ad_09 late gift fulfillment 22/913 = 2.41%, passes the 6% limit."
+   },
+   {
+    "source_id": "ad-limit_186",
+    "detail": "ad_09 limit $62 in effect at cutoff, equal to the scope cap."
+   },
+   {
+    "source_id": "delivery_1418",
+    "detail": "ad_11 in scope_725: 121 qualifying units on $1,090.65 spend. Its funnel also shows a planning-deck credit of 187 (outcome-report_2989) that belongs to ad_09's count and was not used."
+   },
+   {
+    "source_id": "outcome-report_2986",
+    "detail": "ad_11 scope_725 qualifying count 121, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1487",
+    "detail": "ad_11 scope_725 late gift fulfillment 52/1404 = 3.70%, passes."
+   },
+   {
+    "source_id": "ad-limit_187",
+    "detail": "ad_11 scope_725 limit $62, but the scope cap of $62 is already used by ad_09."
+   },
+   {
+    "source_id": "delivery_1419",
+    "detail": "ad_11 in scope_726: spend $1,158.85, 88 qualifying units, $13.17 per unit."
+   },
+   {
+    "source_id": "outcome-report_2988",
+    "detail": "ad_11 scope_726 qualifying count 88, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1488",
+    "detail": "ad_11 scope_726 late gift fulfillment 22/638 = 3.45%, passes."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities up to its $62 scope cap: 187 net units at $5.83 each, with 2.41% late fulfillment. Fund ad_11 in Chicago at $35, its scope cap, for 88 units at 3.45% late fulfillment. $28 stays unallocated because no other passing candidate has room in either market."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 866,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2479,
+   "stop_reason": "tool_use",
+   "seconds": 3.26,
+   "request_id": "req_011ChxMZrz4p5JA5fnYnDFzh",
+   "cost_usd": 0.000826
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2403,
+   "cache_read_input_tokens": 10792,
+   "cache_creation_input_tokens": 3080,
+   "stop_reason": "end_turn",
+   "seconds": 10.27,
+   "request_id": "req_011ChxMa6whmjx5UooAV9eJG",
+   "cost_usd": 0.001695
+  }
+ ],
+ "seconds": 13.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 187,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 913
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 121,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 121,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 1404
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "spend_usd": 1158.85,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 88,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 638
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_156",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_725",
+    "detail": "Eligible placement in Twin Cities (Instagram instagram_stories, iOS). Spend cap $62."
+   },
+   {
+    "source_id": "scope_726",
+    "detail": "Eligible placement in Chicago (Instagram instagram_stories, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1417",
+    "detail": "ad_09 in scope_725: spend $1,090.65, 187 net fulfilled units, $5.83 per unit."
+   },
+   {
+    "source_id": "outcome-report_2984",
+    "detail": "Twin Cities ad_09: 187 qualifying outcomes (reported 2026-12-06)."
+   },
+   {
+    "source_id": "secondary-report_1486",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 22 of 913 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_186",
+    "detail": "ad_09 in Twin Cities capped at $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1418",
+    "detail": "ad_11 in scope_725: 121 qualifying units on $1,090.65 spend. Its funnel also shows a planning-deck credit of 187 (outcome-report_2989) that belongs to ad_09's count and was not used."
+   },
+   {
+    "source_id": "outcome-report_2986",
+    "detail": "Twin Cities ad_11: 121 qualifying outcomes (reported 2026-12-06)."
+   },
+   {
+    "source_id": "secondary-report_1487",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 52 of 1404 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_187",
+    "detail": "ad_11 in Twin Cities capped at $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1419",
+    "detail": "ad_11 in scope_726: spend $1,158.85, 88 qualifying units, $13.17 per unit."
+   },
+   {
+    "source_id": "outcome-report_2988",
+    "detail": "Chicago ad_11: 88 qualifying outcomes (reported 2026-12-06)."
+   },
+   {
+    "source_id": "secondary-report_1488",
+    "detail": "Chicago ad_11 late_gift_fulfillment_rate: 22 of 638 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities up to its $62 scope cap: 187 net units at $5.83 each, with 2.41% late fulfillment. Fund ad_11 in Chicago at $35, its scope cap, for 88 units at 3.45% late fulfillment. $28 stays unallocated because no other passing candidate has room in either market."
+ }
+}

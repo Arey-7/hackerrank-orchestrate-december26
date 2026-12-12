@@ -1,0 +1,640 @@
+{
+ "case_id": "case_127",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_127"
+   },
+   "result_chars": 3986,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4058,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4056,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2018"
+   },
+   "result_chars": 801,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2019"
+   },
+   "result_chars": 805,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_795"
+   },
+   "result_chars": 546,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_796"
+   },
+   "result_chars": 546,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1122",
+      "ad_id": "ad_197"
+     }
+    ],
+    "budget_usd": 145,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 411,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2080"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5226"
+   },
+   "result_chars": 383,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_127"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_196"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_197"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2018"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2019"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_795"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_796"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1122",
+        "ad_id": "ad_197"
+       }
+      ],
+      "budget_usd": 145,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2080"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5226"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope_id": "scope_1122",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_197 is excluded at scope_1122 because its delivered footage (00:07.2–00:11.6) is the price-led close that the signed limit ad-limit_796 does not allow, so ad_196 takes the full $145.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "opening sequence (product reveal timing)",
+    "proposed_change": "Test a variant that shows the fanned four-phone shot in the first 1.7 seconds, moving the logo and headline after it. Keep the 'Same phones. New plan.' line, the unpriced copy, the 'Learn More' CTA, the destination and the audience fixed. Do not add the $25 price.",
+    "reference": "Current ad_196 playback window 00:01.7–00:04.3 shows the headline only, and the phones first appear at 00:04.0 (video-segment_531 and video-segment_532). Segment 00:04.3–00:05.4 has the highest retention (88.71%) and 0.65 CTA clicks per 100 starts.",
+    "reason": "Clicks per 100 starts rise from 0.30 in the headline-only window to 0.64 and 0.65 once the phones appear. An earlier product reveal tests whether that lift holds from the first seconds. Only qualifying outcomes decide the change.",
+    "source_id": "video-segment_531"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01 (ad_196, delivery_2018, unpriced Same phones opening, Learn More)",
+     "arm_02 (ad_197, delivery_2019, price-led close, Shop Now)"
+    ],
+    "varied": [
+     "Played footage: unpriced opening (00:01.7–05.4) versus price-led close (00:07.2–11.6)",
+     "CTA: Learn More versus Shop Now"
+    ],
+    "held_fixed": [
+     "Audience",
+     "placement scope_1122",
+     "delivery dates",
+     "offer",
+     "destination",
+     "$599.76 spend per arm"
+    ],
+    "finding": "Equal spend of $599.76 per arm. arm_01 (ad_196) had 19 households at $31.57 each and 25/340 transfer failures (7.35%, passes). arm_02 (ad_197) had 26 households at $23.07 each and 24/372 failures (6.45%, passes). Both meet the limit. arm_02 is cheaper, but its footage is the priced close, which the signed limit ad-limit_796 excludes. The arms also differ in CTA, so the gap cannot be credited to the copy or the price alone. Only ad_196 can be reserved.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Both outcome reports settle as final on 2026-03-13 (settles_on null). The secondary reports carry a 3-day window, not the seven-day window the question sets, so the failure rate is a caveat rather than a pass on the question's terms."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_196 (headline first, phones at 00:04.0)",
+     "Ad_196 with fanned four-phone shot in the first 1.7 seconds"
+    ],
+    "varied": [
+     "Opening scene order (product reveal timing)"
+    ],
+    "held_fixed": [
+     "Unpriced Same phones copy",
+     "Learn More CTA",
+     "Destination",
+     "Audience",
+     "Placement scope_1122",
+     "Delivery dates",
+     "Per-arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the earlier product reveal if cost per four-line household falls against the current ad_196 and transfer failures stay at or below 10% (secondary metric, 3-day window) once both arms settle. Keep the current opening if the result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not part of today's allocation. No test price was given, so the test cost is not estimated. A test cannot be funded from the $145 rollout budget, which is fully allocated to ad_196."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_127",
+    "detail": "AT&T Dallas-Fort Worth request: cost per household with four lines active, budget $145, secondary transfer failure limit 10% (<=)."
+   },
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible Dallas-Fort Worth Instagram feed scope, scope cap $145. scope_1123 (Houston) is ineligible and not funded."
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "Signed handoff effective 2026-03-12 caps ad_196 at $145 and reserves only the unpriced Same phones creative, applied to the footage that played."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "Same signed handoff caps ad_197 at $145. It applies the same unpriced-only reservation rule to the footage that played, which for ad_197 is the price-led close (00:07.2–00:11.6), so ad_197 cannot be reserved."
+   },
+   {
+    "source_id": "ad-limit_791",
+    "detail": "Preliminary slot spec from 2026-03-10 for ad_196, superseded by the signed handoff. Not used for the decision."
+   },
+   {
+    "source_id": "ad-limit_793",
+    "detail": "Preliminary slot spec from 2026-03-10 for ad_197, superseded by the signed handoff. Not used for the decision."
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Completed comparison of ad_196 (arm_01) and ad_197 (arm_02), both at $599.76 spend in scope_1122."
+   },
+   {
+    "source_id": "delivery_2018",
+    "detail": "ad_196 delivery: $599.76 spend, 19 qualifying households, cost $31.57, delivered in scope_1122."
+   },
+   {
+    "source_id": "delivery_2019",
+    "detail": "ad_197 delivery: $599.76 spend, 26 qualifying households, cost $23.07, delivered in scope_1122. Its footage is price-led and cannot be reserved."
+   },
+   {
+    "source_id": "outcome-report_5226",
+    "detail": "Final qualifying count of 19 four-line households for delivery_2018 (ad_196), reported 2026-03-13, not pending."
+   },
+   {
+    "source_id": "outcome-report_5227",
+    "detail": "Final qualifying count of 26 four-line households for delivery_2019 (ad_197), reported 2026-03-13, not pending."
+   },
+   {
+    "source_id": "secondary-report_2080",
+    "detail": "ad_196 transfer failures 25/340 = 7.35%, 3-day window, passes the 10% limit, not pending."
+   },
+   {
+    "source_id": "secondary-report_2081",
+    "detail": "ad_197 transfer failures 24/372 = 6.45%, 3-day window, passes the 10% limit, not pending."
+   },
+   {
+    "source_id": "video-segment_531",
+    "detail": "ad_196 00:01.7–00:02.9: 79.0% retention, 0.30 CTA clicks per 100 starts, headline-only footage."
+   },
+   {
+    "source_id": "video-segment_532",
+    "detail": "ad_196 00:02.9–00:04.3: 78.47% retention, 0.64 CTA clicks per 100 starts, phones appear at 00:04.0."
+   },
+   {
+    "source_id": "video-segment_533",
+    "detail": "ad_196 00:04.3–00:05.4: 88.71% retention, 0.65 CTA clicks per 100 starts, four-phone fan."
+   },
+   {
+    "source_id": "video-segment_534",
+    "detail": "ad_197 00:07.2–00:08.6: price-led lead-in, 0.32 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_535",
+    "detail": "ad_197 00:08.6–00:10.3: full offer and fine print, 0.67 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_536",
+    "detail": "ad_197 00:10.3–00:11.6: offer held, 0.68 CTA clicks per 100 starts."
+   }
+  ],
+  "rationale": "Book ad_196 for $145 in scope_1122, the only reservable ad. ad_197 is cheaper at $23.07 per household but played the price-led close, which the signed limit bars. ad_196 passes at $31.57 per household and 7.35% transfer failures, within the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 610,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3257,
+   "stop_reason": "tool_use",
+   "seconds": 3.22,
+   "request_id": "req_011ChxMWGr9bMqo6Li56nhqX",
+   "cost_usd": 0.000796
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2763,
+   "cache_read_input_tokens": 11570,
+   "cache_creation_input_tokens": 6921,
+   "stop_reason": "tool_use",
+   "seconds": 12.29,
+   "request_id": "req_011ChxMWWecKe9s8YdGtf4TG",
+   "cost_usd": 0.002363
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4515,
+   "cache_read_input_tokens": 18491,
+   "cache_creation_input_tokens": 3285,
+   "stop_reason": "end_turn",
+   "seconds": 18.94,
+   "request_id": "req_011ChxMXRDTzrcduRUwG5B3j",
+   "cost_usd": 0.002853
+  }
+ ],
+ "seconds": 34.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 340
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 372
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "opening sequence (product reveal timing)",
+    "proposed_change": "Test a variant that shows the fanned four-phone shot in the first 1.7 seconds, moving the logo and headline after it. Keep the 'Same phones. New plan.' line, the unpriced copy, the 'Learn More' CTA, the destination and the audience fixed. Do not add the $25 price.",
+    "reference": "Current ad_196 playback window 00:01.7–00:04.3 shows the headline only, and the phones first appear at 00:04.0 (video-segment_531 and video-segment_532). Segment 00:04.3–00:05.4 has the highest retention (88.71%) and 0.65 CTA clicks per 100 starts.",
+    "reason": "Clicks per 100 starts rise from 0.30 in the headline-only window to 0.64 and 0.65 once the phones appear. An earlier product reveal tests whether that lift holds from the first seconds. Only qualifying outcomes decide the change.",
+    "source_id": "video-segment_531"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01 (ad_196, delivery_2018, unpriced Same phones opening, Learn More)",
+     "arm_02 (ad_197, delivery_2019, price-led close, Shop Now)"
+    ],
+    "varied": [
+     "Played footage: unpriced opening (00:01.7–05.4) versus price-led close (00:07.2–11.6)",
+     "CTA: Learn More versus Shop Now"
+    ],
+    "held_fixed": [
+     "Audience",
+     "placement scope_1122",
+     "delivery dates",
+     "offer",
+     "destination",
+     "$599.76 spend per arm"
+    ],
+    "finding": "Equal spend of $599.76 per arm. arm_01 (ad_196) had 19 households at $31.57 each and 25/340 transfer failures (7.35%, passes). arm_02 (ad_197) had 26 households at $23.07 each and 24/372 failures (6.45%, passes). Both meet the limit. arm_02 is cheaper, but its footage is the priced close, which the signed limit ad-limit_796 excludes. The arms also differ in CTA, so the gap cannot be credited to the copy or the price alone. Only ad_196 can be reserved.",
+    "timing_note": "Both outcome reports settle as final on 2026-03-13 (settles_on null). The secondary reports carry a 3-day window, not the seven-day window the question sets, so the failure rate is a caveat rather than a pass on the question's terms."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_196 (headline first, phones at 00:04.0)",
+     "Ad_196 with fanned four-phone shot in the first 1.7 seconds"
+    ],
+    "varied": [
+     "Opening scene order (product reveal timing)"
+    ],
+    "held_fixed": [
+     "Unpriced Same phones copy",
+     "Learn More CTA",
+     "Destination",
+     "Audience",
+     "Placement scope_1122",
+     "Delivery dates",
+     "Per-arm spend"
+    ],
+    "decision_rule": "Switch to the earlier product reveal if cost per four-line household falls against the current ad_196 and transfer failures stay at or below 10% (secondary metric, 3-day window) once both arms settle. Keep the current opening if the result is unclear.",
+    "timing_note": "Not part of today's allocation. No test price was given, so the test cost is not estimated. A test cannot be funded from the $145 rollout budget, which is fully allocated to ad_196."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_127",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "ad_196 in Dallas–Fort Worth capped at $145. Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "ad_197 in Dallas–Fort Worth capped at $145. Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_791",
+    "detail": "Preliminary slot spec from 2026-03-10 for ad_196, superseded by the signed handoff. Not used for the decision."
+   },
+   {
+    "source_id": "ad-limit_793",
+    "detail": "Preliminary slot spec from 2026-03-10 for ad_197, superseded by the signed handoff. Not used for the decision."
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Completed comparison of ad_196 (arm_01) and ad_197 (arm_02), both at $599.76 spend in scope_1122."
+   },
+   {
+    "source_id": "delivery_2018",
+    "detail": "ad_196 delivery: $599.76 spend, 19 qualifying households, cost $31.57, delivered in scope_1122."
+   },
+   {
+    "source_id": "delivery_2019",
+    "detail": "ad_197 delivery: $599.76 spend, 26 qualifying households, cost $23.07, delivered in scope_1122. Its footage is price-led and cannot be reserved."
+   },
+   {
+    "source_id": "outcome-report_5226",
+    "detail": "Dallas–Fort Worth ad_196: 19 qualifying outcomes (reported 2026-03-13)."
+   },
+   {
+    "source_id": "outcome-report_5227",
+    "detail": "Dallas–Fort Worth ad_197: 26 qualifying outcomes (reported 2026-03-13)."
+   },
+   {
+    "source_id": "secondary-report_2080",
+    "detail": "Dallas–Fort Worth ad_196 number_transfer_failure_rate: 25 of 340 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2081",
+    "detail": "Dallas–Fort Worth ad_197 number_transfer_failure_rate: 24 of 372 over 3 days."
+   },
+   {
+    "source_id": "video-segment_531",
+    "detail": "ad_196 00:01.7–00:02.9: 79.0% retention, 0.30 CTA clicks per 100 starts, headline-only footage."
+   },
+   {
+    "source_id": "video-segment_532",
+    "detail": "ad_196 00:02.9–00:04.3: 78.47% retention, 0.64 CTA clicks per 100 starts, phones appear at 00:04.0."
+   },
+   {
+    "source_id": "video-segment_533",
+    "detail": "ad_196 00:04.3–00:05.4: 88.71% retention, 0.65 CTA clicks per 100 starts, four-phone fan."
+   },
+   {
+    "source_id": "video-segment_534",
+    "detail": "ad_197 00:07.2–00:08.6: price-led lead-in, 0.32 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_535",
+    "detail": "ad_197 00:08.6–00:10.3: full offer and fine print, 0.67 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_536",
+    "detail": "ad_197 00:10.3–00:11.6: offer held, 0.68 CTA clicks per 100 starts."
+   }
+  ],
+  "rationale": "Book ad_196 for $145 in scope_1122, the only reservable ad. ad_197 is cheaper at $23.07 per household but played the price-led close, which the signed limit bars. ad_196 passes at $31.57 per household and 7.35% transfer failures, within the 10% limit."
+ }
+}

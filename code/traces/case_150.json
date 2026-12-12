@@ -1,0 +1,486 @@
+{
+ "case_id": "case_150",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2977"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2979"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2981"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1483"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1484"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1485"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1414"
+   },
+   "result_chars": 992,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1415"
+   },
+   "result_chars": 1128,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1416"
+   },
+   "result_chars": 992,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2977"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2979"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2981"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1483"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1484"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1485"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1414"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1415"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1416"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_723",
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_724",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_150",
+    "detail": "Request: net_value objective, $26 outcome value, late_gift_delivery_rate <= 8%, $125 budget, as_of 2026-12-17."
+   },
+   {
+    "source_id": "scope_723",
+    "detail": "Northeast Instagram feed, tablet, eligible, scope cap $62. Room is fully used by ad_50 at $62."
+   },
+   {
+    "source_id": "scope_724",
+    "detail": "Midwest Instagram feed, mobile, eligible, scope cap $35. Room is fully used by ad_51 at $35."
+   },
+   {
+    "source_id": "delivery_1414",
+    "detail": "ad_50 in scope_723: $589.20 spend, 184 retained eligible playset orders, net value $4,194.80 ($7.12 per dollar), late delivery 32/544 = 5.88%."
+   },
+   {
+    "source_id": "delivery_1415",
+    "detail": "ad_51 in scope_723: $589.20 spend, 136 retained orders, net value $2,946.80 ($5.00 per dollar), late delivery 36/660 = 5.45%. Not funded because scope_723 room goes to ad_50."
+   },
+   {
+    "source_id": "delivery_1416",
+    "detail": "ad_51 in scope_724: $626.00 spend, 112 retained orders, net value $2,286.00 ($3.65 per dollar), late delivery 49/903 = 5.43%. Funded to the $35 scope cap."
+   },
+   {
+    "source_id": "outcome-report_2977",
+    "detail": "184 retained_eligible_playset_order, reported 2026-12-04, confirmed, no measurement revision on delivery_1414."
+   },
+   {
+    "source_id": "outcome-report_2979",
+    "detail": "136 retained_eligible_playset_order, reported 2026-12-04, confirmed, delivery_1415 only."
+   },
+   {
+    "source_id": "outcome-report_2981",
+    "detail": "112 retained_eligible_playset_order, reported 2026-12-04, confirmed, delivery_1416 only."
+   },
+   {
+    "source_id": "secondary-report_1483",
+    "detail": "late_gift_delivery_rate 32/544 over 3 days, reported 2026-11-30, passes <= 8%."
+   },
+   {
+    "source_id": "secondary-report_1484",
+    "detail": "late_gift_delivery_rate 36/660 over 3 days, reported 2026-11-30, passes <= 8%."
+   },
+   {
+    "source_id": "secondary-report_1485",
+    "detail": "late_gift_delivery_rate 49/903 over 3 days, reported 2026-11-30, passes <= 8%."
+   },
+   {
+    "source_id": "ad-limit_184",
+    "detail": "ad_50 in scope_723 limit $62, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_185",
+    "detail": "ad_51 in scope_723 limit $62, in effect at cutoff. Not binding because scope cap is $62 and ad_50 uses it."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Barnes & Noble Cozy Cottage playset ad, Shop now."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Barnes & Noble Country Home playset ad, Shop Now."
+   }
+  ],
+  "rationale": "Fund ad_50 in Northeast for $62, the best passing net value at $7.12 per dollar ($4,194.80). Fund ad_51 in Midwest for $35, the only passing ad there at $3.65 per dollar. Both pass the 8% late-delivery limit. Remaining $28 has no approved room, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 650,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2505,
+   "stop_reason": "tool_use",
+   "seconds": 2.97,
+   "request_id": "req_011ChxMZFdKD8wNYkDCXxyoE",
+   "cost_usd": 0.000722
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2587,
+   "cache_read_input_tokens": 10818,
+   "cache_creation_input_tokens": 2825,
+   "stop_reason": "end_turn",
+   "seconds": 10.68,
+   "request_id": "req_011ChxMZUM3MdUUXPRJzZQsh",
+   "cost_usd": 0.001755
+  }
+ ],
+ "seconds": 13.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "spend_usd": 589.2,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "net_value",
+     "value": 4194.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 544
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "spend_usd": 589.2,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "net_value",
+     "value": 2946.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 660
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "spend_usd": 626,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 2286,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 903
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_150",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_723",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iPadOS). Spend cap $62."
+   },
+   {
+    "source_id": "scope_724",
+    "detail": "Eligible placement in Midwest (Instagram instagram_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1414",
+    "detail": "ad_50 in scope_723: $589.20 spend, 184 retained eligible playset orders, net value $4,194.80 ($7.12 per dollar), late delivery 32/544 = 5.88%."
+   },
+   {
+    "source_id": "delivery_1415",
+    "detail": "ad_51 in scope_723: $589.20 spend, 136 retained orders, net value $2,946.80 ($5.00 per dollar), late delivery 36/660 = 5.45%. Not funded because scope_723 room goes to ad_50."
+   },
+   {
+    "source_id": "delivery_1416",
+    "detail": "ad_51 in scope_724: $626.00 spend, 112 retained orders, net value $2,286.00 ($3.65 per dollar), late delivery 49/903 = 5.43%. Funded to the $35 scope cap."
+   },
+   {
+    "source_id": "outcome-report_2977",
+    "detail": "Northeast ad_50: 184 qualifying outcomes (reported 2026-12-04)."
+   },
+   {
+    "source_id": "outcome-report_2979",
+    "detail": "Northeast ad_51: 136 qualifying outcomes (reported 2026-12-04)."
+   },
+   {
+    "source_id": "outcome-report_2981",
+    "detail": "Midwest ad_51: 112 qualifying outcomes (reported 2026-12-04)."
+   },
+   {
+    "source_id": "secondary-report_1483",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 32 of 544 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1484",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 36 of 660 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1485",
+    "detail": "Midwest ad_51 late_gift_delivery_rate: 49 of 903 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_184",
+    "detail": "ad_50 in Northeast capped at $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_185",
+    "detail": "ad_51 in Northeast capped at $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Barnes & Noble Cozy Cottage playset ad, Shop now."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Barnes & Noble Country Home playset ad, Shop Now."
+   }
+  ],
+  "rationale": "Fund ad_50 in Northeast for $62, the best passing net value at $7.12 per dollar ($4,194.80). Fund ad_51 in Midwest for $35, the only passing ad there at $3.65 per dollar. Both pass the 8% late-delivery limit. Remaining $28 has no approved room, so it stays unallocated."
+ }
+}

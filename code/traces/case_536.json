@@ -1,0 +1,692 @@
+{
+ "case_id": "case_536",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_536"
+   },
+   "result_chars": 3948,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "result_chars": 5049,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "result_chars": 5555,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2309"
+   },
+   "result_chars": 805,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2310"
+   },
+   "result_chars": 808,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_849"
+   },
+   "result_chars": 593,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_850"
+   },
+   "result_chars": 593,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1334"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1333",
+      "ad_id": "ad_205"
+     }
+    ],
+    "budget_usd": 140,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 287,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "46/6520*100"
+   },
+   "result_chars": 46,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "34/5434*100"
+   },
+   "result_chars": 45,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_536"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_205"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_204"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2309"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2310"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_849"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_850"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1334"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1333",
+        "ad_id": "ad_205"
+       }
+      ],
+      "budget_usd": 140,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "46/6520*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "34/5434*100"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_204",
+    "scope_id": "scope_1333",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_205 is excluded from scope_1333 because its delivered reminder-slot footage is a checkout capture, which the signed handoff says cannot fill the slot, so ad_204 takes the full $140.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_204",
+    "element": "Reminder-slot title card (approved cue)",
+    "proposed_change": "Keep the title card 'Start selling in minutes with payment links' with its Learn More CTA and delivered footage unchanged; it is the rollout-ready creative for the reminder slot.",
+    "reference": "00:20.7–00:24.5, title card 'Start selling in minutes with payment links' on a blue-violet background; placement footage plays 00:20.7–00:24.5 per video-segment_585 to 587.",
+    "reason": "It is the only one of the two variants whose footage played in the reminder slot that shows a readable Payment Links title card, which the signed handoff requires.",
+    "source_id": "ad-limit_850"
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Reminder-slot footage",
+    "proposed_change": "Do not run in the reminder placement. Replace the footage in that slot with a readable purple Payment Links title card before any further trafficking.",
+    "reference": "00:20.8–00:25.8, mobile Stripe checkout showing Pay with Link, card, AU BECS Direct Debit, WeChat and Alipay options.",
+    "reason": "The footage that played in that window is a checkout capture, which the signed handoff says cannot fill this slot.",
+    "source_id": "ad-limit_849"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_536",
+    "arms": [
+     "arm_01 (ad_204, delivery_2310)",
+     "arm_02 (ad_205, delivery_2309)"
+    ],
+    "varied": [
+     "Video asset (get-paid-without-code vs share-a-payment-link)",
+     "CTA (Learn More vs Sign Up)",
+     "Presentation as planned"
+    ],
+    "held_fixed": [
+     "Ad copy (identical)",
+     "Audience",
+     "Placement",
+     "Delivery dates",
+     "Offer",
+     "Destination",
+     "Spend $362.20 per arm"
+    ],
+    "finding": "ad_205 had 46 confirmed completed test checkouts at $7.87 each from 6,520 video starts (0.71%), with 0/220 misrouting. ad_204 had 34 at $10.65 each from 5,434 starts (0.63%), with 0/275 misrouting. Both arms passed the 2% limit. The video asset and CTA changed together, so the $2.78 gap cannot be credited to either element alone. The reminder-slot limit blocks ad_205's footage, so only ad_204 can go live today.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "All outcome and misrouting reports are confirmed with no settlement pending, so the result is final at the 2026-10-23 cutoff."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_204 title card on blue-violet background (as delivered)",
+     "B: ad_204 title card on solid Stripe purple background"
+    ],
+    "varied": [
+     "Background colour behind the 00:20.7–00:24.5 'Start selling in minutes with payment links' title card"
+    ],
+    "held_fixed": [
+     "Title card text (approved cue)",
+     "Video footage and cut",
+     "Learn More CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination (test-mode Payment Link)",
+     "Spend",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per completed assigned test-mode checkout is lower than A on settled outcomes and live_mode_misrouting_rate stays at or below 2%. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not timed against a deadline, so the fit fields stay null."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_536",
+    "detail": "Request: US Eastern Payment Link placement, cost per first completed test-mode checkout, live-mode misrouting <= 2%, $140 budget."
+   },
+   {
+    "source_id": "scope_1333",
+    "detail": "US Eastern LinkedIn feed, eligible, scope cap $140. The baseline winner was ad_205 here."
+   },
+   {
+    "source_id": "scope_1334",
+    "detail": "US Pacific scope, ineligible. Its ad_178 result (72 outcomes at $4.75) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ab-test_536",
+    "detail": "Completed comparison of ad_204 (arm_01, delivery_2310) and ad_205 (arm_02, delivery_2309). Both arms have confirmed outcomes and misrouting results."
+   },
+   {
+    "source_id": "delivery_2310",
+    "detail": "ad_204 in scope_1333: spend $362.20, 5,434 video starts, 220 checkouts started, pooled 34 outcomes."
+   },
+   {
+    "source_id": "delivery_2309",
+    "detail": "ad_205 in scope_1333: spend $362.20, 6,520 video starts, 176 checkouts started, pooled 46 outcomes."
+   },
+   {
+    "source_id": "outcome-report_5245",
+    "detail": "ad_204 final attributed outcome count of 34 (delivery_2310), reported 2026-10-23, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_5244",
+    "detail": "ad_205 final attributed outcome count of 46 (delivery_2309), reported 2026-10-23, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2327",
+    "detail": "ad_204 live_mode_misrouting 0/275 (0.0%), 3-day window, reported 2026-10-16, meets the 2% limit."
+   },
+   {
+    "source_id": "secondary-report_2326",
+    "detail": "ad_205 live_mode_misrouting 0/220 (0.0%), 3-day window, reported 2026-10-15, meets the 2% limit."
+   },
+   {
+    "source_id": "ad-limit_850",
+    "detail": "ad_204 signed trafficking handoff effective 2026-10-22, $140 max. Applies to footage that played in the placement; the purple Payment Links title card must be readable."
+   },
+   {
+    "source_id": "ad-limit_849",
+    "detail": "ad_205 signed trafficking handoff effective 2026-10-22, $140 max. Requires a readable title card; a checkout capture cannot fill the slot."
+   },
+   {
+    "source_id": "ad-limit_847",
+    "detail": "Superseded preliminary slot spec for ad_204 (effective 2026-10-20). Replaced by ad-limit_850."
+   },
+   {
+    "source_id": "ad-limit_845",
+    "detail": "Superseded preliminary slot spec for ad_205 (effective 2026-10-20). Replaced by ad-limit_849."
+   },
+   {
+    "source_id": "video-segment_585",
+    "detail": "ad_204 window 00:20.7–00:21.9: 5,434 starts, 15 CTA clicks, 78.98% retention."
+   },
+   {
+    "source_id": "video-segment_586",
+    "detail": "ad_204 window 00:21.9–00:23.4: 4,292 starts, 26 CTA clicks, 78.49% retention."
+   },
+   {
+    "source_id": "video-segment_587",
+    "detail": "ad_204 window 00:23.4–00:24.5: 3,369 starts, 20 CTA clicks, 88.69% retention."
+   },
+   {
+    "source_id": "video-segment_588",
+    "detail": "ad_205 window 00:21–00:22.5: 6,520 starts, 15 CTA clicks, 78.99% retention."
+   },
+   {
+    "source_id": "video-segment_589",
+    "detail": "ad_205 window 00:22.5–00:24.4: 5,150 starts, 26 CTA clicks, 78.49% retention."
+   },
+   {
+    "source_id": "video-segment_590",
+    "detail": "ad_205 window 00:24.4–00:25.8: 4,042 starts, 21 CTA clicks, 88.72% retention."
+   },
+   {
+    "source_id": "ad_204",
+    "detail": "Video get-paid-without-code, Learn More CTA, same copy as ad_205. Title card 'Start selling in minutes with payment links' at 00:20.7–00:24.5."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "Video share-a-payment-link, Sign Up CTA, same copy as ad_204. 00:20.8–00:25.8 is a mobile Stripe checkout capture (Pay with Link, card, AU BECS, WeChat, Alipay)."
+   }
+  ],
+  "rationale": "Fund ad_204 in US Eastern for the full $140. It has 34 confirmed test checkouts at $10.65 each and 0/275 misrouting, and ad_205's reminder-slot footage is a checkout capture the signed handoff bars. ad_205 was cheaper at $7.87, but its video and CTA changed with it, so the gap is not attributable to either."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 804,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3191,
+   "stop_reason": "tool_use",
+   "seconds": 3.53,
+   "request_id": "req_011ChxNP66AdsMbNRQrjyhZ6",
+   "cost_usd": 0.000884
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 6045,
+   "cache_read_input_tokens": 11504,
+   "cache_creation_input_tokens": 8331,
+   "stop_reason": "tool_use",
+   "seconds": 26.22,
+   "request_id": "req_011ChxNPMCGPxsZY87ssGrbm",
+   "cost_usd": 0.004179
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3775,
+   "cache_read_input_tokens": 19835,
+   "cache_creation_input_tokens": 6310,
+   "stop_reason": "end_turn",
+   "seconds": 15.67,
+   "request_id": "req_011ChxNRHJf7EACrgLR5GqwA",
+   "cost_usd": 0.002875
+  }
+ ],
+ "seconds": 45.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 275
+    }
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 220
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_204",
+    "element": "Reminder-slot title card (approved cue)",
+    "proposed_change": "Keep the title card 'Start selling in minutes with payment links' with its Learn More CTA and delivered footage unchanged; it is the rollout-ready creative for the reminder slot.",
+    "reference": "00:20.7–00:24.5, title card 'Start selling in minutes with payment links' on a blue-violet background; placement footage plays 00:20.7–00:24.5 per video-segment_585 to 587.",
+    "reason": "It is the only one of the two variants whose footage played in the reminder slot that shows a readable Payment Links title card, which the signed handoff requires.",
+    "source_id": "ad-limit_850"
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Reminder-slot footage",
+    "proposed_change": "Do not run in the reminder placement. Replace the footage in that slot with a readable purple Payment Links title card before any further trafficking.",
+    "reference": "00:20.8–00:25.8, mobile Stripe checkout showing Pay with Link, card, AU BECS Direct Debit, WeChat and Alipay options.",
+    "reason": "The footage that played in that window is a checkout capture, which the signed handoff says cannot fill this slot.",
+    "source_id": "ad-limit_849"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_536",
+    "arms": [
+     "arm_01 (ad_204, delivery_2310)",
+     "arm_02 (ad_205, delivery_2309)"
+    ],
+    "varied": [
+     "Video asset (get-paid-without-code vs share-a-payment-link)",
+     "CTA (Learn More vs Sign Up)",
+     "Presentation as planned"
+    ],
+    "held_fixed": [
+     "Ad copy (identical)",
+     "Audience",
+     "Placement",
+     "Delivery dates",
+     "Offer",
+     "Destination",
+     "Spend $362.20 per arm"
+    ],
+    "finding": "ad_205 had 46 confirmed completed test checkouts at $7.87 each from 6,520 video starts (0.71%), with 0/220 misrouting. ad_204 had 34 at $10.65 each from 5,434 starts (0.63%), with 0/275 misrouting. Both arms passed the 2% limit. The video asset and CTA changed together, so the $2.78 gap cannot be credited to either element alone. The reminder-slot limit blocks ad_205's footage, so only ad_204 can go live today.",
+    "timing_note": "All outcome and misrouting reports are confirmed with no settlement pending, so the result is final at the 2026-10-23 cutoff."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_204 title card on blue-violet background (as delivered)",
+     "B: ad_204 title card on solid Stripe purple background"
+    ],
+    "varied": [
+     "Background colour behind the 00:20.7–00:24.5 'Start selling in minutes with payment links' title card"
+    ],
+    "held_fixed": [
+     "Title card text (approved cue)",
+     "Video footage and cut",
+     "Learn More CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination (test-mode Payment Link)",
+     "Spend",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to B if cost per completed assigned test-mode checkout is lower than A on settled outcomes and live_mode_misrouting_rate stays at or below 2%. Otherwise keep A.",
+    "timing_note": "Not timed against a deadline, so the fit fields stay null."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_536",
+    "detail": "$140 budget, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-23."
+   },
+   {
+    "source_id": "scope_1333",
+    "detail": "Eligible placement in US Eastern (LinkedIn linkedin_feed, web). Spend cap $140."
+   },
+   {
+    "source_id": "scope_1334",
+    "detail": "US Pacific scope, ineligible. Its ad_178 result (72 outcomes at $4.75) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ab-test_536",
+    "detail": "Completed comparison of ad_204 (arm_01, delivery_2310) and ad_205 (arm_02, delivery_2309). Both arms have confirmed outcomes and misrouting results."
+   },
+   {
+    "source_id": "delivery_2310",
+    "detail": "ad_204 in scope_1333: spend $362.20, 5,434 video starts, 220 checkouts started, pooled 34 outcomes."
+   },
+   {
+    "source_id": "delivery_2309",
+    "detail": "ad_205 in scope_1333: spend $362.20, 6,520 video starts, 176 checkouts started, pooled 46 outcomes."
+   },
+   {
+    "source_id": "outcome-report_5245",
+    "detail": "US Eastern ad_204: 34 qualifying outcomes (reported 2026-10-23)."
+   },
+   {
+    "source_id": "outcome-report_5244",
+    "detail": "US Eastern ad_205: 46 qualifying outcomes (reported 2026-10-23)."
+   },
+   {
+    "source_id": "secondary-report_2327",
+    "detail": "US Eastern ad_204 live_mode_misrouting_rate: 0 of 275 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2326",
+    "detail": "US Eastern ad_205 live_mode_misrouting_rate: 0 of 220 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_850",
+    "detail": "ad_204 in US Eastern capped at $140. Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_849",
+    "detail": "ad_205 in US Eastern capped at $140. Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_847",
+    "detail": "Superseded preliminary slot spec for ad_204 (effective 2026-10-20). Replaced by ad-limit_850."
+   },
+   {
+    "source_id": "ad-limit_845",
+    "detail": "Superseded preliminary slot spec for ad_205 (effective 2026-10-20). Replaced by ad-limit_849."
+   },
+   {
+    "source_id": "video-segment_585",
+    "detail": "ad_204 window 00:20.7–00:21.9: 5,434 starts, 15 CTA clicks, 78.98% retention."
+   },
+   {
+    "source_id": "video-segment_586",
+    "detail": "ad_204 window 00:21.9–00:23.4: 4,292 starts, 26 CTA clicks, 78.49% retention."
+   },
+   {
+    "source_id": "video-segment_587",
+    "detail": "ad_204 window 00:23.4–00:24.5: 3,369 starts, 20 CTA clicks, 88.69% retention."
+   },
+   {
+    "source_id": "video-segment_588",
+    "detail": "ad_205 window 00:21–00:22.5: 6,520 starts, 15 CTA clicks, 78.99% retention."
+   },
+   {
+    "source_id": "video-segment_589",
+    "detail": "ad_205 window 00:22.5–00:24.4: 5,150 starts, 26 CTA clicks, 78.49% retention."
+   },
+   {
+    "source_id": "video-segment_590",
+    "detail": "ad_205 window 00:24.4–00:25.8: 4,042 starts, 21 CTA clicks, 88.72% retention."
+   },
+   {
+    "source_id": "ad_204",
+    "detail": "Video get-paid-without-code, Learn More CTA, same copy as ad_205. Title card 'Start selling in minutes with payment links' at 00:20.7–00:24.5."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "Video share-a-payment-link, Sign Up CTA, same copy as ad_204. 00:20.8–00:25.8 is a mobile Stripe checkout capture (Pay with Link, card, AU BECS, WeChat, Alipay)."
+   }
+  ],
+  "rationale": "Fund ad_204 in US Eastern for the full $140. It has 34 confirmed test checkouts at $10.65 each and 0/275 misrouting, and ad_205's reminder-slot footage is a checkout capture the signed handoff bars. ad_205 was cheaper at $7.87, but its video and CTA changed with it, so the gap is not attributable to either."
+ }
+}

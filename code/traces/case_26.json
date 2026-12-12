@@ -1,0 +1,632 @@
+{
+ "case_id": "case_26",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_26",
+  "campaign_id": "campaign_25",
+  "question": "JBL's Florida stock note limits one Clips variant, and another buyer wants to move all the money to California. Show a spending order that uses the Florida ad cap once, fills the best California slot, then identifies the remaining Florida delivery that can actually take the balance. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-23",
+  "decision_deadline": "2026-07-25",
+  "budget_usd": 162,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "allocation_usd": 25
+   },
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_483"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_864"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_471"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_844"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_474"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_480"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_06"
+   },
+   "result_chars": 267,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_483"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_864"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_471"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_844"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_474"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_480"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_06"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_120",
+    "scope_id": "scope_70",
+    "allocation_usd": 25
+   },
+   {
+    "ad_variant_id": "ad_120",
+    "scope_id": "scope_113",
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_70",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_26",
+    "detail": "Request: $162 budget, cost per retained Soundgear Clips order, return rate at or below 12%, as of 2026-07-23."
+   },
+   {
+    "source_id": "ad-limit_06",
+    "detail": "Florida ad_120 capped at $25 in scope_70, in effect at cutoff; this is the Florida ad cap used once."
+   },
+   {
+    "source_id": "scope_70",
+    "detail": "Florida eligible scope, cap $105; funds ad_120 $25 and ad_117 $50 (remaining balance)."
+   },
+   {
+    "source_id": "scope_113",
+    "detail": "California eligible scope, cap $87; funds ad_120 $87."
+   },
+   {
+    "source_id": "delivery_430",
+    "detail": "ad_120 Florida delivery: $72 spend, 16 confirmed outcomes, $4.50 per outcome; outcome-report_860 and secondary-report_480 (1/17 = 5.88%) pass the limit."
+   },
+   {
+    "source_id": "delivery_422",
+    "detail": "ad_120 California delivery: $82 spend, 17 confirmed outcomes (outcome-report_844), $4.82 per outcome, best passing California candidate; secondary-report_471 shows 1/18 = 5.56%."
+   },
+   {
+    "source_id": "delivery_424",
+    "detail": "ad_118 California delivery: $56 spend, 11 outcomes, $5.09 per outcome, passes at 1/12 = 8.33% (secondary-report_474); ranked behind ad_120."
+   },
+   {
+    "source_id": "delivery_432",
+    "detail": "ad_117 Florida delivery: $64 spend, 9 confirmed outcomes ($7.11 per outcome); secondary-report_483 shows 1/10 = 10.0%, passes at the inclusive limit; outcome-report_864 has no measurement definition revision."
+   },
+   {
+    "source_id": "delivery_431",
+    "detail": "ad_118 Florida delivery: secondary result pending (secondary-report_481), settles 2026-07-24, after the 2026-07-23 cutoff, so it cannot be booked today."
+   },
+   {
+    "source_id": "delivery_423",
+    "detail": "ad_117 California delivery: secondary result pending (secondary-report_472), settles 2026-07-24; cannot be booked today."
+   },
+   {
+    "source_id": "delivery_421",
+    "detail": "ad_121 California delivery fails the limit at 4/22 = 18.18%; not funded."
+   },
+   {
+    "source_id": "delivery_429",
+    "detail": "ad_121 Florida delivery fails the limit at 4/23 = 17.39%; not funded."
+   }
+  ],
+  "rationale": "Florida ad_120 takes its $25 cap once, and California ad_120 takes $87 at $4.82 per retained order, the best passing California slot. Florida ad_117 then takes the remaining $50 at 10.0% returns, within the 12% limit. Total $162 is fully booked; pending Florida ad_118 and California ad_117 settle 2026-07-24 and cannot change today's order."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1418,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 6141,
+   "stop_reason": "tool_use",
+   "seconds": 6.04,
+   "request_id": "req_011ChxMEsjBNa7vaAmcowSLW",
+   "cost_usd": 0.00156
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2033,
+   "cache_read_input_tokens": 14454,
+   "cache_creation_input_tokens": 2243,
+   "stop_reason": "end_turn",
+   "seconds": 8.43,
+   "request_id": "req_011ChxMFKagrTgjRJVavVSkB",
+   "cost_usd": 0.001442
+  }
+ ],
+ "seconds": 14.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "allocation_usd": 25
+   },
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 10
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "spend_usd": 60,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": null,
+     "settles_on": "2026-07-24"
+    }
+   },
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "spend_usd": 82,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": null,
+     "settles_on": "2026-07-24"
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 12
+    }
+   },
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "spend_usd": 82,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "spend_usd": 57,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "soundgear_clips_return_rate",
+     "value": 18.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 22
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_26",
+    "detail": "$162 budget, objective cost_per_outcome, soundgear_clips_return_rate <= 12%, evidence cutoff 2026-07-23."
+   },
+   {
+    "source_id": "ad-limit_06",
+    "detail": "ad_120 in Florida capped at $25. The available stock supports only $25 of additional spend for this version in the scope."
+   },
+   {
+    "source_id": "scope_70",
+    "detail": "Eligible placement in Florida (Facebook facebook_feed, Android). Spend cap $105."
+   },
+   {
+    "source_id": "scope_113",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $87."
+   },
+   {
+    "source_id": "delivery_430",
+    "detail": "ad_120 Florida delivery: $72 spend, 16 confirmed outcomes, $4.50 per outcome; outcome-report_860 and secondary-report_480 (1/17 = 5.88%) pass the limit."
+   },
+   {
+    "source_id": "delivery_422",
+    "detail": "ad_120 California delivery: $82 spend, 17 confirmed outcomes (outcome-report_844), $4.82 per outcome, best passing California candidate; secondary-report_471 shows 1/18 = 5.56%."
+   },
+   {
+    "source_id": "delivery_424",
+    "detail": "ad_118 California delivery: $56 spend, 11 outcomes, $5.09 per outcome, passes at 1/12 = 8.33% (secondary-report_474); ranked behind ad_120."
+   },
+   {
+    "source_id": "delivery_432",
+    "detail": "ad_117 Florida delivery: $64 spend, 9 confirmed outcomes ($7.11 per outcome); secondary-report_483 shows 1/10 = 10.0%, passes at the inclusive limit; outcome-report_864 has no measurement definition revision."
+   },
+   {
+    "source_id": "delivery_431",
+    "detail": "ad_118 Florida delivery: secondary result pending (secondary-report_481), settles 2026-07-24, after the 2026-07-23 cutoff, so it cannot be booked today."
+   },
+   {
+    "source_id": "delivery_423",
+    "detail": "ad_117 California delivery: secondary result pending (secondary-report_472), settles 2026-07-24; cannot be booked today."
+   },
+   {
+    "source_id": "delivery_421",
+    "detail": "ad_121 California delivery fails the limit at 4/22 = 18.18%; not funded."
+   },
+   {
+    "source_id": "delivery_429",
+    "detail": "ad_121 Florida delivery fails the limit at 4/23 = 17.39%; not funded."
+   },
+   {
+    "source_id": "outcome-report_864",
+    "detail": "Florida ad_117: 9 qualifying outcomes (reported 2026-07-17)."
+   },
+   {
+    "source_id": "secondary-report_483",
+    "detail": "Florida ad_117 soundgear_clips_return_rate: 1 of 10 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_862",
+    "detail": "Florida ad_118: 14 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_481",
+    "detail": "Florida ad_118 soundgear_clips_return_rate: pending until 2026-07-24."
+   },
+   {
+    "source_id": "outcome-report_860",
+    "detail": "Florida ad_120: 16 qualifying outcomes (reported 2026-07-19)."
+   },
+   {
+    "source_id": "secondary-report_480",
+    "detail": "Florida ad_120 soundgear_clips_return_rate: 1 of 17 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_858",
+    "detail": "Florida ad_121: 19 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_479",
+    "detail": "Florida ad_121 soundgear_clips_return_rate: 4 of 23 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_846",
+    "detail": "California ad_117: 14 qualifying outcomes (reported 2026-07-17)."
+   },
+   {
+    "source_id": "secondary-report_472",
+    "detail": "California ad_117 soundgear_clips_return_rate: pending until 2026-07-24."
+   },
+   {
+    "source_id": "outcome-report_848",
+    "detail": "California ad_118: 11 qualifying outcomes (reported 2026-07-17)."
+   },
+   {
+    "source_id": "secondary-report_474",
+    "detail": "California ad_118 soundgear_clips_return_rate: 1 of 12 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_844",
+    "detail": "California ad_120: 17 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_471",
+    "detail": "California ad_120 soundgear_clips_return_rate: 1 of 18 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_842",
+    "detail": "California ad_121: 18 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_470",
+    "detail": "California ad_121 soundgear_clips_return_rate: 4 of 22 over 7 days."
+   }
+  ],
+  "rationale": "Florida ad_120 takes its $25 cap once, and California ad_120 takes $87 at $4.82 per retained order, the best passing California slot. Florida ad_117 then takes the remaining $50 at 10.0% returns, within the 12% limit. Total $162 is fully booked; pending Florida ad_118 and California ad_117 settle 2026-07-24 and cannot change today's order."
+ }
+}

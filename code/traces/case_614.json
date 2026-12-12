@@ -1,0 +1,507 @@
+{
+ "case_id": "case_614",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 116
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 19
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 3977,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result_chars": 4813,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_683"
+   },
+   "result_chars": 448,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_680"
+   },
+   "result_chars": 389,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2374"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4962"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2363"
+   },
+   "result_chars": 1053,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1374"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1373",
+      "ad_id": "ad_23"
+     }
+    ],
+    "budget_usd": 135,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 285,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_21"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_23"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_683"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_680"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2374"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4962"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2363"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1374"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1373",
+        "ad_id": "ad_23"
+       }
+      ],
+      "budget_usd": 135,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_1373",
+    "allocation_usd": 116
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_23 is removed because the live sign-off says the animated-only card is not in this booking, so ad_21 gets its $116 cap and $19 stays unallocated.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "running length of the 6s cut",
+    "proposed_change": "Run a shorter cut from 00:00.0 to 00:04.7. Keep the Postal Service counter sign, the clerk, and the purple 'Send a free gift secretly' board. Drop the shutter closing and logo tail from 00:04.7 to 00:06.1.",
+    "reference": "Cut at 00:04.7: the shutter begins lowering at 00:04.7 and obscures the clerk. The sign-off requires the physical Postal Service sign and the purple gift message board to stay visible.",
+    "reason": "Both sign-off items appear before the shutter drops. The 00:03.3–00:04.8 window has the highest CTA clicks per 100 starts (1.47), so the shorter cut keeps the strongest engagement stretch.",
+    "source_id": "video-segment_465"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_614",
+    "detail": "Request: Greater London, budget $135, cost per confirmed claim, rejected eligible-area claim rate limit at most 8%, decision by 2026-12-13."
+   },
+   {
+    "source_id": "scope_1373",
+    "detail": "Greater London, Instagram Reels, eligible=1, scope cap $135. Funded scope."
+   },
+   {
+    "source_id": "scope_1374",
+    "detail": "West Midlands, eligible=0. Not fundable; ad_18 there is evidence only."
+   },
+   {
+    "source_id": "delivery_2363",
+    "detail": "ad_21 delivery in scope_1373: spend $770.24, 144 confirmed claims, $5.35 per claim."
+   },
+   {
+    "source_id": "outcome-report_4962",
+    "detail": "ad_21 delivery_2363 confirmed eligible gift claims: 144, reported 2026-11-26, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_2374",
+    "detail": "ad_21 delivery_2363 rejected eligible-area claim rate: 24/480 = 5.0%, reported 2026-11-28, no settlement pending, meets the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_680",
+    "detail": "ad_21 in scope_1373: cap $116, effective 2026-12-10, requires the physical Postal Service sign and purple gift message board in the cut. Supersedes ad-limit_679 ($135)."
+   },
+   {
+    "source_id": "ad-limit_679",
+    "detail": "Earlier ad_21 cap of $135 (graphic-only), superseded by ad-limit_680 on 2026-12-10."
+   },
+   {
+    "source_id": "ad-limit_683",
+    "detail": "ad_23 in scope_1373: cap $135, but its reason states the animated-only card is not in this booking. Not funded."
+   },
+   {
+    "source_id": "ad-limit_682",
+    "detail": "Earlier ad_23 cap of $135 (graphic-only), superseded by ad-limit_683."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative card: clerk at Postal Service counter holds purple 'Send a free gift secretly' sign 00:01.0–00:04.7; shutter lowers 00:04.7–00:05.0."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Creative card: animated Santa with shushing finger on purple background, no clerk, no physical sign. This is the animated-only card excluded by the sign-off."
+   },
+   {
+    "source_id": "video-segment_463",
+    "detail": "delivery_2363 window 00:00–00:01.5: retention 87.44%, CTA clicks per 100 starts 0.49."
+   },
+   {
+    "source_id": "video-segment_464",
+    "detail": "delivery_2363 window 00:01.5–00:03.3: retention 91.68%, CTA clicks per 100 starts 0.42."
+   },
+   {
+    "source_id": "video-segment_465",
+    "detail": "delivery_2363 window 00:03.3–00:04.8: retention 91.64%, CTA clicks per 100 starts 1.47, highest of the four windows."
+   },
+   {
+    "source_id": "video-segment_500",
+    "detail": "delivery_2363 window 00:04.8–00:06.1: retention 91.31%, CTA clicks per 100 starts 0.88; shutter and logo tail."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London at $116, its cap under the 2026-12-10 sign-off. It has 144 confirmed claims at $5.35 each and a 5.0% rejected-area rate, under the 8% limit. Ad_23 is the animated-only card the sign-off excludes, so $19 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 536,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2987,
+   "stop_reason": "tool_use",
+   "seconds": 2.31,
+   "request_id": "req_011ChxNYFQkhwXeWiLmSNQ5Z",
+   "cost_usd": 0.000725
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1679,
+   "cache_read_input_tokens": 11300,
+   "cache_creation_input_tokens": 4478,
+   "stop_reason": "tool_use",
+   "seconds": 6.99,
+   "request_id": "req_011ChxNYRFbA1TRj1wneFYPL",
+   "cost_usd": 0.001512
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2804,
+   "cache_read_input_tokens": 15778,
+   "cache_creation_input_tokens": 2666,
+   "stop_reason": "end_turn",
+   "seconds": 11.57,
+   "request_id": "req_011ChxNYw8wSn7BoQpjkjA6Z",
+   "cost_usd": 0.001893
+  }
+ ],
+ "seconds": 20.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 116
+   }
+  ],
+  "unallocated_budget_usd": 19,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 352
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "running length of the 6s cut",
+    "proposed_change": "Run a shorter cut from 00:00.0 to 00:04.7. Keep the Postal Service counter sign, the clerk, and the purple 'Send a free gift secretly' board. Drop the shutter closing and logo tail from 00:04.7 to 00:06.1.",
+    "reference": "Cut at 00:04.7: the shutter begins lowering at 00:04.7 and obscures the clerk. The sign-off requires the physical Postal Service sign and the purple gift message board to stay visible.",
+    "reason": "Both sign-off items appear before the shutter drops. The 00:03.3–00:04.8 window has the highest CTA clicks per 100 starts (1.47), so the shorter cut keeps the strongest engagement stretch.",
+    "source_id": "video-segment_465"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_614",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_1373",
+    "detail": "Eligible placement in Greater London (Instagram instagram_reels, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_1374",
+    "detail": "West Midlands, eligible=0. Not fundable; ad_18 there is evidence only."
+   },
+   {
+    "source_id": "delivery_2363",
+    "detail": "ad_21 delivery in scope_1373: spend $770.24, 144 confirmed claims, $5.35 per claim."
+   },
+   {
+    "source_id": "outcome-report_4962",
+    "detail": "Greater London ad_21: 144 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "secondary-report_2374",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 24 of 480 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_680",
+    "detail": "ad_21 in Greater London capped at $116. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking."
+   },
+   {
+    "source_id": "ad-limit_679",
+    "detail": "Earlier ad_21 cap of $135 (graphic-only), superseded by ad-limit_680 on 2026-12-10."
+   },
+   {
+    "source_id": "ad-limit_683",
+    "detail": "ad_23 in Greater London capped at $135. Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking."
+   },
+   {
+    "source_id": "ad-limit_682",
+    "detail": "Earlier ad_23 cap of $135 (graphic-only), superseded by ad-limit_683."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative card: clerk at Postal Service counter holds purple 'Send a free gift secretly' sign 00:01.0–00:04.7; shutter lowers 00:04.7–00:05.0."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Creative card: animated Santa with shushing finger on purple background, no clerk, no physical sign. This is the animated-only card excluded by the sign-off."
+   },
+   {
+    "source_id": "video-segment_463",
+    "detail": "delivery_2363 window 00:00–00:01.5: retention 87.44%, CTA clicks per 100 starts 0.49."
+   },
+   {
+    "source_id": "video-segment_464",
+    "detail": "delivery_2363 window 00:01.5–00:03.3: retention 91.68%, CTA clicks per 100 starts 0.42."
+   },
+   {
+    "source_id": "video-segment_465",
+    "detail": "delivery_2363 window 00:03.3–00:04.8: retention 91.64%, CTA clicks per 100 starts 1.47, highest of the four windows."
+   },
+   {
+    "source_id": "video-segment_500",
+    "detail": "delivery_2363 window 00:04.8–00:06.1: retention 91.31%, CTA clicks per 100 starts 0.88; shutter and logo tail."
+   },
+   {
+    "source_id": "outcome-report_4964",
+    "detail": "Greater London ad_23: 144 qualifying outcomes (reported 2026-11-26)."
+   },
+   {
+    "source_id": "secondary-report_2375",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 16 of 352 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London at $116, its cap under the 2026-12-10 sign-off. It has 144 confirmed claims at $5.35 each and a 5.0% rejected-area rate, under the 8% limit. Ad_23 is the animated-only card the sign-off excludes, so $19 stays unallocated."
+ }
+}

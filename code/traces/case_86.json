@@ -1,0 +1,580 @@
+{
+ "case_id": "case_86",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_86"
+   },
+   "result_chars": 3871,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4964,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 3815,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1995"
+   },
+   "result_chars": 795,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1996"
+   },
+   "result_chars": 796,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_867"
+   },
+   "result_chars": 555,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_868"
+   },
+   "result_chars": 555,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_86"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_208"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_209"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_1995"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_1996"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_867"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_868"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope_id": "scope_1106",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "opening second and rider cue",
+    "proposed_change": "Keep the 15s subway cut with the blonde rider holding the bar at 00:00 to 00:01. Do not switch to the 6s cut, whose opening is an isolated bar close-up.",
+    "reference": "ad_208 00:00.0 to 00:01.0: blonde woman in glasses holds the HERSHEY'S bar on the train and raises it to camera at 00:01.0. ad_209 00:00.0 to 00:02.2: hand holds the bar against a blurred background with no rider.",
+    "reason": "The signed handoff requires the commuter-story placement to open with the train rider visibly holding the bar. Only ad_208 meets that, and it also has the lower cost per outcome and substitution rate.",
+    "source_id": "ad-limit_867"
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "element": "flavor name in opening second",
+    "proposed_change": "Add an on-screen flavor label over the rider's bar at 00:00 to 00:01, for example Salted Caramel Creme, and keep the rider, train setting, copy, CTA, and end card unchanged.",
+    "reference": "ad_208 00:00.0 to 00:01.0 shows only the HERSHEY'S wrapper word. ad_209 00:00.0 to 00:02.2 shows the legible flavor label Salted Caramel Creme.",
+    "reason": "The two arms differ in many elements, so no single cue is credited. A flavor label in the rider opening is the one change that can be tested while keeping the approved rider cue.",
+    "source_id": "video-segment_606"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video asset and cut (6s vertical pack-led opening in arm_01 versus 15s subway rider opening in arm_02)",
+     "opening scene and end card, so the result compares the full ads and no single element is credited"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA",
+     "Northeast audience",
+     "YouTube in-feed mobile placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "spend per arm"
+    ],
+    "finding": "arm_02 (ad_208, delivery_1995) had $791.44 spend, 101 retained featured-bar outcomes at $7.84 each, and 24/368 substitutions (6.52%, limit 10%, passed). arm_01 (ad_209, delivery_1996) had $791.44 spend, 75 outcomes at $10.55 each, and 32/432 substitutions (7.41%, passed). Both results are confirmed with no pending settlements. Arm_01 has higher segment CTA clicks per 100 starts, but the qualifying outcome favors arm_02, so the decision uses outcomes. Only ad_208 matches the rider-holding opening required by the commuter-story handoff.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_208 with no flavor label",
+     "B: ad_208 with Salted Caramel Creme label over the rider's bar at 00:00 to 00:01"
+    ],
+    "varied": [
+     "Presence of the flavor-name label in the opening second"
+    ],
+    "held_fixed": [
+     "Train-rider opening and 15s cut",
+     "copy",
+     "Shop Now CTA",
+     "Northeast audience",
+     "YouTube in-feed mobile placement",
+     "offer",
+     "destination",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if cost per retained featured-bar order is lower than A and the substitution rate stays at or below 10% after both arms settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "Prior arms settled about two weeks after delivery (delivered 2026-04-24, outcomes reported 2026-05-07). A new test cannot settle by the 2026-05-11 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_86",
+    "detail": "Request as_of 2026-05-07, budget 160, cost per retained featured-Creme-Bar order objective, secondary limit at most 10%."
+   },
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible Northeast YouTube in-feed mobile iOS scope with cap 160. scope_1107 is ineligible and excluded."
+   },
+   {
+    "source_id": "delivery_1995",
+    "detail": "ad_208 delivery in scope_1106, $791.44 spend, arm_02 of ab-test_86."
+   },
+   {
+    "source_id": "outcome-report_5250",
+    "detail": "ad_208 qualifying count 101 at $7.84 per outcome, confirmed, reported 2026-05-07, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2059",
+    "detail": "ad_208 substitution rate 24/368 = 6.52%, passes the at-most-10% limit, confirmed."
+   },
+   {
+    "source_id": "ad-limit_867",
+    "detail": "Signed handoff effective 2026-05-06 at $160 for ad_208 in scope_1106. Requires the train rider visibly holding the bar; an isolated pack shot cannot fill the reservation."
+   },
+   {
+    "source_id": "ad-limit_868",
+    "detail": "Same $160 numeric limit for ad_209 in scope_1106, with the same rider-holding requirement. ad_209 opens on an isolated pack shot, so it does not meet the approved context."
+   },
+   {
+    "source_id": "ad-limit_863",
+    "detail": "Superseded by ad-limit_867 for ad_208 (effective 2026-05-04, preliminary spec)."
+   },
+   {
+    "source_id": "ad-limit_865",
+    "detail": "Superseded by ad-limit_868 for ad_209 (effective 2026-05-04, preliminary spec)."
+   },
+   {
+    "source_id": "delivery_1996",
+    "detail": "ad_209 delivery in scope_1106, $791.44 spend, arm_01 of ab-test_86, 75 outcomes at $10.55."
+   },
+   {
+    "source_id": "outcome-report_5251",
+    "detail": "ad_209 qualifying count 75, confirmed, reported 2026-05-07."
+   },
+   {
+    "source_id": "secondary-report_2060",
+    "detail": "ad_209 substitution rate 32/432 = 7.41%, passes, confirmed."
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Completed comparison of ad_209 (6s, arm_01) versus ad_208 (15s, arm_02), changing the full video cut."
+   },
+   {
+    "source_id": "video-segment_606",
+    "detail": "delivery_1995 (ad_208) 00:00 to 00:01 window: 15,070 starts, 79.0% retention, 0.31 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_608",
+    "detail": "delivery_1995 (ad_208) 00:02.2 to 00:03.1 window: 0.67 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_603",
+    "detail": "delivery_1996 (ad_209) 00:00 to 00:01 window: 0.39 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_605",
+    "detail": "delivery_1996 (ad_209) 00:02.2 to 00:03.1 window: 0.84 CTA clicks per 100 starts. Segment clicks favor ad_209, but the qualifying outcome favors ad_208."
+   },
+   {
+    "source_id": "ad_208",
+    "detail": "Creative card: rider holds the HERSHEY'S bar at 00:00.0 and raises it at 00:01.0. Bar is bitten at 00:02.0 to 00:02.5. Ad copy: Check which featured HERSHEY'S Creme Bars are available at a participating retailer."
+   },
+   {
+    "source_id": "ad_209",
+    "detail": "Creative card: close-up hand holds the Salted Caramel Creme bar at 00:00.0 to 00:02.2 with no rider. Subway dancers appear from 00:02.8."
+   }
+  ],
+  "rationale": "Fund ad_208 at $160 in scope_1106, the full budget and scope and ad cap. Its 15s subway cut opens with the rider visibly holding the bar, as the signed handoff requires. It also has the lower cost per retained featured-bar order at $7.84 and a 6.52% substitution rate, under the 10% limit. The follow-up flavor-label test cannot settle before the 2026-05-11 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 570,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3208,
+   "stop_reason": "tool_use",
+   "seconds": 2.78,
+   "request_id": "req_011ChxMRzUYSMabJyHvjpRCq",
+   "cost_usd": 0.00077
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 6148,
+   "cache_read_input_tokens": 11521,
+   "cache_creation_input_tokens": 7247,
+   "stop_reason": "end_turn",
+   "seconds": 24.9,
+   "request_id": "req_011ChxMSCSsdNHCozEVWPk9E",
+   "cost_usd": 0.004095
+  }
+ ],
+ "seconds": 27.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 368
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 432
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "opening second and rider cue",
+    "proposed_change": "Keep the 15s subway cut with the blonde rider holding the bar at 00:00 to 00:01. Do not switch to the 6s cut, whose opening is an isolated bar close-up.",
+    "reference": "ad_208 00:00.0 to 00:01.0: blonde woman in glasses holds the HERSHEY'S bar on the train and raises it to camera at 00:01.0. ad_209 00:00.0 to 00:02.2: hand holds the bar against a blurred background with no rider.",
+    "reason": "The signed handoff requires the commuter-story placement to open with the train rider visibly holding the bar. Only ad_208 meets that, and it also has the lower cost per outcome and substitution rate.",
+    "source_id": "ad-limit_867"
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "element": "flavor name in opening second",
+    "proposed_change": "Add an on-screen flavor label over the rider's bar at 00:00 to 00:01, for example Salted Caramel Creme, and keep the rider, train setting, copy, CTA, and end card unchanged.",
+    "reference": "ad_208 00:00.0 to 00:01.0 shows only the HERSHEY'S wrapper word. ad_209 00:00.0 to 00:02.2 shows the legible flavor label Salted Caramel Creme.",
+    "reason": "The two arms differ in many elements, so no single cue is credited. A flavor label in the rider opening is the one change that can be tested while keeping the approved rider cue.",
+    "source_id": "video-segment_606"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video asset and cut (6s vertical pack-led opening in arm_01 versus 15s subway rider opening in arm_02)",
+     "opening scene and end card, so the result compares the full ads and no single element is credited"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA",
+     "Northeast audience",
+     "YouTube in-feed mobile placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "spend per arm"
+    ],
+    "finding": "arm_02 (ad_208, delivery_1995) had $791.44 spend, 101 retained featured-bar outcomes at $7.84 each, and 24/368 substitutions (6.52%, limit 10%, passed). arm_01 (ad_209, delivery_1996) had $791.44 spend, 75 outcomes at $10.55 each, and 32/432 substitutions (7.41%, passed). Both results are confirmed with no pending settlements. Arm_01 has higher segment CTA clicks per 100 starts, but the qualifying outcome favors arm_02, so the decision uses outcomes. Only ad_208 matches the rider-holding opening required by the commuter-story handoff."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_208 with no flavor label",
+     "B: ad_208 with Salted Caramel Creme label over the rider's bar at 00:00 to 00:01"
+    ],
+    "varied": [
+     "Presence of the flavor-name label in the opening second"
+    ],
+    "held_fixed": [
+     "Train-rider opening and 15s cut",
+     "copy",
+     "Shop Now CTA",
+     "Northeast audience",
+     "YouTube in-feed mobile placement",
+     "offer",
+     "destination",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B only if cost per retained featured-bar order is lower than A and the substitution rate stays at or below 10% after both arms settle. Otherwise keep A.",
+    "fits_deadline": false,
+    "timing_note": "Prior arms settled about two weeks after delivery (delivered 2026-04-24, outcomes reported 2026-05-07). A new test cannot settle by the 2026-05-11 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_86",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-07."
+   },
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1995",
+    "detail": "ad_208 delivery in scope_1106, $791.44 spend, arm_02 of ab-test_86."
+   },
+   {
+    "source_id": "outcome-report_5250",
+    "detail": "Northeast ad_208: 101 qualifying outcomes (reported 2026-05-07)."
+   },
+   {
+    "source_id": "secondary-report_2059",
+    "detail": "Northeast ad_208 featured_bar_substitution_rate: 24 of 368 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_867",
+    "detail": "ad_208 in Northeast capped at $160. Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_868",
+    "detail": "ad_209 in Northeast capped at $160. Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_863",
+    "detail": "Superseded by ad-limit_867 for ad_208 (effective 2026-05-04, preliminary spec)."
+   },
+   {
+    "source_id": "ad-limit_865",
+    "detail": "Superseded by ad-limit_868 for ad_209 (effective 2026-05-04, preliminary spec)."
+   },
+   {
+    "source_id": "delivery_1996",
+    "detail": "ad_209 delivery in scope_1106, $791.44 spend, arm_01 of ab-test_86, 75 outcomes at $10.55."
+   },
+   {
+    "source_id": "outcome-report_5251",
+    "detail": "Northeast ad_209: 75 qualifying outcomes (reported 2026-05-07)."
+   },
+   {
+    "source_id": "secondary-report_2060",
+    "detail": "Northeast ad_209 featured_bar_substitution_rate: 32 of 432 over 3 days."
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Completed comparison of ad_209 (6s, arm_01) versus ad_208 (15s, arm_02), changing the full video cut."
+   },
+   {
+    "source_id": "video-segment_606",
+    "detail": "delivery_1995 (ad_208) 00:00 to 00:01 window: 15,070 starts, 79.0% retention, 0.31 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_608",
+    "detail": "delivery_1995 (ad_208) 00:02.2 to 00:03.1 window: 0.67 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_603",
+    "detail": "delivery_1996 (ad_209) 00:00 to 00:01 window: 0.39 CTA clicks per 100 starts."
+   },
+   {
+    "source_id": "video-segment_605",
+    "detail": "delivery_1996 (ad_209) 00:02.2 to 00:03.1 window: 0.84 CTA clicks per 100 starts. Segment clicks favor ad_209, but the qualifying outcome favors ad_208."
+   },
+   {
+    "source_id": "ad_208",
+    "detail": "Creative card: rider holds the HERSHEY'S bar at 00:00.0 and raises it at 00:01.0. Bar is bitten at 00:02.0 to 00:02.5. Ad copy: Check which featured HERSHEY'S Creme Bars are available at a participating retailer."
+   },
+   {
+    "source_id": "ad_209",
+    "detail": "Creative card: close-up hand holds the Salted Caramel Creme bar at 00:00.0 to 00:02.2 with no rider. Subway dancers appear from 00:02.8."
+   }
+  ],
+  "rationale": "Fund ad_208 at $160 in scope_1106, the full budget and scope and ad cap. Its 15s subway cut opens with the rider visibly holding the bar, as the signed handoff requires. It also has the lower cost per retained featured-bar order at $7.84 and a 6.52% substitution rate, under the 10% limit. The follow-up flavor-label test cannot settle before the 2026-05-11 deadline."
+ }
+}

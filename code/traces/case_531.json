@@ -1,0 +1,386 @@
+{
+ "case_id": "case_531",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_531",
+  "campaign_id": "campaign_23",
+  "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_177",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_531"
+   },
+   "result_chars": 3821,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_177"
+   },
+   "result_chars": 5172,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_664"
+   },
+   "result_chars": 1022,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_663"
+   },
+   "result_chars": 1020,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_531"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_177"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_664"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_663"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_177",
+    "scope_id": "scope_219",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_531",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: control ad_107 has the original copy; treatment ad_177 opens with 'Open the assigned Payment Link in test mode before starting checkout.'"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "LinkedIn feed placement",
+     "desktop web",
+     "delivery date 2026-01-02",
+     "media asset",
+     "original body copy",
+     "CTA 'Sign Up'",
+     "offer",
+     "spend $689.7 per arm"
+    ],
+    "finding": "Arm A (ad_107, delivery_663) had 84 confirmed completed assigned test checkouts at $689.7, so $8.21 per outcome, with live-mode misrouting 6/606 (0.99%, passes the 2% limit). Arm B (ad_177, delivery_664) had 168 confirmed completed checkouts at the same $689.7, so $4.11 per outcome, with misrouting 6/510 (1.18%, passes). Both secondary reports are final (settles_on null). The opening line is the only changed element, so the lift is credited to it for US Eastern on this single delivery date. It was not tested in US Pacific, where scope_220 is ineligible.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_531",
+    "detail": "Question: credit a single creative edit for first completed assigned test-mode checkouts; budget $140; cost_per_outcome objective; live_mode_misrouting_rate <= 2%."
+   },
+   {
+    "source_id": "ab-test_531",
+    "detail": "Completed test in US Eastern: arm_01 (control, ad_107) and arm_02 (treatment, ad_177) differ only by the added opening line; media, body copy, CTA, audience, placement, dates and spend held fixed."
+   },
+   {
+    "source_id": "delivery_663",
+    "detail": "ad_107 control in scope_219: spend $689.7, 84 qualifying outcomes, cost per outcome $8.21."
+   },
+   {
+    "source_id": "delivery_664",
+    "detail": "ad_177 treatment in scope_219: spend $689.7, 168 qualifying outcomes, cost per outcome $4.11."
+   },
+   {
+    "source_id": "outcome-report_1382",
+    "detail": "ad_107 qualifying count 84, confirmed, no measurement revision, settles_on null."
+   },
+   {
+    "source_id": "outcome-report_1384",
+    "detail": "ad_177 qualifying count 168, confirmed, no measurement revision, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_758",
+    "detail": "ad_107 live_mode_misrouting_rate 6/606 = 0.99%, meets the <=2% limit, final."
+   },
+   {
+    "source_id": "secondary-report_759",
+    "detail": "ad_177 live_mode_misrouting_rate 6/510 = 1.18%, meets the <=2% limit, final."
+   },
+   {
+    "source_id": "scope_219",
+    "detail": "US Eastern LinkedIn desktop scope, eligible, scope cap $140. The only eligible scope for this case."
+   },
+   {
+    "source_id": "scope_220",
+    "detail": "US Pacific LinkedIn scope, eligible = 0. Not fundable; ad_108 there is peer-style evidence only and was not part of the comparison."
+   },
+   {
+    "source_id": "ad_177",
+    "detail": "Creative: the opening scene at 00:00.0–00:05.8 is shared with ad_107 (same media file). Only the added copy line 'Open the assigned Payment Link in test mode before starting checkout.' differs."
+   }
+  ],
+  "rationale": "Fund ad_177 at $140 in US Eastern, the only eligible scope with cap room. It delivered 168 completed test checkouts at $4.11 each, versus 84 at $8.21 for ad_107, and both pass the 2% misrouting limit. Claim only the opening line's US Eastern lift from a single January test; US Pacific is ineligible and untested."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 309,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2213,
+   "stop_reason": "tool_use",
+   "seconds": 1.88,
+   "request_id": "req_011ChxNNCPf5jcTaUWNBk5ht",
+   "cost_usd": 0.000515
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3627,
+   "cache_read_input_tokens": 10526,
+   "cache_creation_input_tokens": 5192,
+   "stop_reason": "end_turn",
+   "seconds": 16.26,
+   "request_id": "req_011ChxNNLQc4ddiGtJFdqYEm",
+   "cost_usd": 0.002568
+  }
+ ],
+ "seconds": 18.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_177",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "spend_usd": 689.7,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 606
+    }
+   },
+   {
+    "ad_variant_id": "ad_177",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "spend_usd": 689.7,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 1.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 510
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_531",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: control ad_107 has the original copy; treatment ad_177 opens with 'Open the assigned Payment Link in test mode before starting checkout.'"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "LinkedIn feed placement",
+     "desktop web",
+     "delivery date 2026-01-02",
+     "media asset",
+     "original body copy",
+     "CTA 'Sign Up'",
+     "offer",
+     "spend $689.7 per arm"
+    ],
+    "finding": "Arm A (ad_107, delivery_663) had 84 confirmed completed assigned test checkouts at $689.7, so $8.21 per outcome, with live-mode misrouting 6/606 (0.99%, passes the 2% limit). Arm B (ad_177, delivery_664) had 168 confirmed completed checkouts at the same $689.7, so $4.11 per outcome, with misrouting 6/510 (1.18%, passes). Both secondary reports are final (settles_on null). The opening line is the only changed element, so the lift is credited to it for US Eastern on this single delivery date. It was not tested in US Pacific, where scope_220 is ineligible."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_531",
+    "detail": "$140 budget, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-24."
+   },
+   {
+    "source_id": "ab-test_531",
+    "detail": "Completed test in US Eastern: arm_01 (control, ad_107) and arm_02 (treatment, ad_177) differ only by the added opening line; media, body copy, CTA, audience, placement, dates and spend held fixed."
+   },
+   {
+    "source_id": "delivery_663",
+    "detail": "ad_107 control in scope_219: spend $689.7, 84 qualifying outcomes, cost per outcome $8.21."
+   },
+   {
+    "source_id": "delivery_664",
+    "detail": "ad_177 treatment in scope_219: spend $689.7, 168 qualifying outcomes, cost per outcome $4.11."
+   },
+   {
+    "source_id": "outcome-report_1382",
+    "detail": "US Eastern ad_107: 84 qualifying outcomes (reported 2026-01-05)."
+   },
+   {
+    "source_id": "outcome-report_1384",
+    "detail": "US Eastern ad_177: 168 qualifying outcomes (reported 2026-01-05)."
+   },
+   {
+    "source_id": "secondary-report_758",
+    "detail": "US Eastern ad_107 live_mode_misrouting_rate: 6 of 606 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_759",
+    "detail": "US Eastern ad_177 live_mode_misrouting_rate: 6 of 510 over 3 days."
+   },
+   {
+    "source_id": "scope_219",
+    "detail": "Eligible placement in US Eastern (LinkedIn linkedin_feed, web). Spend cap $140."
+   },
+   {
+    "source_id": "scope_220",
+    "detail": "US Pacific LinkedIn scope, eligible = 0. Not fundable; ad_108 there is peer-style evidence only and was not part of the comparison."
+   },
+   {
+    "source_id": "ad_177",
+    "detail": "Creative: the opening scene at 00:00.0–00:05.8 is shared with ad_107 (same media file). Only the added copy line 'Open the assigned Payment Link in test mode before starting checkout.' differs."
+   }
+  ],
+  "rationale": "Fund ad_177 at $140 in US Eastern, the only eligible scope with cap room. It delivered 168 completed test checkouts at $4.11 each, versus 84 at $8.21 for ad_107, and both pass the 2% misrouting limit. Claim only the opening line's US Eastern lift from a single January test; US Pacific is ineligible and untested."
+ }
+}

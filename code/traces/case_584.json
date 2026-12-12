@@ -1,0 +1,442 @@
+{
+ "case_id": "case_584",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1883"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1884"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1882"
+   },
+   "result_chars": 1138,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1952"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1953"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1951"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 5294,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1883"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1884"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1882"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1952"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1953"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1951"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_42"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1033",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1034",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_584",
+    "detail": "Request: retained eligible Fold8 switcher order as the outcome, eligible_fold8_return_rate <= 10%, budget $160, deadline 2026-03-28."
+   },
+   {
+    "source_id": "scope_1033",
+    "detail": "California Instagram scope, eligible, scope cap $80; room used by ad_42 at its $80 ad limit."
+   },
+   {
+    "source_id": "scope_1034",
+    "detail": "Texas Instagram scope, eligible, scope cap $35; ad_42 is the only passing candidate and receives the full $35."
+   },
+   {
+    "source_id": "ad-limit_457",
+    "detail": "ad_42 in scope_1033 limited to $80, in effect at the 2026-03-25 cutoff."
+   },
+   {
+    "source_id": "ad-limit_456",
+    "detail": "ad_41 in scope_1033 limited to $80; not binding because the scope cap is already full."
+   },
+   {
+    "source_id": "delivery_1883",
+    "detail": "ad_42 in scope_1033: $948.09 spend, 154 confirmed qualifying outcomes (outcome-report_3959), cost per outcome $6.16, 688 featured orders."
+   },
+   {
+    "source_id": "secondary-report_1952",
+    "detail": "ad_42 in scope_1033: 43/688 = 6.25% eligible Fold8 return rate, reported 2026-03-16, passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_1884",
+    "detail": "ad_42 in scope_1034: $1,007.38 spend, 55 confirmed outcomes (outcome-report_3961), cost per outcome $18.32, 483 featured orders."
+   },
+   {
+    "source_id": "secondary-report_1953",
+    "detail": "ad_42 in scope_1034: 35/483 = 7.25% return rate, reported 2026-03-16, passes the limit."
+   },
+   {
+    "source_id": "outcome-report_3962",
+    "detail": "Planning-deck record attached to ad_41's delivery_1882 shows 154 credited outcomes. That count matches ad_42's scope_1033 count and is not ad_41's qualifying count, so the deck credit is not used."
+   },
+   {
+    "source_id": "outcome-report_3957",
+    "detail": "ad_41 in scope_1033: 88 confirmed qualifying outcomes at $10.77 each, the qualifying count for ad_41."
+   },
+   {
+    "source_id": "secondary-report_1951",
+    "detail": "ad_41 in scope_1033: 42/595 = 7.06% return rate, passes; ad_41 is less efficient than ad_42 in the same scope."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Quick Share creative: the product appears from 00:07.8 and the copy matches the claim. No creative change is proposed."
+   }
+  ],
+  "rationale": "Fund ad_42 in both approved markets: it costs $6.16 per retained order in California and $18.32 in Texas, with 6.25% and 7.25% return rates within the 10% limit. The deck's 154 credit belongs to ad_42's California delivery, not ad_41, which has 88 outcomes at $10.77. Scope caps leave $45 unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1338,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2403,
+   "stop_reason": "tool_use",
+   "seconds": 5.75,
+   "request_id": "req_011ChxNTyG3PjBuj67fL2MEG",
+   "cost_usd": 0.001053
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2662,
+   "cache_read_input_tokens": 10716,
+   "cache_creation_input_tokens": 5403,
+   "stop_reason": "end_turn",
+   "seconds": 10.92,
+   "request_id": "req_011ChxNUPqtyoAniJT6Ptu5x",
+   "cost_usd": 0.002114
+  }
+ ],
+ "seconds": 16.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 595
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 43,
+     "denominator": 688
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "spend_usd": 1007.38,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 18.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 483
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_584",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-25."
+   },
+   {
+    "source_id": "scope_1033",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $80."
+   },
+   {
+    "source_id": "scope_1034",
+    "detail": "Eligible placement in Texas (Instagram instagram_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "ad-limit_457",
+    "detail": "ad_42 in California capped at $80. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "ad-limit_456",
+    "detail": "ad_41 in California capped at $80. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1883",
+    "detail": "ad_42 in scope_1033: $948.09 spend, 154 confirmed qualifying outcomes (outcome-report_3959), cost per outcome $6.16, 688 featured orders."
+   },
+   {
+    "source_id": "secondary-report_1952",
+    "detail": "California ad_42 eligible_fold8_return_rate: 43 of 688 over 7 days."
+   },
+   {
+    "source_id": "delivery_1884",
+    "detail": "ad_42 in scope_1034: $1,007.38 spend, 55 confirmed outcomes (outcome-report_3961), cost per outcome $18.32, 483 featured orders."
+   },
+   {
+    "source_id": "secondary-report_1953",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 35 of 483 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3962",
+    "detail": "Planning-deck record attached to ad_41's delivery_1882 shows 154 credited outcomes. That count matches ad_42's scope_1033 count and is not ad_41's qualifying count, so the deck credit is not used."
+   },
+   {
+    "source_id": "outcome-report_3957",
+    "detail": "California ad_41: 88 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "secondary-report_1951",
+    "detail": "California ad_41 eligible_fold8_return_rate: 42 of 595 over 7 days."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Quick Share creative: the product appears from 00:07.8 and the copy matches the claim. No creative change is proposed."
+   },
+   {
+    "source_id": "outcome-report_3959",
+    "detail": "California ad_42: 154 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "outcome-report_3961",
+    "detail": "Texas ad_42: 55 qualifying outcomes (reported 2026-03-16)."
+   }
+  ],
+  "rationale": "Fund ad_42 in both approved markets: it costs $6.16 per retained order in California and $18.32 in Texas, with 6.25% and 7.25% return rates within the 10% limit. The deck's 154 credit belongs to ad_42's California delivery, not ad_41, which has 88 outcomes at $10.77. Scope caps leave $45 unallocated."
+ }
+}

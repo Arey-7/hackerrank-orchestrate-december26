@@ -1,0 +1,486 @@
+{
+ "case_id": "case_626",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 1.25,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_758"
+   },
+   "result_chars": 401,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_760"
+   },
+   "result_chars": 400,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1373"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2748"
+   },
+   "result_chars": 355,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(160*96/589.6)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(160*128/589.6)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(160*96/589.6)*(11.60-1.25)-160"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(160*128/589.6)*(6.75-1.25)-160"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "160*96/589.6"
+   },
+   "result_chars": 47,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "160*128/589.6"
+   },
+   "result_chars": 49,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "26*(11.60-1.25)-160"
+   },
+   "result_chars": 51,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "34*(6.75-1.25)-160"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_758"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_760"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1373"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2748"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(160*96/589.6)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(160*128/589.6)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(160*96/589.6)*(11.60-1.25)-160"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(160*128/589.6)*(6.75-1.25)-160"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "160*96/589.6"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "160*128/589.6"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "26*(11.60-1.25)-160"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "34*(6.75-1.25)-160"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_649",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: the baseline funded ad_82 for $160, but the reservation terms make ad_81 the higher-contribution full-budget alternative, so ad_81 is booked for $160 instead.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_626",
+    "detail": "Request: full-budget reservation alternatives, $160 budget, $1.25 incentive per order, substitution rate must be at most 10%."
+   },
+   {
+    "source_id": "scope_649",
+    "detail": "Atlanta eligible scope, scope cap $160."
+   },
+   {
+    "source_id": "ad-limit_758",
+    "detail": "Reservation for ad_81 in scope_649 at $160: signed contribution $11.60 per qualifying order before incentive; in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_760",
+    "detail": "Reservation for ad_82 in scope_649 at $160: signed contribution $6.75 per qualifying order before incentive; in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1304",
+    "detail": "ad_81 historical delivery in scope_649: spend $589.6, 96 confirmed fulfilled first grocery orders; projects 26 orders at $160 (160×96/589.6=26.05, rounded down)."
+   },
+   {
+    "source_id": "delivery_1305",
+    "detail": "ad_82 historical delivery in scope_649: spend $589.6, 128 qualifying outcomes; projects 34 orders at $160 (160×128/589.6=34.74, rounded down)."
+   },
+   {
+    "source_id": "outcome-report_2748",
+    "detail": "ad_81 fulfilled eligible first grocery order count 96, reported 2025-12-01, signed review, settled."
+   },
+   {
+    "source_id": "secondary-report_1373",
+    "detail": "ad_81 substitution rate 64/800 = 8.0%, settled, passes the 10% limit."
+   }
+  ],
+  "rationale": "Book ad_81 in Atlanta for the full $160. Its reservation projects 26 orders; at $11.60 contribution less the $1.25 incentive, that is $269.10 minus $160, net $109.10. Ad_82 projects 34 orders but nets only $27.00, and its 7.23% substitution rate also passes."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 824,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2619,
+   "stop_reason": "tool_use",
+   "seconds": 3.87,
+   "request_id": "req_011ChxNZndkD3PCjukGFDUnm",
+   "cost_usd": 0.000823
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 258,
+   "cache_read_input_tokens": 10932,
+   "cache_creation_input_tokens": 1484,
+   "stop_reason": "tool_use",
+   "seconds": 1.67,
+   "request_id": "req_011ChxNa59RSRvtYLfAdhhAa",
+   "cost_usd": 0.000424
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 103,
+   "cache_read_input_tokens": 12416,
+   "cache_creation_input_tokens": 500,
+   "stop_reason": "tool_use",
+   "seconds": 1.3,
+   "request_id": "req_011ChxNaCM1UypUm2bQJnPb5",
+   "cost_usd": 0.000238
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 197,
+   "cache_read_input_tokens": 12916,
+   "cache_creation_input_tokens": 199,
+   "stop_reason": "tool_use",
+   "seconds": 1.64,
+   "request_id": "req_011ChxNaHqfKty1xS6M8kA69",
+   "cost_usd": 0.000253
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 804,
+   "cache_read_input_tokens": 13115,
+   "cache_creation_input_tokens": 303,
+   "stop_reason": "end_turn",
+   "seconds": 3.72,
+   "request_id": "req_011ChxNaQpbgct4Sxftot4AY",
+   "cost_usd": 0.000571
+  }
+ ],
+ "seconds": 12.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "net_value",
+     "value": 6.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 800
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "net_value",
+     "value": 4.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 664
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_626",
+    "detail": "$160 budget, objective net_value, substitution_rate <= 10%, evidence cutoff 2026-07-03."
+   },
+   {
+    "source_id": "scope_649",
+    "detail": "Eligible placement in Atlanta (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "ad-limit_758",
+    "detail": "ad_81 in Atlanta capped at $160. Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "ad-limit_760",
+    "detail": "ad_82 in Atlanta capped at $160. Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "delivery_1304",
+    "detail": "ad_81 historical delivery in scope_649: spend $589.6, 96 confirmed fulfilled first grocery orders; projects 26 orders at $160 (160×96/589.6=26.05, rounded down)."
+   },
+   {
+    "source_id": "delivery_1305",
+    "detail": "ad_82 historical delivery in scope_649: spend $589.6, 128 qualifying outcomes; projects 34 orders at $160 (160×128/589.6=34.74, rounded down)."
+   },
+   {
+    "source_id": "outcome-report_2748",
+    "detail": "Atlanta ad_81: 96 qualifying outcomes (reported 2025-12-01)."
+   },
+   {
+    "source_id": "secondary-report_1373",
+    "detail": "Atlanta ad_81 substitution_rate: 64 of 800 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2747",
+    "detail": "Atlanta ad_82: 128 qualifying outcomes (reported 2025-11-25)."
+   },
+   {
+    "source_id": "secondary-report_1374",
+    "detail": "Atlanta ad_82 substitution_rate: 48 of 664 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_81 in Atlanta for the full $160. Its reservation projects 26 orders; at $11.60 contribution less the $1.25 incentive, that is $269.10 minus $160, net $109.10. Ad_82 projects 34 orders but nets only $27.00, and its 7.23% substitution rate also passes."
+ }
+}

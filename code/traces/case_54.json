@@ -1,0 +1,541 @@
+{
+ "case_id": "case_54",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "question": "Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 3,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 89
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_894"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_895"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1654"
+   },
+   "result_chars": 351,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1653"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_825"
+   },
+   "result_chars": 1160,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_826"
+   },
+   "result_chars": 1024,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(150/1453.08*108)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(71/1453.08*156)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "150/1453.08*108"
+   },
+   "result_chars": 51,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "71/1453.08*156"
+   },
+   "result_chars": 48,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_41",
+      "value_usd": 1
+     },
+     {
+      "ad_id": "ad_42",
+      "value_usd": 1
+     }
+    ],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_336",
+      "ad_id": "ad_42"
+     }
+    ],
+    "budget_usd": 160,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 417,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_894"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_895"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1654"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1653"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_825"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_826"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(150/1453.08*108)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(71/1453.08*156)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "150/1453.08*108"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "71/1453.08*156"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_41",
+        "value_usd": 1
+       },
+       {
+        "ad_id": "ad_42",
+        "value_usd": 1
+       }
+      ],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_336",
+        "ad_id": "ad_42"
+       }
+      ],
+      "budget_usd": 160,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_336",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override from the baseline: book the signed ad_41 block ($150) instead of the greedy ad_42 $71 plus ad_41 $89 split, because the question allows only one complete block.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_54",
+    "detail": "Case request: one complete signed block, no partial blocks, $160 budget, max confirmed outcomes ranked by projected retained count, secondary limit 10%."
+   },
+   {
+    "source_id": "scope_336",
+    "detail": "US California YouTube in-feed switcher scope, eligible, scope cap $160."
+   },
+   {
+    "source_id": "ad-limit_713",
+    "detail": "Signed indivisible booking for ad_41 in scope_336: $150 total, effective 2026-03-25, in effect at cutoff; supersedes provisional quote ad-limit_714."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "Signed indivisible booking for ad_42 in scope_336: $71 total, effective 2026-03-25, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_714",
+    "detail": "Earlier provisional $156 quote for ad_41, superseded by the signed quote; not used."
+   },
+   {
+    "source_id": "delivery_825",
+    "detail": "ad_41 historical delivery: spend $1453.08, 108 confirmed retained outcomes (projected 150/1453.08*108 = 11.15, rounded down to 11)."
+   },
+   {
+    "source_id": "delivery_826",
+    "detail": "ad_42 historical delivery: spend $1453.08, 156 confirmed retained outcomes (projected 71/1453.08*156 = 7.62, rounded down to 7)."
+   },
+   {
+    "source_id": "outcome-report_1654",
+    "detail": "ad_41 signed review, 108 retained eligible Fold8 switcher orders, reported 2026-03-18, settles null."
+   },
+   {
+    "source_id": "outcome-report_1653",
+    "detail": "ad_42 outcome count 156, reported 2026-03-16, no measurement definition; ad_42 projection not chosen."
+   },
+   {
+    "source_id": "secondary-report_894",
+    "detail": "ad_41 eligible Fold8 return rate 90/1180 = 7.63%, passes the 10% limit; denominator matches the 1180 featured Fold8 orders placed (outcome-report_1650)."
+   },
+   {
+    "source_id": "secondary-report_895",
+    "detail": "ad_42 eligible Fold8 return rate 72/972 = 7.41%, passes the 10% limit; denominator matches the 972 featured orders placed."
+   },
+   {
+    "source_id": "scope_337",
+    "detail": "Korea Seoul scope, ineligible; excluded from funding."
+   }
+  ],
+  "rationale": "Book the signed ad_41 block at $150 in California: its projection is 11 retained orders versus 7 for the ad_42 $71 block. Both pass the 10% return ceiling at 7.63% and 7.41%. $10 stays unallocated because no further block fits."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 876,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2678,
+   "stop_reason": "tool_use",
+   "seconds": 4.06,
+   "request_id": "req_011ChxMMio7C4oVx7AWaZByZ",
+   "cost_usd": 0.000856
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 316,
+   "cache_read_input_tokens": 10991,
+   "cache_creation_input_tokens": 2391,
+   "stop_reason": "tool_use",
+   "seconds": 2.11,
+   "request_id": "req_011ChxMN2B8ZrfV9Tma3yPBn",
+   "cost_usd": 0.000567
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 105,
+   "cache_read_input_tokens": 13382,
+   "cache_creation_input_tokens": 440,
+   "stop_reason": "tool_use",
+   "seconds": 1.23,
+   "request_id": "req_011ChxMNBC7CAaNKMSKTveBs",
+   "cost_usd": 0.000242
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 582,
+   "cache_read_input_tokens": 13822,
+   "cache_creation_input_tokens": 203,
+   "stop_reason": "tool_use",
+   "seconds": 2.46,
+   "request_id": "req_011ChxMNGSd7MBExrR3xb2Tp",
+   "cost_usd": 0.000455
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1044,
+   "cache_read_input_tokens": 14025,
+   "cache_creation_input_tokens": 806,
+   "stop_reason": "end_turn",
+   "seconds": 4.63,
+   "request_id": "req_011ChxMNSyt34UgDGzR7x917",
+   "cost_usd": 0.000763
+  }
+ ],
+ "seconds": 14.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 108,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 90,
+     "denominator": 1180
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 156,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 972
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_54",
+    "detail": "$160 budget, objective max_confirmed_outcomes, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-26."
+   },
+   {
+    "source_id": "scope_336",
+    "detail": "Eligible placement in California (YouTube youtube_in_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "ad-limit_713",
+    "detail": "ad_41 in California capped at $150. Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "ad_42 in California capped at $71. Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_714",
+    "detail": "Earlier provisional $156 quote for ad_41, superseded by the signed quote; not used."
+   },
+   {
+    "source_id": "delivery_825",
+    "detail": "ad_41 historical delivery: spend $1453.08, 108 confirmed retained outcomes (projected 150/1453.08*108 = 11.15, rounded down to 11)."
+   },
+   {
+    "source_id": "delivery_826",
+    "detail": "ad_42 historical delivery: spend $1453.08, 156 confirmed retained outcomes (projected 71/1453.08*156 = 7.62, rounded down to 7)."
+   },
+   {
+    "source_id": "outcome-report_1654",
+    "detail": "California ad_41: 108 qualifying outcomes (reported 2026-03-18)."
+   },
+   {
+    "source_id": "outcome-report_1653",
+    "detail": "California ad_42: 156 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "secondary-report_894",
+    "detail": "California ad_41 eligible_fold8_return_rate: 90 of 1180 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_895",
+    "detail": "California ad_42 eligible_fold8_return_rate: 72 of 972 over 7 days."
+   },
+   {
+    "source_id": "scope_337",
+    "detail": "Korea Seoul scope, ineligible; excluded from funding."
+   }
+  ],
+  "rationale": "Book the signed ad_41 block at $150 in California: its projection is 11 retained orders versus 7 for the ad_42 $71 block. Both pass the 10% return ceiling at 7.63% and 7.41%. $10 stays unallocated because no further block fits."
+ }
+}

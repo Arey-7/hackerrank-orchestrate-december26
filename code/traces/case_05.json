@@ -1,0 +1,773 @@
+{
+ "case_id": "case_05",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury can still book ads around participating Secret Santa posters in Greater London and the West Midlands. Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first. Use the reviewed rejection counts and leave room where a booking cap binds. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-07",
+  "decision_deadline": "2026-12-09",
+  "budget_usd": 182,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "gift_claim_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 11
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 4,
+  "candidates": 20,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 5,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 20,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 21
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_84"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_73"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_83"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_88"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_152"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_132"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_85"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_87"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_76"
+   },
+   "result_chars": 965,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "source_id": "delivery_66"
+   },
+   "result_chars": 98,
+   "error": "bad arguments: CaseTools.get_delivery() got an unexpected keyword argument 'source_id'"
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(22/53*100, 2)"
+   },
+   "result_chars": 51,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(22/77*100, 2)"
+   },
+   "result_chars": 51,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_84"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_73"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_83"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_88"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_152"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_132"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_85"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_87"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_76"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "source_id": "delivery_66"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(22/53*100, 2)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(22/77*100, 2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_117",
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_88",
+    "allocation_usd": 74
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_05",
+    "detail": "Request: budget $182, cost_per_outcome objective, confirmed_eligible_gift_claim, rejection rate <= 11%, as_of 2026-12-07."
+   },
+   {
+    "source_id": "scope_117",
+    "detail": "Eligible West Midlands en-GB Android scope with scope cap $87; ad_21 is the best passing ad here at 22 confirmed claims on $53 observed spend (41.51 claims per $100, cost per claim $2.41)."
+   },
+   {
+    "source_id": "scope_88",
+    "detail": "Eligible Greater London en-GB iOS scope with scope cap $74; ad_23 is the best passing ad here at 22 confirmed claims on $77 observed spend (28.57 claims per $100, cost per claim $3.50); the $77 spend exceeds the $74 cap, so only $74 is booked."
+   },
+   {
+    "source_id": "delivery_76",
+    "detail": "ad_21 in scope_117, $53 spend, 22 confirmed claims (outcome-report_152, no measurement definition), cost per outcome $2.41."
+   },
+   {
+    "source_id": "outcome-report_152",
+    "detail": "ad_21 in scope_117: 22 confirmed eligible gift claims, reported 2026-11-28, no later revision."
+   },
+   {
+    "source_id": "secondary-report_84",
+    "detail": "ad_21 in scope_117: rejection rate 1/23 = 4.35%, reported 2026-12-03, passes the 11% limit."
+   },
+   {
+    "source_id": "delivery_66",
+    "detail": "ad_23 in scope_88: $77 spend, 22 confirmed claims via outcome-report_132 (reported 2026-11-29, no revision); cost per outcome $3.50."
+   },
+   {
+    "source_id": "secondary-report_73",
+    "detail": "ad_23 in scope_88: rejection rate 1/23 = 4.35%, reported 2026-12-04, passes the 11% limit."
+   },
+   {
+    "source_id": "secondary-report_85",
+    "detail": "ad_19 in scope_117 (delivery_77): rejection count pending, settles 2026-12-08, after the 2026-12-07 cutoff; cannot be booked and cannot change today's plan."
+   },
+   {
+    "source_id": "secondary-report_74",
+    "detail": "ad_22 in scope_88 (delivery_67): rejection rate pending, settles 2026-12-08; excluded from today's booking."
+   },
+   {
+    "source_id": "secondary-report_83",
+    "detail": "ad_23 in scope_117 (delivery_75): 6/32 = 18.75% rejection rate, fails the 11% limit; excluded."
+   },
+   {
+    "source_id": "secondary-report_76",
+    "detail": "ad_18 in scope_88 (delivery_68): 1/18 = 5.56% passes but 17 claims at $71 is less efficient than ad_23 in the same scope; not funded."
+   },
+   {
+    "source_id": "scope_33",
+    "detail": "Greater London cy-GB scope is ineligible; evidence only."
+   },
+   {
+    "source_id": "scope_67",
+    "detail": "West Midlands cy-GB scope is ineligible; evidence only."
+   }
+  ],
+  "rationale": "Book ad_21 in West Midlands (scope_117) at $87 for 41.51 confirmed claims per $100 and cost $2.41 per claim, the best passing option. Book ad_23 in Greater London (scope_88) at $74, its cap, for 28.57 claims per $100. $21 stays unallocated because both eligible scope caps bind and no other passing ad has room."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2283,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 15563,
+   "stop_reason": "tool_use",
+   "seconds": 10.21,
+   "request_id": "req_011ChxMBezNyK1WDEyaGA9NB",
+   "cost_usd": 0.003087
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 461,
+   "cache_read_input_tokens": 15563,
+   "cache_creation_input_tokens": 3192,
+   "stop_reason": "tool_use",
+   "seconds": 2.76,
+   "request_id": "req_011ChxMCP1Uvr5c5ZvZXS2vA",
+   "cost_usd": 0.000785
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 360,
+   "cache_read_input_tokens": 18755,
+   "cache_creation_input_tokens": 1001,
+   "stop_reason": "tool_use",
+   "seconds": 2.36,
+   "request_id": "req_011ChxMCapPYXgaW1zU23T6z",
+   "cost_usd": 0.000493
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1283,
+   "cache_read_input_tokens": 19756,
+   "cache_creation_input_tokens": 462,
+   "stop_reason": "end_turn",
+   "seconds": 5.24,
+   "request_id": "req_011ChxMCkucLpf867dERBcZ6",
+   "cost_usd": 0.000897
+  }
+ ],
+ "seconds": 20.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 21,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_18",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "spend_usd": 71,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_19",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 30
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 15
+    }
+   },
+   {
+    "ad_variant_id": "ad_22",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": null,
+     "settles_on": "2026-12-08"
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_18",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "spend_usd": 68,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_19",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "spend_usd": 57,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": null,
+     "settles_on": "2026-12-08"
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "spend_usd": 53,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_22",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "spend_usd": 58,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "spend_usd": 67,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "gift_claim_rejection_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 11,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 32
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_05",
+    "detail": "$182 budget, objective cost_per_outcome, gift_claim_rejection_rate <= 11%, evidence cutoff 2026-12-07."
+   },
+   {
+    "source_id": "scope_117",
+    "detail": "Eligible placement in West Midlands (Facebook facebook_feed, Android). Spend cap $87."
+   },
+   {
+    "source_id": "scope_88",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $74."
+   },
+   {
+    "source_id": "delivery_76",
+    "detail": "ad_21 in scope_117, $53 spend, 22 confirmed claims (outcome-report_152, no measurement definition), cost per outcome $2.41."
+   },
+   {
+    "source_id": "outcome-report_152",
+    "detail": "West Midlands ad_21: 22 qualifying outcomes (reported 2026-11-28)."
+   },
+   {
+    "source_id": "secondary-report_84",
+    "detail": "West Midlands ad_21 gift_claim_rejection_rate: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "delivery_66",
+    "detail": "ad_23 in scope_88: $77 spend, 22 confirmed claims via outcome-report_132 (reported 2026-11-29, no revision); cost per outcome $3.50."
+   },
+   {
+    "source_id": "secondary-report_73",
+    "detail": "Greater London ad_23 gift_claim_rejection_rate: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_85",
+    "detail": "West Midlands ad_19 gift_claim_rejection_rate: pending until 2026-12-08."
+   },
+   {
+    "source_id": "secondary-report_74",
+    "detail": "Greater London ad_22 gift_claim_rejection_rate: pending until 2026-12-08."
+   },
+   {
+    "source_id": "secondary-report_83",
+    "detail": "West Midlands ad_23 gift_claim_rejection_rate: 6 of 32 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_76",
+    "detail": "Greater London ad_18 gift_claim_rejection_rate: 1 of 18 over 3 days."
+   },
+   {
+    "source_id": "scope_33",
+    "detail": "Greater London cy-GB scope is ineligible; evidence only."
+   },
+   {
+    "source_id": "scope_67",
+    "detail": "West Midlands cy-GB scope is ineligible; evidence only."
+   },
+   {
+    "source_id": "outcome-report_136",
+    "detail": "Greater London ad_18: 17 qualifying outcomes (reported 2026-11-29)."
+   },
+   {
+    "source_id": "outcome-report_130",
+    "detail": "Greater London ad_19: 24 qualifying outcomes (reported 2026-11-29)."
+   },
+   {
+    "source_id": "secondary-report_72",
+    "detail": "Greater London ad_19 gift_claim_rejection_rate: 6 of 30 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_138",
+    "detail": "Greater London ad_21: 14 qualifying outcomes (reported 2026-11-27)."
+   },
+   {
+    "source_id": "secondary-report_77",
+    "detail": "Greater London ad_21 gift_claim_rejection_rate: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_134",
+    "detail": "Greater London ad_22: 19 qualifying outcomes (reported 2026-11-27)."
+   },
+   {
+    "source_id": "outcome-report_132",
+    "detail": "Greater London ad_23: 22 qualifying outcomes (reported 2026-11-29)."
+   },
+   {
+    "source_id": "outcome-report_156",
+    "detail": "West Midlands ad_18: 17 qualifying outcomes (reported 2026-11-27)."
+   },
+   {
+    "source_id": "secondary-report_87",
+    "detail": "West Midlands ad_18 gift_claim_rejection_rate: 1 of 18 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_154",
+    "detail": "West Midlands ad_19: 19 qualifying outcomes (reported 2026-11-29)."
+   },
+   {
+    "source_id": "outcome-report_158",
+    "detail": "West Midlands ad_22: 13 qualifying outcomes (reported 2026-11-28)."
+   },
+   {
+    "source_id": "secondary-report_88",
+    "detail": "West Midlands ad_22 gift_claim_rejection_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_150",
+    "detail": "West Midlands ad_23: 26 qualifying outcomes (reported 2026-11-28)."
+   }
+  ],
+  "rationale": "Book ad_21 in West Midlands (scope_117) at $87 for 41.51 confirmed claims per $100 and cost $2.41 per claim, the best passing option. Book ad_23 in Greater London (scope_88) at $74, its cap, for 28.57 claims per $100. $21 stays unallocated because both eligible scope caps bind and no other passing ad has room."
+ }
+}

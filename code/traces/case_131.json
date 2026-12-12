@@ -1,0 +1,506 @@
+{
+ "case_id": "case_131",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4246"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4248"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2083"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2084"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2024"
+   },
+   "result_chars": 193,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2021"
+   },
+   "result_chars": 1124,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2022"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3309,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1706,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2250,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4246"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4248"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2083"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2084"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2024"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2021"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2022"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_10"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_09"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1125",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "image offer line",
+    "proposed_change": "Add a visible offer line to the Apple Watch Series 12 still, for example \"Save 5% with Target Circle Card\", in a large headline near the product, keeping the current copy, CTA and product shot.",
+    "reference": "Peer ad_10 headline \"Save $250\" sits on a yellow price-tag shape beside the product. The Target ad_09 still shows no price, discount or Circle Card offer; the 5% offer appears only in the copy.",
+    "reason": "The peer puts its offer on the image itself. Ad_09's image carries no offer, so testing a visible offer line is the next creative change to measure on net fulfilled units.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_09 still (no visible offer)",
+     "ad_09 still with visible Circle Card 5% offer line"
+    ],
+    "varied": [
+     "Visible offer line on the image"
+    ],
+    "held_fixed": [
+     "Twin Cities scope_1125 audience",
+     "Facebook feed placement",
+     "ad copy",
+     "Shop Now CTA",
+     "Apple Watch Series 12 product shot",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the offer-line version if cost per net fulfilled featured Apple unit is lower than the current $4.08 and late-gift fulfillment stays at or below 6%. Keep the current still if the cost is not lower or the late-gift rate fails the limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_131",
+    "detail": "Request: net fulfilled featured Apple units, max confirmed outcomes, late_gift_fulfillment_rate <= 6%, $125 budget, deadline 2026-12-23."
+   },
+   {
+    "source_id": "scope_1125",
+    "detail": "Eligible Twin Cities Facebook iOS scope with $125 scope cap; the only eligible scope in the case."
+   },
+   {
+    "source_id": "scope_1126",
+    "detail": "Chicago Android scope, eligible = 0; ad_11 delivery_2023 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2021",
+    "detail": "ad_09 in scope_1125: spend $815.2, 200 net fulfilled featured Apple units, cost per outcome $4.08."
+   },
+   {
+    "source_id": "outcome-report_4246",
+    "detail": "Confirmed net fulfilled featured Apple unit count of 200 for delivery_2021, reported 2026-12-14, no settlement pending, no signed revision."
+   },
+   {
+    "source_id": "secondary-report_2083",
+    "detail": "ad_09 late-gift fulfillment 10/370 = 2.7% (window 3 days), confirmed, passes the <=6% limit."
+   },
+   {
+    "source_id": "delivery_2022",
+    "detail": "ad_11 in scope_1125: spend $815.2, 160 net fulfilled units, cost per outcome $5.10; ranked second, no scope room left after ad_09."
+   },
+   {
+    "source_id": "outcome-report_4248",
+    "detail": "Confirmed count of 160 for delivery_2022, reported 2026-12-14."
+   },
+   {
+    "source_id": "secondary-report_2084",
+    "detail": "ad_11 late-gift fulfillment 20/500 = 4.0%, confirmed, passes the limit."
+   },
+   {
+    "source_id": "delivery_2024",
+    "detail": "Best Buy peer delivery (ad_10, scope_1124, Target-side record). Not a case scope; no qualifying outcome, only an engagement_interaction count of 2331 on 39837 impressions. Not used to set a target."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Best Buy Garmin peer: different brand, product, outcome (engagement_interaction and next_step_started, no fulfilled-unit count) and window, so not a comparable benchmark. Creative detail used: 'Save $250' offer on the image."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Target Apple Watch Series 12 ad; image shows no visible offer, the 5% Circle Card offer is in the copy only."
+   }
+  ],
+  "rationale": "Fund ad_09 at the $125 scope cap: 200 confirmed net units at $4.08 each and 2.7% late-gift fulfillment. Best Buy's engagement is not comparable (different brand, product and outcome), so it cannot set the target. The test should measure net units, not engagement."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 650,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2178,
+   "stop_reason": "tool_use",
+   "seconds": 3.03,
+   "request_id": "req_011ChxMXK77GNSEZccB8zjKg",
+   "cost_usd": 0.000681
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 994,
+   "cache_read_input_tokens": 10491,
+   "cache_creation_input_tokens": 3748,
+   "stop_reason": "tool_use",
+   "seconds": 5.37,
+   "request_id": "req_011ChxMXY6CvTGBa8qNggEdd",
+   "cost_usd": 0.001071
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2716,
+   "cache_read_input_tokens": 14239,
+   "cache_creation_input_tokens": 2619,
+   "stop_reason": "end_turn",
+   "seconds": 11.85,
+   "request_id": "req_011ChxMXw2bRxNgY7Noy3i7i",
+   "cost_usd": 0.001828
+  }
+ ],
+ "seconds": 20.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 200,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 370
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 160,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 500
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "image offer line",
+    "proposed_change": "Add a visible offer line to the Apple Watch Series 12 still, for example \"Save 5% with Target Circle Card\", in a large headline near the product, keeping the current copy, CTA and product shot.",
+    "reference": "Peer ad_10 headline \"Save $250\" sits on a yellow price-tag shape beside the product. The Target ad_09 still shows no price, discount or Circle Card offer; the 5% offer appears only in the copy.",
+    "reason": "The peer puts its offer on the image itself. Ad_09's image carries no offer, so testing a visible offer line is the next creative change to measure on net fulfilled units.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_09 still (no visible offer)",
+     "ad_09 still with visible Circle Card 5% offer line"
+    ],
+    "varied": [
+     "Visible offer line on the image"
+    ],
+    "held_fixed": [
+     "Twin Cities scope_1125 audience",
+     "Facebook feed placement",
+     "ad copy",
+     "Shop Now CTA",
+     "Apple Watch Series 12 product shot",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the offer-line version if cost per net fulfilled featured Apple unit is lower than the current $4.08 and late-gift fulfillment stays at or below 6%. Keep the current still if the cost is not lower or the late-gift rate fails the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_131",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1125",
+    "detail": "Eligible placement in Twin Cities (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1126",
+    "detail": "Chicago Android scope, eligible = 0; ad_11 delivery_2023 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2021",
+    "detail": "ad_09 in scope_1125: spend $815.2, 200 net fulfilled featured Apple units, cost per outcome $4.08."
+   },
+   {
+    "source_id": "outcome-report_4246",
+    "detail": "Twin Cities ad_09: 200 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_2083",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 10 of 370 over 3 days."
+   },
+   {
+    "source_id": "delivery_2022",
+    "detail": "ad_11 in scope_1125: spend $815.2, 160 net fulfilled units, cost per outcome $5.10; ranked second, no scope room left after ad_09."
+   },
+   {
+    "source_id": "outcome-report_4248",
+    "detail": "Twin Cities ad_11: 160 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_2084",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 20 of 500 over 3 days."
+   },
+   {
+    "source_id": "delivery_2024",
+    "detail": "Best Buy peer delivery (ad_10, scope_1124, Target-side record). Not a case scope; no qualifying outcome, only an engagement_interaction count of 2331 on 39837 impressions. Not used to set a target."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Best Buy Garmin peer: different brand, product, outcome (engagement_interaction and next_step_started, no fulfilled-unit count) and window, so not a comparable benchmark. Creative detail used: 'Save $250' offer on the image."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Target Apple Watch Series 12 ad; image shows no visible offer, the 5% Circle Card offer is in the copy only."
+   }
+  ],
+  "rationale": "Fund ad_09 at the $125 scope cap: 200 confirmed net units at $4.08 each and 2.7% late-gift fulfillment. Best Buy's engagement is not comparable (different brand, product and outcome), so it cannot set the target. The test should measure net units, not engagement."
+ }
+}

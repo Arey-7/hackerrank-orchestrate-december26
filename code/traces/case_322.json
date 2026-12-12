@@ -1,0 +1,332 @@
+{
+ "case_id": "case_322",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_322",
+  "campaign_id": "campaign_22",
+  "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1127"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2191"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1128"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2193"
+   },
+   "result_chars": 225,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1127"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2191"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1128"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2193"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_488",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_322",
+    "detail": "Request: optimize cost per fulfilled paid featured tiramisu drink order, paid pickup cancellation rate must be at or below 8%, budget $135."
+   },
+   {
+    "source_id": "scope_488",
+    "detail": "Eligible Los Angeles Facebook feed scope, scope cap $135, the only funded scope."
+   },
+   {
+    "source_id": "scope_489",
+    "detail": "Orange County scope is ineligible; ad_102 there (delivery_1060, 297 outcomes) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1058",
+    "detail": "ad_102 in scope_488: spend $1002.10, 231 confirmed fulfilled featured-drink orders, cost per outcome $4.34."
+   },
+   {
+    "source_id": "outcome-report_2191",
+    "detail": "ad_102 qualifying count 231 fulfilled paid featured tiramisu drink orders, reported 2026-07-15, confirmed, no revision."
+   },
+   {
+    "source_id": "secondary-report_1127",
+    "detail": "ad_102 paid pickup cancellation 70/875 = 8.0%, reported 2026-07-18, settled, passes the <=8% limit on equality."
+   },
+   {
+    "source_id": "delivery_1059",
+    "detail": "ad_101 in scope_488: spend $1002.10, 176 confirmed outcomes, cost per outcome $5.69, cancellation 54/900 = 6.0%."
+   },
+   {
+    "source_id": "outcome-report_2193",
+    "detail": "ad_101 qualifying count 176, reported 2026-07-15, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1128",
+    "detail": "ad_101 paid pickup cancellation 54/900 = 6.0%, reported 2026-07-16, settled."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Alternative creative (matcha or oolong choice copy, image 01 variant), passes the limit but costs more per fulfilled order."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative with copy 'Which tiramisu tea are you picking up?' and media tiramisu-teas-1-1714832280077078-01.jpg."
+   }
+  ],
+  "rationale": "Fund ad_102 in Los Angeles with the full $135. It has the lowest cost per fulfilled featured-drink order at $4.34 versus $5.69 for ad_101. Its paid pickup cancellation is exactly 8.0% (70/875), which meets the limit on equality."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 462,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2078,
+   "stop_reason": "tool_use",
+   "seconds": 2.54,
+   "request_id": "req_011ChxMumxzic9NB5qzX3csf",
+   "cost_usd": 0.000574
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1388,
+   "cache_read_input_tokens": 10391,
+   "cache_creation_input_tokens": 948,
+   "stop_reason": "end_turn",
+   "seconds": 5.83,
+   "request_id": "req_011ChxMuxsqJDUevz8cjJ3ah",
+   "cost_usd": 0.000917
+  }
+ ],
+ "seconds": 8.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 900
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 875
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_322",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_488",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iPadOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_489",
+    "detail": "Orange County scope is ineligible; ad_102 there (delivery_1060, 297 outcomes) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1058",
+    "detail": "ad_102 in scope_488: spend $1002.10, 231 confirmed fulfilled featured-drink orders, cost per outcome $4.34."
+   },
+   {
+    "source_id": "outcome-report_2191",
+    "detail": "Los Angeles ad_102: 231 qualifying outcomes (reported 2026-07-15)."
+   },
+   {
+    "source_id": "secondary-report_1127",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 70 of 875 over 3 days."
+   },
+   {
+    "source_id": "delivery_1059",
+    "detail": "ad_101 in scope_488: spend $1002.10, 176 confirmed outcomes, cost per outcome $5.69, cancellation 54/900 = 6.0%."
+   },
+   {
+    "source_id": "outcome-report_2193",
+    "detail": "Los Angeles ad_101: 176 qualifying outcomes (reported 2026-07-15)."
+   },
+   {
+    "source_id": "secondary-report_1128",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 54 of 900 over 3 days."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Alternative creative (matcha or oolong choice copy, image 01 variant), passes the limit but costs more per fulfilled order."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative with copy 'Which tiramisu tea are you picking up?' and media tiramisu-teas-1-1714832280077078-01.jpg."
+   }
+  ],
+  "rationale": "Fund ad_102 in Los Angeles with the full $135. It has the lowest cost per fulfilled featured-drink order at $4.34 versus $5.69 for ad_101. Its paid pickup cancellation is exactly 8.0% (70/875), which meets the limit on equality."
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "case_id": "case_13",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_13",
+  "campaign_id": "campaign_12",
+  "question": "Ramp needs a signed media plan before the demo-buy deadline. Explain separately what blocks the Northeast and West Coast. Find one pending Northeast candidate the buyer could revisit before the deadline and state what it would need to clear. Give the amount that can be committed today. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-19",
+  "decision_deadline": "2026-01-22",
+  "budget_usd": 200,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 15
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [],
+  "unallocated_budget_usd": 200
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_226"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_233"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_203"
+   },
+   "result_chars": 969,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(100*1/9, 2)"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_226"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_233"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_203"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(100*1/9, 2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline: nothing is committable today, so $200 stays unallocated.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_13",
+    "detail": "Request for Ramp attended-demo plan; $200 budget, cost per outcome objective, no-show rate must be <= 15%, decision deadline 2026-01-22."
+   },
+   {
+    "source_id": "scope_25",
+    "detail": "West Coast, eligible, scope cap $85. All four candidates (ad_54 to ad_57) have confirmed outcomes but pending no-show results that settle 2026-01-23, after the deadline."
+   },
+   {
+    "source_id": "secondary-report_233",
+    "detail": "Pending no-show report for delivery_209 (ad_54, scope_25): numerator null, denominator 17, settles 2026-01-23."
+   },
+   {
+    "source_id": "scope_105",
+    "detail": "Northeast, eligible, scope cap $69. ad_54 (25.0%, 2/8), ad_55 (28.57%, 4/14) and ad_57 (25.0%, 5/20) fail the 15% limit; ad_56 is pending."
+   },
+   {
+    "source_id": "delivery_203",
+    "detail": "Pending Northeast candidate ad_56 in scope_105: spend $65, 8 confirmed qualifying demos, cost per outcome $8.12, no-show result pending."
+   },
+   {
+    "source_id": "outcome-report_406",
+    "detail": "Confirmed qualifying count of 8 for delivery_203 (ad_56, scope_105); no measurement definition recorded."
+   },
+   {
+    "source_id": "secondary-report_226",
+    "detail": "Pending no-show report for delivery_203 (ad_56, scope_105): numerator null, denominator 9, reported 2026-01-19, settles 2026-01-20, before the 2026-01-22 deadline."
+   },
+   {
+    "source_id": "scope_60",
+    "detail": "Northeast Instagram Reels scope is ineligible; its passing ads are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_112",
+    "detail": "West Coast Instagram Reels scope is ineligible; not fundable."
+   }
+  ],
+  "rationale": "Nothing can be committed today: West Coast candidates are all pending until Jan 23, after the Jan 22 deadline, and every confirmed Northeast eligible result fails the 15% limit. The Northeast ad_56 (scope_105, $65, 8 demos) settles Jan 20; it clears only if no-shows are at most 1 of 9 (11.11%), since 2 of 9 is 22.2%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 947,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5745,
+   "stop_reason": "tool_use",
+   "seconds": 4.49,
+   "request_id": "req_011ChxMCwJSMr5McgLt3ujFu",
+   "cost_usd": 0.001275
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 524,
+   "cache_read_input_tokens": 14058,
+   "cache_creation_input_tokens": 1655,
+   "stop_reason": "tool_use",
+   "seconds": 3.29,
+   "request_id": "req_011ChxMDGVM9supZF5VKg1WA",
+   "cost_usd": 0.00061
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 873,
+   "cache_read_input_tokens": 15713,
+   "cache_creation_input_tokens": 553,
+   "stop_reason": "end_turn",
+   "seconds": 4.22,
+   "request_id": "req_011ChxMDWaBAifKkjhhV2L7C",
+   "cost_usd": 0.000663
+  }
+ ],
+ "seconds": 12.0,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 200,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": null,
+     "settles_on": "2026-01-23"
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": null,
+     "settles_on": "2026-01-23"
+    }
+   },
+   {
+    "ad_variant_id": "ad_56",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": null,
+     "settles_on": "2026-01-23"
+    }
+   },
+   {
+    "ad_variant_id": "ad_57",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 55,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": null,
+     "settles_on": "2026-01-23"
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 60,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 25.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": false,
+     "numerator": 2,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 28.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_56",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 65,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": null,
+     "settles_on": "2026-01-20"
+    }
+   },
+   {
+    "ad_variant_id": "ad_57",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 75,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 25.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 15,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 20
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_13",
+    "detail": "$200 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 15%, evidence cutoff 2026-01-19."
+   },
+   {
+    "source_id": "scope_25",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, web). Spend cap $85."
+   },
+   {
+    "source_id": "secondary-report_233",
+    "detail": "West Coast ad_54 qualified_demo_no_show_rate: pending until 2026-01-23."
+   },
+   {
+    "source_id": "scope_105",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $69."
+   },
+   {
+    "source_id": "delivery_203",
+    "detail": "Pending Northeast candidate ad_56 in scope_105: spend $65, 8 confirmed qualifying demos, cost per outcome $8.12, no-show result pending."
+   },
+   {
+    "source_id": "outcome-report_406",
+    "detail": "Northeast ad_56: 8 qualifying outcomes (reported 2026-01-12)."
+   },
+   {
+    "source_id": "secondary-report_226",
+    "detail": "Northeast ad_56 qualified_demo_no_show_rate: pending until 2026-01-20."
+   },
+   {
+    "source_id": "scope_60",
+    "detail": "Northeast Instagram Reels scope is ineligible; its passing ads are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "scope_112",
+    "detail": "West Coast Instagram Reels scope is ineligible; not fundable."
+   },
+   {
+    "source_id": "outcome-report_418",
+    "detail": "West Coast ad_54: 14 qualifying outcomes (reported 2026-01-12)."
+   },
+   {
+    "source_id": "outcome-report_420",
+    "detail": "West Coast ad_55: 12 qualifying outcomes (reported 2026-01-13)."
+   },
+   {
+    "source_id": "secondary-report_234",
+    "detail": "West Coast ad_55 qualified_demo_no_show_rate: pending until 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_422",
+    "detail": "West Coast ad_56: 9 qualifying outcomes (reported 2026-01-12)."
+   },
+   {
+    "source_id": "secondary-report_235",
+    "detail": "West Coast ad_56 qualified_demo_no_show_rate: pending until 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_424",
+    "detail": "West Coast ad_57: 7 qualifying outcomes (reported 2026-01-12)."
+   },
+   {
+    "source_id": "secondary-report_237",
+    "detail": "West Coast ad_57 qualified_demo_no_show_rate: pending until 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_408",
+    "detail": "Northeast ad_54: 7 qualifying outcomes (reported 2026-01-13)."
+   },
+   {
+    "source_id": "secondary-report_228",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 2 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_404",
+    "detail": "Northeast ad_55: 13 qualifying outcomes (reported 2026-01-13)."
+   },
+   {
+    "source_id": "secondary-report_225",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 4 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_402",
+    "detail": "Northeast ad_57: 16 qualifying outcomes (reported 2026-01-11)."
+   },
+   {
+    "source_id": "secondary-report_224",
+    "detail": "Northeast ad_57 qualified_demo_no_show_rate: 5 of 20 over 3 days."
+   }
+  ],
+  "rationale": "Nothing can be committed today: West Coast candidates are all pending until Jan 23, after the Jan 22 deadline, and every confirmed Northeast eligible result fails the 15% limit. The Northeast ad_56 (scope_105, $65, 8 demos) settles Jan 20; it clears only if no-shows are at most 1 of 9 (11.11%), since 2 of 9 is 22.2%."
+ }
+}

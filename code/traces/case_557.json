@@ -1,0 +1,368 @@
+{
+ "case_id": "case_557",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_557",
+  "campaign_id": "campaign_11",
+  "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1018"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3921"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1934"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1865"
+   },
+   "result_chars": 1006,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_431"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_430"
+   },
+   "result_chars": 250,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_429"
+   },
+   "result_chars": 309,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3921"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1934"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1865"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_431"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_430"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_429"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_1018",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_557",
+    "detail": "Request: $125 budget, net_value objective, $26 outcome value, late_gift_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "scope_1018",
+    "detail": "Eligible Midwest mobile Android scope, scope cap $125."
+   },
+   {
+    "source_id": "scope_1017",
+    "detail": "Eligible Northeast tablet scope, scope cap $125; ad_50 has no usable room at cutoff."
+   },
+   {
+    "source_id": "ad-limit_431",
+    "detail": "ad_51 in scope_1018 capped at $62, effective 2026-12-16 and in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_429",
+    "detail": "ad_50 in scope_1017 capped at $0 (remaining capacity 0), effective 2026-12-16, in effect at cutoff; availability cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_430",
+    "detail": "Next ad_50 release raises the cap to $125 but is effective 2026-12-21, after the cutoff and the 2026-12-20 decision deadline, so it is not bookable now."
+   },
+   {
+    "source_id": "ad-limit_428",
+    "detail": "Earlier provisional ad_50 cap of $125 is superseded by ad-limit_429 at $0."
+   },
+   {
+    "source_id": "delivery_1865",
+    "detail": "ad_51 in scope_1018: spend $1175.07, 208 qualifying outcomes, cost per outcome $5.65."
+   },
+   {
+    "source_id": "outcome-report_3921",
+    "detail": "ad_51 retained_eligible_playset_order count 208, reported 2026-12-10, confirmed, no measurement definition or settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1934",
+    "detail": "ad_51 late_gift_delivery_rate 31/558 = 5.56% over 3 days, reported 2026-12-08, confirmed; passes the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3919",
+    "detail": "ad_50 in scope_1017: 286 qualifying outcomes, confirmed, net value per dollar 5.33 (blocked by ad-limit_429)."
+   },
+   {
+    "source_id": "secondary-report_1933",
+    "detail": "ad_50 in scope_1017: late gift delivery 35/675 = 5.19%, passes, but the ad is capped at $0 at cutoff."
+   }
+  ],
+  "rationale": "Fund ad_51 in the Midwest scope at its $62 cap, the best passing option left, at $3.60 net value per dollar and 5.56% late delivery against the 8% limit. ad_50 has the higher net value per dollar (5.33) but its $0 cap blocks it until the Dec 21 release, after the decision deadline. The remaining $63 cannot be used under current caps, so it stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1006,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2443,
+   "stop_reason": "tool_use",
+   "seconds": 4.78,
+   "request_id": "req_011ChxNRV8oxjeMxKYxDUpCm",
+   "cost_usd": 0.000892
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1470,
+   "cache_read_input_tokens": 10756,
+   "cache_creation_input_tokens": 2145,
+   "stop_reason": "end_turn",
+   "seconds": 6.8,
+   "request_id": "req_011ChxNRqZsxCNMXkmdHkiMt",
+   "cost_usd": 0.001111
+  }
+ ],
+ "seconds": 11.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1018"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1017"
+    },
+    "spend_usd": 1175.07,
+    "qualifying_outcomes": 286,
+    "primary": {
+     "name": "net_value",
+     "value": 6260.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 675
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1018"
+    },
+    "spend_usd": 1175.07,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "value": 4232.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 31,
+     "denominator": 558
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_557",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_1018",
+    "detail": "Eligible placement in Midwest (Instagram instagram_feed, Android). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1017",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "ad-limit_431",
+    "detail": "ad_51 in Midwest capped at $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_429",
+    "detail": "ad_50 in Northeast capped at $0. Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_430",
+    "detail": "Next ad_50 release raises the cap to $125 but is effective 2026-12-21, after the cutoff and the 2026-12-20 decision deadline, so it is not bookable now."
+   },
+   {
+    "source_id": "ad-limit_428",
+    "detail": "Earlier provisional ad_50 cap of $125 is superseded by ad-limit_429 at $0."
+   },
+   {
+    "source_id": "delivery_1865",
+    "detail": "ad_51 in scope_1018: spend $1175.07, 208 qualifying outcomes, cost per outcome $5.65."
+   },
+   {
+    "source_id": "outcome-report_3921",
+    "detail": "Midwest ad_51: 208 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_1934",
+    "detail": "Midwest ad_51 late_gift_delivery_rate: 31 of 558 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3919",
+    "detail": "Northeast ad_50: 286 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_1933",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 35 of 675 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_51 in the Midwest scope at its $62 cap, the best passing option left, at $3.60 net value per dollar and 5.56% late delivery against the 8% limit. ad_50 has the higher net value per dollar (5.33) but its $0 cap blocks it until the Dec 21 release, after the decision deadline. The remaining $63 cannot be used under current caps, so it stays unallocated."
+ }
+}

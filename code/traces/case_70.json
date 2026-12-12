@@ -1,0 +1,344 @@
+{
+ "case_id": "case_70",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_915"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1703"
+   },
+   "result_chars": 269,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_916"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1701"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_846"
+   },
+   "result_chars": 1026,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_847"
+   },
+   "result_chars": 974,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_915"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1703"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_916"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1701"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_846"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_847"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_351",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_70",
+    "detail": "Request: commit the last $125 for retained eligible Air Monarch IV orders, cost per outcome, return rate at or below 10%, decision deadline 2026-09-26."
+   },
+   {
+    "source_id": "scope_351",
+    "detail": "Eligible California Facebook feed scope with no scope cap at cutoff; both candidate ads run here."
+   },
+   {
+    "source_id": "delivery_846",
+    "detail": "ad_92 delivery: $79.45 spend, 19 confirmed retained outcomes, $4.18 cost per outcome, 38 orders placed in funnel."
+   },
+   {
+    "source_id": "outcome-report_1703",
+    "detail": "ad_92 qualifying count of 19, reported 2026-09-23, final unique qualifying outcomes after reconciliation, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_915",
+    "detail": "ad_92 return rate 3/38 = 7.89% over 7 days, reported 2026-09-20, confirmed and within the 10% limit."
+   },
+   {
+    "source_id": "delivery_847",
+    "detail": "ad_93 delivery: $79.45 spend, 10 confirmed outcomes, $7.95 cost per outcome; runner-up in the same scope."
+   },
+   {
+    "source_id": "outcome-report_1701",
+    "detail": "ad_93 qualifying count of 10, reported 2026-09-20, confirmed with no settlement date; measurement definition not stated."
+   },
+   {
+    "source_id": "secondary-report_916",
+    "detail": "ad_93 return rate 3/39 = 7.69% over 7 days, reported 2026-09-19, confirmed and within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_73",
+    "detail": "ad_93 ceiling of $62 in effect at cutoff, which caps ad_93 below the full budget; ad_92 has no limit."
+   }
+  ],
+  "rationale": "Fund ad_92 at $125 in scope_351. It has 19 confirmed retained orders at $4.18 each, versus 10 at $7.95 for ad_93, and its 7.89% return rate (3/38) meets the 10% limit. Both ads clear the 8-outcome threshold, so the full budget goes to ad_92 with no shortfall."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 719,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1767,
+   "stop_reason": "tool_use",
+   "seconds": 3.38,
+   "request_id": "req_011ChxMPX6TXLK7uVkzso2ib",
+   "cost_usd": 0.000664
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1703,
+   "cache_read_input_tokens": 10080,
+   "cache_creation_input_tokens": 2161,
+   "stop_reason": "end_turn",
+   "seconds": 7.55,
+   "request_id": "req_011ChxMPmXNdXk2xSQTAQG7L",
+   "cost_usd": 0.001223
+  }
+ ],
+ "seconds": 10.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 38
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 39
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_70",
+    "detail": "$125 budget, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-23."
+   },
+   {
+    "source_id": "scope_351",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS)."
+   },
+   {
+    "source_id": "delivery_846",
+    "detail": "ad_92 delivery: $79.45 spend, 19 confirmed retained outcomes, $4.18 cost per outcome, 38 orders placed in funnel."
+   },
+   {
+    "source_id": "outcome-report_1703",
+    "detail": "California ad_92: 19 qualifying outcomes (reported 2026-09-23)."
+   },
+   {
+    "source_id": "secondary-report_915",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 3 of 38 over 7 days."
+   },
+   {
+    "source_id": "delivery_847",
+    "detail": "ad_93 delivery: $79.45 spend, 10 confirmed outcomes, $7.95 cost per outcome; runner-up in the same scope."
+   },
+   {
+    "source_id": "outcome-report_1701",
+    "detail": "California ad_93: 10 qualifying outcomes (reported 2026-09-20)."
+   },
+   {
+    "source_id": "secondary-report_916",
+    "detail": "California ad_93 eligible_air_monarch_iv_return_rate: 3 of 39 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_73",
+    "detail": "ad_93 in California capped at $62. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_92 at $125 in scope_351. It has 19 confirmed retained orders at $4.18 each, versus 10 at $7.95 for ad_93, and its 7.89% return rate (3/38) meets the 10% limit. Both ads clear the 8-outcome threshold, so the full budget goes to ad_92 with no shortfall."
+ }
+}

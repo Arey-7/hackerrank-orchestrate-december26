@@ -1,0 +1,463 @@
+{
+ "case_id": "case_393",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 644,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_393"
+   },
+   "result_chars": 3842,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 2066,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1996,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1108"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1110"
+   },
+   "result_chars": 210,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_393"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_144"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_01"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1108"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1110"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_144",
+    "scope_id": "scope_129",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_144",
+    "element": "Opening line of the caption and CTA (changed together)",
+    "proposed_change": "Do not credit the gain to one edit. Test the opening line alone on the ad_01 copy with the Learn More CTA kept, before changing the CTA.",
+    "reference": "Caption opens with 'Check your dresser model before requesting the free anchoring kit.' and CTA changed from Learn More to See Details.",
+    "reason": "Both the opening line and the CTA changed in ab-test_393, so the 130 vs 60 confirmed requests cannot be attributed to either one.",
+    "source_id": "ab-test_393"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_393",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption and CTA changed from Learn More to See Details"
+    ],
+    "held_fixed": [
+     "Audience eligibility (Dresser owners looking up anchoring instructions)",
+     "Instagram feed, mobile, iOS, en-US, age 35-54 in NYC",
+     "Delivery date 2025-12-06",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Arm spend $464.45"
+    ],
+    "finding": "At equal spend of $464.45, arm_01 (ad_01, delivery_526) had 60 confirmed requests at $7.74 each with 10.71% rejection (45/420). arm_02 (ad_144, delivery_527) had 130 confirmed requests at $3.57 each with 10.89% rejection (55/505). Both pass the 12% limit. Two elements changed, so the lift cannot be credited to one edit. The result applies to NYC scope_129 only.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_01 copy as run (Learn More)",
+     "B: ad_01 copy with the new opening line (Learn More)"
+    ],
+    "varied": [
+     "Opening line only (CTA held at Learn More)"
+    ],
+    "held_fixed": [
+     "NYC dresser-owner audience (scope_129)",
+     "Instagram feed mobile iOS placement",
+     "Media asset",
+     "Original body copy",
+     "Offer",
+     "Dates",
+     "Arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per confirmed eligible kit request is lower than A and the rejection rate stays at or below 12% once both arms settle. Keep A if the result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "No test price or use date was given, so cost and deadline fields are left null."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_393",
+    "detail": "Completed test in NYC scope_129. arm_01 is ad_01 (delivery_526) and arm_02 is ad_144 (delivery_527). Both arms changed the opening line and CTA."
+   },
+   {
+    "source_id": "delivery_526",
+    "detail": "ad_01 in scope_129, spend $464.45, 60 confirmed requests (outcome-report_1108, reported 2025-12-09, no settlement pending)."
+   },
+   {
+    "source_id": "delivery_527",
+    "detail": "ad_144 in scope_129, spend $464.45, 130 confirmed requests (outcome-report_1110, reported 2025-12-09, no settlement pending)."
+   },
+   {
+    "source_id": "secondary-report_615",
+    "detail": "ad_01 rejection rate 45/420 = 10.71%, confirmed, under the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_616",
+    "detail": "ad_144 rejection rate 55/505 = 10.89%, confirmed, under the 12% limit."
+   },
+   {
+    "source_id": "scope_129",
+    "detail": "NYC, eligible = 1, scope cap $120. The only eligible scope with a passing ad."
+   },
+   {
+    "source_id": "scope_130",
+    "detail": "Chicago, Android, eligible = 0. Ineligible, so it cannot be funded. ad_05 there is evidence only."
+   },
+   {
+    "source_id": "ad_144",
+    "detail": "Ad copy opens with 'Check your dresser model before requesting the free anchoring kit.', CTA See Details. Image headline reads 'Anchoring furniture keeps homes safer'; no CTA is visible on the image."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Control copy without the new opening line, CTA Learn More. Same media asset."
+   },
+   {
+    "source_id": "case_393",
+    "detail": "Request case. Budget $120, cost per confirmed eligible kit request, 12% rejection limit, decision deadline 2026-02-02."
+   }
+  ],
+  "rationale": "Fund ad_144 in NYC scope_129 for the full $120. It had 130 confirmed requests at $3.57 each versus $7.74 for ad_01, and its 10.89% rejection rate passes the 12% limit. The opening line and CTA changed together, so the gain cannot be credited to one edit. Chicago is ineligible, so repeats need a new eligible scope."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 387,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2182,
+   "stop_reason": "tool_use",
+   "seconds": 2.25,
+   "request_id": "req_011ChxN5457sHuGunKcoQu62",
+   "cost_usd": 0.00055
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4084,
+   "cache_read_input_tokens": 10495,
+   "cache_creation_input_tokens": 3781,
+   "stop_reason": "end_turn",
+   "seconds": 17.51,
+   "request_id": "req_011ChxN5Df5sXBSvwNQYosQ9",
+   "cost_usd": 0.00262
+  }
+ ],
+ "seconds": 19.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "spend_usd": 464.45,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "spend_usd": 464.45,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 505
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_144",
+    "element": "Opening line of the caption and CTA (changed together)",
+    "proposed_change": "Do not credit the gain to one edit. Test the opening line alone on the ad_01 copy with the Learn More CTA kept, before changing the CTA.",
+    "reference": "Caption opens with 'Check your dresser model before requesting the free anchoring kit.' and CTA changed from Learn More to See Details.",
+    "reason": "Both the opening line and the CTA changed in ab-test_393, so the 130 vs 60 confirmed requests cannot be attributed to either one.",
+    "source_id": "ab-test_393"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_393",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption and CTA changed from Learn More to See Details"
+    ],
+    "held_fixed": [
+     "Audience eligibility (Dresser owners looking up anchoring instructions)",
+     "Instagram feed, mobile, iOS, en-US, age 35-54 in NYC",
+     "Delivery date 2025-12-06",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Arm spend $464.45"
+    ],
+    "finding": "At equal spend of $464.45, arm_01 (ad_01, delivery_526) had 60 confirmed requests at $7.74 each with 10.71% rejection (45/420). arm_02 (ad_144, delivery_527) had 130 confirmed requests at $3.57 each with 10.89% rejection (55/505). Both pass the 12% limit. Two elements changed, so the lift cannot be credited to one edit. The result applies to NYC scope_129 only."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_01 copy as run (Learn More)",
+     "B: ad_01 copy with the new opening line (Learn More)"
+    ],
+    "varied": [
+     "Opening line only (CTA held at Learn More)"
+    ],
+    "held_fixed": [
+     "NYC dresser-owner audience (scope_129)",
+     "Instagram feed mobile iOS placement",
+     "Media asset",
+     "Original body copy",
+     "Offer",
+     "Dates",
+     "Arm spend"
+    ],
+    "decision_rule": "Switch to B if cost per confirmed eligible kit request is lower than A and the rejection rate stays at or below 12% once both arms settle. Keep A if the result is unclear.",
+    "timing_note": "No test price or use date was given, so cost and deadline fields are left null."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_393",
+    "detail": "Completed test in NYC scope_129. arm_01 is ad_01 (delivery_526) and arm_02 is ad_144 (delivery_527). Both arms changed the opening line and CTA."
+   },
+   {
+    "source_id": "delivery_526",
+    "detail": "ad_01 in scope_129, spend $464.45, 60 confirmed requests (outcome-report_1108, reported 2025-12-09, no settlement pending)."
+   },
+   {
+    "source_id": "delivery_527",
+    "detail": "ad_144 in scope_129, spend $464.45, 130 confirmed requests (outcome-report_1110, reported 2025-12-09, no settlement pending)."
+   },
+   {
+    "source_id": "secondary-report_615",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 45 of 420 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_616",
+    "detail": "New York City ad_144 kit_eligibility_rejection_rate: 55 of 505 over 3 days."
+   },
+   {
+    "source_id": "scope_129",
+    "detail": "Eligible placement in New York City (Instagram instagram_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_130",
+    "detail": "Chicago, Android, eligible = 0. Ineligible, so it cannot be funded. ad_05 there is evidence only."
+   },
+   {
+    "source_id": "ad_144",
+    "detail": "Ad copy opens with 'Check your dresser model before requesting the free anchoring kit.', CTA See Details. Image headline reads 'Anchoring furniture keeps homes safer'; no CTA is visible on the image."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Control copy without the new opening line, CTA Learn More. Same media asset."
+   },
+   {
+    "source_id": "case_393",
+    "detail": "$120 budget, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-30."
+   },
+   {
+    "source_id": "outcome-report_1108",
+    "detail": "New York City ad_01: 60 qualifying outcomes (reported 2025-12-09)."
+   },
+   {
+    "source_id": "outcome-report_1110",
+    "detail": "New York City ad_144: 130 qualifying outcomes (reported 2025-12-09)."
+   }
+  ],
+  "rationale": "Fund ad_144 in NYC scope_129 for the full $120. It had 130 confirmed requests at $3.57 each versus $7.74 for ad_01, and its 10.89% rejection rate passes the 12% limit. The opening line and CTA changed together, so the gain cannot be credited to one edit. Chicago is ineligible, so repeats need a new eligible scope."
+ }
+}

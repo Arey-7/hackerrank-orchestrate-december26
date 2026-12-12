@@ -1,0 +1,472 @@
+{
+ "case_id": "case_229",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2096 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-13",
+  "decision_deadline": "2026-12-15",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2096"
+   },
+   "result_chars": 626,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3368,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 3977,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result_chars": 4813,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2143"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2144"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4397"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4399"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2093"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2094"
+   },
+   "result_chars": 195,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2096"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_21"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_23"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2143"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2144"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4397"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4399"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2093"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2094"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_1177",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "closing call to action",
+    "proposed_change": "Add the on-screen line \"Scan the QR code at a poster to claim your free bar\" over the final logo frames, and set the ad's CTA text to match.",
+    "reference": "Frames 00:05.0 to 00:06.1 show only the Cadbury Secret Santa logo on the shutter; the QR instruction appears only in the small legal line.",
+    "reason": "The Lindt peer copy leads with a clear action and a 'Shop Now' CTA. The Cadbury ad shows no CTA in any frame and no visible next step, while the claim requires scanning a poster QR code. Test the wording; fund changes only on confirmed claims.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_229",
+    "detail": "Request: confirmed_eligible_gift_claim, cost per outcome, rejected_eligible_area_claim_rate <= 8%, budget $135, reference extract delivery_2096."
+   },
+   {
+    "source_id": "scope_1177",
+    "detail": "Greater London, Facebook feed, eligible, scope cap $135. Only eligible scope in the case; the $135 budget is fully allocated here."
+   },
+   {
+    "source_id": "scope_1178",
+    "detail": "West Midlands scope, ineligible. Delivery_2095 (ad_23, 216 confirmed claims) is excluded from funding and used as evidence only."
+   },
+   {
+    "source_id": "delivery_2093",
+    "detail": "ad_21 in scope_1177: spend $1011.24, 810 clicks, 1044 interactions, 15282 video starts."
+   },
+   {
+    "source_id": "outcome-report_4397",
+    "detail": "ad_21 (delivery_2093): 126 confirmed_eligible_gift_claim, reported 2026-12-05, settled, no measurement definition. Cost per claim $8.03."
+   },
+   {
+    "source_id": "secondary-report_2143",
+    "detail": "ad_21 (delivery_2093): rejected eligible-area claims 16/400 = 4.0%, reported 2026-12-07, settled. Passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_2094",
+    "detail": "ad_23 in scope_1177: spend $1011.24, 1379 clicks, 1946 interactions, 24201 video starts. Same scope, lower claim efficiency than ad_21."
+   },
+   {
+    "source_id": "outcome-report_4399",
+    "detail": "ad_23 (delivery_2094): 90 confirmed claims, reported 2026-12-05, settled. Cost per claim $11.24."
+   },
+   {
+    "source_id": "secondary-report_2144",
+    "detail": "ad_23 (delivery_2094): rejected eligible-area claims 27/468 = 5.77%, reported 2026-12-06, settled. Passes the limit but costs more per claim, so it gets no room in scope_1177."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Video 6.06s. Clerk holds 'Send a free gift secretly' sign; logo shown at 00:04.8 to 00:06.1; no CTA button in frames; legal line includes 'Scan QR code' and 'Max 1 bar p/mobile number'."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Video 10.01s. Headline 'Send a free gift secretly to someone special' from 00:01.0; on-screen 'Search Cadbury Secret Santa'; no product shown."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer (not this case's brand). Copy: 'Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door.' CTA 'Shop Now'. Its outcome is a paid chocolate gift order, not a confirmed claim, so it cannot set a claim target."
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Lindt peer delivery in scope_1176 (not a case scope). Spend $895.70, 1710 engagement_interaction counts (outcome-report_4403, reported 2026-12-03). The event has no qualifying outcome and the window is 2026-11-19 to 2026-12-02, so it cannot set a target for confirmed claims."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "Peer engagement count for delivery_2096: engagement_interaction 1710, no qualifying outcome. Not comparable with confirmed free-gift claims."
+   }
+  ],
+  "rationale": "Fund ad_21 in scope_1177 at $135, the full budget and scope cap. It has 126 confirmed claims at $8.03 each and 4.0% rejected eligible-area claims, under the 8% limit. The Lindt peer delivery_2096 measures engagement, not confirmed claims, so it cannot set the engagement target."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 371,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2202,
+   "stop_reason": "tool_use",
+   "seconds": 2.11,
+   "request_id": "req_011ChxMicsztJuRgLkjjmcBv",
+   "cost_usd": 0.000544
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1273,
+   "cache_read_input_tokens": 10515,
+   "cache_creation_input_tokens": 5752,
+   "stop_reason": "tool_use",
+   "seconds": 5.93,
+   "request_id": "req_011ChxMimvxYvP7v17UKH7HA",
+   "cost_usd": 0.001461
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4398,
+   "cache_read_input_tokens": 16267,
+   "cache_creation_input_tokens": 1990,
+   "stop_reason": "end_turn",
+   "seconds": 19.19,
+   "request_id": "req_011ChxMjDFDrXFXP87a6L3dE",
+   "cost_usd": 0.002611
+  }
+ ],
+ "seconds": 27.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "spend_usd": 1011.24,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 400
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "spend_usd": 1011.24,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 468
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "closing call to action",
+    "proposed_change": "Add the on-screen line \"Scan the QR code at a poster to claim your free bar\" over the final logo frames, and set the ad's CTA text to match.",
+    "reference": "Frames 00:05.0 to 00:06.1 show only the Cadbury Secret Santa logo on the shutter; the QR instruction appears only in the small legal line.",
+    "reason": "The Lindt peer copy leads with a clear action and a 'Shop Now' CTA. The Cadbury ad shows no CTA in any frame and no visible next step, while the claim requires scanning a poster QR code. Test the wording; fund changes only on confirmed claims.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_229",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-13."
+   },
+   {
+    "source_id": "scope_1177",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_1178",
+    "detail": "West Midlands scope, ineligible. Delivery_2095 (ad_23, 216 confirmed claims) is excluded from funding and used as evidence only."
+   },
+   {
+    "source_id": "delivery_2093",
+    "detail": "ad_21 in scope_1177: spend $1011.24, 810 clicks, 1044 interactions, 15282 video starts."
+   },
+   {
+    "source_id": "outcome-report_4397",
+    "detail": "Greater London ad_21: 126 qualifying outcomes (reported 2026-12-05)."
+   },
+   {
+    "source_id": "secondary-report_2143",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 16 of 400 over 3 days."
+   },
+   {
+    "source_id": "delivery_2094",
+    "detail": "ad_23 in scope_1177: spend $1011.24, 1379 clicks, 1946 interactions, 24201 video starts. Same scope, lower claim efficiency than ad_21."
+   },
+   {
+    "source_id": "outcome-report_4399",
+    "detail": "Greater London ad_23: 90 qualifying outcomes (reported 2026-12-05)."
+   },
+   {
+    "source_id": "secondary-report_2144",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 27 of 468 over 3 days."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Video 6.06s. Clerk holds 'Send a free gift secretly' sign; logo shown at 00:04.8 to 00:06.1; no CTA button in frames; legal line includes 'Scan QR code' and 'Max 1 bar p/mobile number'."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Video 10.01s. Headline 'Send a free gift secretly to someone special' from 00:01.0; on-screen 'Search Cadbury Secret Santa'; no product shown."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer (not this case's brand). Copy: 'Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door.' CTA 'Shop Now'. Its outcome is a paid chocolate gift order, not a confirmed claim, so it cannot set a claim target."
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Lindt peer delivery in scope_1176 (not a case scope). Spend $895.70, 1710 engagement_interaction counts (outcome-report_4403, reported 2026-12-03). The event has no qualifying outcome and the window is 2026-11-19 to 2026-12-02, so it cannot set a target for confirmed claims."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "Peer engagement count for delivery_2096: engagement_interaction 1710, no qualifying outcome. Not comparable with confirmed free-gift claims."
+   }
+  ],
+  "rationale": "Fund ad_21 in scope_1177 at $135, the full budget and scope cap. It has 126 confirmed claims at $8.03 each and 4.0% rejected eligible-area claims, under the 8% limit. The Lindt peer delivery_2096 measures engagement, not confirmed claims, so it cannot set the engagement target."
+ }
+}

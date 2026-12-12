@@ -1,0 +1,414 @@
+{
+ "case_id": "case_193",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2078 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 677,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2078"
+   },
+   "result_chars": 640,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 1731,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2075"
+   },
+   "result_chars": 1136,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2052,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4360"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2128"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1889,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2078"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2075"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4360"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2128"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_105"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_1164",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "layout of the still",
+    "proposed_change": "Make a CHAGEE version that arranges the Da Hong Pao tiramisu cup, the matcha tiramisu cup and a third drink in a triangle composition, with one short headline word above them. Keep the CTA-free copy line and the CHAGEE logo.",
+    "reference": "Peer ad_105 image: three drinks arranged in a triangle composition under one blue script headline word 'Mint', with the copy 'Triple Mint Joy' describing a trio of drinks.",
+    "reason": "The peer uses one headline word and a three-drink trio layout. Adapting that layout to the two featured tiramisu teas plus a third drink could show the lineup faster. Test it against the current still on fulfilled featured-drink orders before changing spend.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_193",
+    "detail": "Request: fulfilled paid featured tiramisu drink orders, cost per outcome objective, $135 budget, paid pickup cancellation rate must be at or below 8%."
+   },
+   {
+    "source_id": "scope_1164",
+    "detail": "Only eligible scope with a $135 scope cap; Los Angeles, Facebook feed, iOS, en-US."
+   },
+   {
+    "source_id": "delivery_2075",
+    "detail": "ad_102 in scope_1164: spend $596.32, 152 qualifying outcomes, cost per outcome $3.92, 299 featured_drink_order_placed in funnel."
+   },
+   {
+    "source_id": "outcome-report_4360",
+    "detail": "Qualifying count 152 for delivery_2075 (fulfilled_paid_featured_tiramisu_drink_order), reported 2026-07-18, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2128",
+    "detail": "ad_102 in scope_1164: paid_pickup_cancellation_rate 13/299 = 4.35% over 3 days, reported 2026-07-20, meets the 8% limit."
+   },
+   {
+    "source_id": "delivery_2076",
+    "detail": "ad_101 in scope_1164: 120 qualifying outcomes at $596.32 spend, cost per outcome $4.97 (outcome-report_4362, secondary-report_2129 at 24/432 = 5.56%). Passes the limit but costs more per order than ad_102, so it takes no allocation."
+   },
+   {
+    "source_id": "delivery_2078",
+    "detail": "Requested reference extract: ad_102 in ineligible scope_1163, spend $563.20, 1408 outbound clicks only. No qualifying outcome (unavailable) and no secondary result, so it cannot support a booking or a target."
+   },
+   {
+    "source_id": "outcome-report_4366",
+    "detail": "Outbound click count 1408 for delivery_2078; a funnel step, not the qualifying outcome."
+   },
+   {
+    "source_id": "scope_1163",
+    "detail": "Los Angeles scope with eligible = 0; not fundable."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Gong cha Vietnam peer creative: trio of mint drinks in a triangle composition with the headline 'Mint'; used only as a creative idea."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Peer delivery in Ho Chi Minh City, Instagram Reels, Vietnamese language; outcome is fulfilled mint pickup orders with next_step_started only as a tracked step; not comparable to this case's audience, platform or measurement, so not used as an engagement target."
+   }
+  ],
+  "rationale": "Fund ad_102 in scope_1164 at $135, the scope cap and full budget. Its 152 confirmed fulfilled featured orders cost $3.92 each, and cancellations are 4.35% (13/299), under the 8% limit. The reference extract delivery_2078 sits in an ineligible scope with no qualifying count, and the peer is not comparable, so neither sets the target."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 608,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2472,
+   "stop_reason": "tool_use",
+   "seconds": 3.18,
+   "request_id": "req_011ChxMedDUcsrFXRN69R6qX",
+   "cost_usd": 0.000697
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 949,
+   "cache_read_input_tokens": 10785,
+   "cache_creation_input_tokens": 3168,
+   "stop_reason": "tool_use",
+   "seconds": 4.93,
+   "request_id": "req_011ChxMernYx3iQWBwky7FJW",
+   "cost_usd": 0.000979
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2815,
+   "cache_read_input_tokens": 13953,
+   "cache_creation_input_tokens": 2000,
+   "stop_reason": "end_turn",
+   "seconds": 13.11,
+   "request_id": "req_011ChxMfDrKb6HKJk6fZACPw",
+   "cost_usd": 0.001797
+  }
+ ],
+ "seconds": 21.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "spend_usd": 596.32,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 432
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "spend_usd": 596.32,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 13,
+     "denominator": 299
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "layout of the still",
+    "proposed_change": "Make a CHAGEE version that arranges the Da Hong Pao tiramisu cup, the matcha tiramisu cup and a third drink in a triangle composition, with one short headline word above them. Keep the CTA-free copy line and the CHAGEE logo.",
+    "reference": "Peer ad_105 image: three drinks arranged in a triangle composition under one blue script headline word 'Mint', with the copy 'Triple Mint Joy' describing a trio of drinks.",
+    "reason": "The peer uses one headline word and a three-drink trio layout. Adapting that layout to the two featured tiramisu teas plus a third drink could show the lineup faster. Test it against the current still on fulfilled featured-drink orders before changing spend.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_193",
+    "detail": "$135 budget, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_1164",
+    "detail": "Eligible placement in Los Angeles (Facebook facebook_feed, iOS). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2075",
+    "detail": "ad_102 in scope_1164: spend $596.32, 152 qualifying outcomes, cost per outcome $3.92, 299 featured_drink_order_placed in funnel."
+   },
+   {
+    "source_id": "outcome-report_4360",
+    "detail": "Los Angeles ad_102: 152 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_2128",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 13 of 299 over 3 days."
+   },
+   {
+    "source_id": "delivery_2076",
+    "detail": "ad_101 in scope_1164: 120 qualifying outcomes at $596.32 spend, cost per outcome $4.97 (outcome-report_4362, secondary-report_2129 at 24/432 = 5.56%). Passes the limit but costs more per order than ad_102, so it takes no allocation."
+   },
+   {
+    "source_id": "delivery_2078",
+    "detail": "Requested reference extract: ad_102 in ineligible scope_1163, spend $563.20, 1408 outbound clicks only. No qualifying outcome (unavailable) and no secondary result, so it cannot support a booking or a target."
+   },
+   {
+    "source_id": "outcome-report_4366",
+    "detail": "Outbound click count 1408 for delivery_2078; a funnel step, not the qualifying outcome."
+   },
+   {
+    "source_id": "scope_1163",
+    "detail": "Los Angeles scope with eligible = 0; not fundable."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Gong cha Vietnam peer creative: trio of mint drinks in a triangle composition with the headline 'Mint'; used only as a creative idea."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Peer delivery in Ho Chi Minh City, Instagram Reels, Vietnamese language; outcome is fulfilled mint pickup orders with next_step_started only as a tracked step; not comparable to this case's audience, platform or measurement, so not used as an engagement target."
+   },
+   {
+    "source_id": "outcome-report_4362",
+    "detail": "Los Angeles ad_101: 120 qualifying outcomes (reported 2026-07-18)."
+   },
+   {
+    "source_id": "secondary-report_2129",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 24 of 432 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_102 in scope_1164 at $135, the scope cap and full budget. Its 152 confirmed fulfilled featured orders cost $3.92 each, and cancellations are 4.35% (13/299), under the 8% limit. The reference extract delivery_2078 sits in an ineligible scope with no qualifying count, and the peer is not comparable, so neither sets the target."
+ }
+}

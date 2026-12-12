@@ -1,0 +1,589 @@
+{
+ "case_id": "case_596",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_596"
+   },
+   "result_chars": 4568,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_577"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_578"
+   },
+   "result_chars": 1004,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 5902,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1210"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1212"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1214"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ab-test_596"
+   },
+   "result_chars": 38,
+   "error": "unknown source ab-test_596"
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "case_596"
+   },
+   "result_chars": 35,
+   "error": "unknown source case_596"
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_162"
+   },
+   "result_chars": 300,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_596"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_577"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_578"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_156"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1210"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1212"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1214"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ab-test_596"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "case_596"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_162"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_162",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption: arm_02 (ad_156) adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence; arm_01 (ad_41) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Media",
+     "Original body copy",
+     "California eligible audience (scope_162)",
+     "Facebook feed channel",
+     "Delivery dates"
+    ],
+    "finding": "The pooled challenger figure ($3.47 per outcome, 168 outcomes on $582.48) includes ineligible scope_164 (delivery_579: 128 outcomes on $233.04, 9.52% return, not eligible). Within eligible scope_162, arm_01 ad_41 (delivery_577) cost $7.28 per outcome on 80 outcomes and $349.44 vs $582.48 spend, return 8.7% (48/552), within the 10% limit. Arm_02 ad_156 (delivery_578) cost $8.74 per outcome on 40 outcomes, return 8.0% (48/600), within the limit. The caption did not lower cost in the eligible scope, so no caption gain carries forward. Household overlap from the legacy CRM mapping (arm_01 refill block) and the opt-in-only first treatment delivery (arm_02) mean the test cannot isolate household-level effects, so the result is not clean enough to carry the gain forward.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 original first sentence",
+     "B: ad_156 caption-added opening"
+    ],
+    "varied": [
+     "Caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "Eligible California scope_162 audience only (exclude scope_164 and ineligible households)",
+     "Facebook feed iOS mobile 25-34 targeting",
+     "Video media fold8-keep-group-chats",
+     "CTA Learn More",
+     "Offer and RCS claim",
+     "Delivery dates and spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Randomize at household level with a clean CRM mapping and no household in both arms (verify overlap is zero before launch). Switch to B only if cost per retained eligible Fold8 switcher order is lower than A's and the 7-day eligible Fold8 return rate stays at or below 10% once outcomes and returns settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Outcome and secondary reports for the existing deliveries are final at cutoff; a rerun cannot settle before the 2026-03-30 decision deadline, so today's booking stays on ad_41."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_596",
+    "detail": "Completed comparison: arm_01 (ad_41, delivery_577) and arm_02 (ad_156, delivery_578 plus delivery_579). Pooled arm_02 includes ineligible scope_164; household-overlap and opt-in-only caveats stated in assignment_method."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "ad_41 in scope_162: spend 582.48 pooled for ad_41 across deliveries; 80 qualifying outcomes, cost per outcome 7.28, secondary 48/552 (8.7%)."
+   },
+   {
+    "source_id": "delivery_578",
+    "detail": "ad_156 in scope_162: spend $349.44, 40 qualifying outcomes, cost per outcome $8.74, secondary 48/600 (8.0%)."
+   },
+   {
+    "source_id": "delivery_579",
+    "detail": "ad_156 in ineligible scope_164: spend $233.04, 128 outcomes, 32/336 (9.52%). Excluded from the eligible booking decision."
+   },
+   {
+    "source_id": "outcome-report_1210",
+    "detail": "ad_41 / delivery_577 retained_eligible_fold8_switcher_order count 80, reported 2026-03-14, final (settles_on null), no measurement definition published."
+   },
+   {
+    "source_id": "outcome-report_1212",
+    "detail": "ad_156 / delivery_578 retained_eligible_fold8_switcher_order count 40, reported 2026-03-14, final, no measurement definition published."
+   },
+   {
+    "source_id": "outcome-report_1214",
+    "detail": "ad_156 / delivery_579 count 128 in ineligible scope_164, reported 2026-03-14, final."
+   },
+   {
+    "source_id": "secondary-report_668",
+    "detail": "ad_41 / delivery_577 eligible_fold8_return_rate 48/552 = 8.7%, reported 2026-03-17, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_669",
+    "detail": "ad_156 / delivery_578 eligible_fold8_return_rate 48/600 = 8.0%, reported 2026-03-17, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_670",
+    "detail": "ad_156 / delivery_579 (scope_164, ineligible) 32/336 = 9.52%, evidence only."
+   },
+   {
+    "source_id": "scope_162",
+    "detail": "California eligible scope for the Fold8 switcher audience, max spend 160.0; the only fundable scope."
+   },
+   {
+    "source_id": "scope_164",
+    "detail": "Open prospecting outside the assigned eligibility cohort, eligible = 0; evidence only."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Original group-chat video copy without the added caption; creative card shows RCS claim and product close from 00:13.0."
+   },
+   {
+    "source_id": "ad_156",
+    "detail": "Same video with caption 'See what happens to your group chats when you switch to the Fold8.' added before the original first sentence."
+   }
+  ],
+  "rationale": "Book ad_41 at $160 in eligible California scope_162. It costs $7.28 per retained switcher order versus $8.74 for the caption version, and both pass the 10% return limit at 8.7% and 8.0%. The pooled $3.47 challenger figure comes from ineligible scope_164, so no caption gain carries forward; rerun with clean household mapping."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 442,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2606,
+   "stop_reason": "tool_use",
+   "seconds": 1.93,
+   "request_id": "req_011ChxNVfXFWHU35o1XFtzfY",
+   "cost_usd": 0.00063
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1103,
+   "cache_read_input_tokens": 10919,
+   "cache_creation_input_tokens": 8050,
+   "stop_reason": "tool_use",
+   "seconds": 4.95,
+   "request_id": "req_011ChxNVon6KBoTChfqnTqwm",
+   "cost_usd": 0.001667
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 171,
+   "cache_read_input_tokens": 18969,
+   "cache_creation_input_tokens": 1502,
+   "stop_reason": "tool_use",
+   "seconds": 1.72,
+   "request_id": "req_011ChxNWAyYhuk3iXY9XCdQV",
+   "cost_usd": 0.000463
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4414,
+   "cache_read_input_tokens": 20471,
+   "cache_creation_input_tokens": 364,
+   "stop_reason": "end_turn",
+   "seconds": 18.6,
+   "request_id": "req_011ChxNWJHb5aRJ3BoARmQd8",
+   "cost_usd": 0.002457
+  }
+ ],
+ "seconds": 27.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 349.44,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 600
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 552
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption: arm_02 (ad_156) adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence; arm_01 (ad_41) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Media",
+     "Original body copy",
+     "California eligible audience (scope_162)",
+     "Facebook feed channel",
+     "Delivery dates"
+    ],
+    "finding": "The pooled challenger figure ($3.47 per outcome, 168 outcomes on $582.48) includes ineligible scope_164 (delivery_579: 128 outcomes on $233.04, 9.52% return, not eligible). Within eligible scope_162, arm_01 ad_41 (delivery_577) cost $7.28 per outcome on 80 outcomes and $349.44 vs $582.48 spend, return 8.7% (48/552), within the 10% limit. Arm_02 ad_156 (delivery_578) cost $8.74 per outcome on 40 outcomes, return 8.0% (48/600), within the limit. The caption did not lower cost in the eligible scope, so no caption gain carries forward. Household overlap from the legacy CRM mapping (arm_01 refill block) and the opt-in-only first treatment delivery (arm_02) mean the test cannot isolate household-level effects, so the result is not clean enough to carry the gain forward."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 original first sentence",
+     "B: ad_156 caption-added opening"
+    ],
+    "varied": [
+     "Caption line before the original first sentence"
+    ],
+    "held_fixed": [
+     "Eligible California scope_162 audience only (exclude scope_164 and ineligible households)",
+     "Facebook feed iOS mobile 25-34 targeting",
+     "Video media fold8-keep-group-chats",
+     "CTA Learn More",
+     "Offer and RCS claim",
+     "Delivery dates and spend per arm"
+    ],
+    "decision_rule": "Randomize at household level with a clean CRM mapping and no household in both arms (verify overlap is zero before launch). Switch to B only if cost per retained eligible Fold8 switcher order is lower than A's and the 7-day eligible Fold8 return rate stays at or below 10% once outcomes and returns settle. Otherwise keep A.",
+    "timing_note": "Outcome and secondary reports for the existing deliveries are final at cutoff; a rerun cannot settle before the 2026-03-30 decision deadline, so today's booking stays on ad_41."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_596",
+    "detail": "Completed comparison: arm_01 (ad_41, delivery_577) and arm_02 (ad_156, delivery_578 plus delivery_579). Pooled arm_02 includes ineligible scope_164; household-overlap and opt-in-only caveats stated in assignment_method."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "ad_41 in scope_162: spend 582.48 pooled for ad_41 across deliveries; 80 qualifying outcomes, cost per outcome 7.28, secondary 48/552 (8.7%)."
+   },
+   {
+    "source_id": "delivery_578",
+    "detail": "ad_156 in scope_162: spend $349.44, 40 qualifying outcomes, cost per outcome $8.74, secondary 48/600 (8.0%)."
+   },
+   {
+    "source_id": "delivery_579",
+    "detail": "ad_156 in ineligible scope_164: spend $233.04, 128 outcomes, 32/336 (9.52%). Excluded from the eligible booking decision."
+   },
+   {
+    "source_id": "outcome-report_1210",
+    "detail": "California ad_41: 80 qualifying outcomes (reported 2026-03-14)."
+   },
+   {
+    "source_id": "outcome-report_1212",
+    "detail": "California ad_156: 40 qualifying outcomes (reported 2026-03-14)."
+   },
+   {
+    "source_id": "outcome-report_1214",
+    "detail": "ad_156 / delivery_579 count 128 in ineligible scope_164, reported 2026-03-14, final."
+   },
+   {
+    "source_id": "secondary-report_668",
+    "detail": "California ad_41 eligible_fold8_return_rate: 48 of 552 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_669",
+    "detail": "California ad_156 eligible_fold8_return_rate: 48 of 600 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_670",
+    "detail": "ad_156 / delivery_579 (scope_164, ineligible) 32/336 = 9.52%, evidence only."
+   },
+   {
+    "source_id": "scope_162",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_164",
+    "detail": "Open prospecting outside the assigned eligibility cohort, eligible = 0; evidence only."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Original group-chat video copy without the added caption; creative card shows RCS claim and product close from 00:13.0."
+   },
+   {
+    "source_id": "ad_156",
+    "detail": "Same video with caption 'See what happens to your group chats when you switch to the Fold8.' added before the original first sentence."
+   },
+   {
+    "source_id": "case_596",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-27."
+   }
+  ],
+  "rationale": "Book ad_41 at $160 in eligible California scope_162. It costs $7.28 per retained switcher order versus $8.74 for the caption version, and both pass the 10% return limit at 8.7% and 8.0%. The pooled $3.47 challenger figure comes from ineligible scope_164, so no caption gain carries forward; rerun with clean household mapping."
+ }
+}

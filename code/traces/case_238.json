@@ -1,0 +1,288 @@
+{
+ "case_id": "case_238",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2035"
+   },
+   "result_chars": 273,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1058"
+   },
+   "result_chars": 194,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2035"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1058"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_444",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_238",
+    "detail": "Request: $130 remaining budget, cost per fulfilled first app order, 9-outcome minimum for unproven options, 7-day uninstall rate <= 10%, decision deadline 2026-10-18."
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Only eligible scope (Colorado, Google Display, iOS mobile); scope cap $130."
+   },
+   {
+    "source_id": "delivery_989",
+    "detail": "ad_97 delivery in scope_444: $120.13 spend, 20 qualifying outcomes, 5/69 uninstalls (7.25%)."
+   },
+   {
+    "source_id": "outcome-report_2035",
+    "detail": "ad_97 final reconciled count of 20 unique qualifying outcomes, reported 2026-10-13, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1058",
+    "detail": "ad_97 seven-day uninstall report 5 of 69 (7.25%), reported 2026-10-13, passes the 10% limit, no pending settlement."
+   },
+   {
+    "source_id": "delivery_990",
+    "detail": "ad_98 delivery in scope_444: $120.13 spend, 11 qualifying outcomes, 7/88 uninstalls (7.95%), confirmed."
+   },
+   {
+    "source_id": "outcome-report_2033",
+    "detail": "ad_98 confirmed qualifying outcome count of 11; meets the 9-outcome proof threshold."
+   },
+   {
+    "source_id": "secondary-report_1059",
+    "detail": "ad_98 seven-day uninstall report 7 of 88 (7.95%), passes the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_95",
+    "detail": "ad_98 ceiling of $65 in scope_444, effective 2026-10-13 and in effect at cutoff."
+   }
+  ],
+  "rationale": "Fund ad_97 with the full $130. It delivered $6.01 per confirmed fulfilled first order, versus $10.92 for ad_98, and its 7.25% seven-day uninstall rate passes the 10% limit. Ad_98 is also capped at $65, so it would be the second choice."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 635,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1764,
+   "stop_reason": "tool_use",
+   "seconds": 3.26,
+   "request_id": "req_011ChxMjbkZakjKqPdKkBUCR",
+   "cost_usd": 0.000622
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1196,
+   "cache_read_input_tokens": 10077,
+   "cache_creation_input_tokens": 892,
+   "stop_reason": "end_turn",
+   "seconds": 5.61,
+   "request_id": "req_011ChxMjqdyuScHLtgBXu1UL",
+   "cost_usd": 0.00081
+  }
+ ],
+ "seconds": 8.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 69
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 88
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_238",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Eligible placement in Colorado (Google Ads google_display, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_989",
+    "detail": "ad_97 delivery in scope_444: $120.13 spend, 20 qualifying outcomes, 5/69 uninstalls (7.25%)."
+   },
+   {
+    "source_id": "outcome-report_2035",
+    "detail": "Colorado ad_97: 20 qualifying outcomes (reported 2026-10-13)."
+   },
+   {
+    "source_id": "secondary-report_1058",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 5 of 69 over 7 days."
+   },
+   {
+    "source_id": "delivery_990",
+    "detail": "ad_98 delivery in scope_444: $120.13 spend, 11 qualifying outcomes, 7/88 uninstalls (7.95%), confirmed."
+   },
+   {
+    "source_id": "outcome-report_2033",
+    "detail": "Colorado ad_98: 11 qualifying outcomes (reported 2026-10-07)."
+   },
+   {
+    "source_id": "secondary-report_1059",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 7 of 88 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_95",
+    "detail": "ad_98 in Colorado capped at $65. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_97 with the full $130. It delivered $6.01 per confirmed fulfilled first order, versus $10.92 for ad_98, and its 7.25% seven-day uninstall rate passes the 10% limit. Ad_98 is also capped at $65, so it would be the second choice."
+ }
+}

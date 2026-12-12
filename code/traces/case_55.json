@@ -1,0 +1,399 @@
+{
+ "case_id": "case_55",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1661"
+   },
+   "result_chars": 272,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_828"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1806,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_72"
+   },
+   "result_chars": 227,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1661"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_828"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_46"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_72"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_338",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "copy and CTA",
+    "proposed_change": "Test a download-first version of ad_46 that names the guide download, for example 'Download the NVIDIA DGX AI factory guide for capacity and cost planning', with the CTA 'Download' in place of 'Learn more'. Keep the same image.",
+    "reference": "Current ad_46 copy reads 'Read the NVIDIA DGX guide for an overview' with CTA 'Learn more'. The ad_47 copy uses 'Download the NVIDIA DGX guide' with CTA 'Download'.",
+    "reason": "The settled count for ad_46 is zero unique confirmed downloads from 1,558 clicks, so the current wording is not converting. The Download CTA is the only text difference from the ad that has 60 confirmed downloads.",
+    "source_id": "outcome-report_1661"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_46 current overview copy with Learn more CTA",
+     "B: download-first copy with Download CTA"
+    ],
+    "varied": [
+     "ad copy and CTA"
+    ],
+    "held_fixed": [
+     "Image media/nvidia/ai-factory-build-1713723466935127.jpg",
+     "scope_338 Northeast infrastructure audience",
+     "Facebook feed mobile iOS placement",
+     "en-US language",
+     "delivery dates",
+     "equal spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if B's cost per unique confirmed download is below ad_47's $5.28 and its failed guide delivery rate stays at or below 8% after both arms settle. Keep ad_47 if neither arm beats $5.28 at or below the 8% limit.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Run after the decision on 2026-08-22 only if the ad_46 settled count stays at zero. The request gives no test price or spend per arm, so no cost check is made here."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_55",
+    "detail": "Request as_of 2026-08-19, success event unique confirmed AI factory guide download, secondary failed_guide_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "scope_338",
+    "detail": "Eligible Northeast scope with a $120 scope cap. ad_47 is booked to $60 here; ad_46 has no passing primary outcome."
+   },
+   {
+    "source_id": "scope_339",
+    "detail": "West Coast scope marked ineligible. ad_46 delivery_830 has 10 confirmed outcomes at $13.34 each there, but it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_1661",
+    "detail": "Final count of 0 unique confirmed downloads for ad_46 on delivery_828 in scope_338, reported 2026-08-19, no settlement date. This is the settled zero that triggers the follow-up test."
+   },
+   {
+    "source_id": "delivery_828",
+    "detail": "ad_46 delivery in scope_338: $266.90 spend, 36,034 impressions, 1,558 clicks."
+   },
+   {
+    "source_id": "secondary-report_897",
+    "detail": "ad_46 failed guide delivery 40/725 = 5.52%, confirmed and within the 8% limit. This does not offset the zero outcome count."
+   },
+   {
+    "source_id": "outcome-report_1659",
+    "detail": "ad_47 in scope_338 has 60 confirmed unique downloads on delivery_829, at $316.95 spend and $5.28 per download."
+   },
+   {
+    "source_id": "secondary-report_898",
+    "detail": "ad_47 failed guide delivery 30/565 = 5.31%, confirmed and within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_72",
+    "detail": "ad_47 in scope_338 is capped at $60, effective 2026-08-18 and in effect at the cutoff. The $60 remaining scope room is not allocated."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative card: no legible NVIDIA or DGX branding in the image. Supplied copy is 'Read the NVIDIA DGX guide for an overview' with CTA 'Learn more'."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Copy 'Download the NVIDIA DGX guide' with CTA 'Download'. Used as the comparison point for the ad_46 test."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in scope_338, its $60 ad limit and the scope room that remains. It has 60 confirmed downloads at $5.28 each and 5.31% failed delivery, within the 8% limit. ad_46 has a settled zero from 1,558 clicks, so it is not funded and a download-first copy test is proposed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 839,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2212,
+   "stop_reason": "tool_use",
+   "seconds": 4.12,
+   "request_id": "req_011ChxMMjLbuMw6KY6z5pp9o",
+   "cost_usd": 0.00078
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2866,
+   "cache_read_input_tokens": 10525,
+   "cache_creation_input_tokens": 1943,
+   "stop_reason": "end_turn",
+   "seconds": 12.16,
+   "request_id": "req_011ChxMN2wWqFtZm2Z4sfyBX",
+   "cost_usd": 0.001781
+  }
+ ],
+ "seconds": 16.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 266.9,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 725
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 316.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 565
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "copy and CTA",
+    "proposed_change": "Test a download-first version of ad_46 that names the guide download, for example 'Download the NVIDIA DGX AI factory guide for capacity and cost planning', with the CTA 'Download' in place of 'Learn more'. Keep the same image.",
+    "reference": "Current ad_46 copy reads 'Read the NVIDIA DGX guide for an overview' with CTA 'Learn more'. The ad_47 copy uses 'Download the NVIDIA DGX guide' with CTA 'Download'.",
+    "reason": "The settled count for ad_46 is zero unique confirmed downloads from 1,558 clicks, so the current wording is not converting. The Download CTA is the only text difference from the ad that has 60 confirmed downloads.",
+    "source_id": "outcome-report_1661"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_46 current overview copy with Learn more CTA",
+     "B: download-first copy with Download CTA"
+    ],
+    "varied": [
+     "ad copy and CTA"
+    ],
+    "held_fixed": [
+     "Image media/nvidia/ai-factory-build-1713723466935127.jpg",
+     "scope_338 Northeast infrastructure audience",
+     "Facebook feed mobile iOS placement",
+     "en-US language",
+     "delivery dates",
+     "equal spend per arm"
+    ],
+    "decision_rule": "Switch to B only if B's cost per unique confirmed download is below ad_47's $5.28 and its failed guide delivery rate stays at or below 8% after both arms settle. Keep ad_47 if neither arm beats $5.28 at or below the 8% limit.",
+    "timing_note": "Run after the decision on 2026-08-22 only if the ad_46 settled count stays at zero. The request gives no test price or spend per arm, so no cost check is made here."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_55",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-19."
+   },
+   {
+    "source_id": "scope_338",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_339",
+    "detail": "West Coast scope marked ineligible. ad_46 delivery_830 has 10 confirmed outcomes at $13.34 each there, but it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_1661",
+    "detail": "Northeast ad_46: 0 qualifying outcomes (reported 2026-08-19)."
+   },
+   {
+    "source_id": "delivery_828",
+    "detail": "ad_46 delivery in scope_338: $266.90 spend, 36,034 impressions, 1,558 clicks."
+   },
+   {
+    "source_id": "secondary-report_897",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 40 of 725 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1659",
+    "detail": "Northeast ad_47: 60 qualifying outcomes (reported 2026-08-11)."
+   },
+   {
+    "source_id": "secondary-report_898",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 30 of 565 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_72",
+    "detail": "ad_47 in Northeast capped at $60. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative card: no legible NVIDIA or DGX branding in the image. Supplied copy is 'Read the NVIDIA DGX guide for an overview' with CTA 'Learn more'."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Copy 'Download the NVIDIA DGX guide' with CTA 'Download'. Used as the comparison point for the ad_46 test."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in scope_338, its $60 ad limit and the scope room that remains. It has 60 confirmed downloads at $5.28 each and 5.31% failed delivery, within the 8% limit. ad_46 has a settled zero from 1,558 clicks, so it is not funded and a download-first copy test is proposed."
+ }
+}

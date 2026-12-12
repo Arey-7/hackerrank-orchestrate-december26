@@ -1,0 +1,490 @@
+{
+ "case_id": "case_438",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_163",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_438"
+   },
+   "result_chars": 3817,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_695"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1262"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_603"
+   },
+   "result_chars": 1016,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_163"
+   },
+   "result_chars": 238,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result_chars": 189,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_438"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_695"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1262"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_603"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_163"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_58"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_163",
+    "scope_id": "scope_179",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opener 'Open the preview and check both publishing destinations.' in the US Eastern booking, and test it alone against the same copy without that opener.",
+    "reference": "Ad copy line 1: 'Open the preview and check both publishing destinations.'; CTA 'Learn More' is the same in both test arms.",
+    "reason": "The completed test changed the opener and the CTA together, so the lift cannot be credited to either edit. Isolating the opener shows whether it is the driver.",
+    "source_id": "ab-test_438"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_438",
+    "arms": [
+     "arm_01 (ad_58, control)",
+     "arm_02 (ad_163, treatment)"
+    ],
+    "varied": [
+     "Opening line added to ad copy",
+     "CTA changed from 'Schedule a test post' to 'Learn More' (two edits, not isolated)"
+    ],
+    "held_fixed": [
+     "US Eastern audience eligibility",
+     "Platform and placement (workspace_home_prompt)",
+     "Delivery date 2025-09-29",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Arm spend $597.9"
+    ],
+    "finding": "Arm_02 (ad_163) pooled 156 confirmed cross-posts at $3.83 each on $597.9 (outcome-report_1262, delivery_603). Arm_01 (ad_58) had 72 at $8.30 each on $597.9 (outcome-report_1260, delivery_602). Both passed the secondary limit: ad_163 72/666 = 10.81% (secondary-report_695), ad_58 60/534 = 11.24% (secondary-report_694), both at or below 12%. Both changes shipped together, so the result credits the full edited ad, not a single creative element.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_163 current copy (opener kept, CTA 'Learn More')",
+     "B: ad_163 with opener removed (CTA 'Learn More' kept)"
+    ],
+    "varied": [
+     "Presence of the opening line 'Open the preview and check both publishing destinations.'"
+    ],
+    "held_fixed": [
+     "US Eastern audience (scope_179)",
+     "workspace_home_prompt placement, desktop web en-US",
+     "Ad body copy and CTA",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Keep the opener if arm A has a lower cost per first confirmed two-channel cross-post than arm B and arm A's two-channel publication failure rate stays at or below 12% once both arms settle. If B is equal or cheaper, the opener is not the driver and the CTA or other copy must be tested next.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The completed test's deliveries ran 2025-09-29, outcomes reported 2025-10-02, and the secondary result reported 2025-10-09 (about 10 days). A new test cannot settle before the 2026-04-13 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_438",
+    "detail": "Two-arm test in US Eastern. Arm B (ad_163) changed the opener and the CTA together; both arms ran 2025-09-29 with equal spend of $597.9."
+   },
+   {
+    "source_id": "delivery_603",
+    "detail": "ad_163 in scope_179: 156 confirmed cross-posts, $3.83 each, secondary 72/666 = 10.81%."
+   },
+   {
+    "source_id": "delivery_602",
+    "detail": "ad_58 in scope_179: 72 confirmed cross-posts, $8.30 each, secondary 60/534 = 11.24%."
+   },
+   {
+    "source_id": "outcome-report_1262",
+    "detail": "Qualifying count of 156 for ad_163 (delivery_603), reported 2025-10-02, settled; no measurement definition given."
+   },
+   {
+    "source_id": "outcome-report_1260",
+    "detail": "Qualifying count of 72 for ad_58 (delivery_602), reported 2025-10-02, settled; no measurement definition given."
+   },
+   {
+    "source_id": "secondary-report_695",
+    "detail": "ad_163 two-channel publication failure: 72/666 = 10.81%, window 3 days, confirmed, meets <=12%."
+   },
+   {
+    "source_id": "secondary-report_694",
+    "detail": "ad_58 two-channel publication failure: 60/534 = 11.24%, window 3 days, confirmed, meets <=12%."
+   },
+   {
+    "source_id": "scope_179",
+    "detail": "Eligible US Eastern scope, scope cap $135; the only fundable scope in this case."
+   },
+   {
+    "source_id": "scope_180",
+    "detail": "US Pacific scope is ineligible (eligible=0), so it is evidence only and cannot be funded for repeat."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ad in ineligible scope_180 (delivery_604): 186 outcomes at $2.73 with 66/594 = 11.11% failures. Evidence only, not fundable here."
+   },
+   {
+    "source_id": "ad_163",
+    "detail": "Creative copy: 'Open the preview and check both publishing destinations.' opener, CTA 'Learn More'."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Creative copy: 'Schedule a test post' caption and CTA; control arm of ab-test_438."
+   }
+  ],
+  "rationale": "Fund ad_163 in US Eastern at $135, the full budget and scope cap. It has $3.83 per confirmed cross-post versus $8.30 for ad_58, and 10.81% failures, under the 12% limit. The completed test changed two elements, so the edit cannot be credited alone; US Pacific is ineligible, so repeat only after a test."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 704,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2057,
+   "stop_reason": "tool_use",
+   "seconds": 3.72,
+   "request_id": "req_011ChxNBKJKswx4uSXWKzjRE",
+   "cost_usd": 0.000693
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4172,
+   "cache_read_input_tokens": 10370,
+   "cache_creation_input_tokens": 3304,
+   "stop_reason": "end_turn",
+   "seconds": 18.01,
+   "request_id": "req_011ChxNBbDnhapqtqucthxzE",
+   "cost_usd": 0.002603
+  }
+ ],
+ "seconds": 21.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_163",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_163",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "spend_usd": 597.9,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 666
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "spend_usd": 597.9,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 11.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 534
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep the opener 'Open the preview and check both publishing destinations.' in the US Eastern booking, and test it alone against the same copy without that opener.",
+    "reference": "Ad copy line 1: 'Open the preview and check both publishing destinations.'; CTA 'Learn More' is the same in both test arms.",
+    "reason": "The completed test changed the opener and the CTA together, so the lift cannot be credited to either edit. Isolating the opener shows whether it is the driver.",
+    "source_id": "ab-test_438"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_438",
+    "arms": [
+     "arm_01 (ad_58, control)",
+     "arm_02 (ad_163, treatment)"
+    ],
+    "varied": [
+     "Opening line added to ad copy",
+     "CTA changed from 'Schedule a test post' to 'Learn More' (two edits, not isolated)"
+    ],
+    "held_fixed": [
+     "US Eastern audience eligibility",
+     "Platform and placement (workspace_home_prompt)",
+     "Delivery date 2025-09-29",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Arm spend $597.9"
+    ],
+    "finding": "Arm_02 (ad_163) pooled 156 confirmed cross-posts at $3.83 each on $597.9 (outcome-report_1262, delivery_603). Arm_01 (ad_58) had 72 at $8.30 each on $597.9 (outcome-report_1260, delivery_602). Both passed the secondary limit: ad_163 72/666 = 10.81% (secondary-report_695), ad_58 60/534 = 11.24% (secondary-report_694), both at or below 12%. Both changes shipped together, so the result credits the full edited ad, not a single creative element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_163 current copy (opener kept, CTA 'Learn More')",
+     "B: ad_163 with opener removed (CTA 'Learn More' kept)"
+    ],
+    "varied": [
+     "Presence of the opening line 'Open the preview and check both publishing destinations.'"
+    ],
+    "held_fixed": [
+     "US Eastern audience (scope_179)",
+     "workspace_home_prompt placement, desktop web en-US",
+     "Ad body copy and CTA",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Keep the opener if arm A has a lower cost per first confirmed two-channel cross-post than arm B and arm A's two-channel publication failure rate stays at or below 12% once both arms settle. If B is equal or cheaper, the opener is not the driver and the CTA or other copy must be tested next.",
+    "fits_deadline": false,
+    "timing_note": "The completed test's deliveries ran 2025-09-29, outcomes reported 2025-10-02, and the secondary result reported 2025-10-09 (about 10 days). A new test cannot settle before the 2026-04-13 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_438",
+    "detail": "Two-arm test in US Eastern. Arm B (ad_163) changed the opener and the CTA together; both arms ran 2025-09-29 with equal spend of $597.9."
+   },
+   {
+    "source_id": "delivery_603",
+    "detail": "ad_163 in scope_179: 156 confirmed cross-posts, $3.83 each, secondary 72/666 = 10.81%."
+   },
+   {
+    "source_id": "delivery_602",
+    "detail": "ad_58 in scope_179: 72 confirmed cross-posts, $8.30 each, secondary 60/534 = 11.24%."
+   },
+   {
+    "source_id": "outcome-report_1262",
+    "detail": "US Eastern ad_163: 156 qualifying outcomes (reported 2025-10-02)."
+   },
+   {
+    "source_id": "outcome-report_1260",
+    "detail": "US Eastern ad_58: 72 qualifying outcomes (reported 2025-10-02)."
+   },
+   {
+    "source_id": "secondary-report_695",
+    "detail": "US Eastern ad_163 two_channel_publication_failure_rate: 72 of 666 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_694",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 60 of 534 over 3 days."
+   },
+   {
+    "source_id": "scope_179",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_home_prompt, web). Spend cap $135."
+   },
+   {
+    "source_id": "scope_180",
+    "detail": "US Pacific scope is ineligible (eligible=0), so it is evidence only and cannot be funded for repeat."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ad in ineligible scope_180 (delivery_604): 186 outcomes at $2.73 with 66/594 = 11.11% failures. Evidence only, not fundable here."
+   },
+   {
+    "source_id": "ad_163",
+    "detail": "Creative copy: 'Open the preview and check both publishing destinations.' opener, CTA 'Learn More'."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Creative copy: 'Schedule a test post' caption and CTA; control arm of ab-test_438."
+   },
+   {
+    "source_id": "case_438",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-10."
+   }
+  ],
+  "rationale": "Fund ad_163 in US Eastern at $135, the full budget and scope cap. It has $3.83 per confirmed cross-post versus $8.30 for ad_58, and 10.81% failures, under the 12% limit. The completed test changed two elements, so the edit cannot be credited alone; US Pacific is ineligible, so repeat only after a test."
+ }
+}

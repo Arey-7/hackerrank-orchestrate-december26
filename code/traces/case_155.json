@@ -1,0 +1,456 @@
+{
+ "case_id": "case_155",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1872"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_989"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1874"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_990"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_920"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_921"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1871"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1873"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1877"
+   },
+   "result_chars": 222,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1872"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_989"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1874"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_990"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_920"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_921"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1871"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1873"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1877"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Departs from the baseline: neither candidate's return rate is confirmed on the paid, fulfilled population the client defined, so nothing is funded and the full $155 stays unallocated.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_123 Bose Sport Open Earbuds (Coastal Collection)",
+     "ad_124 QuietComfort Headphones (Coastal Collection)"
+    ],
+    "varied": [
+     "Ad creative and copy (product and headline)"
+    ],
+    "held_fixed": [
+     "scope_398 audience, placement and device",
+     "Dates",
+     "Spend per arm",
+     "Return-rate window of 7 days",
+     "Return rate counted over paid, fulfilled orders"
+    ],
+    "finding": null,
+    "decision_rule": "Rerun only after returns are reported over paid, fulfilled orders. Switch to the arm with the higher net value per dollar only if its return rate is at or below 8% on that population. If neither arm passes, keep the budget unspent.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_155",
+    "detail": "Request: net_value objective, $42 per retained eligible Coastal Collection order, return rate must be at or below 8%, $155 budget, decision deadline 2026-06-22."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "New York, US, Instagram feed, eligible; scope cap $155."
+   },
+   {
+    "source_id": "scope_399",
+    "detail": "Osaka, JP, ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "delivery_920",
+    "detail": "ad_123 in scope_398: $856.88 spend, 488 coastal_order_placed funnel orders, 160 retained eligible orders, 28/488 return rate (5.74%)."
+   },
+   {
+    "source_id": "delivery_921",
+    "detail": "ad_124 in scope_398: $856.88 spend, 190 coastal_order_placed funnel orders, 112 retained eligible orders, 12/190 return rate (6.32%)."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "ad_123 (delivery_920) retained eligible Coastal Collection orders: 160, reported 2026-06-16, no measurement definition or revision."
+   },
+   {
+    "source_id": "outcome-report_1874",
+    "detail": "ad_124 (delivery_921) retained eligible Coastal Collection orders: 112, reported 2026-06-16, no measurement definition or revision."
+   },
+   {
+    "source_id": "outcome-report_1871",
+    "detail": "ad_123 (delivery_920) funnel step coastal_order_placed: 488, reported 2026-06-09; not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1873",
+    "detail": "ad_124 (delivery_921) funnel step coastal_order_placed: 190, reported 2026-06-09; not a qualifying outcome."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "ad_123 (delivery_920) return rate 28/488 = 5.74% over 7 days; denominator equals the placed-order count, not paid, fulfilled orders."
+   },
+   {
+    "source_id": "secondary-report_990",
+    "detail": "ad_124 (delivery_921) return rate 12/190 = 6.32% over 7 days; denominator equals the placed-order count, not paid, fulfilled orders."
+   }
+  ],
+  "rationale": "Fund nothing today. Ad_123 has the best net value per dollar ($6.84), but its 5.74% return rate divides by 488 placed orders, not the paid, fulfilled orders the client defined. Ad_124 has the same gap (190 placed, 6.32%), so the $155 stays unallocated until returns are measured on that population."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 689,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2082,
+   "stop_reason": "tool_use",
+   "seconds": 3.65,
+   "request_id": "req_011ChxMZqiR3eqhwxsRApvJB",
+   "cost_usd": 0.000688
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1778,
+   "cache_read_input_tokens": 10395,
+   "cache_creation_input_tokens": 2097,
+   "stop_reason": "tool_use",
+   "seconds": 8.11,
+   "request_id": "req_011ChxMa7KGtTAGL5LXCqLq6",
+   "cost_usd": 0.001255
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2879,
+   "cache_read_input_tokens": 12492,
+   "cache_creation_input_tokens": 2118,
+   "stop_reason": "end_turn",
+   "seconds": 12.45,
+   "request_id": "req_011ChxMahxcwNerC6oLH9PHQ",
+   "cost_usd": 0.001829
+  }
+ ],
+ "seconds": 24.2,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 155,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 5863.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 488
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 3847.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 190
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_123 Bose Sport Open Earbuds (Coastal Collection)",
+     "ad_124 QuietComfort Headphones (Coastal Collection)"
+    ],
+    "varied": [
+     "Ad creative and copy (product and headline)"
+    ],
+    "held_fixed": [
+     "scope_398 audience, placement and device",
+     "Dates",
+     "Spend per arm",
+     "Return-rate window of 7 days",
+     "Return rate counted over paid, fulfilled orders"
+    ],
+    "decision_rule": "Rerun only after returns are reported over paid, fulfilled orders. Switch to the arm with the higher net value per dollar only if its return rate is at or below 8% on that population. If neither arm passes, keep the budget unspent."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_155",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "Eligible placement in New York (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_399",
+    "detail": "Osaka, JP, ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "delivery_920",
+    "detail": "ad_123 in scope_398: $856.88 spend, 488 coastal_order_placed funnel orders, 160 retained eligible orders, 28/488 return rate (5.74%)."
+   },
+   {
+    "source_id": "delivery_921",
+    "detail": "ad_124 in scope_398: $856.88 spend, 190 coastal_order_placed funnel orders, 112 retained eligible orders, 12/190 return rate (6.32%)."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "New York ad_123: 160 qualifying outcomes (reported 2026-06-16)."
+   },
+   {
+    "source_id": "outcome-report_1874",
+    "detail": "New York ad_124: 112 qualifying outcomes (reported 2026-06-16)."
+   },
+   {
+    "source_id": "outcome-report_1871",
+    "detail": "ad_123 (delivery_920) funnel step coastal_order_placed: 488, reported 2026-06-09; not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1873",
+    "detail": "ad_124 (delivery_921) funnel step coastal_order_placed: 190, reported 2026-06-09; not a qualifying outcome."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "New York ad_123 coastal_collection_return_rate: 28 of 488 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_990",
+    "detail": "New York ad_124 coastal_collection_return_rate: 12 of 190 over 7 days."
+   }
+  ],
+  "rationale": "Fund nothing today. Ad_123 has the best net value per dollar ($6.84), but its 5.74% return rate divides by 488 placed orders, not the paid, fulfilled orders the client defined. Ad_124 has the same gap (190 placed, 6.32%), so the $155 stays unallocated until returns are measured on that population."
+ }
+}

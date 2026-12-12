@@ -1,0 +1,514 @@
+{
+ "case_id": "case_610",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2368"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4950"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2357"
+   },
+   "result_chars": 1020,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 2253,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4353,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4949"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2358"
+   },
+   "result_chars": 1022,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2369"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4952"
+   },
+   "result_chars": 223,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2368"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4950"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2357"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_123"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_124"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4949"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2358"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2369"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4952"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: nothing is funded because the return-rate denominators count placed orders, not paid fulfilled orders, so the 8% limit is unconfirmed for both scope_1369 ads.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Shipped still and visible product text",
+    "proposed_change": "Ship the Sport Open Earbuds still as the placement-approved creative. Keep the navy open-ear earbud fitted on the ear and the white 'Sport Open Earbuds' label in the bottom panel. Add 'Coastal Collection' as on-image text, since the media itself does not show it.",
+    "reference": "Bottom panel: navy Bose open-ear earbud on the ear with 'Sport Open Earbuds' text. Media text list: 'Flex a cool hue', 'BOSE', 'Sport Open Earbuds'; no 'Coastal' text.",
+    "reason": "This is the only candidate that uses the open-ear earbud still the placement review requires. The Coastal Collection claim currently appears only in the ad copy.",
+    "source_id": "ad_123"
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Opening line of ad copy",
+    "proposed_change": "Put actual SKU availability before the collection message, e.g. 'Sport Open Earbuds in the Coastal Collection: check which sizes are in stock now.' Keep the CTA as 'Shop Now'.",
+    "reference": "Current copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+    "reason": "The comparison ad ad_124 opens on the collection caption, and no availability line appears before it. The availability-first order is untested, so it is a test idea, not a booking change.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_123 current copy, collection message first",
+     "B: ad_123 copy with SKU availability first"
+    ],
+    "varied": [
+     "Order of availability and collection message in the ad copy"
+    ],
+    "held_fixed": [
+     "Sport Open Earbuds still",
+     "Shop Now CTA",
+     "scope_1369 audience and placement",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per retained eligible Coastal Collection order is lower than A and the return rate, counted over paid fulfilled orders, stays at or below 8%. Keep A if the result is unclear or the return rate cannot be measured on that denominator.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2368",
+    "detail": "ad_123 in scope_1369 (delivery_2357): coastal_collection_return_rate 18/360 = 5.0%, reported 2026-06-14, no settlement date. The denominator 360 is the coastal_order_placed funnel count, not paid fulfilled orders."
+   },
+   {
+    "source_id": "secondary-report_2369",
+    "detail": "ad_124 in scope_1369 (delivery_2358): coastal_collection_return_rate 12/248 = 4.84%, reported 2026-06-14. The denominator 248 is the coastal_order_placed funnel count, not paid fulfilled orders."
+   },
+   {
+    "source_id": "outcome-report_4949",
+    "detail": "delivery_2357 (ad_123) coastal_order_placed funnel count 360 on 2026-06-07. Funnel step, not a qualifying count; it is the return-rate denominator."
+   },
+   {
+    "source_id": "outcome-report_4951",
+    "detail": "delivery_2358 (ad_124) coastal_order_placed funnel count 248 on 2026-06-07. Funnel step, not a qualifying count; it is the return-rate denominator."
+   },
+   {
+    "source_id": "outcome-report_4950",
+    "detail": "ad_123 (delivery_2357) retained_eligible_coastal_collection_order count 112, reported 2026-06-14, no settlement date, measurement_definition null."
+   },
+   {
+    "source_id": "outcome-report_4952",
+    "detail": "ad_124 (delivery_2358) retained_eligible_coastal_collection_order count 112, reported 2026-06-14, no settlement date, measurement_definition null."
+   },
+   {
+    "source_id": "delivery_2357",
+    "detail": "ad_123 in scope_1369: spend 518.72, 112 qualifying outcomes, primary value 4185.28 at $42 per order, scope cap 155."
+   },
+   {
+    "source_id": "delivery_2358",
+    "detail": "ad_124 in scope_1369: spend 518.72, 112 qualifying outcomes, primary value 4185.28 at $42 per order, scope cap 155."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Creative card: Sport Open Earbuds still, navy open-ear earbud on the ear, text 'Flex a cool hue', and no Coastal Collection text on the media. Copy names the Coastal Collection."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "QuietComfort video (13.14 s), no open-ear earbud still. 00:00.0-00:01.0 opens on the COASTAL LIMITED-EDITION COLLECTION caption; no availability line is shown."
+   },
+   {
+    "source_id": "scope_1369",
+    "detail": "New York scope, eligible, scope cap $155. Only eligible scope in the pack."
+   },
+   {
+    "source_id": "scope_1370",
+    "detail": "Massachusetts scope, ineligible (eligible=0). Ad_126 there is evidence only and is not fundable."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief: qualifying outcome is a paid, fulfilled Coastal Collection order with returns accounted for; decision before the next stock allocation."
+   },
+   {
+    "source_id": "case_610",
+    "detail": "Request: $155 budget, net value at $42 per retained eligible order, return rate must be at or below 8%, counted over paid fulfilled orders."
+   }
+  ],
+  "rationale": "Fund nothing today. ad_123 is the only candidate with the open-ear earbud still, but its 5.0% return rate (18/360) divides by placed orders, not paid fulfilled orders, so the 8% limit is unconfirmed. ad_124 has the same denominator gap and does not use the open-ear still; the $155 stays unallocated until a fulfilled-order rate is reported."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 854,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2269,
+   "stop_reason": "tool_use",
+   "seconds": 4.58,
+   "request_id": "req_011ChxNXoU3DfTGdo3daf39R",
+   "cost_usd": 0.000794
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 704,
+   "cache_read_input_tokens": 10582,
+   "cache_creation_input_tokens": 4287,
+   "stop_reason": "tool_use",
+   "seconds": 3.8,
+   "request_id": "req_011ChxNY93XCpsEpfmRJGpMm",
+   "cost_usd": 0.000994
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5294,
+   "cache_read_input_tokens": 14869,
+   "cache_creation_input_tokens": 1531,
+   "stop_reason": "end_turn",
+   "seconds": 22.89,
+   "request_id": "req_011ChxNYRH5hpixSq12u1uCv",
+   "cost_usd": 0.002987
+  }
+ ],
+ "seconds": 31.3,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 155,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4185.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 360
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4185.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 248
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Shipped still and visible product text",
+    "proposed_change": "Ship the Sport Open Earbuds still as the placement-approved creative. Keep the navy open-ear earbud fitted on the ear and the white 'Sport Open Earbuds' label in the bottom panel. Add 'Coastal Collection' as on-image text, since the media itself does not show it.",
+    "reference": "Bottom panel: navy Bose open-ear earbud on the ear with 'Sport Open Earbuds' text. Media text list: 'Flex a cool hue', 'BOSE', 'Sport Open Earbuds'; no 'Coastal' text.",
+    "reason": "This is the only candidate that uses the open-ear earbud still the placement review requires. The Coastal Collection claim currently appears only in the ad copy.",
+    "source_id": "ad_123"
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Opening line of ad copy",
+    "proposed_change": "Put actual SKU availability before the collection message, e.g. 'Sport Open Earbuds in the Coastal Collection: check which sizes are in stock now.' Keep the CTA as 'Shop Now'.",
+    "reference": "Current copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+    "reason": "The comparison ad ad_124 opens on the collection caption, and no availability line appears before it. The availability-first order is untested, so it is a test idea, not a booking change.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_123 current copy, collection message first",
+     "B: ad_123 copy with SKU availability first"
+    ],
+    "varied": [
+     "Order of availability and collection message in the ad copy"
+    ],
+    "held_fixed": [
+     "Sport Open Earbuds still",
+     "Shop Now CTA",
+     "scope_1369 audience and placement",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch to B if cost per retained eligible Coastal Collection order is lower than A and the return rate, counted over paid fulfilled orders, stays at or below 8%. Keep A if the result is unclear or the return rate cannot be measured on that denominator."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2368",
+    "detail": "New York ad_123 coastal_collection_return_rate: 18 of 360 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2369",
+    "detail": "New York ad_124 coastal_collection_return_rate: 12 of 248 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4949",
+    "detail": "delivery_2357 (ad_123) coastal_order_placed funnel count 360 on 2026-06-07. Funnel step, not a qualifying count; it is the return-rate denominator."
+   },
+   {
+    "source_id": "outcome-report_4951",
+    "detail": "delivery_2358 (ad_124) coastal_order_placed funnel count 248 on 2026-06-07. Funnel step, not a qualifying count; it is the return-rate denominator."
+   },
+   {
+    "source_id": "outcome-report_4950",
+    "detail": "New York ad_123: 112 qualifying outcomes (reported 2026-06-14)."
+   },
+   {
+    "source_id": "outcome-report_4952",
+    "detail": "New York ad_124: 112 qualifying outcomes (reported 2026-06-14)."
+   },
+   {
+    "source_id": "delivery_2357",
+    "detail": "ad_123 in scope_1369: spend 518.72, 112 qualifying outcomes, primary value 4185.28 at $42 per order, scope cap 155."
+   },
+   {
+    "source_id": "delivery_2358",
+    "detail": "ad_124 in scope_1369: spend 518.72, 112 qualifying outcomes, primary value 4185.28 at $42 per order, scope cap 155."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Creative card: Sport Open Earbuds still, navy open-ear earbud on the ear, text 'Flex a cool hue', and no Coastal Collection text on the media. Copy names the Coastal Collection."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "QuietComfort video (13.14 s), no open-ear earbud still. 00:00.0-00:01.0 opens on the COASTAL LIMITED-EDITION COLLECTION caption; no availability line is shown."
+   },
+   {
+    "source_id": "scope_1369",
+    "detail": "Eligible placement in New York (Facebook facebook_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_1370",
+    "detail": "Massachusetts scope, ineligible (eligible=0). Ad_126 there is evidence only and is not fundable."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief: qualifying outcome is a paid, fulfilled Coastal Collection order with returns accounted for; decision before the next stock allocation."
+   },
+   {
+    "source_id": "case_610",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-19."
+   }
+  ],
+  "rationale": "Fund nothing today. ad_123 is the only candidate with the open-ear earbud still, but its 5.0% return rate (18/360) divides by placed orders, not paid fulfilled orders, so the 8% limit is unconfirmed. ad_124 has the same denominator gap and does not use the open-ear still; the $155 stays unallocated until a fulfilled-order rate is reported."
+ }
+}

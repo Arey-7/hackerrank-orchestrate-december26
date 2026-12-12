@@ -1,0 +1,316 @@
+{
+ "case_id": "case_597",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_597",
+  "campaign_id": "campaign_02",
+  "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2719"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1363"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2720"
+   },
+   "result_chars": 269,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1825,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2719"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1363"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2720"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_11"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_642",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_597",
+    "detail": "Request: $125 remaining budget, max_confirmed_outcomes objective, net fulfilled featured Apple unit outcome, late_gift_fulfillment_rate <= 6%, decision deadline 2026-12-19."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Only eligible scope (Twin Cities, Instagram feed), scope cap $125."
+   },
+   {
+    "source_id": "delivery_1294",
+    "detail": "ad_11 delivery in scope_642; spend $87.76."
+   },
+   {
+    "source_id": "outcome-report_2719",
+    "detail": "ad_11 confirmed net fulfilled featured Apple units = 12, reported 2026-12-10, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1363",
+    "detail": "ad_11 late_gift_fulfillment_rate 4/113 = 3.54%, reported 2026-12-12, confirmed; passes the 6% limit."
+   },
+   {
+    "source_id": "ad-limit_125",
+    "detail": "ad_11 in scope_642 capped at $62, in effect at the 2026-12-16 cutoff, so the $62 allocation is at the ceiling."
+   },
+   {
+    "source_id": "delivery_1293",
+    "detail": "ad_09 delivery in scope_642; spend $87.76, secondary 4/135 = 2.96% passing, but qualifying outcomes not yet reported."
+   },
+   {
+    "source_id": "outcome-report_2720",
+    "detail": "ad_09 outcome count null and pending; qualification review settles 2026-12-20, one day after the 2026-12-19 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "secondary-report_1362",
+    "detail": "ad_09 secondary result 4/135 = 2.96%, confirmed, meets limit; cannot fund without a confirmed primary outcome."
+   }
+  ],
+  "rationale": "Commit $62 to ad_11 now: it has 12 confirmed net fulfilled featured units and a 3.54% late-fulfillment rate under the 6% limit. Its $62 ad limit is the binding cap. The remaining $63 stays unallocated because ad_09's outcome review settles Dec 20, after the Dec 19 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 617,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1916,
+   "stop_reason": "tool_use",
+   "seconds": 3.11,
+   "request_id": "req_011ChxNVhTLRrixwoZYPyDMk",
+   "cost_usd": 0.000632
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1331,
+   "cache_read_input_tokens": 10229,
+   "cache_creation_input_tokens": 1719,
+   "stop_reason": "end_turn",
+   "seconds": 5.73,
+   "request_id": "req_011ChxNVvkXz2mTPVwwWVYNa",
+   "cost_usd": 0.000983
+  }
+ ],
+ "seconds": 8.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": null,
+     "unit": "outcomes",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 135
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 12,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 113
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_597",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Eligible placement in Twin Cities (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1294",
+    "detail": "ad_11 delivery in scope_642; spend $87.76."
+   },
+   {
+    "source_id": "outcome-report_2719",
+    "detail": "Twin Cities ad_11: 12 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_1363",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 4 of 113 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_125",
+    "detail": "ad_11 in Twin Cities capped at $62. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1293",
+    "detail": "ad_09 delivery in scope_642; spend $87.76, secondary 4/135 = 2.96% passing, but qualifying outcomes not yet reported."
+   },
+   {
+    "source_id": "outcome-report_2720",
+    "detail": "Twin Cities ad_09: qualifying outcomes pending until 2026-12-20 (reported 2026-12-13)."
+   },
+   {
+    "source_id": "secondary-report_1362",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 4 of 135 over 3 days."
+   }
+  ],
+  "rationale": "Commit $62 to ad_11 now: it has 12 confirmed net fulfilled featured units and a 3.54% late-fulfillment rate under the 6% limit. Its $62 ad limit is the binding cap. The remaining $63 stays unallocated because ad_09's outcome review settles Dec 20, after the Dec 19 deadline."
+ }
+}

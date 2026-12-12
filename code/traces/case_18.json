@@ -1,0 +1,699 @@
+{
+ "case_id": "case_18",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_18",
+  "campaign_id": "campaign_17",
+  "question": "Renault's dealer review wants to turn the next media reservation into attended Kangoo E-Tech drives. Use the approved Greater London and West Midlands reports. Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume. Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim.",
+  "as_of": "2026-04-13",
+  "decision_deadline": "2026-04-17",
+  "budget_usd": 200,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 54
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_328"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_588"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_319"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_572"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_327"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_586"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_331"
+   },
+   "result_chars": 187,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_592"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_318"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_570"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "13/14*100"
+   },
+   "result_chars": 45,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "12/13*100"
+   },
+   "result_chars": 45,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "200-78-68"
+   },
+   "result_chars": 38,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_328"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_588"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_319"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_572"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_327"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_586"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_331"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_592"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_318"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_570"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "13/14*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "12/13*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "200-78-68"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_12",
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_122",
+    "allocation_usd": 68
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_18",
+    "detail": "Request: $200 budget, cost per attended eligible Kangoo E-Tech test drive, dealer no-show rate must be at or below 18%, cutoff 2026-04-13."
+   },
+   {
+    "source_id": "scope_12",
+    "detail": "West Midlands, eligible, scope cap $78; funds ad_76 at $78 (room fully used)."
+   },
+   {
+    "source_id": "scope_122",
+    "detail": "Greater London, eligible, scope cap $68; funds ad_75 at $68 (room fully used)."
+   },
+   {
+    "source_id": "delivery_294",
+    "detail": "ad_76 in West Midlands: 13 attended eligible test drives (outcome-report_588), no-show 1 of 14 (secondary-report_328, reported 2026-04-09), 7.14%, passes limit; attendance 13/14 = 92.86%."
+   },
+   {
+    "source_id": "delivery_286",
+    "detail": "ad_75 in Greater London: 12 attended eligible test drives (outcome-report_572), no-show 1 of 13 (secondary-report_319, reported 2026-04-10), 7.69%, passes limit; attendance 12/13 = 92.31%."
+   },
+   {
+    "source_id": "outcome-report_588",
+    "detail": "ad_76 West Midlands count 13, standard report with no signed revision."
+   },
+   {
+    "source_id": "outcome-report_572",
+    "detail": "ad_75 Greater London count 12, standard report with no signed revision."
+   },
+   {
+    "source_id": "delivery_293",
+    "detail": "ad_79 West Midlands/London-scope peer in scope_12 is not funded: no-show 3 of 18 (16.67%) passes but is capped by scope room after ad_76; cost per outcome 5.27 is higher than ad_76's 3.85."
+   },
+   {
+    "source_id": "delivery_287",
+    "detail": "ad_76 in Greater London: 10 confirmed outcomes, secondary-report_320 pending until 2026-04-14; cannot be booked today and would rank below ad_75 at 6.70 vs 5.92 cost per outcome even if it passes."
+   },
+   {
+    "source_id": "delivery_295",
+    "detail": "ad_75 in West Midlands: secondary-report_329 pending until 2026-04-14; cannot be booked today and would rank below ad_76 at 7.80 vs 3.85 cost per outcome even if it passes."
+   },
+   {
+    "source_id": "delivery_285",
+    "detail": "ad_80 in Greater London fails the limit: 4 of 20 no-shows (20%), secondary-report_318; not fundable."
+   }
+  ],
+  "rationale": "Fund ad_76 in West Midlands at $78 (13 attended of 14 bookings, 92.86% attendance, 7.14% no-show) and ad_75 in Greater London at $68 (12 of 13, 92.31%). Both scope caps bind and the $54 remainder stays unallocated because no other confirmed ad passes in room. Pending results settle 2026-04-14 but would not outrank the funded ads on cost per outcome."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1072,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5824,
+   "stop_reason": "tool_use",
+   "seconds": 4.86,
+   "request_id": "req_011ChxMDpervEeFXGVoVo2tw",
+   "cost_usd": 0.001348
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2171,
+   "cache_read_input_tokens": 14137,
+   "cache_creation_input_tokens": 2230,
+   "stop_reason": "tool_use",
+   "seconds": 10.23,
+   "request_id": "req_011ChxMEBPY7Tdi2BRjsqJpQ",
+   "cost_usd": 0.001506
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1125,
+   "cache_read_input_tokens": 16367,
+   "cache_creation_input_tokens": 2303,
+   "stop_reason": "end_turn",
+   "seconds": 5.1,
+   "request_id": "req_011ChxMEw7aYf6MDW25VdZyn",
+   "cost_usd": 0.001014
+  }
+ ],
+ "seconds": 20.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 54,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 78,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": null,
+     "settles_on": "2026-04-14"
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 50,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_79",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_80",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 71,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 7
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 71,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 13
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 67,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": null,
+     "settles_on": "2026-04-14"
+    }
+   },
+   {
+    "ad_variant_id": "ad_79",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 12.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_80",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 20
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_18",
+    "detail": "$200 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-13."
+   },
+   {
+    "source_id": "scope_12",
+    "detail": "Eligible placement in West Midlands (Facebook facebook_feed, Android). Spend cap $78."
+   },
+   {
+    "source_id": "scope_122",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $68."
+   },
+   {
+    "source_id": "delivery_294",
+    "detail": "ad_76 in West Midlands: 13 attended eligible test drives (outcome-report_588), no-show 1 of 14 (secondary-report_328, reported 2026-04-09), 7.14%, passes limit; attendance 13/14 = 92.86%."
+   },
+   {
+    "source_id": "delivery_286",
+    "detail": "ad_75 in Greater London: 12 attended eligible test drives (outcome-report_572), no-show 1 of 13 (secondary-report_319, reported 2026-04-10), 7.69%, passes limit; attendance 12/13 = 92.31%."
+   },
+   {
+    "source_id": "outcome-report_588",
+    "detail": "West Midlands ad_76: 13 qualifying outcomes (reported 2026-04-07)."
+   },
+   {
+    "source_id": "outcome-report_572",
+    "detail": "Greater London ad_75: 12 qualifying outcomes (reported 2026-04-08)."
+   },
+   {
+    "source_id": "delivery_293",
+    "detail": "ad_79 West Midlands/London-scope peer in scope_12 is not funded: no-show 3 of 18 (16.67%) passes but is capped by scope room after ad_76; cost per outcome 5.27 is higher than ad_76's 3.85."
+   },
+   {
+    "source_id": "delivery_287",
+    "detail": "ad_76 in Greater London: 10 confirmed outcomes, secondary-report_320 pending until 2026-04-14; cannot be booked today and would rank below ad_75 at 6.70 vs 5.92 cost per outcome even if it passes."
+   },
+   {
+    "source_id": "delivery_295",
+    "detail": "ad_75 in West Midlands: secondary-report_329 pending until 2026-04-14; cannot be booked today and would rank below ad_76 at 7.80 vs 3.85 cost per outcome even if it passes."
+   },
+   {
+    "source_id": "delivery_285",
+    "detail": "ad_80 in Greater London fails the limit: 4 of 20 no-shows (20%), secondary-report_318; not fundable."
+   },
+   {
+    "source_id": "outcome-report_590",
+    "detail": "West Midlands ad_75: 10 qualifying outcomes (reported 2026-04-08)."
+   },
+   {
+    "source_id": "secondary-report_329",
+    "detail": "West Midlands ad_75 dealer_no_show_rate: pending until 2026-04-14."
+   },
+   {
+    "source_id": "secondary-report_328",
+    "detail": "West Midlands ad_76 dealer_no_show_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_586",
+    "detail": "West Midlands ad_79: 15 qualifying outcomes (reported 2026-04-07)."
+   },
+   {
+    "source_id": "secondary-report_327",
+    "detail": "West Midlands ad_79 dealer_no_show_rate: 3 of 18 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_592",
+    "detail": "West Midlands ad_80: 6 qualifying outcomes (reported 2026-04-06)."
+   },
+   {
+    "source_id": "secondary-report_331",
+    "detail": "West Midlands ad_80 dealer_no_show_rate: 1 of 7 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_319",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_574",
+    "detail": "Greater London ad_76: 10 qualifying outcomes (reported 2026-04-08)."
+   },
+   {
+    "source_id": "secondary-report_320",
+    "detail": "Greater London ad_76 dealer_no_show_rate: pending until 2026-04-14."
+   },
+   {
+    "source_id": "outcome-report_576",
+    "detail": "Greater London ad_79: 7 qualifying outcomes (reported 2026-04-06)."
+   },
+   {
+    "source_id": "secondary-report_322",
+    "detail": "Greater London ad_79 dealer_no_show_rate: 1 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_570",
+    "detail": "Greater London ad_80: 16 qualifying outcomes (reported 2026-04-07)."
+   },
+   {
+    "source_id": "secondary-report_318",
+    "detail": "Greater London ad_80 dealer_no_show_rate: 4 of 20 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_76 in West Midlands at $78 (13 attended of 14 bookings, 92.86% attendance, 7.14% no-show) and ad_75 in Greater London at $68 (12 of 13, 92.31%). Both scope caps bind and the $54 remainder stays unallocated because no other confirmed ad passes in room. Pending results settle 2026-04-14 but would not outrank the funded ads on cost per outcome."
+ }
+}

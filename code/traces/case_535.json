@@ -1,0 +1,316 @@
+{
+ "case_id": "case_535",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_535",
+  "campaign_id": "campaign_14",
+  "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 667,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2591"
+   },
+   "result_chars": 266,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1304"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2589"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1305"
+   },
+   "result_chars": 206,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2591"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1304"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2589"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1305"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_605",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_535",
+    "detail": "Request: commit the last $140 today, eligible attributed first app opens, cost_per_outcome, secondary install_eligibility_rejection_rate <= 5%, at least 10 confirmed outcomes before funding an unproven option."
+   },
+   {
+    "source_id": "scope_605",
+    "detail": "Eligible US designated area A Facebook feed iOS scope; scope cap $140, which equals the remaining budget."
+   },
+   {
+    "source_id": "delivery_1235",
+    "detail": "ad_63 delivery: $99.16 spend, 21 qualifying outcomes, $4.72 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2591",
+    "detail": "ad_63 (delivery_1235) final reconciled count of 21 eligible attributed first app opens, reported 2026-09-15, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1304",
+    "detail": "ad_63 (delivery_1235) rejection rate 3/130 = 2.31%, reported 2026-09-07, confirmed, passes the 5% limit."
+   },
+   {
+    "source_id": "delivery_1236",
+    "detail": "ad_64 delivery: $99.16 spend, 12 qualifying outcomes, $8.26 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2589",
+    "detail": "ad_64 (delivery_1236) count of 12 outcomes, reported 2026-09-07, no measurement definition, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1305",
+    "detail": "ad_64 (delivery_1236) rejection rate 2/100 = 2.0%, reported 2026-09-10, passes the 5% limit."
+   },
+   {
+    "source_id": "ad-limit_118",
+    "detail": "ad_64 ceiling of $70 effective 2026-09-14, in effect at cutoff; it does not bind ad_63."
+   }
+  ],
+  "rationale": "Book the full $140 to ad_63 in scope_605. It has the lowest confirmed cost per eligible first app open at $4.72, 21 outcomes, and a 2.31% rejection rate that passes the 5% limit. ad_64 costs $8.26 per outcome and is capped at $70, so it is not needed to clear the 10-outcome threshold for the plan."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 650,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1747,
+   "stop_reason": "tool_use",
+   "seconds": 3.08,
+   "request_id": "req_011ChxNNuuFETiducXaqKY1t",
+   "cost_usd": 0.000627
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1303,
+   "cache_read_input_tokens": 10060,
+   "cache_creation_input_tokens": 1135,
+   "stop_reason": "end_turn",
+   "seconds": 5.65,
+   "request_id": "req_011ChxNP96jyeMVajKnQXGXF",
+   "cost_usd": 0.000894
+  }
+ ],
+ "seconds": 8.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "spend_usd": 99.16,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 130
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "spend_usd": 99.16,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_535",
+    "detail": "$140 budget, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-15."
+   },
+   {
+    "source_id": "scope_605",
+    "detail": "Eligible placement in designated area A (Facebook facebook_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1235",
+    "detail": "ad_63 delivery: $99.16 spend, 21 qualifying outcomes, $4.72 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2591",
+    "detail": "designated area A ad_63: 21 qualifying outcomes (reported 2026-09-15)."
+   },
+   {
+    "source_id": "secondary-report_1304",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 3 of 130 over 3 days."
+   },
+   {
+    "source_id": "delivery_1236",
+    "detail": "ad_64 delivery: $99.16 spend, 12 qualifying outcomes, $8.26 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2589",
+    "detail": "designated area A ad_64: 12 qualifying outcomes (reported 2026-09-07)."
+   },
+   {
+    "source_id": "secondary-report_1305",
+    "detail": "designated area A ad_64 install_eligibility_rejection_rate: 2 of 100 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_118",
+    "detail": "ad_64 in designated area A capped at $70. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Book the full $140 to ad_63 in scope_605. It has the lowest confirmed cost per eligible first app open at $4.72, 21 outcomes, and a 2.31% rejection rate that passes the 5% limit. ad_64 costs $8.26 per outcome and is capped at $70, so it is not needed to clear the 10-outcome threshold for the plan."
+ }
+}

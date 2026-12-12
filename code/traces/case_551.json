@@ -1,0 +1,320 @@
+{
+ "case_id": "case_551",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1318"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1317"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2620"
+   },
+   "result_chars": 226,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 3134,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1318"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1317"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2620"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_136"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_613",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_551",
+    "detail": "Request: optimize cost per first submitted review of a passing agent change, $125 next-spend decision, first exercise test failure rate must be at or below 12%."
+   },
+   {
+    "source_id": "scope_613",
+    "detail": "Only eligible scope (US Northeast, LinkedIn feed); scope cap $125, which equals the available spend."
+   },
+   {
+    "source_id": "scope_614",
+    "detail": "West Coast scope is ineligible (eligible=0), so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "delivery_1249",
+    "detail": "ad_136 delivery in scope_613: $307.74 spend, 51 qualifying reviews, $6.03 per review."
+   },
+   {
+    "source_id": "outcome-report_2620",
+    "detail": "ad_136 qualifying count of 51 first submitted reviews of passing agent changes, reported 2026-09-30, confirmed with no settlement date and no measurement-definition override."
+   },
+   {
+    "source_id": "secondary-report_1318",
+    "detail": "ad_136 first exercise test failure rate 26/260 = 10.0%, reported 2026-10-01, confirmed; passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_1248",
+    "detail": "ad_135 delivery in scope_613: $307.74 spend, 66 reviews, $4.66 per review."
+   },
+   {
+    "source_id": "secondary-report_1317",
+    "detail": "ad_135 first exercise test failure rate 26/200 = 13.0%, reported 2026-10-01, confirmed; fails the 12% limit, so it cannot be funded despite the lower cost per review."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Creative: Cursor copy 'Check that the assigned change passes the exercise tests before submitting your first review'; video demo, Sign Up CTA."
+   }
+  ],
+  "rationale": "Fund ad_136 in scope_613 at $125, the full scope cap and budget. It has the best passing cost per review at $6.03 with a 10.0% failure rate (26/260) within the 12% limit. The cheaper ad_135 at $4.66 fails the limit at 13.0% (26/200), so it is excluded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 442,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2011,
+   "stop_reason": "tool_use",
+   "seconds": 1.88,
+   "request_id": "req_011ChxNQU9zmDLJXXeBem8oQ",
+   "cost_usd": 0.000556
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1083,
+   "cache_read_input_tokens": 10324,
+   "cache_creation_input_tokens": 2036,
+   "stop_reason": "end_turn",
+   "seconds": 4.96,
+   "request_id": "req_011ChxNQcFAPw4a5N7rQdGWw",
+   "cost_usd": 0.000899
+  }
+ ],
+ "seconds": 6.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "spend_usd": 307.74,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 13.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 26,
+     "denominator": 200
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "spend_usd": 307.74,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 260
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_551",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-10."
+   },
+   {
+    "source_id": "scope_613",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, Linux). Spend cap $125."
+   },
+   {
+    "source_id": "scope_614",
+    "detail": "West Coast scope is ineligible (eligible=0), so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "delivery_1249",
+    "detail": "ad_136 delivery in scope_613: $307.74 spend, 51 qualifying reviews, $6.03 per review."
+   },
+   {
+    "source_id": "outcome-report_2620",
+    "detail": "Northeast ad_136: 51 qualifying outcomes (reported 2026-09-30)."
+   },
+   {
+    "source_id": "secondary-report_1318",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 26 of 260 over 3 days."
+   },
+   {
+    "source_id": "delivery_1248",
+    "detail": "ad_135 delivery in scope_613: $307.74 spend, 66 reviews, $4.66 per review."
+   },
+   {
+    "source_id": "secondary-report_1317",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 26 of 200 over 3 days."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Creative: Cursor copy 'Check that the assigned change passes the exercise tests before submitting your first review'; video demo, Sign Up CTA."
+   },
+   {
+    "source_id": "outcome-report_2618",
+    "detail": "Northeast ad_135: 66 qualifying outcomes (reported 2026-09-30)."
+   }
+  ],
+  "rationale": "Fund ad_136 in scope_613 at $125, the full scope cap and budget. It has the best passing cost per review at $6.03 with a 10.0% failure rate (26/260) within the 12% limit. The cheaper ad_135 at $4.66 fails the limit at 13.0% (26/200), so it is excluded."
+ }
+}

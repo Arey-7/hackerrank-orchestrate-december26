@@ -1,0 +1,420 @@
+{
+ "case_id": "case_601",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2348 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-06",
+  "decision_deadline": "2026-06-08",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 4637,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2348"
+   },
+   "result_chars": 857,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 2014,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4924"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2359"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4931"
+   },
+   "result_chars": 314,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2348"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_17"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4924"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2359"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4931"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1361",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening overlay and first-frame offer line",
+    "proposed_change": "Keep the Seattle video and test an opening overlay that names one concrete Rewards benefit, but only if the client confirms the offer terms before it runs.",
+    "reference": "ad_13 00:00.0 to 00:02.8 shows the woman holding the drink with only 'Coffee break? We've got you.' from 00:01.0; no price or offer appears in the frames. Peer ad_17 image overlay reads \"trying Dunkin's $6 Meal Deal\".",
+    "reason": "The peer ad leads with a specific price bundle, while the Starbucks opener has no offer. Dunkin' is evidence only, so this is a creative idea to test, not a funding input.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_601",
+    "detail": "Request as_of 2026-06-06, budget 130, cost_per_outcome objective, 7-day uninstall <=10%."
+   },
+   {
+    "source_id": "scope_1361",
+    "detail": "Seattle eligible scope, scope cap 130; the only eligible scope for this case."
+   },
+   {
+    "source_id": "delivery_2345",
+    "detail": "ad_13 Seattle delivery: spend 732.72, 160 first fulfilled attributed orders (outcome-report_4924, reported 2026-05-30, confirmed, no pending settlement), cost per outcome 4.58."
+   },
+   {
+    "source_id": "secondary-report_2359",
+    "detail": "ad_13 Seattle 7-day uninstall 24/368 = 6.52%, meets <=10% limit, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "delivery_2346",
+    "detail": "ad_12 Seattle delivery: spend 732.72, 128 outcomes, cost per outcome 5.72, uninstall 31/403 = 7.69%; passes but costs more per outcome than ad_13."
+   },
+   {
+    "source_id": "scope_1362",
+    "detail": "Boston scope is ineligible for this case, so ad_12 Boston delivery_2347 (cost 3.6 per outcome, 80/1016 uninstall) is not funded."
+   },
+   {
+    "source_id": "delivery_2348",
+    "detail": "Dunkin' peer delivery in scope_1360 (outside this case's scopes): spend 486.43, 70 outcomes, cost per outcome 6.95 under the same first-fulfilled definition (outcome-report_4931). Its secondary is null, so no uninstall result exists, and its funnel step is outbound_click, not engagement_interaction. It cannot set a Starbucks engagement target."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin' peer ad; creative card shows 'trying Dunkin's $6 Meal Deal' overlay and the bundle price in copy. Used only as a creative idea."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Starbucks video ad with 10-second creative; opener at 00:00.0 to 00:02.8 has no offer or price."
+   }
+  ],
+  "rationale": "Fund ad_13 in Seattle at the $130 scope cap, the best passing option at $4.58 per first fulfilled order with 6.52% seven-day uninstalls, under the 10% limit. Dunkin' delivery_2348 is an out-of-scope peer with no uninstall result and a different funnel step, so it cannot set the engagement target; use the Starbucks ad_13 results instead."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 312,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2149,
+   "stop_reason": "tool_use",
+   "seconds": 1.44,
+   "request_id": "req_011ChxNWMHfR4q1CAVbZKwVw",
+   "cost_usd": 0.000508
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1184,
+   "cache_read_input_tokens": 10462,
+   "cache_creation_input_tokens": 3614,
+   "stop_reason": "tool_use",
+   "seconds": 5.49,
+   "request_id": "req_011ChxNWTRG2fuhF8qp9muy3",
+   "cost_usd": 0.001149
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 971,
+   "cache_read_input_tokens": 14076,
+   "cache_creation_input_tokens": 1574,
+   "stop_reason": "tool_use",
+   "seconds": 4.84,
+   "request_id": "req_011ChxNWrv8YJxBjQorFtnxB",
+   "cost_usd": 0.000823
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2108,
+   "cache_read_input_tokens": 15650,
+   "cache_creation_input_tokens": 2630,
+   "stop_reason": "end_turn",
+   "seconds": 9.28,
+   "request_id": "req_011ChxNXDaqfjmXvuEWnLEnY",
+   "cost_usd": 0.001539
+  }
+ ],
+ "seconds": 21.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "spend_usd": 732.72,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 31,
+     "denominator": 403
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "spend_usd": 732.72,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 368
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening overlay and first-frame offer line",
+    "proposed_change": "Keep the Seattle video and test an opening overlay that names one concrete Rewards benefit, but only if the client confirms the offer terms before it runs.",
+    "reference": "ad_13 00:00.0 to 00:02.8 shows the woman holding the drink with only 'Coffee break? We've got you.' from 00:01.0; no price or offer appears in the frames. Peer ad_17 image overlay reads \"trying Dunkin's $6 Meal Deal\".",
+    "reason": "The peer ad leads with a specific price bundle, while the Starbucks opener has no offer. Dunkin' is evidence only, so this is a creative idea to test, not a funding input.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_601",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-06."
+   },
+   {
+    "source_id": "scope_1361",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2345",
+    "detail": "ad_13 Seattle delivery: spend 732.72, 160 first fulfilled attributed orders (outcome-report_4924, reported 2026-05-30, confirmed, no pending settlement), cost per outcome 4.58."
+   },
+   {
+    "source_id": "secondary-report_2359",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 24 of 368 over 7 days."
+   },
+   {
+    "source_id": "delivery_2346",
+    "detail": "ad_12 Seattle delivery: spend 732.72, 128 outcomes, cost per outcome 5.72, uninstall 31/403 = 7.69%; passes but costs more per outcome than ad_13."
+   },
+   {
+    "source_id": "scope_1362",
+    "detail": "Boston scope is ineligible for this case, so ad_12 Boston delivery_2347 (cost 3.6 per outcome, 80/1016 uninstall) is not funded."
+   },
+   {
+    "source_id": "delivery_2348",
+    "detail": "Dunkin' peer delivery in scope_1360 (outside this case's scopes): spend 486.43, 70 outcomes, cost per outcome 6.95 under the same first-fulfilled definition (outcome-report_4931). Its secondary is null, so no uninstall result exists, and its funnel step is outbound_click, not engagement_interaction. It cannot set a Starbucks engagement target."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin' peer ad; creative card shows 'trying Dunkin's $6 Meal Deal' overlay and the bundle price in copy. Used only as a creative idea."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Starbucks video ad with 10-second creative; opener at 00:00.0 to 00:02.8 has no offer or price."
+   },
+   {
+    "source_id": "outcome-report_4926",
+    "detail": "Seattle ad_12: 128 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "secondary-report_2360",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 31 of 403 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4924",
+    "detail": "Seattle ad_13: 160 qualifying outcomes (reported 2026-05-30)."
+   }
+  ],
+  "rationale": "Fund ad_13 in Seattle at the $130 scope cap, the best passing option at $4.58 per first fulfilled order with 6.52% seven-day uninstalls, under the 10% limit. Dunkin' delivery_2348 is an out-of-scope peer with no uninstall result and a different funnel step, so it cannot set the engagement target; use the Starbucks ad_13 results instead."
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "case_id": "case_413",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2244 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-09",
+  "decision_deadline": "2026-05-13",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2244"
+   },
+   "result_chars": 767,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 140,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1283"
+   },
+   "result_chars": 299,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2244"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1283"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1284",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2244",
+    "detail": "Reference extract for review: ad_127 in ineligible scope_1283, spend $872.28, qualifying_outcome null, secondary null. Not a usable benchmark for this client."
+   },
+   {
+    "source_id": "scope_1283",
+    "detail": "Ineligible scope (eligible = 0, no scope cap). Its delivery cannot be funded and is evidence only."
+   },
+   {
+    "source_id": "outcome-report_4715",
+    "detail": "Funnel count of 225 landing_engaged_session on delivery_2244. Funnel step, not a retained-order outcome."
+   },
+   {
+    "source_id": "outcome-report_4716",
+    "detail": "Funnel count of 6822 landing_page_session on delivery_2244. Funnel step, not a retained-order outcome."
+   },
+   {
+    "source_id": "scope_1284",
+    "detail": "Eligible Northeast scope with max spend $160; the only scope funded in this plan."
+   },
+   {
+    "source_id": "delivery_2241",
+    "detail": "ad_127 in scope_1284: spend $923.49, 198 confirmed qualifying outcomes, cost per outcome $4.66."
+   },
+   {
+    "source_id": "outcome-report_4709",
+    "detail": "Confirmed qualifying outcome count of 198 for ad_127 in scope_1284."
+   },
+   {
+    "source_id": "secondary-report_2269",
+    "detail": "ad_127 in scope_1284: featured_bar_substitution_rate 27/333 = 8.11%, within the 10% limit."
+   },
+   {
+    "source_id": "delivery_2242",
+    "detail": "ad_128 in scope_1284: spend $923.49, 162 confirmed qualifying outcomes, cost per outcome $5.70, secondary 35/448 = 7.81%. Ranks below ad_127 on cost per outcome and cannot take room because the scope cap is filled."
+   },
+   {
+    "source_id": "outcome-report_4711",
+    "detail": "Confirmed qualifying outcome count of 162 for ad_128 in scope_1284."
+   },
+   {
+    "source_id": "secondary-report_2270",
+    "detail": "ad_128 in scope_1284: 35/448 = 7.81%, within the 10% limit."
+   },
+   {
+    "source_id": "case_413",
+    "detail": "Request: budget $160, cost_per_outcome objective, retained orders with a featured Creme Bar, substitution rate limit at or below 10%."
+   }
+  ],
+  "rationale": "delivery_2244 is in ineligible scope_1283 and has no qualifying outcome or substitution result, so it cannot serve as a benchmark. Fund ad_127 in eligible scope_1284 at the $160 cap. It has the lowest cost per retained Creme Bar order passing the limit: $4.66 at 8.11% substitution. The plan uses the full budget."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 449,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2445,
+   "stop_reason": "tool_use",
+   "seconds": 2.32,
+   "request_id": "req_011ChxN7qGXK1Sb4jYyp349v",
+   "cost_usd": 0.000614
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1526,
+   "cache_read_input_tokens": 10758,
+   "cache_creation_input_tokens": 1071,
+   "stop_reason": "end_turn",
+   "seconds": 6.4,
+   "request_id": "req_011ChxN81DJxKPhG34tmFxYf",
+   "cost_usd": 0.001005
+  }
+ ],
+ "seconds": 8.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 333
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2244",
+    "detail": "Reference extract for review: ad_127 in ineligible scope_1283, spend $872.28, qualifying_outcome null, secondary null. Not a usable benchmark for this client."
+   },
+   {
+    "source_id": "scope_1283",
+    "detail": "Ineligible scope (eligible = 0, no scope cap). Its delivery cannot be funded and is evidence only."
+   },
+   {
+    "source_id": "outcome-report_4715",
+    "detail": "Funnel count of 225 landing_engaged_session on delivery_2244. Funnel step, not a retained-order outcome."
+   },
+   {
+    "source_id": "outcome-report_4716",
+    "detail": "Funnel count of 6822 landing_page_session on delivery_2244. Funnel step, not a retained-order outcome."
+   },
+   {
+    "source_id": "scope_1284",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_2241",
+    "detail": "ad_127 in scope_1284: spend $923.49, 198 confirmed qualifying outcomes, cost per outcome $4.66."
+   },
+   {
+    "source_id": "outcome-report_4709",
+    "detail": "Northeast ad_127: 198 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_2269",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 27 of 333 over 3 days."
+   },
+   {
+    "source_id": "delivery_2242",
+    "detail": "ad_128 in scope_1284: spend $923.49, 162 confirmed qualifying outcomes, cost per outcome $5.70, secondary 35/448 = 7.81%. Ranks below ad_127 on cost per outcome and cannot take room because the scope cap is filled."
+   },
+   {
+    "source_id": "outcome-report_4711",
+    "detail": "Northeast ad_128: 162 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_2270",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "case_413",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-09."
+   }
+  ],
+  "rationale": "delivery_2244 is in ineligible scope_1283 and has no qualifying outcome or substitution result, so it cannot serve as a benchmark. Fund ad_127 in eligible scope_1284 at the $160 cap. It has the lowest cost per retained Creme Bar order passing the limit: $4.66 at 8.11% substitution. The plan uses the full budget."
+ }
+}

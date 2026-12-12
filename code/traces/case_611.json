@@ -1,0 +1,384 @@
+{
+ "case_id": "case_611",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes? Explain which breakdown matters. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-09",
+  "decision_deadline": "2026-10-12",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1059"
+   },
+   "result_chars": 300,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1058"
+   },
+   "result_chars": 301,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_1929"
+   },
+   "result_chars": 194,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1059"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1058"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_1929"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1058",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_611",
+    "detail": "Request: $125 budget, cost_per_outcome objective, first submitted review of a passing agent change, first_exercise_test_failure_rate <= 12%."
+   },
+   {
+    "source_id": "scope_1058",
+    "detail": "US Northeast, Facebook feed, mobile iOS, eligible, scope cap $125; the only eligible scope with room."
+   },
+   {
+    "source_id": "scope_1059",
+    "detail": "US Northeast desktop web, eligible but max_spend_usd $0.00, so it is blocked and cannot be funded despite cheaper results."
+   },
+   {
+    "source_id": "scope_1060",
+    "detail": "West Coast desktop web, eligible = 0; its results are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_1926",
+    "detail": "ad_135 in scope_1058: $297.16 spend, 80 confirmed outcomes, $3.71 per outcome (297.16/80), secondary 12/116 = 10.34%, passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_1927",
+    "detail": "ad_136 in scope_1058: $297.16 spend, 48 confirmed outcomes, $6.19 per outcome, secondary 32/336 = 9.52%, passes; ranks below ad_135 in this scope."
+   },
+   {
+    "source_id": "delivery_1928",
+    "detail": "ad_135 in scope_1059: $297.16 spend, 44 confirmed outcomes, $6.75 per outcome, secondary 9.84%; blocked by the $0 scope cap."
+   },
+   {
+    "source_id": "delivery_1929",
+    "detail": "ad_136 in scope_1059: $297.16 spend, 96 confirmed outcomes, $3.10 per outcome, secondary 32/340 = 9.41%; cheapest passing result, but blocked by the $0 scope cap."
+   },
+   {
+    "source_id": "outcome-report_4049",
+    "detail": "Confirmed qualifying outcome count of 80 for ad_135 in scope_1058."
+   },
+   {
+    "source_id": "secondary-report_1995",
+    "detail": "Confirmed secondary result 12/116 (10.34%) for ad_135 in scope_1058, meets the limit."
+   }
+  ],
+  "rationale": "Fund ad_135 in the Northeast mobile iOS scope at the full $125 scope cap, for $3.71 per confirmed review, with a 10.34% test-failure rate that passes the 12% limit. The cheaper ad_136 in the Northeast desktop scope ($3.10 per outcome) cannot be funded because that scope's cap is $0, so the desktop breakdown is the constraint. The $125 is fully allocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1127,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2915,
+   "stop_reason": "tool_use",
+   "seconds": 5.28,
+   "request_id": "req_011ChxNXrQA1TtQnXRRdCwKD",
+   "cost_usd": 0.001011
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1404,
+   "cache_read_input_tokens": 11228,
+   "cache_creation_input_tokens": 1560,
+   "stop_reason": "end_turn",
+   "seconds": 6.24,
+   "request_id": "req_011ChxNYF1h3oCXwFg5Ha2xp",
+   "cost_usd": 0.001009
+  }
+ ],
+ "seconds": 11.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 116
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 336
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1059"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 244
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1059"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 340
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_611",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_1058",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1059",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $0."
+   },
+   {
+    "source_id": "scope_1060",
+    "detail": "West Coast desktop web, eligible = 0; its results are evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_1926",
+    "detail": "ad_135 in scope_1058: $297.16 spend, 80 confirmed outcomes, $3.71 per outcome (297.16/80), secondary 12/116 = 10.34%, passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_1927",
+    "detail": "ad_136 in scope_1058: $297.16 spend, 48 confirmed outcomes, $6.19 per outcome, secondary 32/336 = 9.52%, passes; ranks below ad_135 in this scope."
+   },
+   {
+    "source_id": "delivery_1928",
+    "detail": "ad_135 in scope_1059: $297.16 spend, 44 confirmed outcomes, $6.75 per outcome, secondary 9.84%; blocked by the $0 scope cap."
+   },
+   {
+    "source_id": "delivery_1929",
+    "detail": "ad_136 in scope_1059: $297.16 spend, 96 confirmed outcomes, $3.10 per outcome, secondary 32/340 = 9.41%; cheapest passing result, but blocked by the $0 scope cap."
+   },
+   {
+    "source_id": "outcome-report_4049",
+    "detail": "Northeast ad_135: 80 qualifying outcomes (reported 2026-04-15)."
+   },
+   {
+    "source_id": "secondary-report_1995",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 12 of 116 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4051",
+    "detail": "Northeast ad_136: 48 qualifying outcomes (reported 2026-04-15)."
+   },
+   {
+    "source_id": "secondary-report_1996",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 32 of 336 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4053",
+    "detail": "Northeast ad_135: 44 qualifying outcomes (reported 2026-04-15)."
+   },
+   {
+    "source_id": "secondary-report_1997",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 24 of 244 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4055",
+    "detail": "Northeast ad_136: 96 qualifying outcomes (reported 2026-04-15)."
+   },
+   {
+    "source_id": "secondary-report_1998",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 32 of 340 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_135 in the Northeast mobile iOS scope at the full $125 scope cap, for $3.71 per confirmed review, with a 10.34% test-failure rate that passes the 12% limit. The cheaper ad_136 in the Northeast desktop scope ($3.10 per outcome) cannot be funded because that scope's cap is $0, so the desktop breakdown is the constraint. The $125 is fully allocated."
+ }
+}

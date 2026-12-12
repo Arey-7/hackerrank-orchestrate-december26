@@ -1,0 +1,615 @@
+{
+ "case_id": "case_28",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_28",
+  "campaign_id": "campaign_27",
+  "question": "Hershey's is checking whether the next Northeast and Midwest Creme Bar buys have enough room for a substitution error. Commit only to the strongest eligible placements. For each booked cohort, test whether a second substitution inside the same reviewed sample would still meet the limit. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-18",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": 177,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 9
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 23
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_516"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_507"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_924"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_908"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_462"
+   },
+   "result_chars": 964,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_454"
+   },
+   "result_chars": 962,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round(2/21*100, 2)"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_516"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_507"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_924"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_908"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_462"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_454"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round(2/21*100, 2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_81",
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_22",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_28",
+    "detail": "Request: retained-order cost per outcome, substitution rate limit <=9%, budget $177, decision deadline 2026-05-21."
+   },
+   {
+    "source_id": "scope_22",
+    "detail": "Eligible Midwest Facebook Feed scope, cap $78. ad_128 booked at the full $78 cap."
+   },
+   {
+    "source_id": "scope_81",
+    "detail": "Eligible Northeast Facebook Feed scope, cap $76. ad_127 booked at the full $76 cap."
+   },
+   {
+    "source_id": "delivery_462",
+    "detail": "ad_128 in scope_22: spend $82, 20 retained featured-bar orders (outcome-report_924, no revision), cost per outcome $4.10."
+   },
+   {
+    "source_id": "secondary-report_516",
+    "detail": "ad_128 in scope_22: substitution 1/21 = 4.76%, confirmed, passes <=9%. A second substitution would make 2/21 = 9.52%, which fails."
+   },
+   {
+    "source_id": "delivery_454",
+    "detail": "ad_127 in scope_81: spend $54, 20 retained featured-bar orders (outcome-report_908, no revision), cost per outcome $2.70."
+   },
+   {
+    "source_id": "secondary-report_507",
+    "detail": "ad_127 in scope_81: substitution 1/21 = 4.76%, confirmed, passes <=9%. A second substitution would make 2/21 = 9.52%, which fails."
+   },
+   {
+    "source_id": "secondary-report_517",
+    "detail": "ad_130 in scope_22: substitution result pending, settles 2026-05-19. Not bookable today."
+   },
+   {
+    "source_id": "secondary-report_508",
+    "detail": "ad_130 in scope_81: substitution result pending, settles 2026-05-19. Not bookable today."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Ad copy: Affogato Creme Bar pickup at participating retailer. Not bookable in scope_22 because its substitution rate is 4/21-type failure at 17.86% (secondary-report_515)."
+   },
+   {
+    "source_id": "scope_62",
+    "detail": "Ineligible Midwest Instagram Reels scope. Evidence only, not funded."
+   },
+   {
+    "source_id": "scope_86",
+    "detail": "Ineligible Northeast Instagram Reels scope. Evidence only, not funded."
+   }
+  ],
+  "rationale": "Fund ad_127 in scope_81 at $76 ($2.70 per retained order, 4.76% substitution) and ad_128 in scope_22 at $78 ($4.10, 4.76%). Both scope caps bind, leaving $23 unallocated. Each booked cohort fails the limit at 2/21 = 9.52% on one more substitution. The pending ad_130 results settle May 19 but cannot displace either booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2421,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5966,
+   "stop_reason": "tool_use",
+   "seconds": 10.75,
+   "request_id": "req_011ChxMFKkMj73PEdtvzU8af",
+   "cost_usd": 0.00204
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 369,
+   "cache_read_input_tokens": 14279,
+   "cache_creation_input_tokens": 3816,
+   "stop_reason": "tool_use",
+   "seconds": 2.44,
+   "request_id": "req_011ChxMG7grLY89q8kM3LBui",
+   "cost_usd": 0.000804
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1326,
+   "cache_read_input_tokens": 18095,
+   "cache_creation_input_tokens": 398,
+   "stop_reason": "end_turn",
+   "seconds": 5.78,
+   "request_id": "req_011ChxMGJDMyx2N85FWBtW9L",
+   "cost_usd": 0.000894
+  }
+ ],
+ "seconds": 19.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 23,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 17.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 28
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 82,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_130",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 67,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": null,
+     "settles_on": "2026-05-19"
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 54,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 82,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 27
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 69,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 15
+    }
+   },
+   {
+    "ad_variant_id": "ad_130",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 51,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": null,
+     "settles_on": "2026-05-19"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_28",
+    "detail": "$177 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 9%, evidence cutoff 2026-05-18."
+   },
+   {
+    "source_id": "scope_22",
+    "detail": "Eligible placement in Midwest (Facebook facebook_feed, Android). Spend cap $78."
+   },
+   {
+    "source_id": "scope_81",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $76."
+   },
+   {
+    "source_id": "delivery_462",
+    "detail": "ad_128 in scope_22: spend $82, 20 retained featured-bar orders (outcome-report_924, no revision), cost per outcome $4.10."
+   },
+   {
+    "source_id": "secondary-report_516",
+    "detail": "Midwest ad_128 featured_bar_substitution_rate: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "delivery_454",
+    "detail": "ad_127 in scope_81: spend $54, 20 retained featured-bar orders (outcome-report_908, no revision), cost per outcome $2.70."
+   },
+   {
+    "source_id": "secondary-report_507",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_517",
+    "detail": "Midwest ad_130 featured_bar_substitution_rate: pending until 2026-05-19."
+   },
+   {
+    "source_id": "secondary-report_508",
+    "detail": "Northeast ad_130 featured_bar_substitution_rate: pending until 2026-05-19."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Ad copy: Affogato Creme Bar pickup at participating retailer. Not bookable in scope_22 because its substitution rate is 4/21-type failure at 17.86% (secondary-report_515)."
+   },
+   {
+    "source_id": "scope_62",
+    "detail": "Ineligible Midwest Instagram Reels scope. Evidence only, not funded."
+   },
+   {
+    "source_id": "scope_86",
+    "detail": "Ineligible Northeast Instagram Reels scope. Evidence only, not funded."
+   },
+   {
+    "source_id": "outcome-report_922",
+    "detail": "Midwest ad_127: 23 qualifying outcomes (reported 2026-05-11)."
+   },
+   {
+    "source_id": "secondary-report_515",
+    "detail": "Midwest ad_127 featured_bar_substitution_rate: 5 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_924",
+    "detail": "Midwest ad_128: 20 qualifying outcomes (reported 2026-05-11)."
+   },
+   {
+    "source_id": "outcome-report_928",
+    "detail": "Midwest ad_129: 13 qualifying outcomes (reported 2026-05-10)."
+   },
+   {
+    "source_id": "secondary-report_519",
+    "detail": "Midwest ad_129 featured_bar_substitution_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_926",
+    "detail": "Midwest ad_130: 15 qualifying outcomes (reported 2026-05-12)."
+   },
+   {
+    "source_id": "outcome-report_908",
+    "detail": "Northeast ad_127: 20 qualifying outcomes (reported 2026-05-10)."
+   },
+   {
+    "source_id": "outcome-report_906",
+    "detail": "Northeast ad_128: 22 qualifying outcomes (reported 2026-05-12)."
+   },
+   {
+    "source_id": "secondary-report_506",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 5 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_912",
+    "detail": "Northeast ad_129: 14 qualifying outcomes (reported 2026-05-12)."
+   },
+   {
+    "source_id": "secondary-report_510",
+    "detail": "Northeast ad_129 featured_bar_substitution_rate: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_910",
+    "detail": "Northeast ad_130: 17 qualifying outcomes (reported 2026-05-12)."
+   }
+  ],
+  "rationale": "Fund ad_127 in scope_81 at $76 ($2.70 per retained order, 4.76% substitution) and ad_128 in scope_22 at $78 ($4.10, 4.76%). Both scope caps bind, leaving $23 unallocated. Each booked cohort fails the limit at 2/21 = 9.52% on one more substitution. The pending ad_130 results settle May 19 but cannot displace either booking."
+ }
+}

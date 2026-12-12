@@ -1,0 +1,324 @@
+{
+ "case_id": "case_497",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2506"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1267"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2508"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1268"
+   },
+   "result_chars": 211,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2506"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1267"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2508"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1268"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_581",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_497",
+    "detail": "Request: fund the next $145 on verified first published projects at cost per outcome, with post-publish verification failure rate at or below 10%."
+   },
+   {
+    "source_id": "scope_581",
+    "detail": "Eligible US Northeast LinkedIn iOS scope; the only eligible scope with candidates. No scope cap applies."
+   },
+   {
+    "source_id": "scope_582",
+    "detail": "West Coast Android scope, eligible = false. Ad_113 there ($850.56, 200 outcomes, 9.0%) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_1198",
+    "detail": "ad_113 in scope_581: $680.48 spend, 152 verified first published projects, $4.48 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2506",
+    "detail": "Confirmed count of 152 for delivery_1198, reported 2025-09-29, no pending settlement and no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1267",
+    "detail": "ad_113 in scope_581: 80 verification failures out of 800 published projects = 10.0%, which meets the at-or-below-10% limit on equality; confirmed, 3-day window."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Lovable ad whose copy asks builders to verify the required workflow before publishing; the best passing candidate in scope_581 by cost per outcome."
+   },
+   {
+    "source_id": "delivery_1199",
+    "detail": "ad_114 in scope_581: $680.48 spend, 112 verified projects, $6.08 per outcome; passes the limit at 8.0% but costs more per outcome."
+   },
+   {
+    "source_id": "outcome-report_2508",
+    "detail": "Confirmed count of 112 for delivery_1199, reported 2025-09-29."
+   },
+   {
+    "source_id": "secondary-report_1268",
+    "detail": "ad_114 in scope_581: 40 of 500 = 8.0%, confirmed, passes the limit."
+   }
+  ],
+  "rationale": "Fund ad_113 in Northeast at $145, which is the best passing candidate at $4.48 per verified first published project versus $6.08 for ad_114. Its failure rate is exactly 10.0% (80/800), which passes the inclusive limit. The full $145 is used, and the ineligible West Coast scope gets nothing."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 500,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1940,
+   "stop_reason": "tool_use",
+   "seconds": 2.35,
+   "request_id": "req_011ChxNJfN1pscYtP44DoomZ",
+   "cost_usd": 0.000576
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1253,
+   "cache_read_input_tokens": 10253,
+   "cache_creation_input_tokens": 960,
+   "stop_reason": "end_turn",
+   "seconds": 5.13,
+   "request_id": "req_011ChxNJqSk41PRqtzSNZxfA",
+   "cost_usd": 0.000849
+  }
+ ],
+ "seconds": 7.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 800
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 500
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_497",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-08."
+   },
+   {
+    "source_id": "scope_581",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, iOS)."
+   },
+   {
+    "source_id": "scope_582",
+    "detail": "West Coast Android scope, eligible = false. Ad_113 there ($850.56, 200 outcomes, 9.0%) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_1198",
+    "detail": "ad_113 in scope_581: $680.48 spend, 152 verified first published projects, $4.48 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2506",
+    "detail": "Northeast ad_113: 152 qualifying outcomes (reported 2025-09-29)."
+   },
+   {
+    "source_id": "secondary-report_1267",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 80 of 800 over 3 days."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Lovable ad whose copy asks builders to verify the required workflow before publishing; the best passing candidate in scope_581 by cost per outcome."
+   },
+   {
+    "source_id": "delivery_1199",
+    "detail": "ad_114 in scope_581: $680.48 spend, 112 verified projects, $6.08 per outcome; passes the limit at 8.0% but costs more per outcome."
+   },
+   {
+    "source_id": "outcome-report_2508",
+    "detail": "Northeast ad_114: 112 qualifying outcomes (reported 2025-09-29)."
+   },
+   {
+    "source_id": "secondary-report_1268",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 40 of 500 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_113 in Northeast at $145, which is the best passing candidate at $4.48 per verified first published project versus $6.08 for ad_114. Its failure rate is exactly 10.0% (80/800), which passes the inclusive limit. The full $145 is used, and the ineligible West Coast scope gets nothing."
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "case_id": "case_34",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+  "as_of": "2026-06-15",
+  "decision_deadline": "2026-06-17",
+  "budget_usd": 0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 1,
+  "candidates": 1,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 1,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 1,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_520"
+   },
+   "result_chars": 1025,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_520"
+   },
+   "result_chars": 954,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_520"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_520"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (00:00–00:03)",
+    "proposed_change": "Open on the pickup-time selector (\"Pick the time that works for you\" with the \"ASAP in 3-6 mins\" and \"11:10-11:15\" options) instead of the woman holding the green drink, then keep the phone shot and closing card.",
+    "reference": "Current opening 00:00–00:03 (woman with drink, 0.71 CTA clicks per 100 starts) vs 00:04–00:07.8 segment containing the selector from 00:05.0 (5.28 per 100 starts)",
+    "reason": "In the reported windows, the selector segment drew about 7 times the CTA clicks per 100 playbacks of the current opening. The selector window also includes the phone shot from 00:04, so the gain is not isolated to the selector. Judge the edit on fulfilled first paid orders, not clicks.",
+    "source_id": "video-segment_473"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening: woman with drink, 00:00–00:03",
+     "Selector-first opening: pickup-time selector at 00:00–00:03"
+    ],
+    "varied": [
+     "Opening scene in 00:00–00:03 (selector replaces drink shot)"
+    ],
+    "held_fixed": [
+     "Seattle audience (scope_125)",
+     "Copy and CTA (Install Now)",
+     "Facebook feed placement",
+     "Offer (none)",
+     "Phone shot and closing card",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the selector-first opening if cost per fulfilled first paid app order from new customers who installed after clicking is lower than the current opening's, and seven-day uninstall rate stays at or below 10% for both arms after orders and uninstalls settle. Keep the current opening otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Budget is $0, so the test cannot be funded from this request. The current outcome report (outcome-report_1040) has no settlement date and the uninstall report (secondary-report_581) also has none, so no test result can settle by the 2026-06-17 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_34",
+    "detail": "Request: budget $0, Seattle spend already assigned; success event first fulfilled attributed app order; uninstall limit <=10%."
+   },
+   {
+    "source_id": "scope_125",
+    "detail": "Seattle Facebook feed iOS audience, eligible; scope cap $0 so no spend can be booked here."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Starbucks pickup-time video; opening frame shows woman with green drink; selector appears from 00:05.0."
+   },
+   {
+    "source_id": "delivery_520",
+    "detail": "Only delivery for ad_13 in scope_125: $54.00 spend, 980 video starts, 150 clicks."
+   },
+   {
+    "source_id": "video-segment_443",
+    "detail": "Window 00:00–00:03: 980 starts, 7 CTA clicks, 0.71 per 100 starts (current opening)."
+   },
+   {
+    "source_id": "video-segment_444",
+    "detail": "Window 00:03–00:04: 598 starts, 11 CTA clicks, 1.84 per 100 starts (end of drink shot, start of phone shot)."
+   },
+   {
+    "source_id": "video-segment_473",
+    "detail": "Window 00:04–00:07.8: 549 starts, 29 CTA clicks, 5.28 per 100 starts; contains phone shot and pickup-time selector."
+   },
+   {
+    "source_id": "video-segment_474",
+    "detail": "Window 00:07.8–00:10.0: 301 starts, 6 CTA clicks, 1.99 per 100 starts (closing card)."
+   },
+   {
+    "source_id": "outcome-report_1040",
+    "detail": "Qualifying outcome count 9 reported 2026-06-13, no settlement date, no measurement definition; this is the primary result to judge the edit on."
+   },
+   {
+    "source_id": "outcome-report_1039",
+    "detail": "Funnel only: 42 attributed new installs reported 2026-06-13; not a qualifying outcome."
+   },
+   {
+    "source_id": "secondary-report_581",
+    "detail": "Seven-day uninstall rate 3/42 = 7.14% reported 2026-06-15, meets the <=10% limit, no settlement date."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Peer ad, evidence only; not used as a benchmark because it is not a case scope."
+   }
+  ],
+  "rationale": "Budget is $0, so nothing is funded. The selector-style opening drew 5.28 CTA clicks per 100 starts against 0.71 for the current opening, but the window also includes the phone shot. Test a selector-first opening on fulfilled first paid orders and seven-day uninstalls once both settle."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 319,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1399,
+   "stop_reason": "tool_use",
+   "seconds": 1.68,
+   "request_id": "req_011ChxMFwfbhdKkBTcgAD4ow",
+   "cost_usd": 0.000418
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3823,
+   "cache_read_input_tokens": 9712,
+   "cache_creation_input_tokens": 3032,
+   "stop_reason": "end_turn",
+   "seconds": 16.44,
+   "request_id": "req_011ChxMG4qwfVRmynPfyMifc",
+   "cost_usd": 0.002388
+  }
+ ],
+ "seconds": 18.1,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_125"
+    },
+    "spend_usd": 54,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 42
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (00:00–00:03)",
+    "proposed_change": "Open on the pickup-time selector (\"Pick the time that works for you\" with the \"ASAP in 3-6 mins\" and \"11:10-11:15\" options) instead of the woman holding the green drink, then keep the phone shot and closing card.",
+    "reference": "Current opening 00:00–00:03 (woman with drink, 0.71 CTA clicks per 100 starts) vs 00:04–00:07.8 segment containing the selector from 00:05.0 (5.28 per 100 starts)",
+    "reason": "In the reported windows, the selector segment drew about 7 times the CTA clicks per 100 playbacks of the current opening. The selector window also includes the phone shot from 00:04, so the gain is not isolated to the selector. Judge the edit on fulfilled first paid orders, not clicks.",
+    "source_id": "video-segment_473"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening: woman with drink, 00:00–00:03",
+     "Selector-first opening: pickup-time selector at 00:00–00:03"
+    ],
+    "varied": [
+     "Opening scene in 00:00–00:03 (selector replaces drink shot)"
+    ],
+    "held_fixed": [
+     "Seattle audience (scope_125)",
+     "Copy and CTA (Install Now)",
+     "Facebook feed placement",
+     "Offer (none)",
+     "Phone shot and closing card",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to the selector-first opening if cost per fulfilled first paid app order from new customers who installed after clicking is lower than the current opening's, and seven-day uninstall rate stays at or below 10% for both arms after orders and uninstalls settle. Keep the current opening otherwise.",
+    "timing_note": "Budget is $0, so the test cannot be funded from this request. The current outcome report (outcome-report_1040) has no settlement date and the uninstall report (secondary-report_581) also has none, so no test result can settle by the 2026-06-17 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_34",
+    "detail": "$0 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-15."
+   },
+   {
+    "source_id": "scope_125",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Starbucks pickup-time video; opening frame shows woman with green drink; selector appears from 00:05.0."
+   },
+   {
+    "source_id": "delivery_520",
+    "detail": "Only delivery for ad_13 in scope_125: $54.00 spend, 980 video starts, 150 clicks."
+   },
+   {
+    "source_id": "video-segment_443",
+    "detail": "Window 00:00–00:03: 980 starts, 7 CTA clicks, 0.71 per 100 starts (current opening)."
+   },
+   {
+    "source_id": "video-segment_444",
+    "detail": "Window 00:03–00:04: 598 starts, 11 CTA clicks, 1.84 per 100 starts (end of drink shot, start of phone shot)."
+   },
+   {
+    "source_id": "video-segment_473",
+    "detail": "Window 00:04–00:07.8: 549 starts, 29 CTA clicks, 5.28 per 100 starts; contains phone shot and pickup-time selector."
+   },
+   {
+    "source_id": "video-segment_474",
+    "detail": "Window 00:07.8–00:10.0: 301 starts, 6 CTA clicks, 1.99 per 100 starts (closing card)."
+   },
+   {
+    "source_id": "outcome-report_1040",
+    "detail": "Seattle ad_13: 9 qualifying outcomes (reported 2026-06-13)."
+   },
+   {
+    "source_id": "outcome-report_1039",
+    "detail": "Funnel only: 42 attributed new installs reported 2026-06-13; not a qualifying outcome."
+   },
+   {
+    "source_id": "secondary-report_581",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 3 of 42 over 7 days."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Peer ad, evidence only; not used as a benchmark because it is not a case scope."
+   }
+  ],
+  "rationale": "Budget is $0, so nothing is funded. The selector-style opening drew 5.28 CTA clicks per 100 starts against 0.71 for the current opening, but the window also includes the phone shot. Test a selector-first opening on fulfilled first paid orders and seven-day uninstalls once both settle."
+ }
+}

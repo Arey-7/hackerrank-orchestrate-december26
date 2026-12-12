@@ -1,0 +1,381 @@
+{
+ "case_id": "case_46",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-11",
+  "decision_deadline": "2026-04-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_1963"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2029"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4120"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2030"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4122"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 140,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_1963"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2029"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4120"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2030"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4122"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_1082",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_46",
+    "detail": "Request: cost per first confirmed two-channel cross-post, budget $135, secondary limit two_channel_publication_failure_rate <= 12%, as of 2026-04-11."
+   },
+   {
+    "source_id": "delivery_1963",
+    "detail": "Past-campaign reference extract for ad_58 in scope_1081 (ineligible, US Eastern). Spend $292.90, 28,315 impressions, 1,765 interactions. No qualifying outcome report and no secondary report exist, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1081",
+    "detail": "Ineligible scope for this case (eligible = 0). Evidence only; not funded."
+   },
+   {
+    "source_id": "scope_1083",
+    "detail": "Ineligible scope (US Pacific, eligible = 0). ad_61 here had 125 confirmed outcomes at $2.92 each, but it is evidence only and is not funded."
+   },
+   {
+    "source_id": "scope_1082",
+    "detail": "Only eligible scope. Scope cap $135, which equals the full budget."
+   },
+   {
+    "source_id": "delivery_1960",
+    "detail": "ad_58 in scope_1082: spend $310.15, 75 confirmed outcomes, $4.14 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4120",
+    "detail": "Confirmed count of 75 first_confirmed_two_channel_cross_post for delivery_1960, reported 2026-04-03, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2029",
+    "detail": "ad_58 in scope_1082 (delivery_1960): 25 failures out of 240, 10.42%, reported 2026-04-04, settled. Passes the <= 12% limit."
+   },
+   {
+    "source_id": "delivery_1961",
+    "detail": "ad_61 in scope_1082: spend $310.15, 55 confirmed outcomes, $5.64 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4122",
+    "detail": "Confirmed count of 55 for delivery_1961, reported 2026-04-03, settled."
+   },
+   {
+    "source_id": "secondary-report_2030",
+    "detail": "ad_61 in scope_1082 (delivery_1961): 25 failures out of 255, 9.80%, reported 2026-04-05, settled. Passes the limit."
+   }
+  ],
+  "rationale": "The past-campaign extract (delivery_1963) has no confirmed outcome or secondary result and sits in an ineligible scope, so it is not a usable benchmark. Fund ad_58 in scope_1082 with the full $135: $4.14 per confirmed cross-post, 10.42% failures against the 12% limit. Ad_61 costs $5.64 per outcome and is the backup if ad_58 is capped."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[get_peer_benchmarks]: unknown source_id get_peer_benchmarks"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 772,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2295,
+   "stop_reason": "tool_use",
+   "seconds": 3.71,
+   "request_id": "req_011ChxMLachwFeCPJHmrEwUg",
+   "cost_usd": 0.000756
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1470,
+   "cache_read_input_tokens": 10608,
+   "cache_creation_input_tokens": 1454,
+   "stop_reason": "end_turn",
+   "seconds": 6.33,
+   "request_id": "req_011ChxMLqvDAXkYxwu8u2se6",
+   "cost_usd": 0.001023
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1425,
+   "cache_read_input_tokens": 12062,
+   "cache_creation_input_tokens": 1549,
+   "stop_reason": "end_turn",
+   "seconds": 5.57,
+   "request_id": "req_011ChxMMJzsqwwEUMJr5zkBu",
+   "cost_usd": 0.001027
+  }
+ ],
+ "seconds": 15.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "spend_usd": 310.15,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 240
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "spend_usd": 310.15,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 255
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_46",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-11."
+   },
+   {
+    "source_id": "delivery_1963",
+    "detail": "Past-campaign reference extract for ad_58 in scope_1081 (ineligible, US Eastern). Spend $292.90, 28,315 impressions, 1,765 interactions. No qualifying outcome report and no secondary report exist, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1081",
+    "detail": "Ineligible scope for this case (eligible = 0). Evidence only; not funded."
+   },
+   {
+    "source_id": "scope_1083",
+    "detail": "Ineligible scope (US Pacific, eligible = 0). ad_61 here had 125 confirmed outcomes at $2.92 each, but it is evidence only and is not funded."
+   },
+   {
+    "source_id": "scope_1082",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_prompt, web). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1960",
+    "detail": "ad_58 in scope_1082: spend $310.15, 75 confirmed outcomes, $4.14 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4120",
+    "detail": "US Eastern ad_58: 75 qualifying outcomes (reported 2026-04-03)."
+   },
+   {
+    "source_id": "secondary-report_2029",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 25 of 240 over 3 days."
+   },
+   {
+    "source_id": "delivery_1961",
+    "detail": "ad_61 in scope_1082: spend $310.15, 55 confirmed outcomes, $5.64 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4122",
+    "detail": "US Eastern ad_61: 55 qualifying outcomes (reported 2026-04-03)."
+   },
+   {
+    "source_id": "secondary-report_2030",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 25 of 255 over 3 days."
+   }
+  ],
+  "rationale": "The past-campaign extract (delivery_1963) has no confirmed outcome or secondary result and sits in an ineligible scope, so it is not a usable benchmark. Fund ad_58 in scope_1082 with the full $135: $4.14 per confirmed cross-post, 10.42% failures against the 12% limit. Ad_61 costs $5.64 per outcome and is the backup if ad_58 is capped."
+ }
+}

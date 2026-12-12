@@ -1,0 +1,478 @@
+{
+ "case_id": "case_411",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_411"
+   },
+   "result_chars": 3778,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_638"
+   },
+   "result_chars": 1010,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_637"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "result_chars": 1750,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result_chars": 1676,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1332"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1330"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_732"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_203"
+   },
+   "result_chars": 298,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_411"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_638"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_637"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_171"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_85"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1332"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1330"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_732"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_203"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope_id": "scope_202",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_411",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: arm_02 opens with 'Check delivery for your PIN code before browsing the first-order offer.'"
+    ],
+    "held_fixed": [
+     "Hyderabad Google display audience and placement",
+     "delivery date 2026-07-17",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Shop Now'",
+     "arm spend $640.8"
+    ],
+    "finding": "Control ad_85 (delivery_637): $640.8 spend, 84 first paid delivered eligible app orders, $7.63 per outcome, secondary 60/660 = 9.09%, within the 10% limit. Treatment ad_171 (delivery_638): same $640.8 spend, 168 outcomes, $3.81 per outcome, secondary 66/726 = 9.09%, within the limit. Both outcome and secondary reports are confirmed with no settlement pending and no measurement-definition revision. The result is one randomized test in one eligible scope over one delivery date, so the claim is limited to Hyderabad. Pune (scope_203) is ineligible, and peers ad_88 and ad_91 are evidence only.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_411",
+    "detail": "Request: first paid delivered eligible app order as the primary outcome, first_order_delivery_failure_rate <= 10% secondary limit, $120 budget at as_of 2026-11-20."
+   },
+   {
+    "source_id": "ab-test_411",
+    "detail": "Completed randomized test in Hyderabad (scope_202). Control arm_01 is ad_85 at $7.63 per outcome; treatment arm_02 is ad_171 at $3.81 per outcome. The only change is the added opening line."
+   },
+   {
+    "source_id": "delivery_637",
+    "detail": "ad_85 in scope_202: $640.8 spend, 84 qualifying outcomes, 60/660 failure rate (9.09%)."
+   },
+   {
+    "source_id": "delivery_638",
+    "detail": "ad_171 in scope_202: $640.8 spend, 168 qualifying outcomes, 66/726 failure rate (9.09%)."
+   },
+   {
+    "source_id": "outcome-report_1330",
+    "detail": "Confirmed qualifying count of 84 for delivery_637 (ad_85), reported 2026-07-22, no settlement pending, no measurement-definition revision."
+   },
+   {
+    "source_id": "outcome-report_1332",
+    "detail": "Confirmed qualifying count of 168 for delivery_638 (ad_171), reported 2026-07-22, no settlement pending, no measurement-definition revision."
+   },
+   {
+    "source_id": "secondary-report_731",
+    "detail": "ad_85 delivery_637 first_order_delivery_failure_rate 60/660 = 9.09% over a 3-day window, reported 2026-07-27, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_732",
+    "detail": "ad_171 delivery_638 first_order_delivery_failure_rate 66/726 = 9.09% over a 3-day window, reported 2026-07-27, confirmed, meets the <=10% limit."
+   },
+   {
+    "source_id": "scope_202",
+    "detail": "Eligible Hyderabad scope, Google display, mobile, scope cap $120. Holds the $120 allocation to ad_171."
+   },
+   {
+    "source_id": "scope_203",
+    "detail": "Pune scope with eligible = 0. Not fundable, so the Hyderabad result cannot be repeated there under this plan."
+   },
+   {
+    "source_id": "ad_171",
+    "detail": "Treatment ad copy opens 'Check delivery for your PIN code before browsing the first-order offer.' Image is the same catalogue shot as ad_85 (black Nike polo, white backdrop)."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Control ad copy has no PIN-code opening line. Same image and CTA as ad_171."
+   }
+  ],
+  "rationale": "Claim only that the added PIN-code opening line lowered Hyderabad cost per first paid delivered eligible order from $7.63 to $3.81 at equal spend, with both arms at 9.09% failure. Keep the $120 on ad_171 in scope_202, the only eligible scope. Pune is ineligible, so repeat only after an eligible scope is added."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 471,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2205,
+   "stop_reason": "tool_use",
+   "seconds": 2.35,
+   "request_id": "req_011ChxN7UYLdF44LrKvdW3pF",
+   "cost_usd": 0.000595
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 687,
+   "cache_read_input_tokens": 10518,
+   "cache_creation_input_tokens": 4442,
+   "stop_reason": "tool_use",
+   "seconds": 2.98,
+   "request_id": "req_011ChxN7ed4aPPwbo8wYykjd",
+   "cost_usd": 0.001004
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2375,
+   "cache_read_input_tokens": 14960,
+   "cache_creation_input_tokens": 1190,
+   "stop_reason": "end_turn",
+   "seconds": 10.06,
+   "request_id": "req_011ChxN7sLYBwkSSDKUQvnY2",
+   "cost_usd": 0.001486
+  }
+ ],
+ "seconds": 15.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 726
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 660
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_411",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: arm_02 opens with 'Check delivery for your PIN code before browsing the first-order offer.'"
+    ],
+    "held_fixed": [
+     "Hyderabad Google display audience and placement",
+     "delivery date 2026-07-17",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Shop Now'",
+     "arm spend $640.8"
+    ],
+    "finding": "Control ad_85 (delivery_637): $640.8 spend, 84 first paid delivered eligible app orders, $7.63 per outcome, secondary 60/660 = 9.09%, within the 10% limit. Treatment ad_171 (delivery_638): same $640.8 spend, 168 outcomes, $3.81 per outcome, secondary 66/726 = 9.09%, within the limit. Both outcome and secondary reports are confirmed with no settlement pending and no measurement-definition revision. The result is one randomized test in one eligible scope over one delivery date, so the claim is limited to Hyderabad. Pune (scope_203) is ineligible, and peers ad_88 and ad_91 are evidence only."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_411",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-20."
+   },
+   {
+    "source_id": "ab-test_411",
+    "detail": "Completed randomized test in Hyderabad (scope_202). Control arm_01 is ad_85 at $7.63 per outcome; treatment arm_02 is ad_171 at $3.81 per outcome. The only change is the added opening line."
+   },
+   {
+    "source_id": "delivery_637",
+    "detail": "ad_85 in scope_202: $640.8 spend, 84 qualifying outcomes, 60/660 failure rate (9.09%)."
+   },
+   {
+    "source_id": "delivery_638",
+    "detail": "ad_171 in scope_202: $640.8 spend, 168 qualifying outcomes, 66/726 failure rate (9.09%)."
+   },
+   {
+    "source_id": "outcome-report_1330",
+    "detail": "Hyderabad ad_85: 84 qualifying outcomes (reported 2026-07-22)."
+   },
+   {
+    "source_id": "outcome-report_1332",
+    "detail": "Hyderabad ad_171: 168 qualifying outcomes (reported 2026-07-22)."
+   },
+   {
+    "source_id": "secondary-report_731",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 60 of 660 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_732",
+    "detail": "Hyderabad ad_171 first_order_delivery_failure_rate: 66 of 726 over 3 days."
+   },
+   {
+    "source_id": "scope_202",
+    "detail": "Eligible placement in Hyderabad (Google Ads google_display, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_203",
+    "detail": "Pune scope with eligible = 0. Not fundable, so the Hyderabad result cannot be repeated there under this plan."
+   },
+   {
+    "source_id": "ad_171",
+    "detail": "Treatment ad copy opens 'Check delivery for your PIN code before browsing the first-order offer.' Image is the same catalogue shot as ad_85 (black Nike polo, white backdrop)."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Control ad copy has no PIN-code opening line. Same image and CTA as ad_171."
+   }
+  ],
+  "rationale": "Claim only that the added PIN-code opening line lowered Hyderabad cost per first paid delivered eligible order from $7.63 to $3.81 at equal spend, with both arms at 9.09% failure. Keep the $120 on ad_171 in scope_202, the only eligible scope. Pune is ineligible, so repeat only after an eligible scope is added."
+ }
+}

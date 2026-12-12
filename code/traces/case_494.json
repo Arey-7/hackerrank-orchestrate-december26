@@ -1,0 +1,469 @@
+{
+ "case_id": "case_494",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2290 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2290"
+   },
+   "result_chars": 631,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2287"
+   },
+   "result_chars": 1127,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 3309,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4803"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2308"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2250,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1706,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4809"
+   },
+   "result_chars": 306,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "125 / (1195.36 / 320)"
+   },
+   "result_chars": 57,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2290"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2287"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4803"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2308"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_09"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_10"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4809"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "125 / (1195.36 / 320)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 4,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1318",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "on-image price or savings tag",
+    "proposed_change": "Add a yellow price-tag graphic reading the Target Circle Card 5% saving, placed beside the Apple Watch Series 12 still, and keep the existing headline and CTA. Test it against the current still in the same scope.",
+    "reference": "Peer ad_10 shows a yellow price-tag shape with the white headline \"Save $250\" next to the product; the Target ad_09 still has no visible offer, and its Circle Card 5% copy appears only in the ad text.",
+    "reason": "The peer puts its offer on the image itself, while ad_09's offer exists only in the copy. A visible offer may lift qualifying net fulfilled units, but this must be proven by a test before it changes funding.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_494",
+    "detail": "Request: max_confirmed_outcomes, net fulfilled featured Apple unit, late_gift_fulfillment_rate <= 6%, budget $125."
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "Eligible Twin Cities scope, scope cap $125; funded scope for ad_09."
+   },
+   {
+    "source_id": "scope_1319",
+    "detail": "Chicago Android scope is ineligible, so excluded from funding; ad_11 there (480 outcomes) is evidence only."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "ad_09 in scope_1318: spend $1195.36, qualifying outcome report outcome-report_4803 = 320 net fulfilled featured Apple units (reported 2026-12-14, confirmed, no settlement pending)."
+   },
+   {
+    "source_id": "outcome-report_4803",
+    "detail": "net_fulfilled_featured_apple_unit count 320 for delivery_2287, reported 2026-12-14, no signed revision and no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2308",
+    "detail": "ad_09 late_gift_fulfillment_rate 16/592 = 2.7% over 3-day window, reported 2026-12-14, confirmed; passes <= 6%."
+   },
+   {
+    "source_id": "delivery_2288",
+    "detail": "ad_11 in scope_1318: 256 qualifying outcomes at the same $1195.36 spend, 4.0% late-gift rate (32/800); fewer units than ad_09, so not funded here."
+   },
+   {
+    "source_id": "delivery_2290",
+    "detail": "Best Buy reference extract: ad_10 peer in scope_1317 (not a case scope), 3072 engagement_interaction counts via outcome-report_4809, qualifying_outcome null, no secondary result. Not a fulfilled-unit measure."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Best Buy Garmin fēnix 8 peer ad, a peer benchmark only; its creative shows a yellow price tag with the headline \"Save $250\" beside the product. Its outcome is fulfilled_garmin_unit, not a case outcome."
+   }
+  ],
+  "rationale": "Fund ad_09 at $125 in scope_1318, the best passing candidate with 320 confirmed net units at $3.74 each and a 2.7% late-gift rate. That is about 33 units at this spend. Best Buy delivery_2290 cannot set an engagement target: it logs engagement interactions, not fulfilled Garmin units, and sits outside this case's scopes."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[peer_ad_ids]: unknown source_id peer_ad_ids"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 640,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2182,
+   "stop_reason": "tool_use",
+   "seconds": 2.76,
+   "request_id": "req_011ChxNJVJHTwbX1RVmiDDSu",
+   "cost_usd": 0.000676
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1092,
+   "cache_read_input_tokens": 10495,
+   "cache_creation_input_tokens": 4095,
+   "stop_reason": "tool_use",
+   "seconds": 5.33,
+   "request_id": "req_011ChxNJh8BRya3fxrT3MsLC",
+   "cost_usd": 0.001163
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 710,
+   "cache_read_input_tokens": 14590,
+   "cache_creation_input_tokens": 1981,
+   "stop_reason": "tool_use",
+   "seconds": 4.2,
+   "request_id": "req_011ChxNK5sf42aN77RopiXEZ",
+   "cost_usd": 0.000749
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1264,
+   "cache_read_input_tokens": 16571,
+   "cache_creation_input_tokens": 742,
+   "stop_reason": "end_turn",
+   "seconds": 5.63,
+   "request_id": "req_011ChxNKPov68B6UDBNQw1JB",
+   "cost_usd": 0.000891
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1371,
+   "cache_read_input_tokens": 17313,
+   "cache_creation_input_tokens": 1339,
+   "stop_reason": "end_turn",
+   "seconds": 4.51,
+   "request_id": "req_011ChxNKouFZDzEAtwYSQEjr",
+   "cost_usd": 0.001026
+  }
+ ],
+ "seconds": 22.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 320,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 592
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 256,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 800
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "on-image price or savings tag",
+    "proposed_change": "Add a yellow price-tag graphic reading the Target Circle Card 5% saving, placed beside the Apple Watch Series 12 still, and keep the existing headline and CTA. Test it against the current still in the same scope.",
+    "reference": "Peer ad_10 shows a yellow price-tag shape with the white headline \"Save $250\" next to the product; the Target ad_09 still has no visible offer, and its Circle Card 5% copy appears only in the ad text.",
+    "reason": "The peer puts its offer on the image itself, while ad_09's offer exists only in the copy. A visible offer may lift qualifying net fulfilled units, but this must be proven by a test before it changes funding.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_494",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "Eligible placement in Twin Cities (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1319",
+    "detail": "Chicago Android scope is ineligible, so excluded from funding; ad_11 there (480 outcomes) is evidence only."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "ad_09 in scope_1318: spend $1195.36, qualifying outcome report outcome-report_4803 = 320 net fulfilled featured Apple units (reported 2026-12-14, confirmed, no settlement pending)."
+   },
+   {
+    "source_id": "outcome-report_4803",
+    "detail": "Twin Cities ad_09: 320 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_2308",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 16 of 592 over 3 days."
+   },
+   {
+    "source_id": "delivery_2288",
+    "detail": "ad_11 in scope_1318: 256 qualifying outcomes at the same $1195.36 spend, 4.0% late-gift rate (32/800); fewer units than ad_09, so not funded here."
+   },
+   {
+    "source_id": "delivery_2290",
+    "detail": "Best Buy reference extract: ad_10 peer in scope_1317 (not a case scope), 3072 engagement_interaction counts via outcome-report_4809, qualifying_outcome null, no secondary result. Not a fulfilled-unit measure."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Best Buy Garmin fēnix 8 peer ad, a peer benchmark only; its creative shows a yellow price tag with the headline \"Save $250\" beside the product. Its outcome is fulfilled_garmin_unit, not a case outcome."
+   },
+   {
+    "source_id": "outcome-report_4805",
+    "detail": "Twin Cities ad_11: 256 qualifying outcomes (reported 2026-12-14)."
+   },
+   {
+    "source_id": "secondary-report_2309",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 32 of 800 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_09 at $125 in scope_1318, the best passing candidate with 320 confirmed net units at $3.74 each and a 2.7% late-gift rate. That is about 33 units at this spend. Best Buy delivery_2290 cannot set an engagement target: it logs engagement interactions, not fulfilled Garmin units, and sits outside this case's scopes."
+ }
+}

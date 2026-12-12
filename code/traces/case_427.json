@@ -1,0 +1,427 @@
+{
+ "case_id": "case_427",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-09",
+  "decision_deadline": "2026-10-12",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_427"
+   },
+   "result_chars": 3790,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 3730,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 3657,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round((5.90-2.72)/5.90*100,1)"
+   },
+   "result_chars": 60,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_427"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_185"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_135"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round((5.90-2.72)/5.90*100,1)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope_id": "scope_244",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "opening copy line",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" as the first line of the Northeast copy; do not add it to the West Coast scope until that scope is eligible.",
+    "reference": "Ad copy first line; the isolated test changed only this line, with the same media, CTA and spend in both arms.",
+    "reason": "This single added line is the only element the test isolates. It cut cost per first submitted review from $5.90 to $2.72 in scope_244 and kept the secondary rate under the 12% limit.",
+    "source_id": "ab-test_427"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: control has no added line; treatment opens with \"Run the starter tests before submitting your first agent-change review.\""
+    ],
+    "held_fixed": [
+     "Northeast audience and LinkedIn feed placement",
+     "delivery date 2026-07-30",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend of $212.49"
+    ],
+    "finding": "Control arm_01 (ad_135, delivery_701) had 36 reviews from $212.49, $5.90 each, and first-exercise-test failure 33/309 = 10.68%, within the 12% limit. Treatment arm_02 (ad_185, delivery_702) had 78 reviews from the same spend, $2.72 each (53.9% lower), and failure 30/276 = 10.87%, within the limit. The credit applies to the opening line in Northeast only. The test covers one scope and one delivery per arm; both outcome reports have settles_on null and no measurement revision.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_427",
+    "detail": "Request: budget $125, cost_per_outcome objective, first_submitted_review_of_passing_agent_change, secondary first_exercise_test_failure_rate <= 12%."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "Only eligible scope (US Northeast, LinkedIn feed, desktop); scope cap $125 binds the allocation."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "West Coast scope is eligible = 0, so ad_136 there (93 outcomes at $1.94, 11.2% failure) is evidence only and cannot be funded or used as a repeat location."
+   },
+   {
+    "source_id": "ab-test_427",
+    "detail": "Completed test: arm_01 ad_135 (delivery_701) $5.90 per review, 33/309 failures; arm_02 ad_185 (delivery_702) $2.72 per review, 30/276 failures; both spend $212.49; opening line is the isolated change."
+   },
+   {
+    "source_id": "delivery_702",
+    "detail": "ad_185 Northeast delivery: $212.49 spend, 78 qualifying outcomes, cost per outcome $2.72."
+   },
+   {
+    "source_id": "outcome-report_1460",
+    "detail": "ad_185 qualifying count 78, reported 2026-08-03, no measurement definition or revision, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_800",
+    "detail": "ad_185 first_exercise_test_failure_rate 30/276 = 10.87%, reported 2026-08-09, meets the <= 12% limit."
+   },
+   {
+    "source_id": "outcome-report_1458",
+    "detail": "ad_135 qualifying count 36, reported 2026-08-03, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_799",
+    "detail": "ad_135 first_exercise_test_failure_rate 33/309 = 10.68%, reported 2026-08-09, meets limit."
+   }
+  ],
+  "rationale": "Fund ad_185 at $125 in the Northeast scope, the best passing option at $2.72 per first submitted review, with 10.87% failures under the 12% limit. The claim is limited: the opening line cut cost per review 53.9% from $5.90 in one scope. West Coast cannot be funded because scope_245 is ineligible, so repeat it only after that scope is made eligible."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[video-segment_427]: video-segment_427 reported 2026-11-17 after cutoff 2026-10-09"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 316,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2197,
+   "stop_reason": "tool_use",
+   "seconds": 1.94,
+   "request_id": "req_011ChxN9uZHzXqiGB694NdJ3",
+   "cost_usd": 0.000516
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1957,
+   "cache_read_input_tokens": 10510,
+   "cache_creation_input_tokens": 4824,
+   "stop_reason": "tool_use",
+   "seconds": 9.51,
+   "request_id": "req_011ChxNA3r7yujxGueNMoyPF",
+   "cost_usd": 0.001687
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1569,
+   "cache_read_input_tokens": 15334,
+   "cache_creation_input_tokens": 1994,
+   "stop_reason": "end_turn",
+   "seconds": 6.76,
+   "request_id": "req_011ChxNAkXMLervXN1YY1r4Z",
+   "cost_usd": 0.001187
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1886,
+   "cache_read_input_tokens": 17328,
+   "cache_creation_input_tokens": 1657,
+   "stop_reason": "end_turn",
+   "seconds": 6.14,
+   "request_id": "req_011ChxNBFSQRDqdXCvuABp8z",
+   "cost_usd": 0.001324
+  }
+ ],
+ "seconds": 24.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 309
+    }
+   },
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 276
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "opening copy line",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" as the first line of the Northeast copy; do not add it to the West Coast scope until that scope is eligible.",
+    "reference": "Ad copy first line; the isolated test changed only this line, with the same media, CTA and spend in both arms.",
+    "reason": "This single added line is the only element the test isolates. It cut cost per first submitted review from $5.90 to $2.72 in scope_244 and kept the secondary rate under the 12% limit.",
+    "source_id": "ab-test_427"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: control has no added line; treatment opens with \"Run the starter tests before submitting your first agent-change review.\""
+    ],
+    "held_fixed": [
+     "Northeast audience and LinkedIn feed placement",
+     "delivery date 2026-07-30",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend of $212.49"
+    ],
+    "finding": "Control arm_01 (ad_135, delivery_701) had 36 reviews from $212.49, $5.90 each, and first-exercise-test failure 33/309 = 10.68%, within the 12% limit. Treatment arm_02 (ad_185, delivery_702) had 78 reviews from the same spend, $2.72 each (53.9% lower), and failure 30/276 = 10.87%, within the limit. The credit applies to the opening line in Northeast only. The test covers one scope and one delivery per arm; both outcome reports have settles_on null and no measurement revision."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_427",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, web). Spend cap $125."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "West Coast scope is eligible = 0, so ad_136 there (93 outcomes at $1.94, 11.2% failure) is evidence only and cannot be funded or used as a repeat location."
+   },
+   {
+    "source_id": "ab-test_427",
+    "detail": "Completed test: arm_01 ad_135 (delivery_701) $5.90 per review, 33/309 failures; arm_02 ad_185 (delivery_702) $2.72 per review, 30/276 failures; both spend $212.49; opening line is the isolated change."
+   },
+   {
+    "source_id": "delivery_702",
+    "detail": "ad_185 Northeast delivery: $212.49 spend, 78 qualifying outcomes, cost per outcome $2.72."
+   },
+   {
+    "source_id": "outcome-report_1460",
+    "detail": "Northeast ad_185: 78 qualifying outcomes (reported 2026-08-03)."
+   },
+   {
+    "source_id": "secondary-report_800",
+    "detail": "Northeast ad_185 first_exercise_test_failure_rate: 30 of 276 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1458",
+    "detail": "Northeast ad_135: 36 qualifying outcomes (reported 2026-08-03)."
+   },
+   {
+    "source_id": "secondary-report_799",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 33 of 309 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_185 at $125 in the Northeast scope, the best passing option at $2.72 per first submitted review, with 10.87% failures under the 12% limit. The claim is limited: the opening line cut cost per review 53.9% from $5.90 in one scope. West Coast cannot be funded because scope_245 is ineligible, so repeat it only after that scope is made eligible."
+ }
+}

@@ -1,0 +1,358 @@
+{
+ "case_id": "case_514",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1882"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3809"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_403"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1881"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1813"
+   },
+   "result_chars": 1012,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1882"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3809"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_403"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1881"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1813"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_983",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_514",
+    "detail": "Request: retained eligible Air Monarch IV orders, $125 budget, cost_per_outcome objective, return rate <= 10%, decision deadline 2026-09-27."
+   },
+   {
+    "source_id": "ad-limit_401",
+    "detail": "ad_92 in scope_982 has a $0 limit, in effect at as_of 2026-09-24 (reported 2026-09-23, remaining capacity 0). This blocks ad_92 in scope_982."
+   },
+   {
+    "source_id": "ad-limit_402",
+    "detail": "Next ad_92 release of $125 takes effect 2026-09-28, after as_of and after the 2026-09-27 decision deadline, so it is not usable today."
+   },
+   {
+    "source_id": "ad-limit_400",
+    "detail": "Earlier provisional $125 ad_92 limit in scope_982 was superseded by ad-limit_401 before as_of."
+   },
+   {
+    "source_id": "scope_983",
+    "detail": "New York scope, eligible, scope cap $80."
+   },
+   {
+    "source_id": "scope_982",
+    "detail": "California scope, eligible, no scope cap listed; its only ad_92 capacity is blocked by ad-limit_401."
+   },
+   {
+    "source_id": "ad-limit_403",
+    "detail": "ad_93 in scope_983 capped at $62, effective 2026-09-23, in effect at as_of. Leaves $18 of scope room under the $80 scope cap unused."
+   },
+   {
+    "source_id": "delivery_1813",
+    "detail": "ad_93 in scope_983: spend $811.25, 132 retained eligible orders (outcome-report_3809), cost per outcome $6.15, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3809",
+    "detail": "ad_93 outcome count 132, reported 2025-10-26, no settlement pending, no signed revision."
+   },
+   {
+    "source_id": "secondary-report_1882",
+    "detail": "ad_93 return rate 72/942 = 7.64%, reported 2025-10-27, settled, within the 10% limit."
+   },
+   {
+    "source_id": "delivery_1812",
+    "detail": "ad_92 in scope_982: spend $811.25, 198 outcomes at $4.10 each, confirmed. Blocked by ad-limit_401 despite the lower cost."
+   },
+   {
+    "source_id": "secondary-report_1881",
+    "detail": "ad_92 return rate 66/891 = 7.41%, settled, within the limit. Passes the test but is not bookable at cutoff."
+   }
+  ],
+  "rationale": "Book $62 on ad_93 in New York, the only passing ad with usable capacity, at $6.15 per retained order and a 7.64% return rate. The $63 balance has no passing usable capacity. ad_92 in California is blocked by a $0 limit until a $125 release on 2026-09-28, after the 2026-09-27 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 775,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2268,
+   "stop_reason": "tool_use",
+   "seconds": 3.82,
+   "request_id": "req_011ChxNLKC8PxLdPBQbvmgm5",
+   "cost_usd": 0.000755
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1948,
+   "cache_read_input_tokens": 10581,
+   "cache_creation_input_tokens": 1748,
+   "stop_reason": "end_turn",
+   "seconds": 8.51,
+   "request_id": "req_011ChxNLbUfSKsC5F1WkGTVq",
+   "cost_usd": 0.001299
+  }
+ ],
+ "seconds": 12.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_982"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 891
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 942
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_514",
+    "detail": "$125 budget, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-24."
+   },
+   {
+    "source_id": "ad-limit_401",
+    "detail": "ad_92 in California capped at $0. Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_402",
+    "detail": "Next ad_92 release of $125 takes effect 2026-09-28, after as_of and after the 2026-09-27 decision deadline, so it is not usable today."
+   },
+   {
+    "source_id": "ad-limit_400",
+    "detail": "Earlier provisional $125 ad_92 limit in scope_982 was superseded by ad-limit_401 before as_of."
+   },
+   {
+    "source_id": "scope_983",
+    "detail": "Eligible placement in New York (Instagram instagram_feed, Android). Spend cap $80."
+   },
+   {
+    "source_id": "scope_982",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "ad-limit_403",
+    "detail": "ad_93 in New York capped at $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "delivery_1813",
+    "detail": "ad_93 in scope_983: spend $811.25, 132 retained eligible orders (outcome-report_3809), cost per outcome $6.15, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3809",
+    "detail": "New York ad_93: 132 qualifying outcomes (reported 2025-10-26)."
+   },
+   {
+    "source_id": "secondary-report_1882",
+    "detail": "New York ad_93 eligible_air_monarch_iv_return_rate: 72 of 942 over 7 days."
+   },
+   {
+    "source_id": "delivery_1812",
+    "detail": "ad_92 in scope_982: spend $811.25, 198 outcomes at $4.10 each, confirmed. Blocked by ad-limit_401 despite the lower cost."
+   },
+   {
+    "source_id": "secondary-report_1881",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 66 of 891 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3807",
+    "detail": "California ad_92: 198 qualifying outcomes (reported 2025-10-26)."
+   }
+  ],
+  "rationale": "Book $62 on ad_93 in New York, the only passing ad with usable capacity, at $6.15 per retained order and a 7.64% return rate. The $63 balance has no passing usable capacity. ad_92 in California is blocked by a $0 limit until a $125 release on 2026-09-28, after the 2026-09-27 deadline."
+ }
+}

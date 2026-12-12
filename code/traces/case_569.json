@@ -1,0 +1,441 @@
+{
+ "case_id": "case_569",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_569",
+  "campaign_id": "campaign_11",
+  "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5144"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5146"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2465"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2466"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2454"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2455"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_50",
+      "value_usd": 18
+     },
+     {
+      "ad_id": "ad_51",
+      "value_usd": 25
+     }
+    ],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 125,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 416,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(208*25 - 921.05)/921.05"
+   },
+   "result_chars": 58,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5144"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5146"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2465"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2466"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2454"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2455"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_50",
+        "value_usd": 18
+       },
+       {
+        "ad_id": "ad_51",
+        "value_usd": 25
+       }
+      ],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 125,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(208*25 - 921.05)/921.05"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_1444",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [
+   {
+    "ad_id": "ad_50",
+    "value_usd": 18
+   },
+   {
+    "ad_id": "ad_51",
+    "value_usd": 25
+   }
+  ],
+  "allocation_note": "Overrides the baseline: ad_51 leads instead of ad_50, using the signed contribution terms of $18 for ad_50 and $25 for ad_51 effective 2026-12-15.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_569",
+    "detail": "Request: $125 block, net value objective, late_gift_delivery_rate <= 8%, signed contribution terms $18 (ad_50) and $25 (ad_51)."
+   },
+   {
+    "source_id": "scope_1444",
+    "detail": "Only eligible scope (Northeast, Instagram feed, iOS); scope cap $125, so the full block fits."
+   },
+   {
+    "source_id": "delivery_2455",
+    "detail": "ad_51 delivery: spend $921.05, 208 retained eligible playset orders, net value 208 x $25 - $921.05 = $4,278.95 (about $4.65 net per $1 spent)."
+   },
+   {
+    "source_id": "outcome-report_5146",
+    "detail": "ad_51 qualifying count 208 retained eligible playset orders, reported 2026-12-10, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2466",
+    "detail": "ad_51 late gift delivery 39/806 = 4.84%, reported 2026-12-06, within the 8% limit."
+   },
+   {
+    "source_id": "delivery_2454",
+    "detail": "ad_50 delivery: spend $921.05, 260 retained eligible playset orders, net value 260 x $18 - $921.05 = $3,758.95 (about $4.08 net per $1 spent)."
+   },
+   {
+    "source_id": "outcome-report_5144",
+    "detail": "ad_50 qualifying count 260 retained eligible playset orders, reported 2026-12-10, confirmed."
+   },
+   {
+    "source_id": "secondary-report_2465",
+    "detail": "ad_50 late gift delivery 36/840 = 4.29%, reported 2026-12-07, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_51 with the full $125 block. At the signed $25 per retained unit it nets $4,278.95 on the $921.05 spend, versus $3,758.95 for ad_50 at $18. Both pass the 8% late-delivery limit at 4.84% and 4.29%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 767,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1857,
+   "stop_reason": "tool_use",
+   "seconds": 3.62,
+   "request_id": "req_011ChxNSP4DJftCRxKQ34u7P",
+   "cost_usd": 0.000699
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 441,
+   "cache_read_input_tokens": 10170,
+   "cache_creation_input_tokens": 2185,
+   "stop_reason": "tool_use",
+   "seconds": 2.32,
+   "request_id": "req_011ChxNSeX941WvxHSNWV1Zh",
+   "cost_usd": 0.000596
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 61,
+   "cache_read_input_tokens": 12355,
+   "cache_creation_input_tokens": 665,
+   "stop_reason": "tool_use",
+   "seconds": 1.17,
+   "request_id": "req_011ChxNSpRwdjGi53ssRBsvW",
+   "cost_usd": 0.000237
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1242,
+   "cache_read_input_tokens": 13020,
+   "cache_creation_input_tokens": 95,
+   "stop_reason": "end_turn",
+   "seconds": 4.79,
+   "request_id": "req_011ChxNSuSKfFczsmgkXubFn",
+   "cost_usd": 0.000763
+  }
+ ],
+ "seconds": 11.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "spend_usd": 921.05,
+    "qualifying_outcomes": 260,
+    "primary": {
+     "name": "net_value",
+     "value": 3758.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 840
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "spend_usd": 921.05,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "value": 4278.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 806
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_569",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1444",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2455",
+    "detail": "ad_51 delivery: spend $921.05, 208 retained eligible playset orders, net value 208 x $25 - $921.05 = $4,278.95 (about $4.65 net per $1 spent)."
+   },
+   {
+    "source_id": "outcome-report_5146",
+    "detail": "Northeast ad_51: 208 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_2466",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 39 of 806 over 3 days."
+   },
+   {
+    "source_id": "delivery_2454",
+    "detail": "ad_50 delivery: spend $921.05, 260 retained eligible playset orders, net value 260 x $18 - $921.05 = $3,758.95 (about $4.08 net per $1 spent)."
+   },
+   {
+    "source_id": "outcome-report_5144",
+    "detail": "Northeast ad_50: 260 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_2465",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 36 of 840 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_51 with the full $125 block. At the signed $25 per retained unit it nets $4,278.95 on the $921.05 spend, versus $3,758.95 for ad_50 at $18. Both pass the 8% late-delivery limit at 4.84% and 4.29%."
+ }
+}

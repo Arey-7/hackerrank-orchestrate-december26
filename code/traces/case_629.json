@@ -1,0 +1,368 @@
+{
+ "case_id": "case_629",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-23",
+  "decision_deadline": "2026-04-27",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_484"
+   },
+   "result_chars": 306,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_485"
+   },
+   "result_chars": 247,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_486"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4111"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2025"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1820,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_484"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_485"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_486"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4111"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2025"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_76"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_1078",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_629",
+    "detail": "Request: attended eligible Kangoo E-Tech test drive, cost per outcome, dealer_no_show_rate <= 18, budget 155, deadline 2026-04-27."
+   },
+   {
+    "source_id": "scope_1078",
+    "detail": "Eligible West Midlands scope; scope cap 130; ad_76 limited to 77 by ad-limit_486."
+   },
+   {
+    "source_id": "scope_1077",
+    "detail": "Eligible Greater London scope; ad_75 has a $0 limit in effect at cutoff, so no spend can be booked here."
+   },
+   {
+    "source_id": "delivery_1956",
+    "detail": "ad_76 delivery in scope_1078; spend 290.96 with 64 qualifying outcomes (outcome-report_4111) and 44/292 no-shows (secondary-report_2025), both confirmed with no settlement pending."
+   },
+   {
+    "source_id": "delivery_1955",
+    "detail": "ad_75 delivery in scope_1077; 88 qualifying outcomes at 290.96 spend, not bookable because of its $0 limit."
+   },
+   {
+    "source_id": "outcome-report_4111",
+    "detail": "Attended eligible Kangoo E-Tech test drive count of 64 for delivery_1956, reported 2026-04-15; no measurement definition or revision."
+   },
+   {
+    "source_id": "secondary-report_2025",
+    "detail": "dealer_no_show_rate for delivery_1956: 44 no-shows over 292 appointments, 15.07%, passes the 18% limit; reported 2026-04-15."
+   },
+   {
+    "source_id": "ad-limit_486",
+    "detail": "ad_76 in scope_1078 capped at 77 USD, effective and reported 2026-04-22 as approved local backup capacity; this is the binding cap."
+   },
+   {
+    "source_id": "ad-limit_484",
+    "detail": "ad_75 in scope_1077 set to 0 USD on 2026-04-22 by updated operations approval; remaining capacity 0 and not transferable, so it blocks ad_75 at the cutoff."
+   },
+   {
+    "source_id": "ad-limit_483",
+    "detail": "Earlier provisional 155 USD limit for ad_75 (reported 2026-04-17), superseded by ad-limit_484 and not used for booking."
+   },
+   {
+    "source_id": "ad-limit_485",
+    "detail": "Next 155 USD release for ad_75 in scope_1077, reported 2026-04-23 but effective 2026-04-28, after the 2026-04-27 deadline and not in effect at the cutoff."
+   }
+  ],
+  "rationale": "Fund ad_76 in scope_1078 at $77, the local backup cap. It has 64 attended drives at $4.55 each and a 15.07% no-show rate against the 18% limit. Ad_75 in Greater London is blocked at $0 by the 22 Apr approval, and its $155 release takes effect 28 Apr, after the 27 Apr deadline. $78 of the $155 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 928,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2325,
+   "stop_reason": "tool_use",
+   "seconds": 4.5,
+   "request_id": "req_011ChxNaHECGQ3CZYvYofiRs",
+   "cost_usd": 0.000838
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1897,
+   "cache_read_input_tokens": 10638,
+   "cache_creation_input_tokens": 2302,
+   "stop_reason": "end_turn",
+   "seconds": 8.11,
+   "request_id": "req_011ChxNacWKLsA9Jcf3y5Tsb",
+   "cost_usd": 0.001343
+  }
+ ],
+ "seconds": 12.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1077"
+    },
+    "spend_usd": 290.96,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 384
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "spend_usd": 290.96,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 292
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_629",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-23."
+   },
+   {
+    "source_id": "scope_1078",
+    "detail": "Eligible placement in West Midlands (Instagram instagram_stories, Android). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1077",
+    "detail": "Eligible placement in Greater London (Instagram instagram_stories, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1956",
+    "detail": "ad_76 delivery in scope_1078; spend 290.96 with 64 qualifying outcomes (outcome-report_4111) and 44/292 no-shows (secondary-report_2025), both confirmed with no settlement pending."
+   },
+   {
+    "source_id": "delivery_1955",
+    "detail": "ad_75 delivery in scope_1077; 88 qualifying outcomes at 290.96 spend, not bookable because of its $0 limit."
+   },
+   {
+    "source_id": "outcome-report_4111",
+    "detail": "West Midlands ad_76: 64 qualifying outcomes (reported 2026-04-15)."
+   },
+   {
+    "source_id": "secondary-report_2025",
+    "detail": "West Midlands ad_76 dealer_no_show_rate: 44 of 292 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_486",
+    "detail": "ad_76 in West Midlands capped at $77. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_484",
+    "detail": "ad_75 in Greater London capped at $0. Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_483",
+    "detail": "Earlier provisional 155 USD limit for ad_75 (reported 2026-04-17), superseded by ad-limit_484 and not used for booking."
+   },
+   {
+    "source_id": "ad-limit_485",
+    "detail": "Next 155 USD release for ad_75 in scope_1077, reported 2026-04-23 but effective 2026-04-28, after the 2026-04-27 deadline and not in effect at the cutoff."
+   },
+   {
+    "source_id": "outcome-report_4109",
+    "detail": "Greater London ad_75: 88 qualifying outcomes (reported 2026-04-15)."
+   },
+   {
+    "source_id": "secondary-report_2024",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 60 of 384 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_76 in scope_1078 at $77, the local backup cap. It has 64 attended drives at $4.55 each and a 15.07% no-show rate against the 18% limit. Ad_75 in Greater London is blocked at $0 by the 22 Apr approval, and its $155 release takes effect 28 Apr, after the 27 Apr deadline. $78 of the $155 stays unallocated."
+ }
+}

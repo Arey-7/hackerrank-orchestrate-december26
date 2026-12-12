@@ -1,0 +1,410 @@
+{
+ "case_id": "case_451",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 4483,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4302,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4741"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2281"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2256"
+   },
+   "result_chars": 1001,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_50"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_51"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4741"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2281"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2256"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_1294",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Cozy Cottage product and unboxing-style scenes",
+    "proposed_change": "Keep the Red Roof Cozy Cottage dollhouse, the children setting up the cottage, and the packaging close-up in the shipped cut, so the placement shows the named playset and its unboxing.",
+    "reference": "00:02.0–00:05.1 children with the cottage and figures; 00:12.0–00:14.0 packaging box beside the cottage interior, with the 'Red Roof Cozy Cottage Starter Home' text",
+    "reason": "These frames show the Cozy Cottage playset and packaging, which meets the placement's Cozy Cottage unboxing requirement. ad_51 shows the Country Home set instead, so it cannot be used for this placement.",
+    "source_id": "ad_50"
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Copy line naming the playset and delivery check",
+    "proposed_change": "Keep 'Take a closer look at the Cozy Cottage playset and check delivery before you order' in the shipped copy.",
+    "reference": "Ad copy: 'Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "reason": "The copy names the Cozy Cottage playset and points gift shoppers to delivery timing, which supports the placement's copy requirement.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_50 as shipped (copy already says 'check delivery before you order')",
+     "B: ad_50 with a delivery promise callout on the first frame and in the CTA line stating the last order date for holiday delivery"
+    ],
+    "varied": [
+     "Delivery promise callout wording and placement"
+    ],
+    "held_fixed": [
+     "Cozy Cottage video",
+     "Instagram feed audience (Northeast, adults 55+, tablet, iPadOS, en-US)",
+     "CTA",
+     "offer",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if retained eligible playset orders per dollar rise and late gift delivery rate stays at or below 8%. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_451",
+    "detail": "Request: retained eligible playset order outcome, $26 per outcome, late gift delivery rate <= 8%, $125 budget, placement approval requirement."
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "Only eligible scope in the evidence pack; scope cap $125, eligible = 1."
+   },
+   {
+    "source_id": "scope_1295",
+    "detail": "Ineligible (eligible = 0); ad_53 there is not funded and is evidence only."
+   },
+   {
+    "source_id": "delivery_2256",
+    "detail": "ad_50 in scope_1294: $719.12 spend, 88 retained playset orders, cost per outcome $8.17, 416 orders placed, 24/416 late gift deliveries."
+   },
+   {
+    "source_id": "outcome-report_4741",
+    "detail": "ad_50 delivery_2256: 88 retained eligible playset orders, reported 2026-12-08, confirmed, no settlement pending, no measurement definition issue."
+   },
+   {
+    "source_id": "secondary-report_2281",
+    "detail": "ad_50 delivery_2256: late_gift_delivery_rate 24 of 416 = 5.77%, 3-day window, reported 2026-12-07, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Creative card: 15-second Cozy Cottage video; packaging and children-play scenes at 00:02.0–00:05.1 and 00:12.0–00:14.0; copy names the Cozy Cottage playset and delivery check."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Country Home video and copy; does not show Cozy Cottage and its copy is not gift-focused, so it fails placement approval. Its candidate row (scope_1294, outcome-report_4743, secondary-report_2282) has 88 outcomes at 4.92% late delivery, which does not change the placement result."
+   }
+  ],
+  "rationale": "Fund ad_50 at $125 in scope_1294, the only eligible scope. It has 88 retained playset orders, $1,568.88 net value at $26 each (2.18 per dollar), and 5.77% late delivery, under the 8% limit. ad_51 ties on orders but shows Country Home, so it fails placement approval."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 950,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2347,
+   "stop_reason": "tool_use",
+   "seconds": 4.49,
+   "request_id": "req_011ChxNCyo88gyqyg6jCEJXE",
+   "cost_usd": 0.000852
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3326,
+   "cache_read_input_tokens": 10660,
+   "cache_creation_input_tokens": 5104,
+   "stop_reason": "end_turn",
+   "seconds": 14.17,
+   "request_id": "req_011ChxNDJzmsRWpyt2sUzHKL",
+   "cost_usd": 0.002408
+  }
+ ],
+ "seconds": 18.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "value": 1568.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 416
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "value": 1568.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 488
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Cozy Cottage product and unboxing-style scenes",
+    "proposed_change": "Keep the Red Roof Cozy Cottage dollhouse, the children setting up the cottage, and the packaging close-up in the shipped cut, so the placement shows the named playset and its unboxing.",
+    "reference": "00:02.0–00:05.1 children with the cottage and figures; 00:12.0–00:14.0 packaging box beside the cottage interior, with the 'Red Roof Cozy Cottage Starter Home' text",
+    "reason": "These frames show the Cozy Cottage playset and packaging, which meets the placement's Cozy Cottage unboxing requirement. ad_51 shows the Country Home set instead, so it cannot be used for this placement.",
+    "source_id": "ad_50"
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Copy line naming the playset and delivery check",
+    "proposed_change": "Keep 'Take a closer look at the Cozy Cottage playset and check delivery before you order' in the shipped copy.",
+    "reference": "Ad copy: 'Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "reason": "The copy names the Cozy Cottage playset and points gift shoppers to delivery timing, which supports the placement's copy requirement.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_50 as shipped (copy already says 'check delivery before you order')",
+     "B: ad_50 with a delivery promise callout on the first frame and in the CTA line stating the last order date for holiday delivery"
+    ],
+    "varied": [
+     "Delivery promise callout wording and placement"
+    ],
+    "held_fixed": [
+     "Cozy Cottage video",
+     "Instagram feed audience (Northeast, adults 55+, tablet, iPadOS, en-US)",
+     "CTA",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B only if retained eligible playset orders per dollar rise and late gift delivery rate stays at or below 8%. Otherwise keep A."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_451",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_1295",
+    "detail": "Ineligible (eligible = 0); ad_53 there is not funded and is evidence only."
+   },
+   {
+    "source_id": "delivery_2256",
+    "detail": "ad_50 in scope_1294: $719.12 spend, 88 retained playset orders, cost per outcome $8.17, 416 orders placed, 24/416 late gift deliveries."
+   },
+   {
+    "source_id": "outcome-report_4741",
+    "detail": "Northeast ad_50: 88 qualifying outcomes (reported 2026-12-08)."
+   },
+   {
+    "source_id": "secondary-report_2281",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 24 of 416 over 3 days."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Creative card: 15-second Cozy Cottage video; packaging and children-play scenes at 00:02.0–00:05.1 and 00:12.0–00:14.0; copy names the Cozy Cottage playset and delivery check."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Country Home video and copy; does not show Cozy Cottage and its copy is not gift-focused, so it fails placement approval. Its candidate row (scope_1294, outcome-report_4743, secondary-report_2282) has 88 outcomes at 4.92% late delivery, which does not change the placement result."
+   },
+   {
+    "source_id": "outcome-report_4743",
+    "detail": "Northeast ad_51: 88 qualifying outcomes (reported 2026-12-08)."
+   },
+   {
+    "source_id": "secondary-report_2282",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 24 of 488 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_50 at $125 in scope_1294, the only eligible scope. It has 88 retained playset orders, $1,568.88 net value at $26 each (2.18 per dollar), and 5.77% late delivery, under the 8% limit. ad_51 ties on orders but shows Country Home, so it fails placement approval."
+ }
+}

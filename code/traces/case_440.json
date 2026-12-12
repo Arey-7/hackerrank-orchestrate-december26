@@ -1,0 +1,411 @@
+{
+ "case_id": "case_440",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_440",
+  "campaign_id": "campaign_06",
+  "question": "The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking. Use the fixed quotes from the live account note and check the transfer failure rate. Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 3,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "floor(65/447.08*88) if False else (65/447.08*88, 138/447.08*64, 145-138)"
+   },
+   "result_chars": 80,
+   "error": "only numbers, + - * / // % **, min, max, round, abs, sum are allowed"
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [
+     {
+      "ad_id": "ad_28",
+      "value_usd": 1
+     },
+     {
+      "ad_id": "ad_29",
+      "value_usd": 1
+     }
+    ],
+    "exclude_scope_ids": [
+     "scope_557"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_556",
+      "ad_id": "ad_28"
+     }
+    ],
+    "budget_usd": 145,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 287,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "65/447.08*88"
+   },
+   "result_chars": 48,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "138/447.08*64"
+   },
+   "result_chars": 49,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "floor(65/447.08*88) if False else (65/447.08*88, 138/447.08*64, 145-138)"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [
+       {
+        "ad_id": "ad_28",
+        "value_usd": 1
+       },
+       {
+        "ad_id": "ad_29",
+        "value_usd": 1
+       }
+      ],
+      "exclude_scope_ids": [
+       "scope_557"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_556",
+        "ad_id": "ad_28"
+       }
+      ],
+      "budget_usd": 145,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "65/447.08*88"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "138/447.08*64"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_556",
+    "allocation_usd": 138
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides the baseline: the baseline split $65 to ad_28 and $80 to ad_29, but only one signed block fits the $145 budget, so the full $138 ad_29 block is booked instead.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_712",
+    "detail": "Signed indivisible booking for ad_29 in scope_556: $138 full block, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_710",
+    "detail": "Signed indivisible booking for ad_28 in scope_556: $65 full block, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_711",
+    "detail": "Provisional $71 ad_28 quote, superseded by the signed ad-limit_710 $65 quote; not used."
+   },
+   {
+    "source_id": "delivery_1161",
+    "detail": "ad_29 in scope_556: $447.08 spend, 64 confirmed qualifying outcomes. Projection: 138/447.08 x 64 = 19.75, rounded down to 19."
+   },
+   {
+    "source_id": "delivery_1160",
+    "detail": "ad_28 in scope_556: $447.08 spend, 88 confirmed qualifying outcomes. Projection: 65/447.08 x 88 = 12.79, rounded down to 12."
+   },
+   {
+    "source_id": "outcome-report_2426",
+    "detail": "ad_29 confirmed 64 qualifying outcomes for delivery_1161."
+   },
+   {
+    "source_id": "outcome-report_2424",
+    "detail": "ad_28 confirmed 88 qualifying outcomes for delivery_1160."
+   },
+   {
+    "source_id": "secondary-report_1230",
+    "detail": "ad_29 transfer failure 20/268 = 7.46%, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1229",
+    "detail": "ad_28 transfer failure 36/468 = 7.69%, passes the 10% limit but projects fewer households per block."
+   },
+   {
+    "source_id": "scope_556",
+    "detail": "Dallas–Fort Worth AT&T scope, eligible; no scope cap."
+   },
+   {
+    "source_id": "scope_557",
+    "detail": "Monterrey scope, ineligible; excluded from funding."
+   },
+   {
+    "source_id": "case_440",
+    "detail": "Request: max confirmed outcomes, $145 budget, transfer failure limit 10%, whole-block booking."
+   }
+  ],
+  "rationale": "Book the ad_29 $138 block: it projects 19 completed households versus 12 for the ad_28 $65 block, and both blocks together ($203) exceed the $145 budget. Its transfer failure rate is 7.46% against the 10% limit. $7 stays unallocated because no partial block is allowed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1563,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2763,
+   "stop_reason": "tool_use",
+   "seconds": 7.52,
+   "request_id": "req_011ChxNBKdAtXf5xpS7FxCik",
+   "cost_usd": 0.00121
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 103,
+   "cache_read_input_tokens": 11076,
+   "cache_creation_input_tokens": 1808,
+   "stop_reason": "tool_use",
+   "seconds": 1.13,
+   "request_id": "req_011ChxNBsnwFhkC5CDTpNH8H",
+   "cost_usd": 0.000388
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1244,
+   "cache_read_input_tokens": 12884,
+   "cache_creation_input_tokens": 199,
+   "stop_reason": "end_turn",
+   "seconds": 4.8,
+   "request_id": "req_011ChxNBxetKpEw47xx94wKT",
+   "cost_usd": 0.000776
+  }
+ ],
+ "seconds": 13.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 138
+   }
+  ],
+  "unallocated_budget_usd": 7,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "spend_usd": 447.08,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 88,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 468
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "spend_usd": 447.08,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 64,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 268
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_712",
+    "detail": "ad_29 in Dallas–Fort Worth capped at $138. Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_710",
+    "detail": "ad_28 in Dallas–Fort Worth capped at $65. Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_711",
+    "detail": "Provisional $71 ad_28 quote, superseded by the signed ad-limit_710 $65 quote; not used."
+   },
+   {
+    "source_id": "delivery_1161",
+    "detail": "ad_29 in scope_556: $447.08 spend, 64 confirmed qualifying outcomes. Projection: 138/447.08 x 64 = 19.75, rounded down to 19."
+   },
+   {
+    "source_id": "delivery_1160",
+    "detail": "ad_28 in scope_556: $447.08 spend, 88 confirmed qualifying outcomes. Projection: 65/447.08 x 88 = 12.79, rounded down to 12."
+   },
+   {
+    "source_id": "outcome-report_2426",
+    "detail": "Dallas–Fort Worth ad_29: 64 qualifying outcomes (reported 2026-03-10)."
+   },
+   {
+    "source_id": "outcome-report_2424",
+    "detail": "Dallas–Fort Worth ad_28: 88 qualifying outcomes (reported 2026-03-10)."
+   },
+   {
+    "source_id": "secondary-report_1230",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 20 of 268 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1229",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 36 of 468 over 3 days."
+   },
+   {
+    "source_id": "scope_556",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "scope_557",
+    "detail": "Monterrey scope, ineligible; excluded from funding."
+   },
+   {
+    "source_id": "case_440",
+    "detail": "$145 budget, objective max_confirmed_outcomes, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-13."
+   }
+  ],
+  "rationale": "Book the ad_29 $138 block: it projects 19 completed households versus 12 for the ad_28 $65 block, and both blocks together ($203) exceed the $145 budget. Its transfer failure rate is 7.46% against the 10% limit. $7 stays unallocated because no partial block is allowed."
+ }
+}

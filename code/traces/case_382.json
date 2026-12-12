@@ -1,0 +1,432 @@
+{
+ "case_id": "case_382",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_382",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link booking. Require a clean live-mode audit and a first-attempt routing audit that passes the floor. Then minimize cost per merchant’s first completed checkout on the assigned test-mode link. The audited rate must be at least 95%. Divide audited merchants whose first checkout attempt used their assigned test-mode link by all audited merchants who attempted a checkout. A corrected retry can count as an eventual qualifying checkout but cannot pass this first-attempt check. Require zero live-mode misroutes in the separate live-mode routing review. The first-attempt floor and the zero-misroute requirement apply separately.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_attempt_assigned_test_link_share",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 95
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2522"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2320"
+   },
+   "result_chars": 350,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1113"
+   },
+   "result_chars": 1154,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result_chars": 5101,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "case_382"
+   },
+   "result_chars": 35,
+   "error": "unknown source case_382"
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_525"
+   },
+   "result_chars": 306,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2316"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 4786,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2523"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_1114"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "campaign_23"
+   },
+   "result_chars": 38,
+   "error": "unknown source campaign_23"
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2522"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2320"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1113"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_107"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "case_382"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_525"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2316"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2523"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_1114"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "campaign_23"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: no booking, because the required live-mode audit and live-mode routing review are not visible at the cutoff, so the $140 stays unallocated.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_382",
+    "detail": "Request case. Requires a clean live-mode audit and a zero live-mode misroute review; neither record is visible in the evidence or in any tool lookup at the 2026-10-23 cutoff."
+   },
+   {
+    "source_id": "scope_525",
+    "detail": "US Eastern, eligible, max spend $140. Only eligible scope in this case; scope_526 (BR) is ineligible."
+   },
+   {
+    "source_id": "delivery_1113",
+    "detail": "ad_107 in scope_525: spend $632.03, 91 qualifying outcomes, cost per outcome $6.95 (632.03/91)."
+   },
+   {
+    "source_id": "outcome-report_2320",
+    "detail": "Signed review of the first completed assigned test-mode checkout, 91 outcomes, reported 2026-07-25, settles_on null. Exclusions cover live-mode events, wrong assigned link, and retries counted twice."
+   },
+   {
+    "source_id": "secondary-report_2522",
+    "detail": "ad_107 first-attempt assigned test-link share 95/100 = 95.0%, reported 2026-10-22, settles_on null. Meets the >=95 limit on equality."
+   },
+   {
+    "source_id": "delivery_1114",
+    "detail": "ad_108 in scope_525, same spend $632.03 but a different delivery."
+   },
+   {
+    "source_id": "secondary-report_2523",
+    "detail": "ad_108 first-attempt assigned test-link share 91/100 = 91.0%, reported 2026-10-22. Fails the 95% limit, so ad_108 cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_2316",
+    "detail": "Funnel only: 376 assigned test checkouts started on delivery_1113. Not a qualifying outcome."
+   }
+  ],
+  "rationale": "ad_107 in US Eastern has the only passing candidate, at $6.95 per completed test checkout and 95.0% first-attempt routing, which meets the limit on equality. The live-mode audit and misroute review that the client requires are not visible at cutoff, so I cannot book it. Keep the full $140 unallocated until both audits are on record."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 438,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2159,
+   "stop_reason": "tool_use",
+   "seconds": 2.34,
+   "request_id": "req_011ChxN2rptuTKbv5dWnabHa",
+   "cost_usd": 0.000572
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 593,
+   "cache_read_input_tokens": 10472,
+   "cache_creation_input_tokens": 3486,
+   "stop_reason": "tool_use",
+   "seconds": 3.37,
+   "request_id": "req_011ChxN32ofRngi4PWGrsqhV",
+   "cost_usd": 0.000837
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 607,
+   "cache_read_input_tokens": 13958,
+   "cache_creation_input_tokens": 2975,
+   "stop_reason": "tool_use",
+   "seconds": 3.51,
+   "request_id": "req_011ChxN3HELHuTpeC3jS8AiX",
+   "cost_usd": 0.000815
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1553,
+   "cache_read_input_tokens": 16933,
+   "cache_creation_input_tokens": 892,
+   "stop_reason": "end_turn",
+   "seconds": 7.15,
+   "request_id": "req_011ChxN3YJSqWgb6QQbs1Di3",
+   "cost_usd": 0.001058
+  }
+ ],
+ "seconds": 16.4,
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 140,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "value": 95.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 95,
+     "meets_limit": true,
+     "numerator": 95,
+     "denominator": 100
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "value": 91.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 95,
+     "meets_limit": false,
+     "numerator": 91,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_382",
+    "detail": "$140 budget, objective cost_per_outcome, first_attempt_assigned_test_link_share >= 95%, evidence cutoff 2026-10-23."
+   },
+   {
+    "source_id": "scope_525",
+    "detail": "Eligible placement in US Eastern (Facebook facebook_feed, ChromeOS). Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1113",
+    "detail": "ad_107 in scope_525: spend $632.03, 91 qualifying outcomes, cost per outcome $6.95 (632.03/91)."
+   },
+   {
+    "source_id": "outcome-report_2320",
+    "detail": "US Eastern ad_107: 91 qualifying outcomes (reported 2026-07-25)."
+   },
+   {
+    "source_id": "secondary-report_2522",
+    "detail": "US Eastern ad_107 first_attempt_assigned_test_link_share: 95 of 100 over 7 days."
+   },
+   {
+    "source_id": "delivery_1114",
+    "detail": "ad_108 in scope_525, same spend $632.03 but a different delivery."
+   },
+   {
+    "source_id": "secondary-report_2523",
+    "detail": "US Eastern ad_108 first_attempt_assigned_test_link_share: 91 of 100 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2316",
+    "detail": "Funnel only: 376 assigned test checkouts started on delivery_1113. Not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_2319",
+    "detail": "US Eastern ad_108: 119 qualifying outcomes (reported 2026-07-18)."
+   }
+  ],
+  "rationale": "ad_107 in US Eastern has the only passing candidate, at $6.95 per completed test checkout and 95.0% first-attempt routing, which meets the limit on equality. The live-mode audit and misroute review that the client requires are not visible at cutoff, so I cannot book it. Keep the full $140 unallocated until both audits are on record."
+ }
+}

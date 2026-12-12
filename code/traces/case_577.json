@@ -1,0 +1,316 @@
+{
+ "case_id": "case_577",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2681"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1345"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1344"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2679"
+   },
+   "result_chars": 212,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2681"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1345"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1344"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2679"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_630",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_577",
+    "detail": "Request: $125 next-spend decision, net_value objective with $26 outcome value, late_gift_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "scope_630",
+    "detail": "Eligible US Northeast Instagram feed scope with $125 scope cap; the only eligible scope in the pack."
+   },
+   {
+    "source_id": "scope_631",
+    "detail": "Midwest scope is ineligible, so ad_50 results there are evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1276",
+    "detail": "ad_51 delivery in scope_630, pooled as the candidate with $1,191.36 spend."
+   },
+   {
+    "source_id": "outcome-report_2681",
+    "detail": "ad_51 retained eligible playset orders: 168, confirmed, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1345",
+    "detail": "ad_51 late gift delivery 72/1200 = 6.0%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_1275",
+    "detail": "ad_50 delivery in scope_630, 228 retained orders, $1,191.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1344",
+    "detail": "ad_50 late gift delivery 81/900 = 9.0%, confirmed, fails the 8% limit, so it cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_2679",
+    "detail": "ad_50 retained eligible playset orders: 228, confirmed."
+   }
+  ],
+  "rationale": "Fund ad_51 in scope_630 for the full $125. Its late-delivery rate is 6.0% against the 8% limit, and it returns $2.67 net per dollar at $26 per retained order. ad_50 has higher value per dollar ($3.98) but fails the limit at 9.0%, so it cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 605,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2159,
+   "stop_reason": "tool_use",
+   "seconds": 3.27,
+   "request_id": "req_011ChxNTNBAEXaZ5b7HXx2zC",
+   "cost_usd": 0.000656
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 890,
+   "cache_read_input_tokens": 10472,
+   "cache_creation_input_tokens": 1064,
+   "stop_reason": "end_turn",
+   "seconds": 4.31,
+   "request_id": "req_011ChxNTcCGNw1Sp4pYXGCna",
+   "cost_usd": 0.000683
+  }
+ ],
+ "seconds": 7.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 228,
+    "primary": {
+     "name": "net_value",
+     "value": 4736.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 81,
+     "denominator": 900
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "net_value",
+     "value": 3176.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 1200
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_577",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_630",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_631",
+    "detail": "Midwest scope is ineligible, so ad_50 results there are evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1276",
+    "detail": "ad_51 delivery in scope_630, pooled as the candidate with $1,191.36 spend."
+   },
+   {
+    "source_id": "outcome-report_2681",
+    "detail": "Northeast ad_51: 168 qualifying outcomes (reported 2026-11-24)."
+   },
+   {
+    "source_id": "secondary-report_1345",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 72 of 1200 over 3 days."
+   },
+   {
+    "source_id": "delivery_1275",
+    "detail": "ad_50 delivery in scope_630, 228 retained orders, $1,191.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1344",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 81 of 900 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2679",
+    "detail": "Northeast ad_50: 228 qualifying outcomes (reported 2026-11-24)."
+   }
+  ],
+  "rationale": "Fund ad_51 in scope_630 for the full $125. Its late-delivery rate is 6.0% against the 8% limit, and it returns $2.67 net per dollar at $26 per retained order. ad_50 has higher value per dollar ($3.98) but fails the limit at 9.0%, so it cannot be funded."
+ }
+}

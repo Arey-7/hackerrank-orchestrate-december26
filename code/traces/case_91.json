@@ -1,0 +1,493 @@
+{
+ "case_id": "case_91",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 174,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 27
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_858"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_859"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_860"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_49"
+   },
+   "result_chars": 230,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1579"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "174 - 83 - 64"
+   },
+   "result_chars": 42,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "2 * 24 - (174 - 83 - 64)"
+   },
+   "result_chars": 53,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_858"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_859"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_860"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_49"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1579"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "174 - 83 - 64"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "2 * 24 - (174 - 83 - 64)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_313",
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_314",
+    "allocation_usd": 64
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_58 current workspace prompt (Schedule a test post / Open on the calendar)",
+     "B: ad_61 scheduling-checklist prompt (Open on the scheduled post preview / Scheduling checklist)"
+    ],
+    "varied": [
+     "Text-only workspace prompt copy and CTA sequence (ad_58 vs ad_61)"
+    ],
+    "held_fixed": [
+     "US Eastern audience (scope_313)",
+     "Fanout workspace_prompt channel",
+     "desktop web en-US 18+ targeting",
+     "Eligible small marketing workspaces audience",
+     "Two-channel publication outcome definition",
+     "Secondary limit of 12%",
+     "Dates",
+     "Media budget per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the challenger only if its cost per first confirmed two-channel cross-post is lower than the incumbent's after both arms settle, and its two-channel publication failure rate is at or below 12%. Keep the incumbent if the result is unclear or if the challenger fails the limit.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 27,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "timing_note": "Each arm needs at least $24, so two arms cost $48 against a $27 balance, a $21 shortfall. The 3-day publication window means results from a test launched on the 2026-04-07 cutoff settle no earlier than about 2026-04-10, the decision deadline, with no time left for reporting lag. Defer the test until the budget is raised or the decision date moves."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_91",
+    "detail": "Request case; budget 174 USD, secondary limit 12% for two-channel publication failure, decision deadline 2026-04-10."
+   },
+   {
+    "source_id": "scope_313",
+    "detail": "US Eastern, eligible=true, scope cap 101 USD."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "US Pacific, eligible=true, scope cap 64 USD."
+   },
+   {
+    "source_id": "ad-limit_49",
+    "detail": "Signed placement clearance, ad_58 in scope_313 capped at 83 USD, effective 2026-04-06; supersedes provisional ad-limit_48 (93 USD, 2026-04-02)."
+   },
+   {
+    "source_id": "delivery_789",
+    "detail": "ad_58 in scope_313: 26 confirmed two-channel cross-posts on 109 USD spend, cost 4.19 per outcome; failure rate 5/53 = 9.43% (secondary-report_858), passes limit."
+   },
+   {
+    "source_id": "outcome-report_1577",
+    "detail": "ad_58 scope_313 confirmed outcome count 26, no pending settlement."
+   },
+   {
+    "source_id": "delivery_791",
+    "detail": "ad_61 in scope_313: 33 confirmed outcomes, cost 3.30 per outcome, but failure rate 9/61 = 14.75% (secondary-report_860) fails the 12% limit; excluded from scope_313."
+   },
+   {
+    "source_id": "delivery_790",
+    "detail": "ad_61 in scope_314: 20 confirmed outcomes on 109 USD spend, cost 5.45 per outcome; failure rate 5/50 = 10.0% (secondary-report_859), passes the inclusive limit; funded at scope cap 64 USD."
+   },
+   {
+    "source_id": "outcome-report_1579",
+    "detail": "ad_61 scope_314 confirmed count 20, no measurement definition and no pending settlement."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at its signed 83 USD cap (cost 4.19 per outcome, 9.43% failure) and ad_61 in US Pacific at its 64 USD scope cap (5.45 per outcome, 10.0% failure). ad_61 in US Eastern is excluded at 14.75% failure. That leaves 27 USD, which cannot fund a two-arm test needing 48 USD, a 21 USD shortfall, and the test would not settle before the 2026-04-10 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1121,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2329,
+   "stop_reason": "tool_use",
+   "seconds": 5.22,
+   "request_id": "req_011ChxMSNqhV6nfVuoebSm7C",
+   "cost_usd": 0.000935
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 541,
+   "cache_read_input_tokens": 10642,
+   "cache_creation_input_tokens": 1715,
+   "stop_reason": "tool_use",
+   "seconds": 3.11,
+   "request_id": "req_011ChxMSmANhyjH6vt6DDTWL",
+   "cost_usd": 0.000591
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1461,
+   "cache_read_input_tokens": 12357,
+   "cache_creation_input_tokens": 644,
+   "stop_reason": "end_turn",
+   "seconds": 6.33,
+   "request_id": "req_011ChxMSzS6DUXtVoKjzvV3y",
+   "cost_usd": 0.000935
+  }
+ ],
+ "seconds": 14.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 53
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 14.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 9,
+     "denominator": 61
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 50
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_58 current workspace prompt (Schedule a test post / Open on the calendar)",
+     "B: ad_61 scheduling-checklist prompt (Open on the scheduled post preview / Scheduling checklist)"
+    ],
+    "varied": [
+     "Text-only workspace prompt copy and CTA sequence (ad_58 vs ad_61)"
+    ],
+    "held_fixed": [
+     "US Eastern audience (scope_313)",
+     "Fanout workspace_prompt channel",
+     "desktop web en-US 18+ targeting",
+     "Eligible small marketing workspaces audience",
+     "Two-channel publication outcome definition",
+     "Secondary limit of 12%",
+     "Dates",
+     "Media budget per arm"
+    ],
+    "decision_rule": "Switch to the challenger only if its cost per first confirmed two-channel cross-post is lower than the incumbent's after both arms settle, and its two-channel publication failure rate is at or below 12%. Keep the incumbent if the result is unclear or if the challenger fails the limit.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 27,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "timing_note": "Each arm needs at least $24, so two arms cost $48 against a $27 balance, a $21 shortfall. The 3-day publication window means results from a test launched on the 2026-04-07 cutoff settle no earlier than about 2026-04-10, the decision deadline, with no time left for reporting lag. Defer the test until the budget is raised or the decision date moves."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_91",
+    "detail": "$174 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-07."
+   },
+   {
+    "source_id": "scope_313",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_prompt, web). Spend cap $101."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "Eligible placement in US Pacific (Fanout workspace_prompt, web). Spend cap $64."
+   },
+   {
+    "source_id": "ad-limit_49",
+    "detail": "ad_58 in US Eastern capped at $83. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_789",
+    "detail": "ad_58 in scope_313: 26 confirmed two-channel cross-posts on 109 USD spend, cost 4.19 per outcome; failure rate 5/53 = 9.43% (secondary-report_858), passes limit."
+   },
+   {
+    "source_id": "outcome-report_1577",
+    "detail": "US Eastern ad_58: 26 qualifying outcomes (reported 2026-03-30)."
+   },
+   {
+    "source_id": "delivery_791",
+    "detail": "ad_61 in scope_313: 33 confirmed outcomes, cost 3.30 per outcome, but failure rate 9/61 = 14.75% (secondary-report_860) fails the 12% limit; excluded from scope_313."
+   },
+   {
+    "source_id": "delivery_790",
+    "detail": "ad_61 in scope_314: 20 confirmed outcomes on 109 USD spend, cost 5.45 per outcome; failure rate 5/50 = 10.0% (secondary-report_859), passes the inclusive limit; funded at scope cap 64 USD."
+   },
+   {
+    "source_id": "outcome-report_1579",
+    "detail": "US Pacific ad_61: 20 qualifying outcomes (reported 2026-03-30)."
+   },
+   {
+    "source_id": "secondary-report_858",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 5 of 53 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1581",
+    "detail": "US Eastern ad_61: 33 qualifying outcomes (reported 2026-03-30)."
+   },
+   {
+    "source_id": "secondary-report_860",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 9 of 61 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_859",
+    "detail": "US Pacific ad_61 two_channel_publication_failure_rate: 5 of 50 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at its signed 83 USD cap (cost 4.19 per outcome, 9.43% failure) and ad_61 in US Pacific at its 64 USD scope cap (5.45 per outcome, 10.0% failure). ad_61 in US Eastern is excluded at 14.75% failure. That leaves 27 USD, which cannot fund a two-arm test needing 48 USD, a 21 USD shortfall, and the test would not settle before the 2026-04-10 deadline."
+ }
+}

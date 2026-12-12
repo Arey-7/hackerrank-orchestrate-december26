@@ -1,0 +1,356 @@
+{
+ "case_id": "case_287",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2151 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 4,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2151"
+   },
+   "result_chars": 759,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1215"
+   },
+   "result_chars": 294,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2191"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4511"
+   },
+   "result_chars": 215,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2151"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1215"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2191"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4511"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_1216",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_287",
+    "detail": "Request: budget $150, objective cost per verified eligible in-store purchase, invalid campaign code rate <= 10%."
+   },
+   {
+    "source_id": "delivery_2151",
+    "detail": "Reference extract is ad_72 in scope_1215 (eligible = 0), spend $312.76, 50,740 impressions, qualifying_outcome null, secondary null. It has no confirmed outcome and no secondary result, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1215",
+    "detail": "Ineligible Parbhani iOS scope; evidence only, not fundable."
+   },
+   {
+    "source_id": "scope_1216",
+    "detail": "Eligible Parbhani iOS scope, cap $150; the only fundable scope for ad_72."
+   },
+   {
+    "source_id": "delivery_2148",
+    "detail": "ad_72 in scope_1216: spend $331.12, 60 verified outcomes, cost per outcome $5.52."
+   },
+   {
+    "source_id": "outcome-report_4511",
+    "detail": "delivery_2148 verified_eligible_in_store_purchase count 60, reported 2026-05-15, confirmed, no signed revision."
+   },
+   {
+    "source_id": "secondary-report_2191",
+    "detail": "delivery_2148 invalid_campaign_code_rate 12/160 = 7.5%, reported 2026-05-18, settled, passes <= 10%."
+   },
+   {
+    "source_id": "scope_1217",
+    "detail": "Eligible Nashik Android scope, cap $150; ad_71 there has $7.53 per outcome, which is the next-best passing option."
+   },
+   {
+    "source_id": "delivery_2149",
+    "detail": "ad_71 in scope_1217: spend $331.12, 44 verified outcomes, cost per outcome $7.53."
+   },
+   {
+    "source_id": "outcome-report_4513",
+    "detail": "Confirmed verified-purchase count for delivery_2149 (44)."
+   },
+   {
+    "source_id": "secondary-report_2192",
+    "detail": "delivery_2149 invalid_campaign_code_rate 19/247 = 7.69%, passes the limit."
+   },
+   {
+    "source_id": "scope_1218",
+    "detail": "Ineligible Nashik iOS scope; evidence only. ad_71 there (delivery_2150) has 100 outcomes at $3.90 each, but this scope is not fundable."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Parbhani parlour copy and creative; the best passing eligible candidate."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Nashik parlour copy and creative; passing alternative."
+   }
+  ],
+  "rationale": "The delivery_2151 extract sits in ineligible scope_1215 and has no verified outcome or secondary result, so it is not a usable benchmark. Fund the full $150 to ad_72 in eligible scope_1216, the best passing candidate at $5.52 per verified purchase and 7.5% invalid codes (12/160), under the 10% limit. Nashik ad_71 passes at $7.53 but is costlier."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 687,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2477,
+   "stop_reason": "tool_use",
+   "seconds": 3.47,
+   "request_id": "req_011ChxMqXWUyiFVGKQAJW6Tt",
+   "cost_usd": 0.000737
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1658,
+   "cache_read_input_tokens": 10790,
+   "cache_creation_input_tokens": 1434,
+   "stop_reason": "end_turn",
+   "seconds": 7.37,
+   "request_id": "req_011ChxMqnLi1xC5PkijTJ31E",
+   "cost_usd": 0.001116
+  }
+ ],
+ "seconds": 10.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "spend_usd": 331.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 160
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1217"
+    },
+    "spend_usd": 331.12,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 19,
+     "denominator": 247
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_287",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-23."
+   },
+   {
+    "source_id": "delivery_2151",
+    "detail": "Reference extract is ad_72 in scope_1215 (eligible = 0), spend $312.76, 50,740 impressions, qualifying_outcome null, secondary null. It has no confirmed outcome and no secondary result, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "scope_1215",
+    "detail": "Ineligible Parbhani iOS scope; evidence only, not fundable."
+   },
+   {
+    "source_id": "scope_1216",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2148",
+    "detail": "ad_72 in scope_1216: spend $331.12, 60 verified outcomes, cost per outcome $5.52."
+   },
+   {
+    "source_id": "outcome-report_4511",
+    "detail": "Parbhani ad_72: 60 qualifying outcomes (reported 2026-05-15)."
+   },
+   {
+    "source_id": "secondary-report_2191",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 12 of 160 over 3 days."
+   },
+   {
+    "source_id": "scope_1217",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2149",
+    "detail": "ad_71 in scope_1217: spend $331.12, 44 verified outcomes, cost per outcome $7.53."
+   },
+   {
+    "source_id": "outcome-report_4513",
+    "detail": "Nashik ad_71: 44 qualifying outcomes (reported 2026-05-15)."
+   },
+   {
+    "source_id": "secondary-report_2192",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 19 of 247 over 3 days."
+   },
+   {
+    "source_id": "scope_1218",
+    "detail": "Ineligible Nashik iOS scope; evidence only. ad_71 there (delivery_2150) has 100 outcomes at $3.90 each, but this scope is not fundable."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Parbhani parlour copy and creative; the best passing eligible candidate."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Nashik parlour copy and creative; passing alternative."
+   }
+  ],
+  "rationale": "The delivery_2151 extract sits in ineligible scope_1215 and has no verified outcome or secondary result, so it is not a usable benchmark. Fund the full $150 to ad_72 in eligible scope_1216, the best passing candidate at $5.52 per verified purchase and 7.5% invalid codes (12/160), under the 10% limit. Nashik ad_71 passes at $7.53 but is costlier."
+ }
+}

@@ -1,0 +1,415 @@
+{
+ "case_id": "case_571",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_571",
+  "campaign_id": "campaign_04",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1057,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2674"
+   },
+   "result_chars": 260,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2672"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1341"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 3977,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_123"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2674"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2672"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1341"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_21"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_123"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_628",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening scene",
+    "proposed_change": "Open on a Secret Santa poster at street level with a visible QR code and the line \"Scan to send a free gift secretly\" in the first second, then cut to the clerk sign \"Send a free gift secretly\". Keep the same copy, CTA and legal line.",
+    "reference": "00:00.0–00:00.6 shows an empty purple window with no clerk, poster or QR code; the clerk first appears at 00:00.6 and the only scan prompt is in the legal line. Product is never visible.",
+    "reason": "Outcome report outcome-report_2674 is final after reconciliation with 0 confirmed claims on 670 rejection-rate denominators, so the zero-claim cohort is settled. The opener never shows the poster or the scan step the copy points to, so testing a poster-and-QR opener is the next step.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_21 opener (empty window, clerk sign at 00:00.6)",
+     "B: ad_21 opener showing the Secret Santa poster and QR scan prompt in the first second"
+    ],
+    "varied": [
+     "Opening scene: poster and QR code shown first versus empty window"
+    ],
+    "held_fixed": [
+     "Scope_628 audience (Greater London, Facebook feed, iOS mobile, 25-34)",
+     "Copy",
+     "CTA",
+     "Offer and legal line",
+     "Placement",
+     "Dates",
+     "Spend per arm (equal)"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if its cost per confirmed free-gift claim is lower than A's after both arms settle and its rejected-eligible-area claim rate is at or below 8%. Keep A if B fails the 8% limit or the cost result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Decision deadline is 11 Dec 2026 and the promotion closes 20 Dec 2026. A new test cannot settle before the decision deadline, so it informs only later booking and does not change today's $67 booking on ad_23."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_571",
+    "detail": "Request as_of 2026-12-09, budget $135, cost_per_outcome on confirmed_eligible_gift_claim, rejected-area rate limit <=8%."
+   },
+   {
+    "source_id": "scope_628",
+    "detail": "Eligible Greater London scope. Only eligible scope with funded candidates."
+   },
+   {
+    "source_id": "scope_629",
+    "detail": "West Midlands scope is ineligible; ad_21 there (12 confirmed outcomes, $222.3 spend) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1272",
+    "detail": "ad_21 delivery in scope_628: $444.6 spend, 35,403 impressions, 1,181 clicks."
+   },
+   {
+    "source_id": "outcome-report_2674",
+    "detail": "ad_21 in scope_628: 0 confirmed claims, stage outcome, reported 2026-12-08, settles_on null, final unique count after reconciliation. The zero cohort is settled."
+   },
+   {
+    "source_id": "secondary-report_1341",
+    "detail": "ad_21 in scope_628: rejected-area rate 40/670 = 5.97%, reported 2026-12-01, settled; passes the 8% limit but has no qualifying outcomes, so the primary ratio is blank and it is not funded."
+   },
+   {
+    "source_id": "delivery_1273",
+    "detail": "ad_23 delivery in scope_628: $528.0 spend, 60 confirmed claims, cost per claim $8.80."
+   },
+   {
+    "source_id": "outcome-report_2672",
+    "detail": "ad_23 in scope_628: 60 confirmed claims, reported 2026-12-01, settles_on null, measurement definition null."
+   },
+   {
+    "source_id": "secondary-report_1342",
+    "detail": "ad_23 in scope_628: rejected-area rate 30/495 = 6.06%, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_123",
+    "detail": "ad_23 in scope_628 capped at $67.00, effective 2026-12-08, in effect at cutoff. Binding cap, so $68 of the $135 remains unallocated."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative card: empty purple window at 00:00.0–00:00.6, clerk at 00:00.6, sign 'Send a free gift secretly' at 00:01.0–00:04.7, product never visible, scan QR only in the legal line."
+   }
+  ],
+  "rationale": "Keep the $67 booking on ad_23, the only funded candidate in eligible scope_628: $8.80 per confirmed claim and 6.06% rejected-area rate, within the 8% limit. ad_21 has 0 settled confirmed claims in scope_628, so it cannot be funded and the $68 remainder stays unallocated. Test a poster-and-QR opener for ad_21."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 745,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2309,
+   "stop_reason": "tool_use",
+   "seconds": 3.53,
+   "request_id": "req_011ChxNSZ6xCyYpTKKzvUXWK",
+   "cost_usd": 0.000745
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3500,
+   "cache_read_input_tokens": 10622,
+   "cache_creation_input_tokens": 2894,
+   "stop_reason": "end_turn",
+   "seconds": 15.68,
+   "request_id": "req_011ChxNSpE3MnoMpc4eZ2VC9",
+   "cost_usd": 0.002218
+  }
+ ],
+ "seconds": 19.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "spend_usd": 444.6,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 670
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "spend_usd": 528,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 495
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening scene",
+    "proposed_change": "Open on a Secret Santa poster at street level with a visible QR code and the line \"Scan to send a free gift secretly\" in the first second, then cut to the clerk sign \"Send a free gift secretly\". Keep the same copy, CTA and legal line.",
+    "reference": "00:00.0–00:00.6 shows an empty purple window with no clerk, poster or QR code; the clerk first appears at 00:00.6 and the only scan prompt is in the legal line. Product is never visible.",
+    "reason": "Outcome report outcome-report_2674 is final after reconciliation with 0 confirmed claims on 670 rejection-rate denominators, so the zero-claim cohort is settled. The opener never shows the poster or the scan step the copy points to, so testing a poster-and-QR opener is the next step.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_21 opener (empty window, clerk sign at 00:00.6)",
+     "B: ad_21 opener showing the Secret Santa poster and QR scan prompt in the first second"
+    ],
+    "varied": [
+     "Opening scene: poster and QR code shown first versus empty window"
+    ],
+    "held_fixed": [
+     "Scope_628 audience (Greater London, Facebook feed, iOS mobile, 25-34)",
+     "Copy",
+     "CTA",
+     "Offer and legal line",
+     "Placement",
+     "Dates",
+     "Spend per arm (equal)"
+    ],
+    "decision_rule": "Switch to B if its cost per confirmed free-gift claim is lower than A's after both arms settle and its rejected-eligible-area claim rate is at or below 8%. Keep A if B fails the 8% limit or the cost result is unclear.",
+    "timing_note": "Decision deadline is 11 Dec 2026 and the promotion closes 20 Dec 2026. A new test cannot settle before the decision deadline, so it informs only later booking and does not change today's $67 booking on ad_23."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_571",
+    "detail": "$135 budget, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_628",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS)."
+   },
+   {
+    "source_id": "scope_629",
+    "detail": "West Midlands scope is ineligible; ad_21 there (12 confirmed outcomes, $222.3 spend) is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1272",
+    "detail": "ad_21 delivery in scope_628: $444.6 spend, 35,403 impressions, 1,181 clicks."
+   },
+   {
+    "source_id": "outcome-report_2674",
+    "detail": "Greater London ad_21: 0 qualifying outcomes (reported 2026-12-08)."
+   },
+   {
+    "source_id": "secondary-report_1341",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 40 of 670 over 3 days."
+   },
+   {
+    "source_id": "delivery_1273",
+    "detail": "ad_23 delivery in scope_628: $528.0 spend, 60 confirmed claims, cost per claim $8.80."
+   },
+   {
+    "source_id": "outcome-report_2672",
+    "detail": "Greater London ad_23: 60 qualifying outcomes (reported 2026-12-01)."
+   },
+   {
+    "source_id": "secondary-report_1342",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 30 of 495 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_123",
+    "detail": "ad_23 in Greater London capped at $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative card: empty purple window at 00:00.0–00:00.6, clerk at 00:00.6, sign 'Send a free gift secretly' at 00:01.0–00:04.7, product never visible, scan QR only in the legal line."
+   }
+  ],
+  "rationale": "Keep the $67 booking on ad_23, the only funded candidate in eligible scope_628: $8.80 per confirmed claim and 6.06% rejected-area rate, within the 8% limit. ad_21 has 0 settled confirmed claims in scope_628, so it cannot be funded and the $68 remainder stays unallocated. Test a poster-and-QR opener for ad_21."
+ }
+}

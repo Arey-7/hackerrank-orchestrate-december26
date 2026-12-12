@@ -1,0 +1,651 @@
+{
+ "case_id": "case_30",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_30",
+  "campaign_id": "campaign_29",
+  "question": "Cursor wants a Northeast and West Coast booking before the current review window ends. Find a contrasting pair of clearing ads at market level. Then write a testable sentence that tells developers when to run the starter tests and specify the qualifying review result that would justify switching the copy. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-21",
+  "decision_deadline": "2026-10-24",
+  "budget_usd": 188,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "starter_review_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 16
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated_budget_usd": 36
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 3657,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 3134,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 3099,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_135"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_136"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_137"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_71",
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope_id": "scope_27",
+    "allocation_usd": 81
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "ad copy line on when to run the starter tests",
+    "proposed_change": "Keep the tests-first line but move it so developers run the starter tests after making the assigned agent change and before submitting their first review, e.g. “After the assigned change, run the starter exercise tests. Submit your first review only after they pass.”",
+    "reference": "Copy line: “Check that the assigned change passes the exercise tests before submitting your first review.” Video shows the Cursor logo from 00:24.0 onward.",
+    "reason": "The tests-first wording is the only copy that tells developers the timing of the test. Its scope_71 delivery has the lowest cost per outcome of the test-first copy, but fails the 16% limit at 4/21, so the copy needs testing before any switch.",
+    "source_id": "delivery_493"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current copy (ad_137 line “Run one prompt across multiple models…”)",
+     "B: tests-first copy (ad_136 line “Check that the assigned change passes the exercise tests before submitting your first review.”)"
+    ],
+    "varied": [
+     "ad copy line that tells developers when to run the starter tests"
+    ],
+    "held_fixed": [
+     "demo-first-review video",
+     "Sign Up CTA",
+     "eligible developer audience in Northeast and West Coast",
+     "Facebook feed placement",
+     "scope caps",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if cost per submitted review that passes the tests is lower than A in the same scope and starter_review_test_failure_rate is at or below 16% once secondary-report_544 settles on 2026-10-22; otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "ad_136 Northeast result (secondary-report_544) settles 2026-10-22, before the 2026-10-24 decision deadline, but after the 2026-10-21 cutoff, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_30",
+    "detail": "Request: Cursor Northeast and West Coast booking; budget 188; cost_per_outcome; secondary starter_review_test_failure_rate <= 16%."
+   },
+   {
+    "source_id": "scope_27",
+    "detail": "Northeast eligible scope, cap 81. Funded ad_137 (delivery_486, outcome-report_972, secondary-report_543: 1/15 = 6.67%, confirmed, CPO 3.93)."
+   },
+   {
+    "source_id": "scope_71",
+    "detail": "West Coast eligible scope, cap 71. Funded ad_135 (delivery_494, outcome-report_988, secondary-report_552: 1/17 = 5.88%, confirmed, CPO 3.62). Scope cap binds; no room left."
+   },
+   {
+    "source_id": "delivery_485",
+    "detail": "ad_135 in scope_27: 4/21 = 19.05% (secondary-report_542), fails the limit; not fundable."
+   },
+   {
+    "source_id": "delivery_493",
+    "detail": "ad_136 in scope_71: 4/21 = 19.05% (secondary-report_551), fails the limit despite CPO 3.12."
+   },
+   {
+    "source_id": "delivery_487",
+    "detail": "ad_136 in scope_27: secondary pending (secondary-report_544), settles 2026-10-22; cannot be funded at cutoff."
+   },
+   {
+    "source_id": "delivery_495",
+    "detail": "ad_138 in scope_71: secondary pending (secondary-report_553), settles 2026-10-22; cannot be funded at cutoff."
+   },
+   {
+    "source_id": "delivery_488",
+    "detail": "ad_138 in scope_27: 1/9 = 11.11% passes, but CPO 6.62 is not competitive."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Copy: “Check that the assigned change passes the exercise tests before submitting your first review.” Same demo video as ad_137 (demo-first-review video)."
+   },
+   {
+    "source_id": "ad_137",
+    "detail": "Copy: “Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.” Same video as ad_136."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Copy: “Review demos, not diffs.” Video review-agent-work-faster; product not visible until the end card."
+   },
+   {
+    "source_id": "scope_27",
+    "detail": "Northeast scope cap 81 binds the funded ad_137 allocation; no ad limits exist at cutoff."
+   },
+   {
+    "source_id": "scope_71",
+    "detail": "West Coast scope cap 71 binds the funded ad_135 allocation; no ad limits exist at cutoff."
+   }
+  ],
+  "rationale": "Fund ad_135 in West Coast at $71 (CPO 3.62, 5.88% failures) and ad_137 in Northeast at $81 (CPO 3.93, 6.67%), the best passing ads in each scope. Both scope caps bind, leaving $36 unallocated. Pending ads settle 2026-10-22 after cutoff and cannot be booked today."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[ad_limits_known_at_cutoff]: unknown source_id ad_limits_known_at_cutoff"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1963,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5904,
+   "stop_reason": "tool_use",
+   "seconds": 8.53,
+   "request_id": "req_011ChxMFRsTgYYJZahtrTneF",
+   "cost_usd": 0.001803
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3179,
+   "cache_read_input_tokens": 14217,
+   "cache_creation_input_tokens": 5866,
+   "stop_reason": "end_turn",
+   "seconds": 13.69,
+   "request_id": "req_011ChxMG4LBv6MWJG4NfL7me",
+   "cost_usd": 0.002465
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1933,
+   "cache_read_input_tokens": 20083,
+   "cache_creation_input_tokens": 3266,
+   "stop_reason": "end_turn",
+   "seconds": 6.42,
+   "request_id": "req_011ChxMH4sxXGGaiebfuJ873",
+   "cost_usd": 0.001576
+  }
+ ],
+ "seconds": 28.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated_budget_usd": 36,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 66,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": null,
+     "settles_on": "2026-10-22"
+    }
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 55,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 15
+    }
+   },
+   {
+    "ad_variant_id": "ad_138",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 53,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 9
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 58,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 53,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 56,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 11
+    }
+   },
+   {
+    "ad_variant_id": "ad_138",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 16,
+     "meets_limit": null,
+     "settles_on": "2026-10-22"
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "ad copy line on when to run the starter tests",
+    "proposed_change": "Keep the tests-first line but move it so developers run the starter tests after making the assigned agent change and before submitting their first review, e.g. “After the assigned change, run the starter exercise tests. Submit your first review only after they pass.”",
+    "reference": "Copy line: “Check that the assigned change passes the exercise tests before submitting your first review.” Video shows the Cursor logo from 00:24.0 onward.",
+    "reason": "The tests-first wording is the only copy that tells developers the timing of the test. Its scope_71 delivery has the lowest cost per outcome of the test-first copy, but fails the 16% limit at 4/21, so the copy needs testing before any switch.",
+    "source_id": "delivery_493"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current copy (ad_137 line “Run one prompt across multiple models…”)",
+     "B: tests-first copy (ad_136 line “Check that the assigned change passes the exercise tests before submitting your first review.”)"
+    ],
+    "varied": [
+     "ad copy line that tells developers when to run the starter tests"
+    ],
+    "held_fixed": [
+     "demo-first-review video",
+     "Sign Up CTA",
+     "eligible developer audience in Northeast and West Coast",
+     "Facebook feed placement",
+     "scope caps",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B only if cost per submitted review that passes the tests is lower than A in the same scope and starter_review_test_failure_rate is at or below 16% once secondary-report_544 settles on 2026-10-22; otherwise keep A.",
+    "timing_note": "ad_136 Northeast result (secondary-report_544) settles 2026-10-22, before the 2026-10-24 decision deadline, but after the 2026-10-21 cutoff, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_30",
+    "detail": "$188 budget, objective cost_per_outcome, starter_review_test_failure_rate <= 16%, evidence cutoff 2026-10-21."
+   },
+   {
+    "source_id": "scope_27",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $81."
+   },
+   {
+    "source_id": "scope_71",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, web). Spend cap $71."
+   },
+   {
+    "source_id": "delivery_485",
+    "detail": "ad_135 in scope_27: 4/21 = 19.05% (secondary-report_542), fails the limit; not fundable."
+   },
+   {
+    "source_id": "delivery_493",
+    "detail": "ad_136 in scope_71: 4/21 = 19.05% (secondary-report_551), fails the limit despite CPO 3.12."
+   },
+   {
+    "source_id": "delivery_487",
+    "detail": "ad_136 in scope_27: secondary pending (secondary-report_544), settles 2026-10-22; cannot be funded at cutoff."
+   },
+   {
+    "source_id": "delivery_495",
+    "detail": "ad_138 in scope_71: secondary pending (secondary-report_553), settles 2026-10-22; cannot be funded at cutoff."
+   },
+   {
+    "source_id": "delivery_488",
+    "detail": "ad_138 in scope_27: 1/9 = 11.11% passes, but CPO 6.62 is not competitive."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Copy: “Check that the assigned change passes the exercise tests before submitting your first review.” Same demo video as ad_137 (demo-first-review video)."
+   },
+   {
+    "source_id": "ad_137",
+    "detail": "Copy: “Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.” Same video as ad_136."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Copy: “Review demos, not diffs.” Video review-agent-work-faster; product not visible until the end card."
+   },
+   {
+    "source_id": "outcome-report_970",
+    "detail": "Northeast ad_135: 17 qualifying outcomes (reported 2026-10-13)."
+   },
+   {
+    "source_id": "secondary-report_542",
+    "detail": "Northeast ad_135 starter_review_test_failure_rate: 4 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_974",
+    "detail": "Northeast ad_136: 11 qualifying outcomes (reported 2026-10-12)."
+   },
+   {
+    "source_id": "secondary-report_544",
+    "detail": "Northeast ad_136 starter_review_test_failure_rate: pending until 2026-10-22."
+   },
+   {
+    "source_id": "outcome-report_972",
+    "detail": "Northeast ad_137: 14 qualifying outcomes (reported 2026-10-12)."
+   },
+   {
+    "source_id": "secondary-report_543",
+    "detail": "Northeast ad_137 starter_review_test_failure_rate: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_976",
+    "detail": "Northeast ad_138: 8 qualifying outcomes (reported 2026-10-13)."
+   },
+   {
+    "source_id": "secondary-report_546",
+    "detail": "Northeast ad_138 starter_review_test_failure_rate: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_988",
+    "detail": "West Coast ad_135: 16 qualifying outcomes (reported 2026-10-13)."
+   },
+   {
+    "source_id": "secondary-report_552",
+    "detail": "West Coast ad_135 starter_review_test_failure_rate: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_986",
+    "detail": "West Coast ad_136: 17 qualifying outcomes (reported 2026-10-13)."
+   },
+   {
+    "source_id": "secondary-report_551",
+    "detail": "West Coast ad_136 starter_review_test_failure_rate: 4 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_992",
+    "detail": "West Coast ad_137: 10 qualifying outcomes (reported 2026-10-14)."
+   },
+   {
+    "source_id": "secondary-report_555",
+    "detail": "West Coast ad_137 starter_review_test_failure_rate: 1 of 11 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_990",
+    "detail": "West Coast ad_138: 11 qualifying outcomes (reported 2026-10-14)."
+   },
+   {
+    "source_id": "secondary-report_553",
+    "detail": "West Coast ad_138 starter_review_test_failure_rate: pending until 2026-10-22."
+   }
+  ],
+  "rationale": "Fund ad_135 in West Coast at $71 (CPO 3.62, 5.88% failures) and ad_137 in Northeast at $81 (CPO 3.93, 6.67%), the best passing ads in each scope. Both scope caps bind, leaving $36 unallocated. Pending ads settle 2026-10-22 after cutoff and cannot be booked today."
+ }
+}

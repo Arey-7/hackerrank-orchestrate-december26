@@ -1,0 +1,547 @@
+{
+ "case_id": "case_490",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "question": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 204,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 41
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_55"
+   },
+   "result_chars": 230,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_864"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_865"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1589"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1591"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 204,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 603,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "204 - 85 - 78"
+   },
+   "result_chars": 42,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "2 * 28 - (204 - 85 - 78)"
+   },
+   "result_chars": 53,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_55"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_864"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_865"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1589"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1591"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 204,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "204 - 85 - 78"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "2 * 28 - (204 - 85 - 78)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_317",
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_318",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "call to action and booking cue",
+    "proposed_change": "Test a clearer booking cue in Greater London: keep the ad_75 copy and media, and change the CTA from Learn More to Book Now with the line \"Book your Kangoo E-Tech test drive with a participating Renault dealer.\"",
+    "reference": "ad_75 copy: \"Get a closer look at the van before you book a test drive.\" CTA: Learn More",
+    "reason": "ad_75 is the funded Greater London ad but its CTA does not name the booking action. The clearer cue would be tested against the current ad, but there is no budget for the test yet.",
+    "source_id": "ad-limit_55"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 with current Learn More CTA and copy",
+     "B: ad_75 with Book Now CTA and booking-cue line"
+    ],
+    "varied": [
+     "CTA wording and booking-cue sentence"
+    ],
+    "held_fixed": [
+     "Greater London eligible owner-operator and small fleet audience",
+     "Facebook feed placement, iOS mobile",
+     "copy otherwise",
+     "offer",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per attended eligible test drive is lower than A at equal spend and dealer_no_show_rate stays at or below 18% for both arms after results settle. Keep A if the result is unclear or B fails the 18% limit.",
+    "estimated_cost_usd": 112,
+    "available_for_test_usd": 41,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "timing_note": "Two arms need at least $56 ($28 each) and the balance after rollout is $41, a $15 shortfall, so the test cannot be funded from this budget. The decision deadline is 2026-04-26, four days after the 2026-04-22 cutoff; a test run after that would need results settled before the next dealer appointment release, which the evidence does not show."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_55",
+    "detail": "Signed placement clearance for ad_75 in scope_317 at $85, effective 2026-04-21; supersedes provisional ad-limit_54 at $95 (2026-04-17), so the $85 cap applies."
+   },
+   {
+    "source_id": "scope_317",
+    "detail": "Greater London eligible scope, scope cap $103; funded ad_75 at $85."
+   },
+   {
+    "source_id": "scope_318",
+    "detail": "West Midlands eligible scope, scope cap $78; funded ad_76 at $78."
+   },
+   {
+    "source_id": "delivery_795",
+    "detail": "ad_75 in scope_317: $104 spend, 23 attended eligible test drives, cost $4.52 each, 8/50 no-show (16.0%, passes 18%)."
+   },
+   {
+    "source_id": "outcome-report_1589",
+    "detail": "delivery_795 attended eligible test drive count 23, reported 2026-04-17, confirmed, no measurement definition or settlement pending."
+   },
+   {
+    "source_id": "secondary-report_864",
+    "detail": "delivery_795 dealer no-show 8 of 50 (16.0%), reported 2026-04-17, settles_on null."
+   },
+   {
+    "source_id": "delivery_797",
+    "detail": "ad_76 in scope_317: $104 spend, 30 outcomes, but 12/58 no-show (20.69%) fails the 18% limit; not funded there."
+   },
+   {
+    "source_id": "delivery_796",
+    "detail": "ad_76 in scope_318: $104 spend, 16 attended eligible test drives, $6.50 each, 7/46 no-show (15.22%, passes 18%), capped at $78 by scope."
+   },
+   {
+    "source_id": "outcome-report_1591",
+    "detail": "delivery_796 attended eligible test drive count 16, reported 2026-04-17, confirmed."
+   },
+   {
+    "source_id": "secondary-report_865",
+    "detail": "delivery_796 dealer no-show 7 of 46 (15.22%), reported 2026-04-17, settles_on null."
+   },
+   {
+    "source_id": "ad-limit_54",
+    "detail": "Provisional $95 limit for ad_75 in scope_317, superseded by ad-limit_55."
+   },
+   {
+    "source_id": "case_490",
+    "detail": "Request: $204 budget, 18% no-show limit, $28-per-arm minimum for the test, decision deadline 2026-04-26."
+   }
+  ],
+  "rationale": "Fund ad_75 in Greater London at $85 (signed cap, cheapest passing at $4.52 per drive, 16.0% no-show) and ad_76 in West Midlands at $78 (scope cap, $6.50 per drive, 15.22% no-show). That leaves $41. A two-arm test needs $56, so it is $15 short and cannot be funded from this budget."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1184,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2431,
+   "stop_reason": "tool_use",
+   "seconds": 4.54,
+   "request_id": "req_011ChxNJ6qBGyX34dVKHqwcG",
+   "cost_usd": 0.000979
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 163,
+   "cache_read_input_tokens": 10744,
+   "cache_creation_input_tokens": 2118,
+   "stop_reason": "tool_use",
+   "seconds": 1.53,
+   "request_id": "req_011ChxNJSDVrv2C7HVtGsscB",
+   "cost_usd": 0.000454
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1687,
+   "cache_read_input_tokens": 12862,
+   "cache_creation_input_tokens": 266,
+   "stop_reason": "end_turn",
+   "seconds": 6.68,
+   "request_id": "req_011ChxNJYnsyeShr8e5QkHoT",
+   "cost_usd": 0.001006
+  }
+ ],
+ "seconds": 12.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 41,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "spend_usd": 104,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 50
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "spend_usd": 104,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false,
+     "numerator": 12,
+     "denominator": 58
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "spend_usd": 104,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 46
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "call to action and booking cue",
+    "proposed_change": "Test a clearer booking cue in Greater London: keep the ad_75 copy and media, and change the CTA from Learn More to Book Now with the line \"Book your Kangoo E-Tech test drive with a participating Renault dealer.\"",
+    "reference": "ad_75 copy: \"Get a closer look at the van before you book a test drive.\" CTA: Learn More",
+    "reason": "ad_75 is the funded Greater London ad but its CTA does not name the booking action. The clearer cue would be tested against the current ad, but there is no budget for the test yet.",
+    "source_id": "ad-limit_55"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 with current Learn More CTA and copy",
+     "B: ad_75 with Book Now CTA and booking-cue line"
+    ],
+    "varied": [
+     "CTA wording and booking-cue sentence"
+    ],
+    "held_fixed": [
+     "Greater London eligible owner-operator and small fleet audience",
+     "Facebook feed placement, iOS mobile",
+     "copy otherwise",
+     "offer",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch to B if cost per attended eligible test drive is lower than A at equal spend and dealer_no_show_rate stays at or below 18% for both arms after results settle. Keep A if the result is unclear or B fails the 18% limit.",
+    "estimated_cost_usd": 112,
+    "available_for_test_usd": 41,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "timing_note": "Two arms need at least $56 ($28 each) and the balance after rollout is $41, a $15 shortfall, so the test cannot be funded from this budget. The decision deadline is 2026-04-26, four days after the 2026-04-22 cutoff; a test run after that would need results settled before the next dealer appointment release, which the evidence does not show."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_55",
+    "detail": "ad_75 in Greater London capped at $85. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "scope_317",
+    "detail": "Eligible placement in Greater London (Facebook facebook_feed, iOS). Spend cap $103."
+   },
+   {
+    "source_id": "scope_318",
+    "detail": "Eligible placement in West Midlands (Facebook facebook_feed, Android). Spend cap $78."
+   },
+   {
+    "source_id": "delivery_795",
+    "detail": "ad_75 in scope_317: $104 spend, 23 attended eligible test drives, cost $4.52 each, 8/50 no-show (16.0%, passes 18%)."
+   },
+   {
+    "source_id": "outcome-report_1589",
+    "detail": "Greater London ad_75: 23 qualifying outcomes (reported 2026-04-17)."
+   },
+   {
+    "source_id": "secondary-report_864",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 8 of 50 over 6 days."
+   },
+   {
+    "source_id": "delivery_797",
+    "detail": "ad_76 in scope_317: $104 spend, 30 outcomes, but 12/58 no-show (20.69%) fails the 18% limit; not funded there."
+   },
+   {
+    "source_id": "delivery_796",
+    "detail": "ad_76 in scope_318: $104 spend, 16 attended eligible test drives, $6.50 each, 7/46 no-show (15.22%, passes 18%), capped at $78 by scope."
+   },
+   {
+    "source_id": "outcome-report_1591",
+    "detail": "West Midlands ad_76: 16 qualifying outcomes (reported 2026-04-17)."
+   },
+   {
+    "source_id": "secondary-report_865",
+    "detail": "West Midlands ad_76 dealer_no_show_rate: 7 of 46 over 6 days."
+   },
+   {
+    "source_id": "ad-limit_54",
+    "detail": "Provisional $95 limit for ad_75 in scope_317, superseded by ad-limit_55."
+   },
+   {
+    "source_id": "case_490",
+    "detail": "$204 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-22."
+   },
+   {
+    "source_id": "outcome-report_1593",
+    "detail": "Greater London ad_76: 30 qualifying outcomes (reported 2026-04-17)."
+   },
+   {
+    "source_id": "secondary-report_866",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 12 of 58 over 6 days."
+   }
+  ],
+  "rationale": "Fund ad_75 in Greater London at $85 (signed cap, cheapest passing at $4.52 per drive, 16.0% no-show) and ad_76 in West Midlands at $78 (scope cap, $6.50 per drive, 15.22% no-show). That leaves $41. A two-arm test needs $56, so it is $15 short and cannot be funded from this budget."
+ }
+}

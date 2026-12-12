@@ -1,0 +1,302 @@
+{
+ "case_id": "case_481",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_481",
+  "campaign_id": "campaign_23",
+  "question": "Which creative earns the next $140 when the client is optimizing for first completed assigned test-mode checkouts and caps the live-mode misrouting rate at 2%? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-25",
+  "decision_deadline": "2026-10-28",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_572"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1253"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2475"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1184"
+   },
+   "result_chars": 988,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1253"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2475"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1184"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_572",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_481",
+    "detail": "Request: optimize cost per first completed assigned test-mode checkout, live-mode misrouting rate must be at or below 2%, budget $140."
+   },
+   {
+    "source_id": "scope_572",
+    "detail": "Eligible US Eastern LinkedIn scope; no scope cap or ad limit recorded at cutoff."
+   },
+   {
+    "source_id": "scope_573",
+    "detail": "US Pacific scope is ineligible (eligible = 0) and was not funded; its ad_107 result is evidence only."
+   },
+   {
+    "source_id": "delivery_1184",
+    "detail": "ad_107 in scope_572: spend $283.20, 76 qualifying outcomes, cost per outcome $3.73."
+   },
+   {
+    "source_id": "outcome-report_2475",
+    "detail": "ad_107 in scope_572: 76 confirmed first completed assigned test-mode checkouts, reported 2026-05-03, settled; measurement_definition null."
+   },
+   {
+    "source_id": "secondary-report_1253",
+    "detail": "ad_107 in scope_572: live-mode misrouting 7/350 = 2.0%, reported 2026-05-04, settled; passes the <=2% limit on equality."
+   },
+   {
+    "source_id": "delivery_1185",
+    "detail": "ad_108 in scope_572: spend $283.20, 56 qualifying outcomes, cost per outcome $5.06, misrouting 0/400 = 0.0%; more expensive per outcome, so not chosen."
+   },
+   {
+    "source_id": "outcome-report_2477",
+    "detail": "ad_108 in scope_572 qualifying outcome report, 56 confirmed outcomes."
+   },
+   {
+    "source_id": "secondary-report_1254",
+    "detail": "ad_108 in scope_572 misrouting report, 0/400, passes the limit."
+   }
+  ],
+  "rationale": "Fund ad_107 in US Eastern for the full $140. It has the lowest cost per completed test checkout among passing candidates at $3.73, versus $5.06 for ad_108. Its live-mode misrouting is 7/350 = 2.0%, which passes the limit on equality."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 380,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2023,
+   "stop_reason": "tool_use",
+   "seconds": 2.29,
+   "request_id": "req_011ChxNHCu2Mfsj4jfzoj6iY",
+   "cost_usd": 0.000526
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1240,
+   "cache_read_input_tokens": 10336,
+   "cache_creation_input_tokens": 1094,
+   "stop_reason": "end_turn",
+   "seconds": 5.38,
+   "request_id": "req_011ChxNHNfu2ZHs3fb1QES7X",
+   "cost_usd": 0.00086
+  }
+ ],
+ "seconds": 7.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_572"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_572"
+    },
+    "spend_usd": 283.2,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 350
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_572"
+    },
+    "spend_usd": 283.2,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 400
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_481",
+    "detail": "$140 budget, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-25."
+   },
+   {
+    "source_id": "scope_572",
+    "detail": "Eligible placement in US Eastern (LinkedIn linkedin_feed, ChromeOS)."
+   },
+   {
+    "source_id": "scope_573",
+    "detail": "US Pacific scope is ineligible (eligible = 0) and was not funded; its ad_107 result is evidence only."
+   },
+   {
+    "source_id": "delivery_1184",
+    "detail": "ad_107 in scope_572: spend $283.20, 76 qualifying outcomes, cost per outcome $3.73."
+   },
+   {
+    "source_id": "outcome-report_2475",
+    "detail": "US Eastern ad_107: 76 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_1253",
+    "detail": "US Eastern ad_107 live_mode_misrouting_rate: 7 of 350 over 3 days."
+   },
+   {
+    "source_id": "delivery_1185",
+    "detail": "ad_108 in scope_572: spend $283.20, 56 qualifying outcomes, cost per outcome $5.06, misrouting 0/400 = 0.0%; more expensive per outcome, so not chosen."
+   },
+   {
+    "source_id": "outcome-report_2477",
+    "detail": "US Eastern ad_108: 56 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_1254",
+    "detail": "US Eastern ad_108 live_mode_misrouting_rate: 0 of 400 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_107 in US Eastern for the full $140. It has the lowest cost per completed test checkout among passing candidates at $3.73, versus $5.06 for ad_108. Its live-mode misrouting is 7/350 = 2.0%, which passes the limit on equality."
+ }
+}

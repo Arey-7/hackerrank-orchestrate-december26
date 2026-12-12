@@ -1,0 +1,376 @@
+{
+ "case_id": "case_312",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3369"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1671"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_270"
+   },
+   "result_chars": 250,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_269"
+   },
+   "result_chars": 314,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3371"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1672"
+   },
+   "result_chars": 204,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3369"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1671"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_270"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_269"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3371"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1672"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_838",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_312",
+    "detail": "Request: $145 budget, cost per fulfilled featured multipack order objective, stock-related cancellation rate must be <= 8%, decision deadline 2026-12-20."
+   },
+   {
+    "source_id": "scope_838",
+    "detail": "Eligible GB Greater London YouTube in-feed scope; no scope cap."
+   },
+   {
+    "source_id": "delivery_1602",
+    "detail": "ad_67 delivery in scope_838: $941.05 spend."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "ad_67 in scope_838: 198 fulfilled featured multipack orders, confirmed, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "ad_67 in scope_838: 44/792 stock-related cancellations = 5.56%, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "ad-limit_269",
+    "detail": "ad_67 in scope_838: $145 limit effective 2026-12-16, in effect at cutoff; availability is local and non-transferable."
+   },
+   {
+    "source_id": "ad-limit_270",
+    "detail": "ad_67 in scope_838: $145 limit effective 2026-12-21, reported 2026-12-17; not in effect at cutoff and after the 2026-12-20 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_268",
+    "detail": "Superseded provisional ad_67 limit of $145 effective 2026-12-11; same amount, no effect on the booking."
+   },
+   {
+    "source_id": "scope_839",
+    "detail": "Eligible GB West Midlands YouTube in-feed scope; no scope cap. Not funded because the budget is exhausted."
+   },
+   {
+    "source_id": "delivery_1603",
+    "detail": "ad_68 delivery in scope_839: $941.05 spend, 132 fulfilled orders at $7.13 each, which is higher cost per order than ad_67."
+   },
+   {
+    "source_id": "outcome-report_3371",
+    "detail": "ad_68 in scope_839: 132 fulfilled featured multipack orders, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1672",
+    "detail": "ad_68 in scope_839: 44/693 stock-related cancellations = 6.35%, confirmed, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_271",
+    "detail": "ad_68 in scope_839: $72 backup capacity effective 2026-12-16; not funded because the budget is used by ad_67."
+   }
+  ],
+  "rationale": "Fund the full $145 to ad_67 in Greater London, the lowest confirmed cost per fulfilled featured multipack order at $4.75 (941.05 / 198) with 5.56% stock-related cancellations, under the 8% limit. The $145 ad limit is in effect and equals the budget, so nothing is left unallocated. The ad_68 West Midlands backup costs $7.13 per order and would have no budget to draw on."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 867,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2256,
+   "stop_reason": "tool_use",
+   "seconds": 4.36,
+   "request_id": "req_011ChxMtnkMJfy3xSKU3MiGt",
+   "cost_usd": 0.000799
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1547,
+   "cache_read_input_tokens": 10569,
+   "cache_creation_input_tokens": 1627,
+   "stop_reason": "end_turn",
+   "seconds": 6.97,
+   "request_id": "req_011ChxMu7SFLVN8VtCsMs8QQ",
+   "cost_usd": 0.001083
+  }
+ ],
+ "seconds": 11.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 792
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_839"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 693
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_312",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_838",
+    "detail": "Eligible placement in Greater London (YouTube youtube_in_feed, iOS)."
+   },
+   {
+    "source_id": "delivery_1602",
+    "detail": "ad_67 delivery in scope_838: $941.05 spend."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "Greater London ad_67: 198 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 44 of 792 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_269",
+    "detail": "ad_67 in Greater London capped at $145. Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_270",
+    "detail": "ad_67 in scope_838: $145 limit effective 2026-12-21, reported 2026-12-17; not in effect at cutoff and after the 2026-12-20 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_268",
+    "detail": "Superseded provisional ad_67 limit of $145 effective 2026-12-11; same amount, no effect on the booking."
+   },
+   {
+    "source_id": "scope_839",
+    "detail": "Eligible placement in West Midlands (YouTube youtube_in_feed, Android)."
+   },
+   {
+    "source_id": "delivery_1603",
+    "detail": "ad_68 delivery in scope_839: $941.05 spend, 132 fulfilled orders at $7.13 each, which is higher cost per order than ad_67."
+   },
+   {
+    "source_id": "outcome-report_3371",
+    "detail": "West Midlands ad_68: 132 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_1672",
+    "detail": "West Midlands ad_68 stock_related_cancellation_rate: 44 of 693 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_271",
+    "detail": "ad_68 in West Midlands capped at $72. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund the full $145 to ad_67 in Greater London, the lowest confirmed cost per fulfilled featured multipack order at $4.75 (941.05 / 198) with 5.56% stock-related cancellations, under the 8% limit. The $145 ad limit is in effect and equals the budget, so nothing is left unallocated. The ad_68 West Midlands backup costs $7.13 per order and would have no budget to draw on."
+ }
+}

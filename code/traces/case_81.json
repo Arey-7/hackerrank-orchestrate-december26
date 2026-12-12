@@ -1,0 +1,344 @@
+{
+ "case_id": "case_81",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_922"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_923"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1720"
+   },
+   "result_chars": 273,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1718"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_853"
+   },
+   "result_chars": 1043,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_854"
+   },
+   "result_chars": 993,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_922"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_923"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1720"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1718"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_853"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_854"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_355",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_81",
+    "detail": "Request: $155 budget, net_value objective, $42 per retained eligible order, return rate must be at or below 8%, decision deadline 2026-06-20."
+   },
+   {
+    "source_id": "scope_355",
+    "detail": "Only eligible scope (New York, Instagram feed, iOS); scope cap $155."
+   },
+   {
+    "source_id": "delivery_853",
+    "detail": "ad_123 delivery: $96.14 spend, 21 confirmed outcomes, net value $785.86 ($8.17 per dollar), no ad cap."
+   },
+   {
+    "source_id": "outcome-report_1720",
+    "detail": "ad_123 outcome count 21, reported 2026-06-17, final reconciled count, settles_on null."
+   },
+   {
+    "source_id": "secondary-report_922",
+    "detail": "ad_123 return rate 4/72 = 5.56%, reported 2026-06-16, settled, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_854",
+    "detail": "ad_124 delivery: $96.14 spend, 12 confirmed outcomes, net value $407.86 ($4.24 per dollar), capped at $77."
+   },
+   {
+    "source_id": "outcome-report_1718",
+    "detail": "ad_124 outcome count 12, reported 2026-06-14, no measurement definition, settled, not revised by any other delivery."
+   },
+   {
+    "source_id": "secondary-report_923",
+    "detail": "ad_124 return rate 6/103 = 5.83%, reported 2026-06-16, settled, passes the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "ad_124 ceiling of $77 in effect at cutoff; this caps ad_124 but does not bind ad_123."
+   }
+  ],
+  "rationale": "Commit the full $155 to ad_123 in New York. It returns $8.17 net value per dollar against $4.24 for ad_124, and its 5.56% return rate passes the 8% limit with 21 confirmed outcomes. Both results are settled, so nothing pending affects today's booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 848,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1866,
+   "stop_reason": "tool_use",
+   "seconds": 4.2,
+   "request_id": "req_011ChxMR2231ABDm8mL4yE3g",
+   "cost_usd": 0.000741
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1517,
+   "cache_read_input_tokens": 10179,
+   "cache_creation_input_tokens": 2291,
+   "stop_reason": "end_turn",
+   "seconds": 6.66,
+   "request_id": "req_011ChxMRKwYjAsLKdt7Fwpfy",
+   "cost_usd": 0.001147
+  }
+ ],
+ "seconds": 10.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "net_value",
+     "value": 785.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 72
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 407.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 103
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_81",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-17."
+   },
+   {
+    "source_id": "scope_355",
+    "detail": "Eligible placement in New York (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "delivery_853",
+    "detail": "ad_123 delivery: $96.14 spend, 21 confirmed outcomes, net value $785.86 ($8.17 per dollar), no ad cap."
+   },
+   {
+    "source_id": "outcome-report_1720",
+    "detail": "New York ad_123: 21 qualifying outcomes (reported 2026-06-17)."
+   },
+   {
+    "source_id": "secondary-report_922",
+    "detail": "New York ad_123 coastal_collection_return_rate: 4 of 72 over 7 days."
+   },
+   {
+    "source_id": "delivery_854",
+    "detail": "ad_124 delivery: $96.14 spend, 12 confirmed outcomes, net value $407.86 ($4.24 per dollar), capped at $77."
+   },
+   {
+    "source_id": "outcome-report_1718",
+    "detail": "New York ad_124: 12 qualifying outcomes (reported 2026-06-14)."
+   },
+   {
+    "source_id": "secondary-report_923",
+    "detail": "New York ad_124 coastal_collection_return_rate: 6 of 103 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "ad_124 in New York capped at $77. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Commit the full $155 to ad_123 in New York. It returns $8.17 net value per dollar against $4.24 for ad_124, and its 5.56% return rate passes the 8% limit with 21 confirmed outcomes. Both results are settled, so nothing pending affects today's booking."
+ }
+}

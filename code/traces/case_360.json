@@ -1,0 +1,316 @@
+{
+ "case_id": "case_360",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1162"
+   },
+   "result_chars": 204,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2272"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1093"
+   },
+   "result_chars": 985,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 4193,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1162"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2272"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1093"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_68"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_511",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_360",
+    "detail": "Request: fulfilled featured multipack orders, objective cost_per_outcome, stock-related cancellation rate limit <= 8%, $145 budget, as_of 2026-12-20."
+   },
+   {
+    "source_id": "scope_511",
+    "detail": "Eligible Greater London YouTube in-feed scope; the only eligible scope for this case. No scope cap is set."
+   },
+   {
+    "source_id": "scope_512",
+    "detail": "West Midlands scope is ineligible, so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "delivery_1093",
+    "detail": "ad_68 delivery in scope_511: spend 786.76 USD, 247 fulfilled featured multipack orders, cost per outcome 3.19 USD."
+   },
+   {
+    "source_id": "outcome-report_2272",
+    "detail": "Confirmed count of 247 fulfilled featured multipack orders for delivery_1093, reported 2026-12-07, not pending."
+   },
+   {
+    "source_id": "secondary-report_1162",
+    "detail": "Stock-related cancellation for delivery_1093 is 39/650 = 6.0%, reported 2026-12-08, settled, passes the 8% limit."
+   },
+   {
+    "source_id": "delivery_1092",
+    "detail": "ad_67 delivery in scope_511: 312 outcomes at 2.52 USD each, but secondary-report_1161 shows 72/800 = 9.0%, which fails the 8% limit, so it is not fundable."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative card: festive Red Bull can ad with tagline 'Red Bull gives you wiiings', product first visible at 00:02.0, ending on the pink sugar-free and zero cans; copy asks whether the multipack is available from the retailer."
+   }
+  ],
+  "rationale": "Fund ad_68 in Greater London for the full $145. It is the best passing candidate: 247 fulfilled multipack orders at $3.19 each, with 6.0% stock-related cancellations (39/650) under the 8% limit. The cheaper ad_67 at $2.52 fails the limit at 9.0%, so it cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 528,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1975,
+   "stop_reason": "tool_use",
+   "seconds": 2.8,
+   "request_id": "req_011ChxMz7enZSHK4xGRLTR7T",
+   "cost_usd": 0.000594
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1014,
+   "cache_read_input_tokens": 10288,
+   "cache_creation_input_tokens": 2941,
+   "stop_reason": "end_turn",
+   "seconds": 4.65,
+   "request_id": "req_011ChxMzKgLhLRR8Yiedi37d",
+   "cost_usd": 0.000978
+  }
+ ],
+ "seconds": 7.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "spend_usd": 786.76,
+    "qualifying_outcomes": 312,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 72,
+     "denominator": 800
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "spend_usd": 786.76,
+    "qualifying_outcomes": 247,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 650
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_360",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_511",
+    "detail": "Eligible placement in Greater London (YouTube youtube_in_feed, iOS)."
+   },
+   {
+    "source_id": "scope_512",
+    "detail": "West Midlands scope is ineligible, so it is evidence only and receives no funding."
+   },
+   {
+    "source_id": "delivery_1093",
+    "detail": "ad_68 delivery in scope_511: spend 786.76 USD, 247 fulfilled featured multipack orders, cost per outcome 3.19 USD."
+   },
+   {
+    "source_id": "outcome-report_2272",
+    "detail": "Greater London ad_68: 247 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_1162",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 39 of 650 over 3 days."
+   },
+   {
+    "source_id": "delivery_1092",
+    "detail": "ad_67 delivery in scope_511: 312 outcomes at 2.52 USD each, but secondary-report_1161 shows 72/800 = 9.0%, which fails the 8% limit, so it is not fundable."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative card: festive Red Bull can ad with tagline 'Red Bull gives you wiiings', product first visible at 00:02.0, ending on the pink sugar-free and zero cans; copy asks whether the multipack is available from the retailer."
+   },
+   {
+    "source_id": "outcome-report_2270",
+    "detail": "Greater London ad_67: 312 qualifying outcomes (reported 2026-12-07)."
+   },
+   {
+    "source_id": "secondary-report_1161",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 72 of 800 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_68 in Greater London for the full $145. It is the best passing candidate: 247 fulfilled multipack orders at $3.19 each, with 6.0% stock-related cancellations (39/650) under the 8% limit. The cheaper ad_67 at $2.52 fails the limit at 9.0%, so it cannot be funded."
+ }
+}

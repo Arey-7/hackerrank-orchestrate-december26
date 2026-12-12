@@ -1,0 +1,430 @@
+{
+ "case_id": "case_458",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_458"
+   },
+   "result_chars": 3775,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1232"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_679"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1230"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_678"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 4549,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_458"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1232"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_679"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1230"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_678"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_159"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope_id": "scope_169",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' in the Northeast flight and apply it before the next flight.",
+    "reference": "Copy line: 'Check when the Cozy Cottage playset can arrive before ordering.'",
+    "reason": "In ab-test_458, the arm with this line produced 161 retained eligible playset orders at $728.28 spend, against 98 for the control with the other opening line at the same spend. Its late-delivery rate was 48/678 (7.08%), within the 8% limit. Neither result is pending.",
+    "source_id": "ab-test_458"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_458",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: arm_01 'Shopping for a Calico Critters fan?...' versus arm_02 'Check when the Cozy Cottage playset can arrive before ordering.'"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA",
+     "total arm spend $728.28"
+    ],
+    "finding": "arm_02 (ad_159, delivery_588) had 161 retained eligible playset orders, $4.52 per order and a net value of $3,457.72 at $26 per order. arm_01 (ad_50, delivery_587) had 98 orders, $7.43 per order and $1,819.72 net value. Both are confirmed with no settlement date. Late-delivery rates were 7.08% (48/678) for arm_02 and 7.14% (43/602) for arm_01, and both meet the 8% limit. The edit is supported for the Northeast flight.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_458",
+    "detail": "Request: retained eligible playset orders, net value at $26 per order, late_gift_delivery_rate <= 8%, $125 budget, decision deadline 2026-12-22."
+   },
+   {
+    "source_id": "scope_169",
+    "detail": "Eligible Northeast Instagram iOS scope, scope cap $125; funded scope."
+   },
+   {
+    "source_id": "scope_170",
+    "detail": "Midwest scope, ineligible; ad_51 there is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_588",
+    "detail": "ad_159 in scope_169: $728.28 spend, 161 qualifying outcomes, 48/678 late deliveries."
+   },
+   {
+    "source_id": "delivery_587",
+    "detail": "ad_50 in scope_169: $728.28 spend, 98 qualifying outcomes, 43/602 late deliveries."
+   },
+   {
+    "source_id": "outcome-report_1232",
+    "detail": "ad_159 (delivery_588) qualifying count 161, reported 2026-12-09, settles_on null, no measurement revision."
+   },
+   {
+    "source_id": "outcome-report_1230",
+    "detail": "ad_50 (delivery_587) qualifying count 98, reported 2026-12-09, settles_on null, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_679",
+    "detail": "ad_159 (delivery_588) late_gift_delivery_rate 48/678 = 7.08%, reported 2026-12-12, confirmed, meets limit."
+   },
+   {
+    "source_id": "secondary-report_678",
+    "detail": "ad_50 (delivery_587) late_gift_delivery_rate 43/602 = 7.14%, reported 2026-12-12, confirmed, meets limit."
+   },
+   {
+    "source_id": "ab-test_458",
+    "detail": "Completed Northeast A/B test: control ad_50 versus treatment ad_159, same spend and held-fixed elements, reported 2026-12-11."
+   },
+   {
+    "source_id": "ad_159",
+    "detail": "Creative card: 15-second Calico Critters Cozy Cottage video; copy opens with the delivery-check line."
+   }
+  ],
+  "rationale": "Fund ad_159 in scope_169 at the full $125, which is both the scope cap and the budget. It has 161 retained eligible orders and net value $3,457.72 ($4.75 per dollar), versus $1,819.72 for ad_50. Its late-delivery rate is 7.08%, within the 8% limit, so the Northeast edit can go into the next flight."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 684,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2363,
+   "stop_reason": "tool_use",
+   "seconds": 3.4,
+   "request_id": "req_011ChxNDunJDbPdqdyd9BaTj",
+   "cost_usd": 0.000721
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3387,
+   "cache_read_input_tokens": 10676,
+   "cache_creation_input_tokens": 4543,
+   "stop_reason": "end_turn",
+   "seconds": 14.08,
+   "request_id": "req_011ChxNEALuEGQrF84RHCM9p",
+   "cost_usd": 0.002368
+  }
+ ],
+ "seconds": 17.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "net_value",
+     "value": 3457.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 678
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "net_value",
+     "value": 1819.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 43,
+     "denominator": 602
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' in the Northeast flight and apply it before the next flight.",
+    "reference": "Copy line: 'Check when the Cozy Cottage playset can arrive before ordering.'",
+    "reason": "In ab-test_458, the arm with this line produced 161 retained eligible playset orders at $728.28 spend, against 98 for the control with the other opening line at the same spend. Its late-delivery rate was 48/678 (7.08%), within the 8% limit. Neither result is pending.",
+    "source_id": "ab-test_458"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_458",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: arm_01 'Shopping for a Calico Critters fan?...' versus arm_02 'Check when the Cozy Cottage playset can arrive before ordering.'"
+    ],
+    "held_fixed": [
+     "audience",
+     "Instagram feed placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA",
+     "total arm spend $728.28"
+    ],
+    "finding": "arm_02 (ad_159, delivery_588) had 161 retained eligible playset orders, $4.52 per order and a net value of $3,457.72 at $26 per order. arm_01 (ad_50, delivery_587) had 98 orders, $7.43 per order and $1,819.72 net value. Both are confirmed with no settlement date. Late-delivery rates were 7.08% (48/678) for arm_02 and 7.14% (43/602) for arm_01, and both meet the 8% limit. The edit is supported for the Northeast flight."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_458",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_169",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_170",
+    "detail": "Midwest scope, ineligible; ad_51 there is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_588",
+    "detail": "ad_159 in scope_169: $728.28 spend, 161 qualifying outcomes, 48/678 late deliveries."
+   },
+   {
+    "source_id": "delivery_587",
+    "detail": "ad_50 in scope_169: $728.28 spend, 98 qualifying outcomes, 43/602 late deliveries."
+   },
+   {
+    "source_id": "outcome-report_1232",
+    "detail": "Northeast ad_159: 161 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "outcome-report_1230",
+    "detail": "Northeast ad_50: 98 qualifying outcomes (reported 2026-12-09)."
+   },
+   {
+    "source_id": "secondary-report_679",
+    "detail": "Northeast ad_159 late_gift_delivery_rate: 48 of 678 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_678",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 43 of 602 over 3 days."
+   },
+   {
+    "source_id": "ab-test_458",
+    "detail": "Completed Northeast A/B test: control ad_50 versus treatment ad_159, same spend and held-fixed elements, reported 2026-12-11."
+   },
+   {
+    "source_id": "ad_159",
+    "detail": "Creative card: 15-second Calico Critters Cozy Cottage video; copy opens with the delivery-check line."
+   }
+  ],
+  "rationale": "Fund ad_159 in scope_169 at the full $125, which is both the scope cap and the budget. It has 161 retained eligible orders and net value $3,457.72 ($4.75 per dollar), versus $1,819.72 for ad_50. Its late-delivery rate is 7.08%, within the 8% limit, so the Northeast edit can go into the next flight."
+ }
+}

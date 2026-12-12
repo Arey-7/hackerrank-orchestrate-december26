@@ -1,0 +1,430 @@
+{
+ "case_id": "case_302",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_302"
+   },
+   "result_chars": 3745,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_773"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1412"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_774"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1414"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 8753,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_302"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_773"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1412"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_774"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1414"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_181"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_229",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "opening line of ad copy",
+    "proposed_change": "Hold the edit out of today's booking. Re-test the opening line 'See how the clip sits around your ear before choosing a pair.' only after secondary-report_774 settles and shows a return rate at or below 10%.",
+    "reference": "Ad copy first line: 'See how the clip sits around your ear before choosing a pair.'",
+    "reason": "The edit has the lower cost per retained order ($6.10 vs $10.67), but its return rate is pending until 2026-07-21, one day after the 2026-07-20 decision deadline, so it cannot be funded before the next flight.",
+    "source_id": "secondary-report_774"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_302",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line to ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA",
+     "arm spend $896.07"
+    ],
+    "finding": "Arm A (ad_117, control, delivery_678, scope_229) had 84 retained orders at $10.67 each, with a 9.32% return rate (55/590) that meets the 10% limit. Arm B (ad_181, delivery_679, scope_229) had 147 retained orders at $6.10 each, but its return rate is pending (denominator 721, numerator not yet reported, settles 2026-07-21), so it cannot pass today. Only ad_117 is bookable at cutoff.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "The return-rate result settles 2026-07-21, after the 2026-07-20 decision deadline. Switch the California edit only after it settles with a return rate at or below 10%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_302",
+    "detail": "Request: retained eligible Soundgear Clips orders, cost per outcome, return rate at or below 10%, budget $150, decision deadline 2026-07-20."
+   },
+   {
+    "source_id": "scope_229",
+    "detail": "California Instagram feed scope, eligible, scope cap $150; funded at $150."
+   },
+   {
+    "source_id": "scope_230",
+    "detail": "Florida scope is ineligible, so ad_118 there (outcome-report_1416, secondary-report_776) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_678",
+    "detail": "ad_117 delivery in scope_229, spend $896.07, 84 retained orders, cost per outcome $10.67."
+   },
+   {
+    "source_id": "outcome-report_1412",
+    "detail": "ad_117 retained-order count 84, reported 2026-07-13, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_773",
+    "detail": "ad_117 return rate 55/590 = 9.32% over 7 days, reported 2026-07-16, confirmed, meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_679",
+    "detail": "ad_181 delivery in scope_229, spend $896.07, 147 retained orders, cost per outcome $6.10, secondary result pending."
+   },
+   {
+    "source_id": "outcome-report_1414",
+    "detail": "ad_181 retained-order count 147, reported 2026-07-13, confirmed."
+   },
+   {
+    "source_id": "secondary-report_774",
+    "detail": "ad_181 return rate pending: numerator null, denominator 721, settles 2026-07-21, after the 2026-07-20 deadline."
+   },
+   {
+    "source_id": "ab-test_302",
+    "detail": "Completed California A/B test comparing ad_117 (control) and ad_181 (added opening line), both arms with spend $896.07."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Opening line 'See how the clip sits around your ear before choosing a pair.' is the only copy change against ad_117."
+   }
+  ],
+  "rationale": "Keep the baseline: fund ad_117 at the $150 California cap. The proposed edit (ad_181) is cheaper per retained order at $6.10 vs $10.67, but its return rate settles 2026-07-21, after the 2026-07-20 deadline. It cannot be booked before the next flight. Ad_117 meets the 10% return limit at 9.32%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 502,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2195,
+   "stop_reason": "tool_use",
+   "seconds": 2.05,
+   "request_id": "req_011ChxMsayu1uapEDcwrzbu3",
+   "cost_usd": 0.000609
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2341,
+   "cache_read_input_tokens": 10508,
+   "cache_creation_input_tokens": 6206,
+   "stop_reason": "end_turn",
+   "seconds": 9.05,
+   "request_id": "req_011ChxMsjjkZ5VhMsbDLXY3H",
+   "cost_usd": 0.002052
+  }
+ ],
+ "seconds": 11.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "spend_usd": 896.07,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 9.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 590
+    }
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "spend_usd": 896.07,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "settles_on": "2026-07-21"
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "opening line of ad copy",
+    "proposed_change": "Hold the edit out of today's booking. Re-test the opening line 'See how the clip sits around your ear before choosing a pair.' only after secondary-report_774 settles and shows a return rate at or below 10%.",
+    "reference": "Ad copy first line: 'See how the clip sits around your ear before choosing a pair.'",
+    "reason": "The edit has the lower cost per retained order ($6.10 vs $10.67), but its return rate is pending until 2026-07-21, one day after the 2026-07-20 decision deadline, so it cannot be funded before the next flight.",
+    "source_id": "secondary-report_774"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_302",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line to ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA",
+     "arm spend $896.07"
+    ],
+    "finding": "Arm A (ad_117, control, delivery_678, scope_229) had 84 retained orders at $10.67 each, with a 9.32% return rate (55/590) that meets the 10% limit. Arm B (ad_181, delivery_679, scope_229) had 147 retained orders at $6.10 each, but its return rate is pending (denominator 721, numerator not yet reported, settles 2026-07-21), so it cannot pass today. Only ad_117 is bookable at cutoff.",
+    "timing_note": "The return-rate result settles 2026-07-21, after the 2026-07-20 decision deadline. Switch the California edit only after it settles with a return rate at or below 10%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_302",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_229",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_230",
+    "detail": "Florida scope is ineligible, so ad_118 there (outcome-report_1416, secondary-report_776) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_678",
+    "detail": "ad_117 delivery in scope_229, spend $896.07, 84 retained orders, cost per outcome $10.67."
+   },
+   {
+    "source_id": "outcome-report_1412",
+    "detail": "California ad_117: 84 qualifying outcomes (reported 2026-07-13)."
+   },
+   {
+    "source_id": "secondary-report_773",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 55 of 590 over 7 days."
+   },
+   {
+    "source_id": "delivery_679",
+    "detail": "ad_181 delivery in scope_229, spend $896.07, 147 retained orders, cost per outcome $6.10, secondary result pending."
+   },
+   {
+    "source_id": "outcome-report_1414",
+    "detail": "California ad_181: 147 qualifying outcomes (reported 2026-07-13)."
+   },
+   {
+    "source_id": "secondary-report_774",
+    "detail": "California ad_181 eligible_soundgear_clips_return_rate: pending until 2026-07-21."
+   },
+   {
+    "source_id": "ab-test_302",
+    "detail": "Completed California A/B test comparing ad_117 (control) and ad_181 (added opening line), both arms with spend $896.07."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Opening line 'See how the clip sits around your ear before choosing a pair.' is the only copy change against ad_117."
+   }
+  ],
+  "rationale": "Keep the baseline: fund ad_117 at the $150 California cap. The proposed edit (ad_181) is cheaper per retained order at $6.10 vs $10.67, but its return rate settles 2026-07-21, after the 2026-07-20 deadline. It cannot be booked before the next flight. Ad_117 meets the 10% return limit at 9.32%."
+ }
+}

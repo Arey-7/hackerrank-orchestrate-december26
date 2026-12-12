@@ -1,0 +1,334 @@
+{
+ "case_id": "case_487",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-27",
+  "decision_deadline": "2026-01-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 644,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2490"
+   },
+   "result_chars": 210,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1260"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_114"
+   },
+   "result_chars": 228,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2491"
+   },
+   "result_chars": 266,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1996,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2490"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1260"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_114"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2491"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_01"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_576",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_487",
+    "detail": "Request: $120 available, cost per confirmed eligible kit request objective, secondary kit_eligibility_rejection_rate must be <= 12%, at least 9 confirmed outcomes required before funding an unproven option."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Only eligible scope in this case (New York City, Facebook feed, iOS, en-US); no scope cap set."
+   },
+   {
+    "source_id": "delivery_1191",
+    "detail": "ad_05 delivery in scope_576: spend $89.35, 11 confirmed qualifying outcomes, cost per outcome about $8.12."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "ad_05 confirmed count 11 for confirmed_eligible_kit_request, reported 2026-01-19, no pending settlement, no measurement-definition revision."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "ad_05 rejection rate 8/81 = 9.88%, reported 2026-01-21, confirmed, passes the <= 12% limit."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "ad_05 in scope_576 capped at $60.00, effective 2026-01-26, in effect at cutoff; caps the allocation at $60."
+   },
+   {
+    "source_id": "delivery_1190",
+    "detail": "ad_01 delivery in scope_576: spend $89.35, 10/105 = 9.52% rejection rate (confirmed) but qualifying outcome count pending."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "ad_01 outcome count is null, pending; qualification review settles 2026-01-31, one day after the 2026-01-30 decision deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Creative card: headline 'Anchoring furniture keeps homes safer'; the 'Get your free kit' copy does not appear on the image. Not relevant to funding because its outcome is unconfirmed."
+   }
+  ],
+  "rationale": "Commit $60 to ad_05 in scope_576, the only proven option: 11 confirmed kit requests at about $8.12 each, with a 9.88% rejection rate under the 12% limit. The ad_05 cap is $60 of the $120. ad_01 has no confirmed count until Jan 31, after the deadline, so $60 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 701,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1771,
+   "stop_reason": "tool_use",
+   "seconds": 2.75,
+   "request_id": "req_011ChxNHuakxtiPXuNMrjr7s",
+   "cost_usd": 0.000655
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1246,
+   "cache_read_input_tokens": 10084,
+   "cache_creation_input_tokens": 1953,
+   "stop_reason": "end_turn",
+   "seconds": 5.13,
+   "request_id": "req_011ChxNJ7Kwp8VQSvtuLzh62",
+   "cost_usd": 0.000968
+  }
+ ],
+ "seconds": 7.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 105
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 81
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_487",
+    "detail": "$120 budget, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible placement in New York City (Facebook facebook_feed, iOS)."
+   },
+   {
+    "source_id": "delivery_1191",
+    "detail": "ad_05 delivery in scope_576: spend $89.35, 11 confirmed qualifying outcomes, cost per outcome about $8.12."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "New York City ad_05: 11 qualifying outcomes (reported 2026-01-19)."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 8 of 81 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "ad_05 in New York City capped at $60. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1190",
+    "detail": "ad_01 delivery in scope_576: spend $89.35, 10/105 = 9.52% rejection rate (confirmed) but qualifying outcome count pending."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "New York City ad_01: qualifying outcomes pending until 2026-01-31 (reported 2026-01-24)."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Creative card: headline 'Anchoring furniture keeps homes safer'; the 'Get your free kit' copy does not appear on the image. Not relevant to funding because its outcome is unconfirmed."
+   },
+   {
+    "source_id": "secondary-report_1259",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 10 of 105 over 3 days."
+   }
+  ],
+  "rationale": "Commit $60 to ad_05 in scope_576, the only proven option: 11 confirmed kit requests at about $8.12 each, with a 9.88% rejection rate under the 12% limit. The ad_05 cap is $60 of the $120. ad_01 has no confirmed count until Jan 31, after the deadline, so $60 stays unallocated."
+ }
+}

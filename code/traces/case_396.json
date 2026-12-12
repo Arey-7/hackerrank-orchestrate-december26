@@ -1,0 +1,422 @@
+{
+ "case_id": "case_396",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1693"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1694"
+   },
+   "result_chars": 1131,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1695"
+   },
+   "result_chars": 1001,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3562"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1764"
+   },
+   "result_chars": 199,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1693"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1694"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1695"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3562"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1764"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_898",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_899",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_396",
+    "detail": "Request: unique confirmed AI factory guide download, cost per outcome, failed_guide_delivery_rate <= 8%, budget $120, decision deadline 2026-08-23."
+   },
+   {
+    "source_id": "scope_898",
+    "detail": "Northeast, eligible, scope cap $60. ad_46 takes the full $60, so no room is left there."
+   },
+   {
+    "source_id": "scope_899",
+    "detail": "West Coast, eligible, scope cap $35. ad_47 takes the full $35, so no room is left there."
+   },
+   {
+    "source_id": "delivery_1693",
+    "detail": "ad_46 in scope_898: spend $478.38, 133 qualifying outcomes (outcome-report_3558, confirmed), $3.60 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3558",
+    "detail": "ad_46 scope_898 qualifying count 133, reported 2026-08-08, confirmed, no settlement date."
+   },
+   {
+    "source_id": "secondary-report_1762",
+    "detail": "ad_46 scope_898 failed guide delivery 28/462 = 6.06%, reported 2026-08-11, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "ad-limit_318",
+    "detail": "ad_46 in scope_898 max spend $60, in effect at 2026-08-20."
+   },
+   {
+    "source_id": "delivery_1694",
+    "detail": "ad_47 in scope_898: spend $478.38, 91 qualifying outcomes (outcome-report_3560), $5.26 per outcome, not funded because scope_898 room is used by ad_46."
+   },
+   {
+    "source_id": "outcome-report_3560",
+    "detail": "ad_47 scope_898 qualifying count 91, confirmed, no settlement date."
+   },
+   {
+    "source_id": "secondary-report_1763",
+    "detail": "ad_47 scope_898 failed guide delivery 48/822 = 5.84%, confirmed, passes."
+   },
+   {
+    "source_id": "ad-limit_319",
+    "detail": "ad_47 in scope_898 max spend $60, in effect at 2026-08-20."
+   },
+   {
+    "source_id": "delivery_1695",
+    "detail": "ad_47 in scope_899: spend $508.27, 70 qualifying outcomes (outcome-report_3562), $7.26 per outcome, funded at the $35 scope cap."
+   },
+   {
+    "source_id": "outcome-report_3562",
+    "detail": "ad_47 scope_899 unique confirmed guide downloads 70, reported 2026-08-08, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1764",
+    "detail": "ad_47 scope_899 failed guide delivery 21/434 = 4.84%, reported 2026-08-09, confirmed, passes."
+   },
+   {
+    "source_id": "outcome-report_3563",
+    "detail": "Funnel step planning_deck_credited_outcomes = 133 on delivery_1694 (ad_47, scope_898). Not a qualifying count; the 133 matches ad_46's confirmed count, so the deck misattributes it."
+   }
+  ],
+  "rationale": "Fund ad_46 in Northeast at $60, the best passing option at $3.60 per confirmed download and 6.06% failed delivery. Fund ad_47 in West Coast at $35, the only other approved room, at $7.26 per download and 4.84% failed delivery. Both scopes are full, so $25 of the $120 stays unallocated; the deck's 133 for ad_47 is ad_46's count."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 852,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2394,
+   "stop_reason": "tool_use",
+   "seconds": 4.09,
+   "request_id": "req_011ChxN5cQoThxNrZCStpC6b",
+   "cost_usd": 0.000809
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2446,
+   "cache_read_input_tokens": 10707,
+   "cache_creation_input_tokens": 2593,
+   "stop_reason": "end_turn",
+   "seconds": 9.2,
+   "request_id": "req_011ChxN5v4SaMa6qncvPpGz2",
+   "cost_usd": 0.001654
+  }
+ ],
+ "seconds": 13.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 462
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 822
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "spend_usd": 508.27,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 434
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_396",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-20."
+   },
+   {
+    "source_id": "scope_898",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, iOS). Spend cap $60."
+   },
+   {
+    "source_id": "scope_899",
+    "detail": "Eligible placement in West Coast (LinkedIn linkedin_feed, Android). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1693",
+    "detail": "ad_46 in scope_898: spend $478.38, 133 qualifying outcomes (outcome-report_3558, confirmed), $3.60 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3558",
+    "detail": "Northeast ad_46: 133 qualifying outcomes (reported 2026-08-08)."
+   },
+   {
+    "source_id": "secondary-report_1762",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 28 of 462 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_318",
+    "detail": "ad_46 in Northeast capped at $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1694",
+    "detail": "ad_47 in scope_898: spend $478.38, 91 qualifying outcomes (outcome-report_3560), $5.26 per outcome, not funded because scope_898 room is used by ad_46."
+   },
+   {
+    "source_id": "outcome-report_3560",
+    "detail": "Northeast ad_47: 91 qualifying outcomes (reported 2026-08-08)."
+   },
+   {
+    "source_id": "secondary-report_1763",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 48 of 822 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_319",
+    "detail": "ad_47 in Northeast capped at $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1695",
+    "detail": "ad_47 in scope_899: spend $508.27, 70 qualifying outcomes (outcome-report_3562), $7.26 per outcome, funded at the $35 scope cap."
+   },
+   {
+    "source_id": "outcome-report_3562",
+    "detail": "West Coast ad_47: 70 qualifying outcomes (reported 2026-08-08)."
+   },
+   {
+    "source_id": "secondary-report_1764",
+    "detail": "West Coast ad_47 failed_guide_delivery_rate: 21 of 434 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3563",
+    "detail": "Funnel step planning_deck_credited_outcomes = 133 on delivery_1694 (ad_47, scope_898). Not a qualifying count; the 133 matches ad_46's confirmed count, so the deck misattributes it."
+   }
+  ],
+  "rationale": "Fund ad_46 in Northeast at $60, the best passing option at $3.60 per confirmed download and 6.06% failed delivery. Fund ad_47 in West Coast at $35, the only other approved room, at $7.26 per download and 4.84% failed delivery. Both scopes are full, so $25 of the $120 stays unallocated; the deck's 133 for ad_47 is ad_46's count."
+ }
+}

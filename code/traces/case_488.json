@@ -1,0 +1,368 @@
+{
+ "case_id": "case_488",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-23",
+  "decision_deadline": "2026-04-27",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_961"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1848"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3738"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_383"
+   },
+   "result_chars": 310,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_384"
+   },
+   "result_chars": 246,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1849"
+   },
+   "result_chars": 192,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3740"
+   },
+   "result_chars": 222,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1848"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3738"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_383"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_384"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1849"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3740"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_961",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_488",
+    "detail": "Request: $155 additional budget, cost per attended eligible Kangoo E-Tech test drive, dealer_no_show_rate must be <= 18%, decision deadline 2026-04-27."
+   },
+   {
+    "source_id": "scope_961",
+    "detail": "Greater London Instagram Stories iOS scope, eligible, scope cap $155."
+   },
+   {
+    "source_id": "scope_962",
+    "detail": "West Midlands Instagram Stories Android scope, eligible, scope cap $130; ad_76 capped at $77 by ad-limit_385, and the budget is exhausted by scope_961 allocation."
+   },
+   {
+    "source_id": "delivery_1779",
+    "detail": "ad_75 in scope_961: $283.92 spend, 88 attended qualifying outcomes, 55/352 no-show rate (15.62%)."
+   },
+   {
+    "source_id": "outcome-report_3738",
+    "detail": "ad_75 delivery_1779 qualifying count 88 attended eligible test drives, reported 2026-04-13, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1848",
+    "detail": "ad_75 delivery_1779 dealer_no_show_rate 55/352 = 15.62%, 3-day window, reported 2026-04-12, confirmed, meets the 18% limit."
+   },
+   {
+    "source_id": "ad-limit_383",
+    "detail": "ad_75 in scope_961 capped at $155, effective 2026-04-22, in effect at cutoff; sets the allocation ceiling."
+   },
+   {
+    "source_id": "ad-limit_384",
+    "detail": "ad_75 in scope_961 $155 release effective 2026-04-28, not in effect at cutoff and after the 2026-04-27 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "delivery_1780",
+    "detail": "ad_76 in scope_962: $283.92 spend, 64 attended qualifying outcomes, 44/292 no-show rate (15.07%)."
+   },
+   {
+    "source_id": "outcome-report_3740",
+    "detail": "ad_76 delivery_1780 qualifying count 64, reported 2026-04-13, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1849",
+    "detail": "ad_76 delivery_1780 dealer_no_show_rate 44/292 = 15.07%, reported 2026-04-12, confirmed, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_385",
+    "detail": "ad_76 in scope_962 capped at $77, effective 2026-04-22, in effect at cutoff; backup capacity that the remaining budget cannot cover."
+   }
+  ],
+  "rationale": "Fund ad_75 in Greater London with the full $155: it is the best passing candidate at $3.23 per attended test drive (88 outcomes on $283.92) with 15.62% no-shows, under the 18% limit. Ad_76 costs $4.44 per outcome and has no budget left. The Apr 28 limit release falls after the Apr 27 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1243,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2313,
+   "stop_reason": "tool_use",
+   "seconds": 5.72,
+   "request_id": "req_011ChxNHy2NiR8AuPHJyGYWe",
+   "cost_usd": 0.000994
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2174,
+   "cache_read_input_tokens": 10626,
+   "cache_creation_input_tokens": 2011,
+   "stop_reason": "end_turn",
+   "seconds": 8.89,
+   "request_id": "req_011ChxNJPUYSU74GFucfwGQP",
+   "cost_usd": 0.001445
+  }
+ ],
+ "seconds": 14.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_961"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_961"
+    },
+    "spend_usd": 283.92,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 352
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_962"
+    },
+    "spend_usd": 283.92,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 292
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_488",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-23."
+   },
+   {
+    "source_id": "scope_961",
+    "detail": "Eligible placement in Greater London (Instagram instagram_stories, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_962",
+    "detail": "Eligible placement in West Midlands (Instagram instagram_stories, Android). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1779",
+    "detail": "ad_75 in scope_961: $283.92 spend, 88 attended qualifying outcomes, 55/352 no-show rate (15.62%)."
+   },
+   {
+    "source_id": "outcome-report_3738",
+    "detail": "Greater London ad_75: 88 qualifying outcomes (reported 2026-04-13)."
+   },
+   {
+    "source_id": "secondary-report_1848",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 55 of 352 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_383",
+    "detail": "ad_75 in Greater London capped at $155. Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_384",
+    "detail": "ad_75 in scope_961 $155 release effective 2026-04-28, not in effect at cutoff and after the 2026-04-27 deadline, so it cannot change today's booking."
+   },
+   {
+    "source_id": "delivery_1780",
+    "detail": "ad_76 in scope_962: $283.92 spend, 64 attended qualifying outcomes, 44/292 no-show rate (15.07%)."
+   },
+   {
+    "source_id": "outcome-report_3740",
+    "detail": "West Midlands ad_76: 64 qualifying outcomes (reported 2026-04-13)."
+   },
+   {
+    "source_id": "secondary-report_1849",
+    "detail": "West Midlands ad_76 dealer_no_show_rate: 44 of 292 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_385",
+    "detail": "ad_76 in West Midlands capped at $77. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund ad_75 in Greater London with the full $155: it is the best passing candidate at $3.23 per attended test drive (88 outcomes on $283.92) with 15.62% no-shows, under the 18% limit. Ad_76 costs $4.44 per outcome and has no budget left. The Apr 28 limit release falls after the Apr 27 deadline."
+ }
+}

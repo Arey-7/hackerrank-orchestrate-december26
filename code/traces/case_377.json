@@ -1,0 +1,454 @@
+{
+ "case_id": "case_377",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-06",
+  "decision_deadline": "2026-06-08",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2218"
+   },
+   "result_chars": 191,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 4637,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2215"
+   },
+   "result_chars": 1122,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2216"
+   },
+   "result_chars": 1002,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "1296 / 80"
+   },
+   "result_chars": 40,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "2784 / 320"
+   },
+   "result_chars": 40,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2218"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2215"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2216"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "1296 / 80"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "2784 / 320"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1266",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "ad copy, offer line",
+    "proposed_change": "Test a copy variant that names a concrete item and pickup benefit in the first line, for example: \"Your usual order, ready at the pickup time you choose. Order ahead in the Starbucks app at a participating store.\" Keep the video and CTA unchanged.",
+    "reference": "Peer ad_17 copy: \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\" Ad_13 copy and on-screen text carry no item or price, only \"Order ahead in the app\" and \"Pick the time that works for you\" (00:02.8–00:07.8).",
+    "reason": "The peer names what the buyer gets in one line. Ad_13 has no concrete item or offer in its copy. Any change is only a test; it is not funded until it wins on first fulfilled orders and the uninstall limit.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_13 current copy",
+     "ad_13 concrete-item copy"
+    ],
+    "varied": [
+     "first line of ad copy naming the item and pickup benefit"
+    ],
+    "held_fixed": [
+     "video",
+     "CTA",
+     "Seattle audience scope_1266",
+     "Facebook feed placement",
+     "spend per arm",
+     "dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the concrete-item copy if cost per first fulfilled order is lower than the current arm and seven-day uninstall rate stays at or below 10% once both arms settle. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_377",
+    "detail": "Request as_of 2026-06-06, budget $130, cost per first fulfilled attributed app order, uninstall limit <=10%."
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Only eligible Starbucks scope in the case (Seattle, Facebook feed, iOS), scope cap $130; allocation placed here."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 Seattle delivery: spend $1414.72, 320 qualifying outcomes, $4.42 per outcome, 598 attributed installs, 39/598 = 6.52% seven-day uninstalls (secondary-report_2245) meets <=10%; outcome-report_4655 confirmed, no settlement date."
+   },
+   {
+    "source_id": "delivery_2216",
+    "detail": "ad_12 Seattle delivery: spend $1414.72, 256 qualifying outcomes, $5.53 per outcome, 60/780 = 7.69% uninstalls (secondary-report_2246) meets limit; passes but costs more per outcome than ad_13, so it gets no room."
+   },
+   {
+    "source_id": "scope_1267",
+    "detail": "Boston scope is not eligible for this case; ad_12 there (outcome-report_4659, $3.47 per outcome) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Dunkin' reference extract: ad_17 in scope_1265 (Seattle, peer scope not in this case), spend $555.2, 80 outcomes ($6.94 per outcome, outcome-report_4662), 1296 engagement interactions, no uninstall secondary report. Peer evidence only; not fundable."
+   },
+   {
+    "source_id": "outcome-report_4662",
+    "detail": "Dunkin' outcome report for delivery_2218, 80 first fulfilled orders reported 2026-05-29; definition labeled as a Dunkin' campaign outcome."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Peer Dunkin' copy naming a concrete breakfast bundle and $6 price; used as the creative idea for ad_13 test."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Starbucks video: pickup-time picker shown at 00:05.0–00:07.8, opening frame at 00:00.0–00:02.8 with no price or offer shown."
+   }
+  ],
+  "rationale": "Fund ad_13 at the full $130 Seattle cap: it has the lowest passing cost per first fulfilled order at $4.42 (320 orders) and 6.52% uninstalls, under the 10% limit. Dunkin' delivery_2218 is a peer in an ineligible scope, with 16.2 engagements per order against Starbucks' 8.7, and it has no uninstall report, so it should not set the engagement target."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 455,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2153,
+   "stop_reason": "tool_use",
+   "seconds": 2.35,
+   "request_id": "req_011ChxN1v2r7X7bDcD6YJuNe",
+   "cost_usd": 0.00058
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3016,
+   "cache_read_input_tokens": 10466,
+   "cache_creation_input_tokens": 5325,
+   "stop_reason": "tool_use",
+   "seconds": 13.49,
+   "request_id": "req_011ChxN264LuoMpoPzpMnWfV",
+   "cost_usd": 0.002278
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1619,
+   "cache_read_input_tokens": 15791,
+   "cache_creation_input_tokens": 3108,
+   "stop_reason": "end_turn",
+   "seconds": 6.55,
+   "request_id": "req_011ChxN35kmULRLmZidBNWTX",
+   "cost_usd": 0.001356
+  }
+ ],
+ "seconds": 22.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 780
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 598
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "ad copy, offer line",
+    "proposed_change": "Test a copy variant that names a concrete item and pickup benefit in the first line, for example: \"Your usual order, ready at the pickup time you choose. Order ahead in the Starbucks app at a participating store.\" Keep the video and CTA unchanged.",
+    "reference": "Peer ad_17 copy: \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\" Ad_13 copy and on-screen text carry no item or price, only \"Order ahead in the app\" and \"Pick the time that works for you\" (00:02.8–00:07.8).",
+    "reason": "The peer names what the buyer gets in one line. Ad_13 has no concrete item or offer in its copy. Any change is only a test; it is not funded until it wins on first fulfilled orders and the uninstall limit.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_13 current copy",
+     "ad_13 concrete-item copy"
+    ],
+    "varied": [
+     "first line of ad copy naming the item and pickup benefit"
+    ],
+    "held_fixed": [
+     "video",
+     "CTA",
+     "Seattle audience scope_1266",
+     "Facebook feed placement",
+     "spend per arm",
+     "dates"
+    ],
+    "decision_rule": "Switch to the concrete-item copy if cost per first fulfilled order is lower than the current arm and seven-day uninstall rate stays at or below 10% once both arms settle. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_377",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-06."
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 Seattle delivery: spend $1414.72, 320 qualifying outcomes, $4.42 per outcome, 598 attributed installs, 39/598 = 6.52% seven-day uninstalls (secondary-report_2245) meets <=10%; outcome-report_4655 confirmed, no settlement date."
+   },
+   {
+    "source_id": "delivery_2216",
+    "detail": "ad_12 Seattle delivery: spend $1414.72, 256 qualifying outcomes, $5.53 per outcome, 60/780 = 7.69% uninstalls (secondary-report_2246) meets limit; passes but costs more per outcome than ad_13, so it gets no room."
+   },
+   {
+    "source_id": "scope_1267",
+    "detail": "Boston scope is not eligible for this case; ad_12 there (outcome-report_4659, $3.47 per outcome) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Dunkin' reference extract: ad_17 in scope_1265 (Seattle, peer scope not in this case), spend $555.2, 80 outcomes ($6.94 per outcome, outcome-report_4662), 1296 engagement interactions, no uninstall secondary report. Peer evidence only; not fundable."
+   },
+   {
+    "source_id": "outcome-report_4662",
+    "detail": "Dunkin' outcome report for delivery_2218, 80 first fulfilled orders reported 2026-05-29; definition labeled as a Dunkin' campaign outcome."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Peer Dunkin' copy naming a concrete breakfast bundle and $6 price; used as the creative idea for ad_13 test."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Starbucks video: pickup-time picker shown at 00:05.0–00:07.8, opening frame at 00:00.0–00:02.8 with no price or offer shown."
+   },
+   {
+    "source_id": "outcome-report_4657",
+    "detail": "Seattle ad_12: 256 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "secondary-report_2246",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 60 of 780 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4655",
+    "detail": "Seattle ad_13: 320 qualifying outcomes (reported 2026-05-30)."
+   },
+   {
+    "source_id": "secondary-report_2245",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 39 of 598 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_13 at the full $130 Seattle cap: it has the lowest passing cost per first fulfilled order at $4.42 (320 orders) and 6.52% uninstalls, under the 10% limit. Dunkin' delivery_2218 is a peer in an ineligible scope, with 16.2 engagements per order against Starbucks' 8.7, and it has no uninstall report, so it should not set the engagement target."
+ }
+}

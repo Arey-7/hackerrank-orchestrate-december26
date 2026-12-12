@@ -1,0 +1,480 @@
+{
+ "case_id": "case_281",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2125"
+   },
+   "result_chars": 277,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1097"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1028"
+   },
+   "result_chars": 1144,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 3657,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 3134,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "125 - 62"
+   },
+   "result_chars": 37,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2125"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1097"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1028"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_135"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_136"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "125 - 62"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_469",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "opening scene and visible CTA",
+    "proposed_change": "Test a variant that opens on the starter-repository exercise screen showing the assigned change passing its tests, with on-screen text \"Submit your first review once the tests pass\" and the CTA \"Open the starter exercise\" visible in the final frames.",
+    "reference": "Current ad_135 opens on a man in an olive sweater at a table (00:00.0–00:03.0), the product is never visible until the logo card (00:25.0–00:27.9), and the CTA is not shown on screen.",
+    "reason": "ad_135 has a settled count of zero first submitted reviews in scope_469 (outcome-report_2125, final, reported 2026-10-06), so a follow-up creative test is warranted. The current cut shows no product UI and no on-screen call to action.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_135 (talking-head opening)",
+     "B: ad_135 with starter-exercise opening and visible CTA"
+    ],
+    "varied": [
+     "Opening scene (exercise screen with passing tests instead of talking head)",
+     "On-screen text and visible CTA"
+    ],
+    "held_fixed": [
+     "Audience (US Northeast, cloned starter repo and opened setup)",
+     "YouTube in-feed placement",
+     "Desktop Windows en-US 18-24",
+     "Ad copy",
+     "Offer",
+     "Spend per arm",
+     "Dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B only if it records at least one settled qualifying review with cost per outcome at or below $11.88 (the passing ad_136 benchmark in scope_469) and first_exercise_test_failure_rate at or below 12%. Otherwise keep ad_136 and do not fund ad_135.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "Delivery of delivery_1028 started 2026-09-22 and its final outcome report arrived 2026-10-06, about 14 days later. A test launched now cannot settle by the 2026-10-09 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_281",
+    "detail": "Request: first submitted review of passing agent change, budget 125, cost_per_outcome objective, secondary first_exercise_test_failure_rate <= 12%, decision deadline 2026-10-09."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "US Northeast, eligible, the scope where ad_135 and ad_136 are bookable. No scope cap, so room is the $125 budget."
+   },
+   {
+    "source_id": "scope_470",
+    "detail": "West Coast, ineligible. Its ad_135 result (8 outcomes at $27.52, delivery_1030) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 in scope_469 capped at $62.00, effective 2026-10-05, in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "ad_136 in scope_469: spend $522.84, 44 confirmed qualifying outcomes, $11.88 per outcome (outcome-report_2123)."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "ad_136 in scope_469: 36/344 failed first exercise tests, 10.47%, meets the 12% limit."
+   },
+   {
+    "source_id": "delivery_1028",
+    "detail": "ad_135 in scope_469: spend $440.28, 0 qualifying outcomes, final and settled (settles_on null), so the primary result is unavailable and it cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "ad_135 in scope_469: final count 0 first submitted reviews, reported 2026-10-06, the basis for the follow-up creative test."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "ad_135 in scope_469: 52/512 failed, 10.16%, meets the limit, but the secondary pass does not confirm the primary."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "ad_135 creative card: opening 00:00.0–00:03.0 shows a man at a table; product is not visible until the logo card 00:25.0–00:27.9; no CTA visible on screen."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "ad_136 creative card: product first visible at 00:24.0 at the end card; CTA not visibly shown in frames."
+   }
+  ],
+  "rationale": "Keep ad_136 at its $62 cap in US Northeast: $11.88 per confirmed review and 10.47% failed tests, both within limits. ad_135 has zero settled reviews, so it is not funded and $63 stays unallocated. Test a starter-exercise opening for ad_135 with a decision rule, but it cannot settle before the 2026-10-09 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[video-segment_ad_135]: unknown source_id video-segment_ad_135",
+    "evidence[video-segment_ad_136]: unknown source_id video-segment_ad_136"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 782,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2167,
+   "stop_reason": "tool_use",
+   "seconds": 3.89,
+   "request_id": "req_011ChxMptgS43c4bDZmTeS7j",
+   "cost_usd": 0.000745
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1639,
+   "cache_read_input_tokens": 10480,
+   "cache_creation_input_tokens": 4227,
+   "stop_reason": "tool_use",
+   "seconds": 8.32,
+   "request_id": "req_011ChxMqBK496m7C5bYZstdL",
+   "cost_usd": 0.001453
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1728,
+   "cache_read_input_tokens": 14707,
+   "cache_creation_input_tokens": 1660,
+   "stop_reason": "end_turn",
+   "seconds": 7.49,
+   "request_id": "req_011ChxMqnuCFAA1p9PUt3BfW",
+   "cost_usd": 0.001219
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2136,
+   "cache_read_input_tokens": 16367,
+   "cache_creation_input_tokens": 1837,
+   "stop_reason": "end_turn",
+   "seconds": 7.16,
+   "request_id": "req_011ChxMrLwGsukSEukF68dhA",
+   "cost_usd": 0.001462
+  }
+ ],
+ "seconds": 26.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 440.28,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 512
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 522.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 344
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "opening scene and visible CTA",
+    "proposed_change": "Test a variant that opens on the starter-repository exercise screen showing the assigned change passing its tests, with on-screen text \"Submit your first review once the tests pass\" and the CTA \"Open the starter exercise\" visible in the final frames.",
+    "reference": "Current ad_135 opens on a man in an olive sweater at a table (00:00.0–00:03.0), the product is never visible until the logo card (00:25.0–00:27.9), and the CTA is not shown on screen.",
+    "reason": "ad_135 has a settled count of zero first submitted reviews in scope_469 (outcome-report_2125, final, reported 2026-10-06), so a follow-up creative test is warranted. The current cut shows no product UI and no on-screen call to action.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: current ad_135 (talking-head opening)",
+     "B: ad_135 with starter-exercise opening and visible CTA"
+    ],
+    "varied": [
+     "Opening scene (exercise screen with passing tests instead of talking head)",
+     "On-screen text and visible CTA"
+    ],
+    "held_fixed": [
+     "Audience (US Northeast, cloned starter repo and opened setup)",
+     "YouTube in-feed placement",
+     "Desktop Windows en-US 18-24",
+     "Ad copy",
+     "Offer",
+     "Spend per arm",
+     "Dates"
+    ],
+    "decision_rule": "Switch to B only if it records at least one settled qualifying review with cost per outcome at or below $11.88 (the passing ad_136 benchmark in scope_469) and first_exercise_test_failure_rate at or below 12%. Otherwise keep ad_136 and do not fund ad_135.",
+    "fits_deadline": false,
+    "timing_note": "Delivery of delivery_1028 started 2026-09-22 and its final outcome report arrived 2026-10-06, about 14 days later. A test launched now cannot settle by the 2026-10-09 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_281",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, Windows)."
+   },
+   {
+    "source_id": "scope_470",
+    "detail": "West Coast, ineligible. Its ad_135 result (8 outcomes at $27.52, delivery_1030) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 in Northeast capped at $62. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "ad_136 in scope_469: spend $522.84, 44 confirmed qualifying outcomes, $11.88 per outcome (outcome-report_2123)."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 36 of 344 over 3 days."
+   },
+   {
+    "source_id": "delivery_1028",
+    "detail": "ad_135 in scope_469: spend $440.28, 0 qualifying outcomes, final and settled (settles_on null), so the primary result is unavailable and it cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "Northeast ad_135: 0 qualifying outcomes (reported 2026-10-06)."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 52 of 512 over 3 days."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "ad_135 creative card: opening 00:00.0–00:03.0 shows a man at a table; product is not visible until the logo card 00:25.0–00:27.9; no CTA visible on screen."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "ad_136 creative card: product first visible at 00:24.0 at the end card; CTA not visibly shown in frames."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "Northeast ad_136: 44 qualifying outcomes (reported 2026-09-29)."
+   }
+  ],
+  "rationale": "Keep ad_136 at its $62 cap in US Northeast: $11.88 per confirmed review and 10.47% failed tests, both within limits. ad_135 has zero settled reviews, so it is not funded and $63 stays unallocated. Test a starter-exercise opening for ad_135 with a decision rule, but it cannot settle before the 2026-10-09 deadline."
+ }
+}

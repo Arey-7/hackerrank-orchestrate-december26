@@ -1,0 +1,431 @@
+{
+ "case_id": "case_251",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_251"
+   },
+   "result_chars": 3778,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_785"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_784"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1432"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1430"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 5062,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_251"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_785"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_784"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1432"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1430"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_183"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope_id": "scope_235",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "opening line of ad copy",
+    "proposed_change": "Apply the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" ahead of the existing body copy in the Northeast Facebook feed ad.",
+    "reference": "Ad copy line 1: \"Look for the Affogato Creme Bar in your retailer's current stock.\" (Arm B in ab-test_251, 161 retained orders at $3.70 each vs 98 at $6.09 for the control)",
+    "reason": "In the completed Northeast test, the only change was this opening line. It cut cost per retained order with a featured Creme Bar and both arms met the 10% substitution limit.",
+    "source_id": "ab-test_251"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_251",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to ad copy (control: Pick up an Affogato... line; treatment: Look for the Affogato Creme Bar in your retailer's current stock.)"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "Facebook feed placement",
+     "delivery date 2026-04-22",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA Shop Now",
+     "arm spend $596.40"
+    ],
+    "finding": "Arm B (ad_183, delivery_688) had 161 retained orders with a featured Creme Bar at $3.70 each; secondary 35/399 = 8.77%, meets the <=10% limit. Arm A (ad_127, delivery_687) had 98 at $6.09 each; secondary 40/455 = 8.79%, meets the limit. Both outcome reports (outcome-report_1430, outcome-report_1432) are unsettled-free with null settles_on, and neither carries a signed measurement definition. Credit goes to the opening line because it was the only element changed.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "All outcome and substitution reports are final at cutoff 2026-05-08 (settles_on null), so the edit can be booked before the 2026-05-12 deadline without waiting."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_251",
+    "detail": "Request: retained orders with featured Creme Bar, cost per outcome, substitution rate <=10%, budget $160, deadline 2026-05-12."
+   },
+   {
+    "source_id": "scope_235",
+    "detail": "Northeast Facebook feed iOS scope, eligible, scope cap $160; receives the full $160 allocation."
+   },
+   {
+    "source_id": "scope_236",
+    "detail": "Midwest scope, ineligible; ad_128 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "ab-test_251",
+    "detail": "Completed Northeast test; arm_01 control ad_127 and arm_02 treatment ad_183 differ only in the added opening line."
+   },
+   {
+    "source_id": "delivery_687",
+    "detail": "ad_127 delivery in scope_235: $596.40 spend, 98 retained featured-bar orders, $6.09 per outcome."
+   },
+   {
+    "source_id": "delivery_688",
+    "detail": "ad_183 delivery in scope_235: $596.40 spend, 161 retained featured-bar orders, $3.70 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1430",
+    "detail": "ad_127 qualifying count 98, reported 2026-04-27, settles_on null, no measurement definition or signed revision."
+   },
+   {
+    "source_id": "outcome-report_1432",
+    "detail": "ad_183 qualifying count 161, reported 2026-04-27, settles_on null, no measurement definition or signed revision."
+   },
+   {
+    "source_id": "secondary-report_784",
+    "detail": "ad_127 featured_bar_substitution_rate 40/455 = 8.79%, 3-day window, confirmed, meets <=10%."
+   },
+   {
+    "source_id": "secondary-report_785",
+    "detail": "ad_183 featured_bar_substitution_rate 35/399 = 8.77%, 3-day window, confirmed, meets <=10%."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "Creative card: opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' and CTA Shop Now; product first visible at 00:00.0."
+   }
+  ],
+  "rationale": "Apply the opening line to ad_183 and fund it at $160 in Northeast, the full budget and scope cap. It cost $3.70 per retained featured-bar order against $6.09 for the control, with substitution at 8.77% within the 10% limit. All reports are final before the 2026-05-12 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 484,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2255,
+   "stop_reason": "tool_use",
+   "seconds": 2.23,
+   "request_id": "req_011ChxMmiiZvq8yrureWKpwR",
+   "cost_usd": 0.000607
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3666,
+   "cache_read_input_tokens": 10568,
+   "cache_creation_input_tokens": 4726,
+   "stop_reason": "end_turn",
+   "seconds": 15.68,
+   "request_id": "req_011ChxMmtEZNob9my82fKmwX",
+   "cost_usd": 0.00253
+  }
+ ],
+ "seconds": 17.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "spend_usd": 596.4,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 455
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "spend_usd": 596.4,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 399
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "opening line of ad copy",
+    "proposed_change": "Apply the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" ahead of the existing body copy in the Northeast Facebook feed ad.",
+    "reference": "Ad copy line 1: \"Look for the Affogato Creme Bar in your retailer's current stock.\" (Arm B in ab-test_251, 161 retained orders at $3.70 each vs 98 at $6.09 for the control)",
+    "reason": "In the completed Northeast test, the only change was this opening line. It cut cost per retained order with a featured Creme Bar and both arms met the 10% substitution limit.",
+    "source_id": "ab-test_251"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_251",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to ad copy (control: Pick up an Affogato... line; treatment: Look for the Affogato Creme Bar in your retailer's current stock.)"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "Facebook feed placement",
+     "delivery date 2026-04-22",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA Shop Now",
+     "arm spend $596.40"
+    ],
+    "finding": "Arm B (ad_183, delivery_688) had 161 retained orders with a featured Creme Bar at $3.70 each; secondary 35/399 = 8.77%, meets the <=10% limit. Arm A (ad_127, delivery_687) had 98 at $6.09 each; secondary 40/455 = 8.79%, meets the limit. Both outcome reports (outcome-report_1430, outcome-report_1432) are unsettled-free with null settles_on, and neither carries a signed measurement definition. Credit goes to the opening line because it was the only element changed.",
+    "timing_note": "All outcome and substitution reports are final at cutoff 2026-05-08 (settles_on null), so the edit can be booked before the 2026-05-12 deadline without waiting."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_251",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_235",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_236",
+    "detail": "Midwest scope, ineligible; ad_128 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "ab-test_251",
+    "detail": "Completed Northeast test; arm_01 control ad_127 and arm_02 treatment ad_183 differ only in the added opening line."
+   },
+   {
+    "source_id": "delivery_687",
+    "detail": "ad_127 delivery in scope_235: $596.40 spend, 98 retained featured-bar orders, $6.09 per outcome."
+   },
+   {
+    "source_id": "delivery_688",
+    "detail": "ad_183 delivery in scope_235: $596.40 spend, 161 retained featured-bar orders, $3.70 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1430",
+    "detail": "Northeast ad_127: 98 qualifying outcomes (reported 2026-04-27)."
+   },
+   {
+    "source_id": "outcome-report_1432",
+    "detail": "Northeast ad_183: 161 qualifying outcomes (reported 2026-04-27)."
+   },
+   {
+    "source_id": "secondary-report_784",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 40 of 455 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_785",
+    "detail": "Northeast ad_183 featured_bar_substitution_rate: 35 of 399 over 3 days."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "Creative card: opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' and CTA Shop Now; product first visible at 00:00.0."
+   }
+  ],
+  "rationale": "Apply the opening line to ad_183 and fund it at $160 in Northeast, the full budget and scope cap. It cost $3.70 per retained featured-bar order against $6.09 for the control, with substitution at 8.77% within the 10% limit. All reports are final before the 2026-05-12 deadline."
+ }
+}

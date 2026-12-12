@@ -1,0 +1,308 @@
+{
+ "case_id": "case_553",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1320"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2624"
+   },
+   "result_chars": 226,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result_chars": 7171,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1251"
+   },
+   "result_chars": 1018,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1320"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2624"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_139"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1251"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_615",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_553",
+    "detail": "Request: $130 budget, cost per first verified assigned workflow, workflow verification failure rate must be at or below 12%."
+   },
+   {
+    "source_id": "scope_615",
+    "detail": "Eligible US Northeast iOS YouTube in-feed scope with a $130 scope cap, the only eligible scope in the case."
+   },
+   {
+    "source_id": "delivery_1251",
+    "detail": "ad_139 in scope_615: $386.16 spend, 84 qualifying outcomes, $4.60 cost per outcome, 380 attributed installs in funnel."
+   },
+   {
+    "source_id": "outcome-report_2624",
+    "detail": "ad_139 in delivery_1251: 84 first verified assigned workflows, confirmed, reported 2026-09-29, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1320",
+    "detail": "ad_139 in delivery_1251: 45 failures out of 375 assigned workflows = 12.0%, confirmed, reported 2026-09-28, passes the inclusive 12% limit on equality."
+   },
+   {
+    "source_id": "delivery_1252",
+    "detail": "ad_140 in scope_615: $386.16 spend, 64 qualifying outcomes, $6.03 cost per outcome, 10.0% failure rate (39/390, secondary-report_1321). Passes the limit but costs more per outcome."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "Automations release-notes video, 12 seconds, with copy 'Run the assigned steps and check the result in your practice organization.'"
+   }
+  ],
+  "rationale": "Fund ad_139 for the full $130 in scope_615. It has the lowest cost per first verified workflow at $4.60 against $6.03 for ad_140. Its failure rate is exactly 12.0% (45/375), which passes the inclusive limit. No other eligible scope or ad remains to fund."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 499,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2003,
+   "stop_reason": "tool_use",
+   "seconds": 2.64,
+   "request_id": "req_011ChxNQySNmSv3vNjuDan3D",
+   "cost_usd": 0.000583
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1324,
+   "cache_read_input_tokens": 10316,
+   "cache_creation_input_tokens": 3887,
+   "stop_reason": "end_turn",
+   "seconds": 5.73,
+   "request_id": "req_011ChxNRAm1nPYo16dRSR7BJ",
+   "cost_usd": 0.001251
+  }
+ ],
+ "seconds": 8.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "spend_usd": 386.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 12.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 375
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "spend_usd": 386.16,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 390
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_553",
+    "detail": "$130 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-15."
+   },
+   {
+    "source_id": "scope_615",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1251",
+    "detail": "ad_139 in scope_615: $386.16 spend, 84 qualifying outcomes, $4.60 cost per outcome, 380 attributed installs in funnel."
+   },
+   {
+    "source_id": "outcome-report_2624",
+    "detail": "Northeast ad_139: 84 qualifying outcomes (reported 2026-09-29)."
+   },
+   {
+    "source_id": "secondary-report_1320",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 45 of 375 over 3 days."
+   },
+   {
+    "source_id": "delivery_1252",
+    "detail": "ad_140 in scope_615: $386.16 spend, 64 qualifying outcomes, $6.03 cost per outcome, 10.0% failure rate (39/390, secondary-report_1321). Passes the limit but costs more per outcome."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "Automations release-notes video, 12 seconds, with copy 'Run the assigned steps and check the result in your practice organization.'"
+   },
+   {
+    "source_id": "outcome-report_2626",
+    "detail": "Northeast ad_140: 64 qualifying outcomes (reported 2026-09-29)."
+   },
+   {
+    "source_id": "secondary-report_1321",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 39 of 390 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_139 for the full $130 in scope_615. It has the lowest cost per first verified workflow at $4.60 against $6.03 for ad_140. Its failure rate is exactly 12.0% (45/375), which passes the inclusive limit. No other eligible scope or ad remains to fund."
+ }
+}

@@ -1,0 +1,372 @@
+{
+ "case_id": "case_234",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_234",
+  "campaign_id": "campaign_24",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_788"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1525"
+   },
+   "result_chars": 1032,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1594"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3207"
+   },
+   "result_chars": 221,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1525"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1594"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3207"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_788",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_234",
+    "detail": "Request: verified first published working project, cost_per_outcome objective, $145 budget, post-publish verification failure rate <= 10%, as_of 2026-02-07."
+   },
+   {
+    "source_id": "scope_788",
+    "detail": "Eligible desktop/web Northeast scope with a $145 scope cap; the only eligible scope with room to fund."
+   },
+   {
+    "source_id": "scope_787",
+    "detail": "Eligible iOS mobile Northeast scope with a $0 scope cap, so ad_114 (delivery_1523, $110 outcomes, $10.98 per outcome) cannot be funded there."
+   },
+   {
+    "source_id": "scope_789",
+    "detail": "West Coast Android scope is ineligible; ad_114 there ($7.36 per outcome) is evidence only."
+   },
+   {
+    "source_id": "delivery_1525",
+    "detail": "ad_114 in scope_788: $1,207.7 spend, 230 verified first published projects, $5.25 per outcome, 450 starter projects created."
+   },
+   {
+    "source_id": "outcome-report_3207",
+    "detail": "Confirmed count of 230 verified first published working projects for delivery_1525, reported 2025-11-30, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1594",
+    "detail": "Post-publish verification failure 30/450 = 6.67%, within the 10% limit, reported 2025-11-29, no settlement pending."
+   },
+   {
+    "source_id": "delivery_1524",
+    "detail": "ad_113 in scope_788: $12.08 per outcome (100 outcomes, 70/890 = 7.87% failure), the less efficient alternative."
+   },
+   {
+    "source_id": "outcome-report_3205",
+    "detail": "Confirmed count for ad_113 in scope_788 (delivery_1524), used for the comparison against ad_114."
+   }
+  ],
+  "rationale": "Fund ad_114 in scope_788 with the full $145. It delivered the lowest cost per verified first published project among passing candidates, at $5.25 versus $12.08 for ad_113 in the same scope. Its 6.67% verification failure rate, 30 of 450, clears the 10% limit. The eligible iOS scope_787 has a $0 cap, so the device/OS breakdown is what limits where spend can go."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 650,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2854,
+   "stop_reason": "tool_use",
+   "seconds": 3.03,
+   "request_id": "req_011ChxMiz8BrEutN9oqbipBE",
+   "cost_usd": 0.000765
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1218,
+   "cache_read_input_tokens": 11167,
+   "cache_creation_input_tokens": 1360,
+   "stop_reason": "end_turn",
+   "seconds": 5.29,
+   "request_id": "req_011ChxMjD4Z9PDhfnxzk35yU",
+   "cost_usd": 0.000891
+  }
+ ],
+ "seconds": 8.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_788"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_787"
+    },
+    "spend_usd": 1207.7,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 620
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_787"
+    },
+    "spend_usd": 1207.7,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 945
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_788"
+    },
+    "spend_usd": 1207.7,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 890
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_788"
+    },
+    "spend_usd": 1207.7,
+    "qualifying_outcomes": 230,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 450
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_234",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-07."
+   },
+   {
+    "source_id": "scope_788",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $145."
+   },
+   {
+    "source_id": "scope_787",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_789",
+    "detail": "West Coast Android scope is ineligible; ad_114 there ($7.36 per outcome) is evidence only."
+   },
+   {
+    "source_id": "delivery_1525",
+    "detail": "ad_114 in scope_788: $1,207.7 spend, 230 verified first published projects, $5.25 per outcome, 450 starter projects created."
+   },
+   {
+    "source_id": "outcome-report_3207",
+    "detail": "Northeast ad_114: 230 qualifying outcomes (reported 2025-11-30)."
+   },
+   {
+    "source_id": "secondary-report_1594",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 30 of 450 over 3 days."
+   },
+   {
+    "source_id": "delivery_1524",
+    "detail": "ad_113 in scope_788: $12.08 per outcome (100 outcomes, 70/890 = 7.87% failure), the less efficient alternative."
+   },
+   {
+    "source_id": "outcome-report_3205",
+    "detail": "Northeast ad_113: 100 qualifying outcomes (reported 2025-11-30)."
+   },
+   {
+    "source_id": "outcome-report_3201",
+    "detail": "Northeast ad_113: 190 qualifying outcomes (reported 2025-11-30)."
+   },
+   {
+    "source_id": "secondary-report_1591",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 40 of 620 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3203",
+    "detail": "Northeast ad_114: 110 qualifying outcomes (reported 2025-11-30)."
+   },
+   {
+    "source_id": "secondary-report_1592",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 72 of 945 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_1593",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 70 of 890 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_114 in scope_788 with the full $145. It delivered the lowest cost per verified first published project among passing candidates, at $5.25 versus $12.08 for ad_113 in the same scope. Its 6.67% verification failure rate, 30 of 450, clears the 10% limit. The eligible iOS scope_787 has a $0 cap, so the device/OS breakdown is what limits where spend can go."
+ }
+}

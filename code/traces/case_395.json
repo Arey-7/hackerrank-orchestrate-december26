@@ -1,0 +1,298 @@
+{
+ "case_id": "case_395",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1191"
+   },
+   "result_chars": 208,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2338"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1190"
+   },
+   "result_chars": 208,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1191"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2338"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1190"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_530",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_395",
+    "detail": "Request: first paid delivered eligible app order, cost per outcome, first-order delivery failure rate <= 10%, $120 budget, decision by 2026-11-24."
+   },
+   {
+    "source_id": "scope_530",
+    "detail": "Eligible Hyderabad iOS Facebook Feed scope with a $120 scope cap; ad_86 takes the full $120."
+   },
+   {
+    "source_id": "scope_531",
+    "detail": "Pune Android scope is ineligible, so it is not funded and its ad_85 result is evidence only."
+   },
+   {
+    "source_id": "delivery_1122",
+    "detail": "ad_86 delivery in scope_530: $826.54 spend and 156 confirmed qualifying outcomes, $5.30 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2338",
+    "detail": "ad_86 qualifying count of 156 reported 2026-10-04, confirmed and settled, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_1191",
+    "detail": "ad_86 first-order delivery failures 104/1300 = 8.0%, reported 2026-10-02, settled, meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_1121",
+    "detail": "ad_85 delivery in scope_530: 221 confirmed outcomes at $3.74 each, but its failure rate is 143/1300 = 11.0%."
+   },
+   {
+    "source_id": "secondary-report_1190",
+    "detail": "ad_85 in scope_530 fails the limit at 143/1300 = 11.0%, reported 2026-10-03, settled, so it cannot be funded despite the lower cost per outcome."
+   }
+  ],
+  "rationale": "Fund ad_86 in Hyderabad for the full $120. It is the best passing candidate at $5.30 per confirmed first paid delivered order, with a 8.0% delivery failure rate under the 10% limit. ad_85 is cheaper at $3.74 but fails the limit at 11.0%."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 387,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2029,
+   "stop_reason": "tool_use",
+   "seconds": 2.26,
+   "request_id": "req_011ChxN5PhaLS4T5MpGrUrFj",
+   "cost_usd": 0.000531
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 916,
+   "cache_read_input_tokens": 10342,
+   "cache_creation_input_tokens": 743,
+   "stop_reason": "end_turn",
+   "seconds": 4.26,
+   "request_id": "req_011ChxN5ZNFFbLKE45ZixWdB",
+   "cost_usd": 0.000654
+  }
+ ],
+ "seconds": 6.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 143,
+     "denominator": 1300
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 104,
+     "denominator": 1300
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_395",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_530",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_531",
+    "detail": "Pune Android scope is ineligible, so it is not funded and its ad_85 result is evidence only."
+   },
+   {
+    "source_id": "delivery_1122",
+    "detail": "ad_86 delivery in scope_530: $826.54 spend and 156 confirmed qualifying outcomes, $5.30 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2338",
+    "detail": "Hyderabad ad_86: 156 qualifying outcomes (reported 2026-10-04)."
+   },
+   {
+    "source_id": "secondary-report_1191",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 104 of 1300 over 3 days."
+   },
+   {
+    "source_id": "delivery_1121",
+    "detail": "ad_85 delivery in scope_530: 221 confirmed outcomes at $3.74 each, but its failure rate is 143/1300 = 11.0%."
+   },
+   {
+    "source_id": "secondary-report_1190",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 143 of 1300 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2336",
+    "detail": "Hyderabad ad_85: 221 qualifying outcomes (reported 2026-10-04)."
+   }
+  ],
+  "rationale": "Fund ad_86 in Hyderabad for the full $120. It is the best passing candidate at $5.30 per confirmed first paid delivered order, with a 8.0% delivery failure rate under the 10% limit. ad_85 is cheaper at $3.74 but fails the limit at 11.0%."
+ }
+}

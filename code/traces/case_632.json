@@ -1,0 +1,479 @@
+{
+ "case_id": "case_632",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-25",
+  "decision_deadline": "2026-04-29",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 661,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_632"
+   },
+   "result_chars": 3749,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_719"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_718"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1308"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1306"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "result_chars": 1627,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1553,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_632"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_719"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_718"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1308"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1306"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_168"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_75"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope_id": "scope_194",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: arm_02 opens 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' arm_01 opens with the original 'Could the Kangoo E-Tech electric work for your next route?' line"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_194)",
+     "Instagram feed, mobile iOS placement",
+     "Delivery date 2025-08-01",
+     "Media asset",
+     "Original body copy",
+     "Learn More CTA",
+     "Arm spend ($461.32 each)"
+    ],
+    "finding": "Arm_02 (delivery_626, ad_168) had 104 attended eligible test drives at $4.44 each, 72/420 dealer no-shows (17.14%, passes the 18% limit). Arm_01 (delivery_625, ad_75) had 48 at $9.61 each, 63/378 no-shows (16.67%, passes). Equal spend, so the gap is 56 more attended drives. Both outcome counts are unrevised (measurement_definition null) and both secondary reports are settled. The test isolates the opening line, so the lift can be credited to that edit in Greater London, but only for this single run from August 2025.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_168 current caption",
+     "B: ad_168 with the same opening line repeated on fresh dates in Greater London"
+    ],
+    "varied": [
+     "Re-run of the opening-line edit on new delivery dates to confirm the August 2025 lift"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_194)",
+     "Instagram feed mobile iOS placement",
+     "Media asset",
+     "Body copy",
+     "Learn More CTA",
+     "Arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Keep the opening line if attended eligible test drives per dollar stay higher than the current caption and dealer no-show rate stays at or below 18%. Otherwise keep the current caption as the default.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Not part of today's rollout; the current booking does not depend on it."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_632",
+    "detail": "Completed Greater London test on the opening line; arm_01 control (ad_75) vs arm_02 treatment (ad_168), both at scope_194, reported 2025-08-10."
+   },
+   {
+    "source_id": "delivery_626",
+    "detail": "ad_168 in scope_194: $461.32 spend, 104 qualifying outcomes, $4.44 per attended test drive, 420 test_drive_booked funnel events (not qualifying)."
+   },
+   {
+    "source_id": "delivery_625",
+    "detail": "ad_75 in scope_194: $461.32 spend, 48 qualifying outcomes, $9.61 per attended test drive, 378 denominator in its secondary report."
+   },
+   {
+    "source_id": "outcome-report_1308",
+    "detail": "ad_168 (delivery_626) qualifying count 104, reported 2025-08-07, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "outcome-report_1306",
+    "detail": "ad_75 (delivery_625) qualifying count 48, reported 2025-08-07, no settlement pending, no measurement revision."
+   },
+   {
+    "source_id": "secondary-report_719",
+    "detail": "ad_168 dealer_no_show_rate 72/420 = 17.14%, 3-day window, settled, passes the 18% limit."
+   },
+   {
+    "source_id": "secondary-report_718",
+    "detail": "ad_75 dealer_no_show_rate 63/378 = 16.67%, 3-day window, settled, passes the 18% limit."
+   },
+   {
+    "source_id": "scope_194",
+    "detail": "Greater London, Small fleet buyers planning a van replacement, Instagram feed, eligible, max spend $155. Only eligible scope in this case."
+   },
+   {
+    "source_id": "scope_195",
+    "detail": "West Midlands scope marked ineligible; ad_76 there (delivery_627, 124 outcomes at $3.16) is evidence only and cannot be funded, so the test cannot be repeated there under this case."
+   },
+   {
+    "source_id": "ad_168",
+    "detail": "Copy opens with the tested line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' Image is a studio shot of a white Kangoo van; no CTA visible on the image."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Control copy 'Could the Kangoo E-Tech electric work for your next route?' with the same image."
+   },
+   {
+    "source_id": "case_632",
+    "detail": "Request: $155 budget, cost per attended eligible test drive, dealer_no_show_rate <= 18%."
+   }
+  ],
+  "rationale": "Keep the $155 on ad_168 in Greater London. It is the best passing eligible ad at $4.44 per attended drive versus $9.61 for ad_75, with 17.14% no-shows against the 18% limit. The A/B test isolates the opening line, but it covers one Greater London run from August 2025 and West Midlands is ineligible, so the claim applies only to that scope."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 627,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2206,
+   "stop_reason": "tool_use",
+   "seconds": 2.96,
+   "request_id": "req_011ChxNaPkcNnf6EVrHjGrYZ",
+   "cost_usd": 0.000673
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3763,
+   "cache_read_input_tokens": 10519,
+   "cache_creation_input_tokens": 4012,
+   "stop_reason": "end_turn",
+   "seconds": 15.84,
+   "request_id": "req_011ChxNacXok8QMvccmSzjRb",
+   "cost_usd": 0.002488
+  }
+ ],
+ "seconds": 18.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 17.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 420
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 378
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: arm_02 opens 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' arm_01 opens with the original 'Could the Kangoo E-Tech electric work for your next route?' line"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_194)",
+     "Instagram feed, mobile iOS placement",
+     "Delivery date 2025-08-01",
+     "Media asset",
+     "Original body copy",
+     "Learn More CTA",
+     "Arm spend ($461.32 each)"
+    ],
+    "finding": "Arm_02 (delivery_626, ad_168) had 104 attended eligible test drives at $4.44 each, 72/420 dealer no-shows (17.14%, passes the 18% limit). Arm_01 (delivery_625, ad_75) had 48 at $9.61 each, 63/378 no-shows (16.67%, passes). Equal spend, so the gap is 56 more attended drives. Both outcome counts are unrevised (measurement_definition null) and both secondary reports are settled. The test isolates the opening line, so the lift can be credited to that edit in Greater London, but only for this single run from August 2025."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_168 current caption",
+     "B: ad_168 with the same opening line repeated on fresh dates in Greater London"
+    ],
+    "varied": [
+     "Re-run of the opening-line edit on new delivery dates to confirm the August 2025 lift"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_194)",
+     "Instagram feed mobile iOS placement",
+     "Media asset",
+     "Body copy",
+     "Learn More CTA",
+     "Arm spend"
+    ],
+    "decision_rule": "Keep the opening line if attended eligible test drives per dollar stay higher than the current caption and dealer no-show rate stays at or below 18%. Otherwise keep the current caption as the default.",
+    "timing_note": "Not part of today's rollout; the current booking does not depend on it."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_632",
+    "detail": "Completed Greater London test on the opening line; arm_01 control (ad_75) vs arm_02 treatment (ad_168), both at scope_194, reported 2025-08-10."
+   },
+   {
+    "source_id": "delivery_626",
+    "detail": "ad_168 in scope_194: $461.32 spend, 104 qualifying outcomes, $4.44 per attended test drive, 420 test_drive_booked funnel events (not qualifying)."
+   },
+   {
+    "source_id": "delivery_625",
+    "detail": "ad_75 in scope_194: $461.32 spend, 48 qualifying outcomes, $9.61 per attended test drive, 378 denominator in its secondary report."
+   },
+   {
+    "source_id": "outcome-report_1308",
+    "detail": "Greater London ad_168: 104 qualifying outcomes (reported 2025-08-07)."
+   },
+   {
+    "source_id": "outcome-report_1306",
+    "detail": "Greater London ad_75: 48 qualifying outcomes (reported 2025-08-07)."
+   },
+   {
+    "source_id": "secondary-report_719",
+    "detail": "Greater London ad_168 dealer_no_show_rate: 72 of 420 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_718",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 63 of 378 over 3 days."
+   },
+   {
+    "source_id": "scope_194",
+    "detail": "Eligible placement in Greater London (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_195",
+    "detail": "West Midlands scope marked ineligible; ad_76 there (delivery_627, 124 outcomes at $3.16) is evidence only and cannot be funded, so the test cannot be repeated there under this case."
+   },
+   {
+    "source_id": "ad_168",
+    "detail": "Copy opens with the tested line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' Image is a studio shot of a white Kangoo van; no CTA visible on the image."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Control copy 'Could the Kangoo E-Tech electric work for your next route?' with the same image."
+   },
+   {
+    "source_id": "case_632",
+    "detail": "$155 budget, objective cost_per_outcome, dealer_no_show_rate <= 18%, evidence cutoff 2026-04-25."
+   }
+  ],
+  "rationale": "Keep the $155 on ad_168 in Greater London. It is the best passing eligible ad at $4.44 per attended drive versus $9.61 for ad_75, with 17.14% no-shows against the 18% limit. The A/B test isolates the opening line, but it covers one Greater London run from August 2025 and West Midlands is ineligible, so the claim applies only to that scope."
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "case_id": "case_210",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1975"
+   },
+   "result_chars": 281,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_90"
+   },
+   "result_chars": 228,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1975"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_90"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_427",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_210",
+    "detail": "Request case: objective cost per first submitted review of a passing agent change, budget $125, secondary first_exercise_test_failure_rate <= 12%."
+   },
+   {
+    "source_id": "scope_427",
+    "detail": "US Northeast, eligible=true; the only eligible scope for this case."
+   },
+   {
+    "source_id": "scope_428",
+    "detail": "US West Coast, eligible=false; evidence only, not funded."
+   },
+   {
+    "source_id": "ad-limit_90",
+    "detail": "Ad limit for ad_136 in scope_427 at $62.00, effective 2026-10-05 and in effect at the cutoff; sets the booking cap."
+   },
+   {
+    "source_id": "delivery_965",
+    "detail": "ad_136 in scope_427: $698.05 spend, 55 confirmed qualifying reviews, $12.69 per review."
+   },
+   {
+    "source_id": "outcome-report_1974",
+    "detail": "Confirmed outcome report for ad_136 delivery_965 (55 qualifying outcomes)."
+   },
+   {
+    "source_id": "secondary-report_1034",
+    "detail": "ad_136 in scope_427: 45/430 failed first exercise tests = 10.47%, confirmed and within the 12% limit."
+   },
+   {
+    "source_id": "delivery_964",
+    "detail": "ad_135 in scope_427: $587.85 spend, qualifying count not settled (outcome-report_1975 has null count, reported 2026-10-03, settles 2026-10-10)."
+   },
+   {
+    "source_id": "outcome-report_1975",
+    "detail": "Pending qualification review for ad_135 cohort; settles 2026-10-10, one day after the 2026-10-09 decision deadline."
+   },
+   {
+    "source_id": "secondary-report_1033",
+    "detail": "ad_135 in scope_427: 65/640 failed first exercise tests = 10.16%, confirmed and within the 12% limit, but the primary result is pending so it cannot be funded."
+   }
+  ],
+  "rationale": "Commit $62 to ad_136 in Northeast, its approved ceiling, at $12.69 per confirmed review with a 10.47% failure rate. Keep $63 unallocated. ad_135 has no settled count (settles Oct 10, after the Oct 9 deadline), so it cannot be funded and the follow-up test condition is not met."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 667,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2162,
+   "stop_reason": "tool_use",
+   "seconds": 3.5,
+   "request_id": "req_011ChxMgCYDWGstB94otragW",
+   "cost_usd": 0.000687
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 977,
+   "cache_read_input_tokens": 10475,
+   "cache_creation_input_tokens": 944,
+   "stop_reason": "end_turn",
+   "seconds": 3.65,
+   "request_id": "req_011ChxMgTXd5ApWhDUD3Yb1s",
+   "cost_usd": 0.000711
+  }
+ ],
+ "seconds": 7.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 587.85,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 640
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 698.05,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 430
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_210",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_427",
+    "detail": "Eligible placement in Northeast (YouTube youtube_in_feed, Windows)."
+   },
+   {
+    "source_id": "scope_428",
+    "detail": "US West Coast, eligible=false; evidence only, not funded."
+   },
+   {
+    "source_id": "ad-limit_90",
+    "detail": "ad_136 in Northeast capped at $62. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_965",
+    "detail": "ad_136 in scope_427: $698.05 spend, 55 confirmed qualifying reviews, $12.69 per review."
+   },
+   {
+    "source_id": "outcome-report_1974",
+    "detail": "Northeast ad_136: 55 qualifying outcomes (reported 2026-09-29)."
+   },
+   {
+    "source_id": "secondary-report_1034",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 45 of 430 over 3 days."
+   },
+   {
+    "source_id": "delivery_964",
+    "detail": "ad_135 in scope_427: $587.85 spend, qualifying count not settled (outcome-report_1975 has null count, reported 2026-10-03, settles 2026-10-10)."
+   },
+   {
+    "source_id": "outcome-report_1975",
+    "detail": "Northeast ad_135: qualifying outcomes pending until 2026-10-10 (reported 2026-10-03)."
+   },
+   {
+    "source_id": "secondary-report_1033",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 65 of 640 over 3 days."
+   }
+  ],
+  "rationale": "Commit $62 to ad_136 in Northeast, its approved ceiling, at $12.69 per confirmed review with a 10.47% failure rate. Keep $63 unallocated. ad_135 has no settled count (settles Oct 10, after the Oct 9 deadline), so it cannot be funded and the follow-up test condition is not met."
+ }
+}

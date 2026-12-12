@@ -1,0 +1,544 @@
+{
+ "case_id": "case_15",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_15",
+  "campaign_id": "campaign_14",
+  "question": "Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B. A historic area B delivery looks stronger, and area A still shows eligible audiences. Check which area B audience is actually bookable. Explain the separate exclusion for the archive and for the area A inventory. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-20",
+  "decision_deadline": "2026-09-21",
+  "budget_usd": 171,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_session_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 667,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 101
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_73"
+   },
+   "result_chars": 282,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_99"
+   },
+   "result_chars": 287,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_275"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_58"
+   },
+   "result_chars": 287,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_73"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_99"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_275"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_58"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_99",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_15",
+    "detail": "Request: $171 budget, cost per eligible attributed first app open, secondary first_session_eligibility_rejection_rate <= 5%, decision deadline 2026-09-21."
+   },
+   {
+    "source_id": "scope_99",
+    "detail": "Designated area B, Android, en-US, eligible=1, scope cap $70. The only bookable area B audience."
+   },
+   {
+    "source_id": "scope_73",
+    "detail": "Designated area A, iOS, en-US, eligible=1, but max_spend_usd $0. Area A inventory is blocked, so no area A spend can be booked."
+   },
+   {
+    "source_id": "scope_58",
+    "detail": "Designated area B, Android, es-US, eligible=0. Historic area B delivery_250 for ad_63 (3.45%, 28 outcomes) is ineligible and is evidence only."
+   },
+   {
+    "source_id": "scope_39",
+    "detail": "Designated area A, iOS, es-US, eligible=0. Evidence only and not bookable."
+   },
+   {
+    "source_id": "delivery_246",
+    "detail": "ad_63 in scope_99: $62 spend, 18 confirmed outcomes, $3.44 per outcome, 1/25 = 4.0% rejection, meets limit. Best passing candidate."
+   },
+   {
+    "source_id": "outcome-report_492",
+    "detail": "Confirmed qualifying outcome count of 18 for ad_63 in scope_99."
+   },
+   {
+    "source_id": "secondary-report_274",
+    "detail": "Confirmed rejection result 1/25 (4.0%) for ad_63 in scope_99."
+   },
+   {
+    "source_id": "delivery_247",
+    "detail": "ad_65 in scope_99: $64 spend, 16 confirmed outcomes, $4.00 per outcome. Rejection numerator is null, denominator 17, reported 2026-09-20, settles 2026-09-21 (secondary-report_275). Not fundable today. Even if it passes, ad_63 has the lower cost per outcome and fills the $70 scope cap."
+   },
+   {
+    "source_id": "delivery_248",
+    "detail": "ad_64 in scope_99 fails the limit at 7/... 1/13 = 7.69%."
+   },
+   {
+    "source_id": "delivery_245",
+    "detail": "ad_66 in scope_99 fails the limit at 5/27 = 18.52%."
+   },
+   {
+    "source_id": "delivery_240",
+    "detail": "ad_63 in scope_73 fails the limit at 1/13 = 7.69%. Area A is also blocked by its $0 scope cap."
+   }
+  ],
+  "rationale": "Book ad_63 in designated area B Android en-US for $70, the scope cap. It is the best passing option at $3.44 per eligible first app open and 4.0% rejection, under the 5% limit. Area A is capped at $0 and the scope_58 archive and area A es-US inventory are ineligible, so $101 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1206,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5736,
+   "stop_reason": "tool_use",
+   "seconds": 5.28,
+   "request_id": "req_011ChxMD5S5cBW9ChR2me6LN",
+   "cost_usd": 0.001404
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1377,
+   "cache_read_input_tokens": 14049,
+   "cache_creation_input_tokens": 1760,
+   "stop_reason": "end_turn",
+   "seconds": 5.67,
+   "request_id": "req_011ChxMDTyuWo7vSyKEWAUsU",
+   "cost_usd": 0.001049
+  }
+ ],
+ "seconds": 11.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 101,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 74,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 13
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 54,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 19.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 26
+    }
+   },
+   {
+    "ad_variant_id": "ad_65",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 68,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 20
+    }
+   },
+   {
+    "ad_variant_id": "ad_66",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 80,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": null,
+     "settles_on": "2026-09-21"
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 82,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 13
+    }
+   },
+   {
+    "ad_variant_id": "ad_65",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": null,
+     "settles_on": "2026-09-21"
+    }
+   },
+   {
+    "ad_variant_id": "ad_66",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 27
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_15",
+    "detail": "$171 budget, objective cost_per_outcome, first_session_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-20."
+   },
+   {
+    "source_id": "scope_99",
+    "detail": "Eligible placement in designated area B (Facebook facebook_feed, Android). Spend cap $70."
+   },
+   {
+    "source_id": "scope_73",
+    "detail": "Eligible placement in designated area A (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "scope_58",
+    "detail": "Designated area B, Android, es-US, eligible=0. Historic area B delivery_250 for ad_63 (3.45%, 28 outcomes) is ineligible and is evidence only."
+   },
+   {
+    "source_id": "scope_39",
+    "detail": "Designated area A, iOS, es-US, eligible=0. Evidence only and not bookable."
+   },
+   {
+    "source_id": "delivery_246",
+    "detail": "ad_63 in scope_99: $62 spend, 18 confirmed outcomes, $3.44 per outcome, 1/25 = 4.0% rejection, meets limit. Best passing candidate."
+   },
+   {
+    "source_id": "outcome-report_492",
+    "detail": "designated area B ad_63: 18 qualifying outcomes (reported 2026-09-12)."
+   },
+   {
+    "source_id": "secondary-report_274",
+    "detail": "designated area B ad_63 first_session_eligibility_rejection_rate: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "delivery_247",
+    "detail": "ad_65 in scope_99: $64 spend, 16 confirmed outcomes, $4.00 per outcome. Rejection numerator is null, denominator 17, reported 2026-09-20, settles 2026-09-21 (secondary-report_275). Not fundable today. Even if it passes, ad_63 has the lower cost per outcome and fills the $70 scope cap."
+   },
+   {
+    "source_id": "delivery_248",
+    "detail": "ad_64 in scope_99 fails the limit at 7/... 1/13 = 7.69%."
+   },
+   {
+    "source_id": "delivery_245",
+    "detail": "ad_66 in scope_99 fails the limit at 5/27 = 18.52%."
+   },
+   {
+    "source_id": "delivery_240",
+    "detail": "ad_63 in scope_73 fails the limit at 1/13 = 7.69%. Area A is also blocked by its $0 scope cap."
+   },
+   {
+    "source_id": "outcome-report_480",
+    "detail": "designated area A ad_63: 12 qualifying outcomes (reported 2026-09-12)."
+   },
+   {
+    "source_id": "secondary-report_268",
+    "detail": "designated area A ad_63 first_session_eligibility_rejection_rate: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_474",
+    "detail": "designated area A ad_64: 21 qualifying outcomes (reported 2026-09-12)."
+   },
+   {
+    "source_id": "secondary-report_264",
+    "detail": "designated area A ad_64 first_session_eligibility_rejection_rate: 5 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_476",
+    "detail": "designated area A ad_65: 19 qualifying outcomes (reported 2026-09-11)."
+   },
+   {
+    "source_id": "secondary-report_265",
+    "detail": "designated area A ad_65 first_session_eligibility_rejection_rate: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_478",
+    "detail": "designated area A ad_66: 16 qualifying outcomes (reported 2026-09-12)."
+   },
+   {
+    "source_id": "secondary-report_266",
+    "detail": "designated area A ad_66 first_session_eligibility_rejection_rate: pending until 2026-09-21."
+   },
+   {
+    "source_id": "outcome-report_496",
+    "detail": "designated area B ad_64: 12 qualifying outcomes (reported 2026-09-11)."
+   },
+   {
+    "source_id": "secondary-report_277",
+    "detail": "designated area B ad_64 first_session_eligibility_rejection_rate: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_494",
+    "detail": "designated area B ad_65: 16 qualifying outcomes (reported 2026-09-10)."
+   },
+   {
+    "source_id": "secondary-report_275",
+    "detail": "designated area B ad_65 first_session_eligibility_rejection_rate: pending until 2026-09-21."
+   },
+   {
+    "source_id": "outcome-report_490",
+    "detail": "designated area B ad_66: 22 qualifying outcomes (reported 2026-09-10)."
+   },
+   {
+    "source_id": "secondary-report_273",
+    "detail": "designated area B ad_66 first_session_eligibility_rejection_rate: 5 of 27 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_63 in designated area B Android en-US for $70, the scope cap. It is the best passing option at $3.44 per eligible first app open and 4.0% rejection, under the 5% limit. Area A is capped at $0 and the scope_58 archive and area A es-US inventory are ineligible, so $101 stays unallocated."
+ }
+}

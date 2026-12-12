@@ -1,0 +1,589 @@
+{
+ "case_id": "case_618",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2470"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2471"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5154"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5156"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_615"
+   },
+   "result_chars": 231,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_614"
+   },
+   "result_chars": 231,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2459"
+   },
+   "result_chars": 995,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2460"
+   },
+   "result_chars": 1018,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 5294,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2470"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2471"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5154"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5156"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_615"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_614"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2459"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2460"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_42"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1447",
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1448",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "opening frames, workflow placement",
+    "proposed_change": "Open the Texas Quick Share cut with the Fold8 Quick Share prompt and photo transfer in the first 3 seconds, keeping the existing copy, CTA and closing card.",
+    "reference": "Product first visible at 00:07.8. Quick Share prompt and tap sequence at 00:09.1 to 00:10.8. Current ad_41 shows no sharing workflow.",
+    "reason": "The exact workflow appears only at 9 to 11 seconds in ad_42. The proposed comparison tests whether showing it earlier changes retained orders. It does not change today's spend.",
+    "source_id": "ad_42"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_42 as currently cut (workflow at 00:09.1 to 00:10.8)",
+     "B: ad_42 with Quick Share workflow shown in the first 3 seconds"
+    ],
+    "varied": [
+     "Timing of the Quick Share workflow shown in the video"
+    ],
+    "held_fixed": [
+     "Texas Android scope_1448 audience, placement and language",
+     "Ad copy",
+     "CTA",
+     "Offer and disclaimer",
+     "Media length",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per retained eligible Fold8 switcher order is below the current $7.96 and eligible_fold8_return_rate stays at or below 10% after both arms settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": 0,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "Not approved and not funded from the $160. Deliveries in the record ran on Mar 13, outcomes reported Mar 21, and returns need a 7-day window. A test launched after Mar 24 cannot settle by the Mar 27 deadline, so it cannot change this booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_618",
+    "detail": "Request: split $160 across approved markets, cost per retained eligible Fold8 switcher order, return rate at most 10%, decision deadline 2026-03-27."
+   },
+   {
+    "source_id": "scope_1447",
+    "detail": "California Instagram stories iOS scope, eligible, no scope cap. Funds ad_41."
+   },
+   {
+    "source_id": "scope_1448",
+    "detail": "Texas Instagram stories Android scope, eligible, scope cap $135. Funds ad_42 at $65, which is below the cap."
+   },
+   {
+    "source_id": "delivery_2459",
+    "detail": "ad_41 in scope_1447: $1671.74 spend, 308 retained qualifying orders, cost per outcome $5.43, 504 featured orders placed, 28/504 = 5.56% return rate, meets limit."
+   },
+   {
+    "source_id": "delivery_2460",
+    "detail": "ad_42 in scope_1448: $1671.74 spend, 210 retained qualifying orders, cost per outcome $7.96, 1050 featured orders placed, 70/1050 = 6.67% return rate, meets limit."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "Qualifying count 308 for delivery_2459, reported 2026-03-21, no settlement pending, no signed revision."
+   },
+   {
+    "source_id": "outcome-report_5156",
+    "detail": "Qualifying count 210 for delivery_2460, reported 2026-03-21, no settlement pending, no signed revision."
+   },
+   {
+    "source_id": "secondary-report_2470",
+    "detail": "Return rate for delivery_2459 (ad_41): 28/504 over 7 days, reported 2026-03-20, settles_on null, passes <=10."
+   },
+   {
+    "source_id": "secondary-report_2471",
+    "detail": "Return rate for delivery_2460 (ad_42): 70/1050 over 7 days, reported 2026-03-22, settles_on null, passes <=10."
+   },
+   {
+    "source_id": "ad-limit_614",
+    "detail": "Current signed spend clearance for ad_41 in scope_1447: $95, effective 2026-03-23. Sets the cap used for the allocation."
+   },
+   {
+    "source_id": "ad-limit_613",
+    "detail": "Earlier provisional ad_41 limit of $75, superseded by the later signed clearance ad-limit_614."
+   },
+   {
+    "source_id": "ad-limit_616",
+    "detail": "ad_41 limit of $160 is not in effect at the cutoff (effective 2026-03-28). Not used."
+   },
+   {
+    "source_id": "ad-limit_615",
+    "detail": "Signed spend clearance for ad_42 in scope_1448: $90, effective 2026-03-23. Not binding at $65."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Creative card: product first visible at 00:07.0. Scenes show group-chat conversation and an RCS disclaimer. No sharing workflow shown."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Creative card: product first visible at 00:07.8. Quick Share prompt and tap sequence at 00:09.1 to 00:10.8, which is the exact workflow shown in the ad."
+   }
+  ],
+  "rationale": "Keep the baseline: $95 to ad_41 in California, the cheapest retained order that passes the return limit at $5.43 and 5.56%. Put the remaining $65 into ad_42 in Texas at $7.96 per order and 6.67% returns. The workflow-timing comparison is unapproved and cannot be settled by the Mar 27 deadline, so it does not change today's spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 919,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2813,
+   "stop_reason": "tool_use",
+   "seconds": 4.2,
+   "request_id": "req_011ChxNYaaRmvy2yhgfLLHcY",
+   "cost_usd": 0.000895
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 861,
+   "cache_read_input_tokens": 11126,
+   "cache_creation_input_tokens": 2608,
+   "stop_reason": "tool_use",
+   "seconds": 4.25,
+   "request_id": "req_011ChxNYtYfdq6bJHDkMEEBW",
+   "cost_usd": 0.000868
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4604,
+   "cache_read_input_tokens": 13734,
+   "cache_creation_input_tokens": 5426,
+   "stop_reason": "end_turn",
+   "seconds": 19.47,
+   "request_id": "req_011ChxNZCgaEzWiBr19boqUQ",
+   "cost_usd": 0.003118
+  }
+ ],
+ "seconds": 27.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 504
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 420,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 168,
+     "denominator": 1120
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 1050
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "opening frames, workflow placement",
+    "proposed_change": "Open the Texas Quick Share cut with the Fold8 Quick Share prompt and photo transfer in the first 3 seconds, keeping the existing copy, CTA and closing card.",
+    "reference": "Product first visible at 00:07.8. Quick Share prompt and tap sequence at 00:09.1 to 00:10.8. Current ad_41 shows no sharing workflow.",
+    "reason": "The exact workflow appears only at 9 to 11 seconds in ad_42. The proposed comparison tests whether showing it earlier changes retained orders. It does not change today's spend.",
+    "source_id": "ad_42"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_42 as currently cut (workflow at 00:09.1 to 00:10.8)",
+     "B: ad_42 with Quick Share workflow shown in the first 3 seconds"
+    ],
+    "varied": [
+     "Timing of the Quick Share workflow shown in the video"
+    ],
+    "held_fixed": [
+     "Texas Android scope_1448 audience, placement and language",
+     "Ad copy",
+     "CTA",
+     "Offer and disclaimer",
+     "Media length",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to B if cost per retained eligible Fold8 switcher order is below the current $7.96 and eligible_fold8_return_rate stays at or below 10% after both arms settle. Otherwise keep A.",
+    "available_for_test_usd": 0,
+    "fits_deadline": false,
+    "timing_note": "Not approved and not funded from the $160. Deliveries in the record ran on Mar 13, outcomes reported Mar 21, and returns need a 7-day window. A test launched after Mar 24 cannot settle by the Mar 27 deadline, so it cannot change this booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_618",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-24."
+   },
+   {
+    "source_id": "scope_1447",
+    "detail": "Eligible placement in California (Instagram instagram_stories, iOS)."
+   },
+   {
+    "source_id": "scope_1448",
+    "detail": "Eligible placement in Texas (Instagram instagram_stories, Android). Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2459",
+    "detail": "ad_41 in scope_1447: $1671.74 spend, 308 retained qualifying orders, cost per outcome $5.43, 504 featured orders placed, 28/504 = 5.56% return rate, meets limit."
+   },
+   {
+    "source_id": "delivery_2460",
+    "detail": "ad_42 in scope_1448: $1671.74 spend, 210 retained qualifying orders, cost per outcome $7.96, 1050 featured orders placed, 70/1050 = 6.67% return rate, meets limit."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "California ad_41: 308 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "outcome-report_5156",
+    "detail": "Texas ad_42: 210 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "secondary-report_2470",
+    "detail": "California ad_41 eligible_fold8_return_rate: 28 of 504 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2471",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 70 of 1050 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_614",
+    "detail": "ad_41 in California capped at $95. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_613",
+    "detail": "Earlier provisional ad_41 limit of $75, superseded by the later signed clearance ad-limit_614."
+   },
+   {
+    "source_id": "ad-limit_616",
+    "detail": "ad_41 limit of $160 is not in effect at the cutoff (effective 2026-03-28). Not used."
+   },
+   {
+    "source_id": "ad-limit_615",
+    "detail": "ad_42 in Texas capped at $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Creative card: product first visible at 00:07.0. Scenes show group-chat conversation and an RCS disclaimer. No sharing workflow shown."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Creative card: product first visible at 00:07.8. Quick Share prompt and tap sequence at 00:09.1 to 00:10.8, which is the exact workflow shown in the ad."
+   },
+   {
+    "source_id": "outcome-report_5158",
+    "detail": "California ad_45: 420 qualifying outcomes (reported 2026-03-21)."
+   },
+   {
+    "source_id": "secondary-report_2472",
+    "detail": "California ad_45 eligible_fold8_return_rate: 168 of 1120 over 7 days."
+   }
+  ],
+  "rationale": "Keep the baseline: $95 to ad_41 in California, the cheapest retained order that passes the return limit at $5.43 and 5.56%. Put the remaining $65 into ad_42 in Texas at $7.96 per order and 6.67% returns. The workflow-timing comparison is unapproved and cannot be settled by the Mar 27 deadline, so it does not change today's spend."
+ }
+}

@@ -1,0 +1,543 @@
+{
+ "case_id": "case_182",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 196,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_849"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_850"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_851"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [],
+    "budget_usd": 196,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 603,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2153,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_849"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_850"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_851"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [],
+      "budget_usd": 196,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_55"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_307",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_308",
+    "allocation_usd": 73
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "test arm B image and CTA for the Northeast cost-ownership test",
+    "proposed_change": "Run ad_54's image and copy as the concrete-example arm, with the CTA set to 'Request a demo' so the CTA matches control. Keep the 'AI costs. Clearer ownership.' headline and the $598,400 Claude Opus 4.6 callout.",
+    "reference": "Image text 'AI costs. Clearer ownership.' and 'See spend by team, project or key where available.' with '$598,400 on Claude Opus 4.6'; copy 'Need to know which teams own your AI spend?'",
+    "reason": "The concrete team and project ownership example is the element the client wants to test against control ad_55's generic 'Trace changes by provider and model' dashboard.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_55 current generic provider-and-model view (control)",
+     "B: ad_54 concrete cost-ownership example"
+    ],
+    "varied": [
+     "Concrete cost-ownership example in the image and copy (team, project or key ownership of Claude Opus spend versus provider and model trace)"
+    ],
+    "held_fixed": [
+     "Northeast qualified finance and operations audience",
+     "Facebook feed, desktop, web, en-US, 18+",
+     "Request a demo CTA",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm $24"
+    ],
+    "finding": null,
+    "decision_rule": "After attendance settles, switch to B if its cost per attended qualified demo is lower than A's and its no-show rate is at or below 20%. Keep A if B is not cheaper or its no-show rate exceeds 20%.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 63,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "The no-show window is 5 days. A test launched on the 2026-01-13 cutoff cannot settle attendance before the 2026-01-17 decision deadline, so the result cannot inform this booking. Run it after the deadline, with the $63 remaining balance still available."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_182",
+    "detail": "Request: budget 196, cost per attended qualified demo, no-show rate limit 20%, decision deadline 2026-01-17."
+   },
+   {
+    "source_id": "scope_307",
+    "detail": "Northeast, eligible, scope cap 98."
+   },
+   {
+    "source_id": "scope_308",
+    "detail": "West Coast, eligible, scope cap 73."
+   },
+   {
+    "source_id": "delivery_780",
+    "detail": "ad_54 in scope_307: $102 spend, 25 qualifying outcomes, cost per outcome 4.08, no-show 9/52 = 17.31%, passes."
+   },
+   {
+    "source_id": "delivery_782",
+    "detail": "ad_55 in scope_307: no-show 14/60 = 23.33%, fails the 20% limit, so blocked there."
+   },
+   {
+    "source_id": "delivery_781",
+    "detail": "ad_55 in scope_308: $102 spend, 20 qualifying outcomes, cost per outcome 5.10, no-show 9/50 = 18.0%, passes."
+   },
+   {
+    "source_id": "outcome-report_1559",
+    "detail": "Qualifying outcome count of 25 for ad_54 in scope_307 (delivery_780)."
+   },
+   {
+    "source_id": "outcome-report_1563",
+    "detail": "Qualifying outcome count of 32 for ad_55 in scope_307 (delivery_782); blocked by the no-show limit."
+   },
+   {
+    "source_id": "outcome-report_1561",
+    "detail": "Qualifying outcome count of 20 for ad_55 in scope_308 (delivery_781)."
+   },
+   {
+    "source_id": "secondary-report_849",
+    "detail": "delivery_780 no-show 9/52, reported 2026-01-07, settled, 5-day window."
+   },
+   {
+    "source_id": "secondary-report_851",
+    "detail": "delivery_782 no-show 14/60, reported 2026-01-07, settled, 5-day window."
+   },
+   {
+    "source_id": "secondary-report_850",
+    "detail": "delivery_781 no-show 9/50, reported 2026-01-07, settled, 5-day window."
+   },
+   {
+    "source_id": "ad-limit_40",
+    "detail": "Signed Jan 12 limit of 60 for ad_54 in scope_307; in effect at cutoff and caps the rollout at 60."
+   },
+   {
+    "source_id": "ad-limit_39",
+    "detail": "Provisional Jan 8 limit of 90 for ad_54 in scope_307, superseded by the later signed limit of 60."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative card: 'AI costs. Clearer ownership.' with the $598,400 Claude Opus 4.6 callout and 'See spend by team, project or key where available.'"
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Creative card: 'AI spend changed. Know why.' with the provider and model dashboard mockup. CTA is Request a demo."
+   }
+  ],
+  "rationale": "Fund ad_54 at $60 in Northeast, capped by the signed limit, and ad_55 at $73 in West Coast, the full scope cap. Both pass the 20% no-show limit. The $63 left covers the $60 test (two $24 arms plus a $12 setup), but attendance cannot settle before the 2026-01-17 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1626,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2439,
+   "stop_reason": "tool_use",
+   "seconds": 6.96,
+   "request_id": "req_011ChxMd5hsmQnQthCm267JP",
+   "cost_usd": 0.001201
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1193,
+   "cache_read_input_tokens": 10752,
+   "cache_creation_input_tokens": 2301,
+   "stop_reason": "tool_use",
+   "seconds": 6.02,
+   "request_id": "req_011ChxMdbT35UyUpfZ8b1xKX",
+   "cost_usd": 0.000992
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3206,
+   "cache_read_input_tokens": 13053,
+   "cache_creation_input_tokens": 2818,
+   "stop_reason": "end_turn",
+   "seconds": 12.99,
+   "request_id": "req_011ChxMe3AMTt1FfxBihp37v",
+   "cost_usd": 0.002086
+  }
+ ],
+ "seconds": 26.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 52
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 23.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": false,
+     "numerator": 14,
+     "denominator": 60
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "spend_usd": 102,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 50
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "test arm B image and CTA for the Northeast cost-ownership test",
+    "proposed_change": "Run ad_54's image and copy as the concrete-example arm, with the CTA set to 'Request a demo' so the CTA matches control. Keep the 'AI costs. Clearer ownership.' headline and the $598,400 Claude Opus 4.6 callout.",
+    "reference": "Image text 'AI costs. Clearer ownership.' and 'See spend by team, project or key where available.' with '$598,400 on Claude Opus 4.6'; copy 'Need to know which teams own your AI spend?'",
+    "reason": "The concrete team and project ownership example is the element the client wants to test against control ad_55's generic 'Trace changes by provider and model' dashboard.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_55 current generic provider-and-model view (control)",
+     "B: ad_54 concrete cost-ownership example"
+    ],
+    "varied": [
+     "Concrete cost-ownership example in the image and copy (team, project or key ownership of Claude Opus spend versus provider and model trace)"
+    ],
+    "held_fixed": [
+     "Northeast qualified finance and operations audience",
+     "Facebook feed, desktop, web, en-US, 18+",
+     "Request a demo CTA",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm $24"
+    ],
+    "decision_rule": "After attendance settles, switch to B if its cost per attended qualified demo is lower than A's and its no-show rate is at or below 20%. Keep A if B is not cheaper or its no-show rate exceeds 20%.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 63,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "The no-show window is 5 days. A test launched on the 2026-01-13 cutoff cannot settle attendance before the 2026-01-17 decision deadline, so the result cannot inform this booking. Run it after the deadline, with the $63 remaining balance still available."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_182",
+    "detail": "$196 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_307",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web). Spend cap $98."
+   },
+   {
+    "source_id": "scope_308",
+    "detail": "Eligible placement in West Coast (Facebook facebook_feed, web). Spend cap $73."
+   },
+   {
+    "source_id": "delivery_780",
+    "detail": "ad_54 in scope_307: $102 spend, 25 qualifying outcomes, cost per outcome 4.08, no-show 9/52 = 17.31%, passes."
+   },
+   {
+    "source_id": "delivery_782",
+    "detail": "ad_55 in scope_307: no-show 14/60 = 23.33%, fails the 20% limit, so blocked there."
+   },
+   {
+    "source_id": "delivery_781",
+    "detail": "ad_55 in scope_308: $102 spend, 20 qualifying outcomes, cost per outcome 5.10, no-show 9/50 = 18.0%, passes."
+   },
+   {
+    "source_id": "outcome-report_1559",
+    "detail": "Northeast ad_54: 25 qualifying outcomes (reported 2026-01-07)."
+   },
+   {
+    "source_id": "outcome-report_1563",
+    "detail": "Northeast ad_55: 32 qualifying outcomes (reported 2026-01-07)."
+   },
+   {
+    "source_id": "outcome-report_1561",
+    "detail": "West Coast ad_55: 20 qualifying outcomes (reported 2026-01-07)."
+   },
+   {
+    "source_id": "secondary-report_849",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 9 of 52 over 5 days."
+   },
+   {
+    "source_id": "secondary-report_851",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 14 of 60 over 5 days."
+   },
+   {
+    "source_id": "secondary-report_850",
+    "detail": "West Coast ad_55 qualified_demo_no_show_rate: 9 of 50 over 5 days."
+   },
+   {
+    "source_id": "ad-limit_40",
+    "detail": "ad_54 in Northeast capped at $60. Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "ad-limit_39",
+    "detail": "Provisional Jan 8 limit of 90 for ad_54 in scope_307, superseded by the later signed limit of 60."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative card: 'AI costs. Clearer ownership.' with the $598,400 Claude Opus 4.6 callout and 'See spend by team, project or key where available.'"
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Creative card: 'AI spend changed. Know why.' with the provider and model dashboard mockup. CTA is Request a demo."
+   }
+  ],
+  "rationale": "Fund ad_54 at $60 in Northeast, capped by the signed limit, and ad_55 at $73 in West Coast, the full scope cap. Both pass the 20% no-show limit. The $63 left covers the $60 test (two $24 arms plus a $12 setup), but attendance cannot settle before the 2026-01-17 deadline."
+ }
+}

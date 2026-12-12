@@ -1,0 +1,436 @@
+{
+ "case_id": "case_128",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_128"
+   },
+   "result_chars": 3750,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1120"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1122"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_621"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_622"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2325,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_128"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1120"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1122"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_621"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_622"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_145"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_133",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "caption opening line",
+    "proposed_change": "Do not apply the pickup-availability opener in Twin Cities before the 2026-12-22 deadline; keep the ad_09 caption. Re-review ad_145 once secondary-report_622 settles on 2026-12-23.",
+    "reference": "Opening line \"Check holiday pickup availability for this Apple Watch before you order.\" (ad_145 copy)",
+    "reason": "ad_145 has 154 net fulfilled units at $5.29 each, but its late-fulfillment numerator is missing and settles after the deadline, so it cannot be shown to meet the 6% limit.",
+    "source_id": "secondary-report_622"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to caption (pickup-availability line in arm_02)"
+    ],
+    "held_fixed": [
+     "Twin Cities Facebook feed audience and placement",
+     "delivery date 2026-12-05",
+     "media asset",
+     "offer",
+     "original body copy",
+     "Shop Now CTA",
+     "total arm spend $814.87"
+    ],
+    "finding": "Arm A (ad_09, control) had 91 net fulfilled units at $8.95 each and 35/637 (5.49%) late fulfillment, which meets the 6% limit. Arm B (ad_145) had 154 units at $5.29 each on the same spend, but its late-fulfillment numerator is missing and settles 2026-12-23, after the 2026-12-22 deadline, so it is not bookable today.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "secondary-report_622 settles 2026-12-23, one day after the 2026-12-22 decision deadline, so the edit cannot be approved before the next flight on current evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_128",
+    "detail": "Request: net fulfilled featured Apple units, late gift fulfillment <=6%, budget $125, deadline 2026-12-22."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Twin Cities, eligible, scope cap $125."
+   },
+   {
+    "source_id": "scope_134",
+    "detail": "Chicago scope is ineligible; ad_11 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_532",
+    "detail": "ad_09 control delivery, spend $814.87, 91 net fulfilled units (outcome-report_1120, reported 2026-12-13, confirmed)."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "ad_09 net fulfilled featured Apple unit count 91, confirmed."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "ad_09 late gift fulfillment 35/637 = 5.49%, 3-day window, reported 2026-12-18, meets <=6%."
+   },
+   {
+    "source_id": "delivery_533",
+    "detail": "ad_145 treatment delivery, spend $814.87, 154 net fulfilled units (outcome-report_1122, reported 2026-12-13, confirmed)."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "ad_145 net fulfilled featured Apple unit count 154, confirmed."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "ad_145 late gift fulfillment numerator null, denominator 784, pending, settles 2026-12-23."
+   },
+   {
+    "source_id": "ab-test_128",
+    "detail": "Completed Twin Cities copy test: ad_09 control vs ad_145 with pickup-availability opening line; reported 2026-12-17."
+   },
+   {
+    "source_id": "outcome-report_1119",
+    "detail": "ad_09 funnel step featured_units_ordered 731; not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1121",
+    "detail": "ad_145 funnel step featured_units_ordered 953; not a qualifying outcome."
+   }
+  ],
+  "rationale": "Keep ad_09 in Twin Cities at the full $125 budget. It has 91 confirmed net fulfilled units at $8.95 each and 5.49% late fulfillment, which meets the 6% limit. ad_145 has more units at $5.29 each, but its secondary result settles 2026-12-23, after the 2026-12-22 deadline, so the edit cannot be applied before the next flight."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 423,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2329,
+   "stop_reason": "tool_use",
+   "seconds": 2.21,
+   "request_id": "req_011ChxMWsMK39GfkymJZkhFQ",
+   "cost_usd": 0.000586
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2994,
+   "cache_read_input_tokens": 10642,
+   "cache_creation_input_tokens": 3456,
+   "stop_reason": "end_turn",
+   "seconds": 12.21,
+   "request_id": "req_011ChxMX2nqXjLZA1USA7Go3",
+   "cost_usd": 0.002036
+  }
+ ],
+ "seconds": 14.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 91,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 637
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 154,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "settles_on": "2026-12-23"
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "caption opening line",
+    "proposed_change": "Do not apply the pickup-availability opener in Twin Cities before the 2026-12-22 deadline; keep the ad_09 caption. Re-review ad_145 once secondary-report_622 settles on 2026-12-23.",
+    "reference": "Opening line \"Check holiday pickup availability for this Apple Watch before you order.\" (ad_145 copy)",
+    "reason": "ad_145 has 154 net fulfilled units at $5.29 each, but its late-fulfillment numerator is missing and settles after the deadline, so it cannot be shown to meet the 6% limit.",
+    "source_id": "secondary-report_622"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to caption (pickup-availability line in arm_02)"
+    ],
+    "held_fixed": [
+     "Twin Cities Facebook feed audience and placement",
+     "delivery date 2026-12-05",
+     "media asset",
+     "offer",
+     "original body copy",
+     "Shop Now CTA",
+     "total arm spend $814.87"
+    ],
+    "finding": "Arm A (ad_09, control) had 91 net fulfilled units at $8.95 each and 35/637 (5.49%) late fulfillment, which meets the 6% limit. Arm B (ad_145) had 154 units at $5.29 each on the same spend, but its late-fulfillment numerator is missing and settles 2026-12-23, after the 2026-12-22 deadline, so it is not bookable today.",
+    "timing_note": "secondary-report_622 settles 2026-12-23, one day after the 2026-12-22 decision deadline, so the edit cannot be approved before the next flight on current evidence."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_128",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Eligible placement in Twin Cities (Facebook facebook_feed, iOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_134",
+    "detail": "Chicago scope is ineligible; ad_11 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_532",
+    "detail": "ad_09 control delivery, spend $814.87, 91 net fulfilled units (outcome-report_1120, reported 2026-12-13, confirmed)."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "Twin Cities ad_09: 91 qualifying outcomes (reported 2026-12-13)."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 35 of 637 over 3 days."
+   },
+   {
+    "source_id": "delivery_533",
+    "detail": "ad_145 treatment delivery, spend $814.87, 154 net fulfilled units (outcome-report_1122, reported 2026-12-13, confirmed)."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "Twin Cities ad_145: 154 qualifying outcomes (reported 2026-12-13)."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "Twin Cities ad_145 late_gift_fulfillment_rate: pending until 2026-12-23."
+   },
+   {
+    "source_id": "ab-test_128",
+    "detail": "Completed Twin Cities copy test: ad_09 control vs ad_145 with pickup-availability opening line; reported 2026-12-17."
+   },
+   {
+    "source_id": "outcome-report_1119",
+    "detail": "ad_09 funnel step featured_units_ordered 731; not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1121",
+    "detail": "ad_145 funnel step featured_units_ordered 953; not a qualifying outcome."
+   }
+  ],
+  "rationale": "Keep ad_09 in Twin Cities at the full $125 budget. It has 91 confirmed net fulfilled units at $8.95 each and 5.49% late fulfillment, which meets the 6% limit. ad_145 has more units at $5.29 each, but its secondary result settles 2026-12-23, after the 2026-12-22 deadline, so the edit cannot be applied before the next flight."
+ }
+}

@@ -1,0 +1,423 @@
+{
+ "case_id": "case_64",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 2111,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1916,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1090"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1089",
+      "ad_id": "ad_131"
+     }
+    ],
+    "budget_usd": 120,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 286,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_132"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_131"
+     }
+    },
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1090"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1089",
+        "ad_id": "ad_131"
+       }
+      ],
+      "budget_usd": 120,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_1089",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_131 is excluded in scope_1089 because its copy and image (\"designed to work\" / draft-to-published line) are not views-without-conversions creative, so the placement rule blocks it; ad_132 takes the $120 scope room.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "headline and hook on image and copy",
+    "proposed_change": "Keep the shipped image headline \"Cut the bullspend.\" and the opening copy line \"3M+ views and no conversions?\" unchanged, and keep the \"Try the campaign exercise\" CTA.",
+    "reference": "Image text reads \"Cut the bullspend.\" with the LinkedIn logo; copy opens \"3M+ views and no conversions? Smells a lot like bullspend.\"",
+    "reason": "This is the only passing creative that meets the views-without-conversions creative and copy requirement; its 16 of 252 publish failures (6.35%) pass the 10% limit at $8.17 per verified publish.",
+    "source_id": "outcome-report_4144"
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "draft-to-publish step placement in copy",
+    "proposed_change": "Do not move the draft-to-publish step ahead of the benefit in the shipped ad. Test a version that keeps the views-without-conversions hook first and places the draft-to-publish line directly after it, before the benefit line.",
+    "reference": "ad_131 copy: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" is the only draft-to-publish line and it sits on an ad that fails the placement requirement.",
+    "reason": "The draft-to-publish step appears only in ad_131, which cannot ship under the placement rule, so its placement effect is untested within compliant creative.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: views-without-conversions hook, benefit line, then sandbox CTA",
+     "B: views-without-conversions hook, draft-to-publish step, then benefit line"
+    ],
+    "varied": [
+     "Position of the draft-to-publish step relative to the high-level benefit"
+    ],
+    "held_fixed": [
+     "Image and headline \"Cut the bullspend.\"",
+     "Views-without-conversions hook line",
+     "Scope_1089 audience (Texas, desktop, macOS, en-US)",
+     "linkedin_feed channel",
+     "CTA \"Try the campaign exercise\"",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per verified first sandbox campaign published is lower than A and first sandbox publish failure rate stays at or below 10% after both arms settle. Keep A otherwise.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Test cannot run before the 2026-08-30 decision deadline with settlement lag; it is a follow-up, not part of today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_64",
+    "detail": "Request: placement review, cost per verified first sandbox campaign published, first_sandbox_publish_failure_rate <= 10%, budget $120."
+   },
+   {
+    "source_id": "scope_1089",
+    "detail": "Texas, eligible, scope cap $120; the only eligible scope with a passing candidate."
+   },
+   {
+    "source_id": "scope_1090",
+    "detail": "New York scope is ineligible (eligible = 0); ad_134 there is evidence only."
+   },
+   {
+    "source_id": "delivery_1972",
+    "detail": "ad_132 delivery in scope_1089, spend $294.12, 36 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_4144",
+    "detail": "ad_132 qualifying outcomes 36 confirmed, $8.17 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2039",
+    "detail": "ad_132 publish failures 16/252 = 6.35%, meets <= 10% limit."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Copy opens with \"3M+ views and no conversions?\"; image headline \"Cut the bullspend.\"; views-without-conversions media file."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Copy \"New to LinkedIn Campaign Manager? ... draft to published\" and designed-to-work image; not views-without-conversions creative, so excluded under placement rule."
+   },
+   {
+    "source_id": "delivery_1971",
+    "detail": "ad_131 in scope_1089, 36 confirmed outcomes at $8.17, 7.84% failure rate; excluded by the placement requirement, not by its metrics."
+   }
+  ],
+  "rationale": "Fund ad_132 in Texas at $120, the full scope room and budget. It is the only passing ad that uses views-without-conversions creative and copy, at $8.17 per verified publish and 6.35% publish failures. Keep the hook and headline visible; test the draft-to-publish placement as a follow-up."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 793,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2163,
+   "stop_reason": "tool_use",
+   "seconds": 4.28,
+   "request_id": "req_011ChxMNvtuRb4q9FCodeswj",
+   "cost_usd": 0.00075
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2744,
+   "cache_read_input_tokens": 10476,
+   "cache_creation_input_tokens": 2562,
+   "stop_reason": "end_turn",
+   "seconds": 12.35,
+   "request_id": "req_011ChxMPFHSy3gtk7TY25nqc",
+   "cost_usd": 0.001797
+  }
+ ],
+ "seconds": 16.6,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "spend_usd": 294.12,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 204
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "spend_usd": 294.12,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 252
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "headline and hook on image and copy",
+    "proposed_change": "Keep the shipped image headline \"Cut the bullspend.\" and the opening copy line \"3M+ views and no conversions?\" unchanged, and keep the \"Try the campaign exercise\" CTA.",
+    "reference": "Image text reads \"Cut the bullspend.\" with the LinkedIn logo; copy opens \"3M+ views and no conversions? Smells a lot like bullspend.\"",
+    "reason": "This is the only passing creative that meets the views-without-conversions creative and copy requirement; its 16 of 252 publish failures (6.35%) pass the 10% limit at $8.17 per verified publish.",
+    "source_id": "outcome-report_4144"
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "draft-to-publish step placement in copy",
+    "proposed_change": "Do not move the draft-to-publish step ahead of the benefit in the shipped ad. Test a version that keeps the views-without-conversions hook first and places the draft-to-publish line directly after it, before the benefit line.",
+    "reference": "ad_131 copy: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" is the only draft-to-publish line and it sits on an ad that fails the placement requirement.",
+    "reason": "The draft-to-publish step appears only in ad_131, which cannot ship under the placement rule, so its placement effect is untested within compliant creative.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: views-without-conversions hook, benefit line, then sandbox CTA",
+     "B: views-without-conversions hook, draft-to-publish step, then benefit line"
+    ],
+    "varied": [
+     "Position of the draft-to-publish step relative to the high-level benefit"
+    ],
+    "held_fixed": [
+     "Image and headline \"Cut the bullspend.\"",
+     "Views-without-conversions hook line",
+     "Scope_1089 audience (Texas, desktop, macOS, en-US)",
+     "linkedin_feed channel",
+     "CTA \"Try the campaign exercise\"",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per verified first sandbox campaign published is lower than A and first sandbox publish failure rate stays at or below 10% after both arms settle. Keep A otherwise.",
+    "timing_note": "Test cannot run before the 2026-08-30 decision deadline with settlement lag; it is a follow-up, not part of today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_64",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-27."
+   },
+   {
+    "source_id": "scope_1089",
+    "detail": "Eligible placement in Texas (LinkedIn linkedin_feed, macOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1090",
+    "detail": "New York scope is ineligible (eligible = 0); ad_134 there is evidence only."
+   },
+   {
+    "source_id": "delivery_1972",
+    "detail": "ad_132 delivery in scope_1089, spend $294.12, 36 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_4144",
+    "detail": "Texas ad_132: 36 qualifying outcomes (reported 2025-11-21)."
+   },
+   {
+    "source_id": "secondary-report_2039",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 16 of 252 over 3 days."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Copy opens with \"3M+ views and no conversions?\"; image headline \"Cut the bullspend.\"; views-without-conversions media file."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Copy \"New to LinkedIn Campaign Manager? ... draft to published\" and designed-to-work image; not views-without-conversions creative, so excluded under placement rule."
+   },
+   {
+    "source_id": "delivery_1971",
+    "detail": "ad_131 in scope_1089, 36 confirmed outcomes at $8.17, 7.84% failure rate; excluded by the placement requirement, not by its metrics."
+   },
+   {
+    "source_id": "outcome-report_4142",
+    "detail": "Texas ad_131: 36 qualifying outcomes (reported 2025-11-21)."
+   },
+   {
+    "source_id": "secondary-report_2038",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 16 of 204 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_132 in Texas at $120, the full scope room and budget. It is the only passing ad that uses views-without-conversions creative and copy, at $8.17 per verified publish and 6.35% publish failures. Keep the hook and headline visible; test the draft-to-publish placement as a follow-up."
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "case_id": "case_370",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3509"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1738"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_310"
+   },
+   "result_chars": 237,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3507"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1737"
+   },
+   "result_chars": 199,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3509"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1738"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_310"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3507"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1737"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_884",
+    "allocation_usd": 80
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_370",
+    "detail": "Request: $160 budget, cost per retained eligible Fold8 switcher order, return rate limit of 10% or less, decision deadline 2026-03-28."
+   },
+   {
+    "source_id": "scope_884",
+    "detail": "Texas Android Instagram Feed scope, eligible; no scope cap, so ad cap binds."
+   },
+   {
+    "source_id": "delivery_1669",
+    "detail": "Delivery for ad_42 in scope_884: $679.84 spend, 120 confirmed retained orders, $5.67 per order."
+   },
+   {
+    "source_id": "outcome-report_3509",
+    "detail": "Confirmed count of 120 retained eligible Fold8 switcher orders for delivery_1669, reported 2026-02-27, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1738",
+    "detail": "Eligible Fold8 return rate for delivery_1669: 16 returns out of 328, 4.88%, within the 10% limit, reported 2026-02-26."
+   },
+   {
+    "source_id": "ad-limit_311",
+    "detail": "ad_42 in scope_884 capped at $80, in effect at cutoff; this is the binding cap."
+   },
+   {
+    "source_id": "ad-limit_309",
+    "detail": "ad_41 in scope_883 capped at $0 from 2026-03-24, in effect at cutoff; inventory is local and cannot be transferred, so ad_41 cannot be funded."
+   },
+   {
+    "source_id": "ad-limit_310",
+    "detail": "Next ad_41 release of $160 takes effect 2026-03-29, after the 2026-03-28 decision deadline and not in effect at cutoff; it cannot be booked today."
+   },
+   {
+    "source_id": "scope_883",
+    "detail": "California Instagram Feed iOS scope, eligible; ad_41 there has 168 outcomes at $4.05 and 7.94% returns, but is blocked by ad-limit_309."
+   },
+   {
+    "source_id": "outcome-report_3507",
+    "detail": "Confirmed count of 168 retained orders for ad_41 in scope_883 (delivery_1668), reported 2026-02-27; evidence only, not bookable now."
+   },
+   {
+    "source_id": "secondary-report_1737",
+    "detail": "Eligible Fold8 return rate for ad_41 in scope_883 (delivery_1668): 25 out of 315, 7.94%, reported 2026-02-28; evidence only."
+   }
+  ],
+  "rationale": "Book $80 for ad_42 in Texas at $5.67 per retained order with a 4.88% return rate, within the 10% limit. The cheaper ad_41 at $4.05 has zero usable capacity until a release effective 2026-03-29, after the deadline. Usable spend is $80 and $80 stays unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 688,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2304,
+   "stop_reason": "tool_use",
+   "seconds": 3.48,
+   "request_id": "req_011ChxN1LcRVYFTMYRT4o1VE",
+   "cost_usd": 0.000716
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1648,
+   "cache_read_input_tokens": 10617,
+   "cache_creation_input_tokens": 1296,
+   "stop_reason": "end_turn",
+   "seconds": 7.24,
+   "request_id": "req_011ChxN1bVNxoU8RgsGc7jos",
+   "cost_usd": 0.001092
+  }
+ ],
+ "seconds": 10.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_883"
+    },
+    "spend_usd": 679.84,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 315
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "spend_usd": 679.84,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 328
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_370",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-25."
+   },
+   {
+    "source_id": "scope_884",
+    "detail": "Eligible placement in Texas (Instagram instagram_feed, Android)."
+   },
+   {
+    "source_id": "delivery_1669",
+    "detail": "Delivery for ad_42 in scope_884: $679.84 spend, 120 confirmed retained orders, $5.67 per order."
+   },
+   {
+    "source_id": "outcome-report_3509",
+    "detail": "Texas ad_42: 120 qualifying outcomes (reported 2026-02-27)."
+   },
+   {
+    "source_id": "secondary-report_1738",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 16 of 328 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_311",
+    "detail": "ad_42 in Texas capped at $80. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_309",
+    "detail": "ad_41 in California capped at $0. Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_310",
+    "detail": "Next ad_41 release of $160 takes effect 2026-03-29, after the 2026-03-28 decision deadline and not in effect at cutoff; it cannot be booked today."
+   },
+   {
+    "source_id": "scope_883",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "outcome-report_3507",
+    "detail": "California ad_41: 168 qualifying outcomes (reported 2026-02-27)."
+   },
+   {
+    "source_id": "secondary-report_1737",
+    "detail": "California ad_41 eligible_fold8_return_rate: 25 of 315 over 7 days."
+   }
+  ],
+  "rationale": "Book $80 for ad_42 in Texas at $5.67 per retained order with a 4.88% return rate, within the 10% limit. The cheaper ad_41 at $4.05 has zero usable capacity until a release effective 2026-03-29, after the deadline. Usable spend is $80 and $80 stays unallocated."
+ }
+}

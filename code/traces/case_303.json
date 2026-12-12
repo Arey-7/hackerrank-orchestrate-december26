@@ -1,0 +1,410 @@
+{
+ "case_id": "case_303",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "question": "Product wants to show DailyObjects shoppers the color choices before the fit detail. With the Mumbai slot in the current placement note, can we use the existing gallery or only the in-hand shot? Give the amount and which cards should survive a refresh. A kept eligible paid and fulfilled Stack Leatherette order is one success.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 11261,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1594,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2200"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4538"
+   },
+   "result_chars": 215,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_671"
+   },
+   "result_chars": 437,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_668"
+   },
+   "result_chars": 378,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_33"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_34"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2200"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4538"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_671"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_668"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1225",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "swipe gallery opening card",
+    "proposed_change": "Keep the signed eight-card Stack Leatherette gallery intact and start on card 01, the several-colour fanned product still, before any fit or feature card. Keep card 03, the dark-red in-hand frame, as a later card in the swipe.",
+    "reference": "Card 01 (...fit-and-finish-2566306807184176-01.jpg): several cases fanned in black, navy, red and tan under the headline 'Stack Leatherette'. Card 03 (...-03.jpg): woman holding a dark-red case.",
+    "reason": "The ad-limit_668 sign-off requires swipe inventory that opens on the multi-colour card and keeps a later dark-red in-hand frame. Card 01 answers the colour-first request, and card 03 is the in-hand shot the sign-off requires.",
+    "source_id": "ad-limit_668"
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "element": "stand-alone in-hand tile",
+    "proposed_change": "Do not run ad_34's single in-hand tile under this booking. Use the full gallery of ad_33 instead.",
+    "reference": "ad_34 has one card only (...-03.jpg, dark-red in-hand frame).",
+    "reason": "ad-limit_671 states that a stand-alone tile cannot use this booking, so the single in-hand shot cannot be funded here.",
+    "source_id": "ad-limit_671"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_303",
+    "detail": "Request case: $150 budget, cost per retained eligible Stack Leatherette order, eligible case return rate at or below 10%, as of 2026-05-15."
+   },
+   {
+    "source_id": "scope_1225",
+    "detail": "Mumbai Instagram feed scope, eligible, scope cap $150. Funded scope."
+   },
+   {
+    "source_id": "scope_1226",
+    "detail": "Delhi NCR scope, ineligible. Not funded. Its ad_153 result is evidence only."
+   },
+   {
+    "source_id": "ad-limit_668",
+    "detail": "Effective 2026-05-14, $150 cap for ad_33 in scope_1225. Signed full swipe gallery; start on several-colour card and keep later dark-red in-hand frame; stand-alone tile cannot use booking. Supersedes ad-limit_667 ($150, preliminary single in-hand tile)."
+   },
+   {
+    "source_id": "ad-limit_667",
+    "detail": "Earlier $150 ad_33 limit (2026-05-11) assumed a single in-hand tile. Superseded by ad-limit_668."
+   },
+   {
+    "source_id": "ad-limit_671",
+    "detail": "Effective 2026-05-14, $150 cap for ad_34 in scope_1225. Signed for full gallery; a stand-alone tile cannot use this booking, so the single-tile ad_34 is blocked."
+   },
+   {
+    "source_id": "ad-limit_670",
+    "detail": "Earlier $150 ad_34 limit (2026-05-11) assumed a single in-hand tile. Superseded by ad-limit_671."
+   },
+   {
+    "source_id": "delivery_2160",
+    "detail": "ad_33 delivery in scope_1225: spend $495.46, 112 retained eligible orders, cost $4.42 each."
+   },
+   {
+    "source_id": "outcome-report_4538",
+    "detail": "ad_33 qualifying count 112 retained eligible Stack Leatherette orders, reported 2025-12-27, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2200",
+    "detail": "ad_33 eligible case return rate: 28/350 = 8.0%, at or below the 10% limit, reported 2025-12-27, confirmed."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Swipe ad with eight cards. Card 01 shows several colours; card 03 shows a dark-red in-hand case. Copy: 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'"
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Single-card ad (in-hand dark-red frame only). Same copy and same delivery figures as ad_33 in the pack, but it cannot use the signed gallery booking, so it is not funded."
+   }
+  ],
+  "rationale": "Fund ad_33 at $150 in Mumbai scope_1225, using the signed full swipe gallery. The single in-hand tile ad_34 cannot use this booking. ad_33 has 112 confirmed retained eligible orders at $4.42 each and an 8.0% return rate (28/350), under the 10% limit. Delhi is ineligible, so the budget is fully used."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 919,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3384,
+   "stop_reason": "tool_use",
+   "seconds": 4.19,
+   "request_id": "req_011ChxMscxTf5bSe4kEqVGE9",
+   "cost_usd": 0.000966
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3996,
+   "cache_read_input_tokens": 11697,
+   "cache_creation_input_tokens": 6281,
+   "stop_reason": "end_turn",
+   "seconds": 16.73,
+   "request_id": "req_011ChxMsvryiDivdSGD3ndXt",
+   "cost_usd": 0.0029
+  }
+ ],
+ "seconds": 20.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "spend_usd": 495.46,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 350
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "spend_usd": 495.46,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 371
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "swipe gallery opening card",
+    "proposed_change": "Keep the signed eight-card Stack Leatherette gallery intact and start on card 01, the several-colour fanned product still, before any fit or feature card. Keep card 03, the dark-red in-hand frame, as a later card in the swipe.",
+    "reference": "Card 01 (...fit-and-finish-2566306807184176-01.jpg): several cases fanned in black, navy, red and tan under the headline 'Stack Leatherette'. Card 03 (...-03.jpg): woman holding a dark-red case.",
+    "reason": "The ad-limit_668 sign-off requires swipe inventory that opens on the multi-colour card and keeps a later dark-red in-hand frame. Card 01 answers the colour-first request, and card 03 is the in-hand shot the sign-off requires.",
+    "source_id": "ad-limit_668"
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "element": "stand-alone in-hand tile",
+    "proposed_change": "Do not run ad_34's single in-hand tile under this booking. Use the full gallery of ad_33 instead.",
+    "reference": "ad_34 has one card only (...-03.jpg, dark-red in-hand frame).",
+    "reason": "ad-limit_671 states that a stand-alone tile cannot use this booking, so the single in-hand shot cannot be funded here.",
+    "source_id": "ad-limit_671"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_303",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_case_return_rate <= 10%, evidence cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_1225",
+    "detail": "Eligible placement in Mumbai (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1226",
+    "detail": "Delhi NCR scope, ineligible. Not funded. Its ad_153 result is evidence only."
+   },
+   {
+    "source_id": "ad-limit_668",
+    "detail": "ad_33 in Mumbai capped at $150. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking."
+   },
+   {
+    "source_id": "ad-limit_667",
+    "detail": "Earlier $150 ad_33 limit (2026-05-11) assumed a single in-hand tile. Superseded by ad-limit_668."
+   },
+   {
+    "source_id": "ad-limit_671",
+    "detail": "ad_34 in Mumbai capped at $150. Cross-check this unit against the same placement sign-off. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking."
+   },
+   {
+    "source_id": "ad-limit_670",
+    "detail": "Earlier $150 ad_34 limit (2026-05-11) assumed a single in-hand tile. Superseded by ad-limit_671."
+   },
+   {
+    "source_id": "delivery_2160",
+    "detail": "ad_33 delivery in scope_1225: spend $495.46, 112 retained eligible orders, cost $4.42 each."
+   },
+   {
+    "source_id": "outcome-report_4538",
+    "detail": "Mumbai ad_33: 112 qualifying outcomes (reported 2025-12-27)."
+   },
+   {
+    "source_id": "secondary-report_2200",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 28 of 350 over 7 days."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Swipe ad with eight cards. Card 01 shows several colours; card 03 shows a dark-red in-hand case. Copy: 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'"
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Single-card ad (in-hand dark-red frame only). Same copy and same delivery figures as ad_33 in the pack, but it cannot use the signed gallery booking, so it is not funded."
+   },
+   {
+    "source_id": "outcome-report_4540",
+    "detail": "Mumbai ad_34: 112 qualifying outcomes (reported 2025-12-27)."
+   },
+   {
+    "source_id": "secondary-report_2201",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 28 of 371 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_33 at $150 in Mumbai scope_1225, using the signed full swipe gallery. The single in-hand tile ad_34 cannot use this booking. ad_33 has 112 confirmed retained eligible orders at $4.42 each and an 8.0% return rate (28/350), under the 10% limit. Delhi is ineligible, so the budget is fully used."
+ }
+}

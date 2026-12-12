@@ -1,0 +1,310 @@
+{
+ "case_id": "case_277",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_277",
+  "campaign_id": "campaign_30",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2139 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2139"
+   },
+   "result_chars": 645,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4486"
+   },
+   "result_chars": 226,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2182"
+   },
+   "result_chars": 207,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2139"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4486"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2182"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_1207",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_277",
+    "detail": "Request: budget USD 130, cost per first verified assigned workflow after install, verification failure rate must be at or below 12%, as of 2026-11-15."
+   },
+   {
+    "source_id": "delivery_2139",
+    "detail": "Reference extract for ad_139 in scope_1206. Spend 408.84 and 1,764 outbound clicks, but qualifying_outcome is null and it has no secondary result. Its only report is a funnel step."
+   },
+   {
+    "source_id": "scope_1206",
+    "detail": "Ineligible scope (eligible = 0), so delivery_2139 is evidence only and cannot be funded or used as a booking benchmark."
+   },
+   {
+    "source_id": "outcome-report_4492",
+    "detail": "Outbound click count of 1,764 for delivery_2139, reported 2026-10-15. A funnel step, not the qualifying outcome."
+   },
+   {
+    "source_id": "scope_1207",
+    "detail": "Eligible Northeast iOS Facebook Feed scope with a $130 scope cap, which uses the full budget."
+   },
+   {
+    "source_id": "delivery_2136",
+    "detail": "ad_139 in scope_1207: spend 432.9, 96 confirmed first verified assigned workflows after install, cost 4.51 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4486",
+    "detail": "Confirmed count of 96 qualifying outcomes for delivery_2136 (ad_139, scope_1207), reported 2026-11-08, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2182",
+    "detail": "ad_139 in scope_1207 verification failure rate 24/228 = 10.53%, reported 2026-11-10, confirmed; passes the 12% limit."
+   },
+   {
+    "source_id": "delivery_2137",
+    "detail": "ad_140 in scope_1207: spend 432.9, 72 confirmed outcomes, cost 6.01 per outcome, failure rate 9.38% (secondary-report_2183). Passes, but is second-best and the scope has no room left."
+   }
+  ],
+  "rationale": "Fund ad_139 in scope_1207 for the full $130. Its $4.51 per verified workflow is the lowest passing cost, and its 10.53% verification failure rate is under the 12% limit. The 2026 delivery_2139 extract is in an ineligible scope with no qualifying outcome, so it is not a usable benchmark."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 637,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2374,
+   "stop_reason": "tool_use",
+   "seconds": 3.26,
+   "request_id": "req_011ChxMpqC5ub27QEDGaJrkX",
+   "cost_usd": 0.000699
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1391,
+   "cache_read_input_tokens": 10687,
+   "cache_creation_input_tokens": 1188,
+   "stop_reason": "end_turn",
+   "seconds": 6.16,
+   "request_id": "req_011ChxMq5BCzaPymhi78JcNc",
+   "cost_usd": 0.000951
+  }
+ ],
+ "seconds": 9.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "spend_usd": 432.9,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 228
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "spend_usd": 432.9,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 384
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_277",
+    "detail": "$130 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-15."
+   },
+   {
+    "source_id": "delivery_2139",
+    "detail": "Reference extract for ad_139 in scope_1206. Spend 408.84 and 1,764 outbound clicks, but qualifying_outcome is null and it has no secondary result. Its only report is a funnel step."
+   },
+   {
+    "source_id": "scope_1206",
+    "detail": "Ineligible scope (eligible = 0), so delivery_2139 is evidence only and cannot be funded or used as a booking benchmark."
+   },
+   {
+    "source_id": "outcome-report_4492",
+    "detail": "Outbound click count of 1,764 for delivery_2139, reported 2026-10-15. A funnel step, not the qualifying outcome."
+   },
+   {
+    "source_id": "scope_1207",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2136",
+    "detail": "ad_139 in scope_1207: spend 432.9, 96 confirmed first verified assigned workflows after install, cost 4.51 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4486",
+    "detail": "Northeast ad_139: 96 qualifying outcomes (reported 2026-11-08)."
+   },
+   {
+    "source_id": "secondary-report_2182",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 24 of 228 over 3 days."
+   },
+   {
+    "source_id": "delivery_2137",
+    "detail": "ad_140 in scope_1207: spend 432.9, 72 confirmed outcomes, cost 6.01 per outcome, failure rate 9.38% (secondary-report_2183). Passes, but is second-best and the scope has no room left."
+   },
+   {
+    "source_id": "outcome-report_4488",
+    "detail": "Northeast ad_140: 72 qualifying outcomes (reported 2026-11-08)."
+   },
+   {
+    "source_id": "secondary-report_2183",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 36 of 384 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_139 in scope_1207 for the full $130. Its $4.51 per verified workflow is the lowest passing cost, and its 10.53% verification failure rate is under the 12% limit. The 2026 delivery_2139 extract is in an ineligible scope with no qualifying outcome, so it is not a usable benchmark."
+ }
+}

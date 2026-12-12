@@ -1,0 +1,338 @@
+{
+ "case_id": "case_215",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 3,
+  "candidates": 6,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3184"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1583"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1514"
+   },
+   "result_chars": 1001,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3182"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1582"
+   },
+   "result_chars": 190,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3184"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1583"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1514"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3182"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1582"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_781",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_215",
+    "detail": "Request: fulfilled eligible first grocery order, cost per outcome, budget $160, substitution rate <= 10%, as of 2026-07-04."
+   },
+   {
+    "source_id": "scope_781",
+    "detail": "Eligible Atlanta Facebook feed desktop/web scope with scope cap $160; the only eligible scope with candidates. Scopes 780 and 782 are eligible = 0 and are evidence only."
+   },
+   {
+    "source_id": "delivery_1514",
+    "detail": "ad_82 in scope_781: spend $479.75, 115 fulfilled first grocery orders, cost per outcome $4.17, substitution 20/265 = 7.55%, meets limit."
+   },
+   {
+    "source_id": "outcome-report_3184",
+    "detail": "ad_82 in delivery_1514: 115 fulfilled_eligible_first_grocery_order, reported 2026-06-22, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1583",
+    "detail": "ad_82 in delivery_1514: substitution_rate numerator 20, denominator 265, 3-day window, reported 2026-06-23, confirmed."
+   },
+   {
+    "source_id": "outcome-report_3183",
+    "detail": "Funnel step first_grocery_cart_started count 265 is the denominator behind the substitution rate; not a qualifying outcome."
+   },
+   {
+    "source_id": "delivery_1513",
+    "detail": "ad_81 in scope_781: 50 fulfilled orders, spend $479.75, cost per outcome $9.60, substitution 15/205 = 7.32%, passes but costs more per order than ad_82."
+   },
+   {
+    "source_id": "outcome-report_3182",
+    "detail": "ad_81 in delivery_1513: 50 fulfilled_eligible_first_grocery_order, reported 2026-06-22, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1582",
+    "detail": "ad_81 in delivery_1513: substitution_rate 15/205, reported 2026-06-25, confirmed."
+   },
+   {
+    "source_id": "scope_782",
+    "detail": "Chicago Android mobile scope, eligible = 0: ad_82 costs $5.85 per order (906.2/155) and ad_81 $11.63, but ineligible, so not funded."
+   }
+  ],
+  "rationale": "Fund ad_82 in the eligible Atlanta desktop scope, using the full $160 budget. It has the best passing cost per fulfilled first grocery order at $4.17, with 115 orders and 7.55% substitution under the 10% limit. The Chicago mobile result at $5.85 is ineligible, so it is not funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 611,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2876,
+   "stop_reason": "tool_use",
+   "seconds": 2.42,
+   "request_id": "req_011ChxMgwojAXXyYwV9gWCyC",
+   "cost_usd": 0.000749
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1772,
+   "cache_read_input_tokens": 11189,
+   "cache_creation_input_tokens": 1544,
+   "stop_reason": "end_turn",
+   "seconds": 7.65,
+   "request_id": "req_011ChxMh8GmQRQL2cVbhBFZo",
+   "cost_usd": 0.001191
+  }
+ ],
+ "seconds": 10.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 205
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 265
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_215",
+    "detail": "$160 budget, objective cost_per_outcome, substitution_rate <= 10%, evidence cutoff 2026-07-04."
+   },
+   {
+    "source_id": "scope_781",
+    "detail": "Eligible placement in Atlanta (Facebook facebook_feed, web). Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1514",
+    "detail": "ad_82 in scope_781: spend $479.75, 115 fulfilled first grocery orders, cost per outcome $4.17, substitution 20/265 = 7.55%, meets limit."
+   },
+   {
+    "source_id": "outcome-report_3184",
+    "detail": "Atlanta ad_82: 115 qualifying outcomes (reported 2026-06-22)."
+   },
+   {
+    "source_id": "secondary-report_1583",
+    "detail": "Atlanta ad_82 substitution_rate: 20 of 265 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3183",
+    "detail": "Funnel step first_grocery_cart_started count 265 is the denominator behind the substitution rate; not a qualifying outcome."
+   },
+   {
+    "source_id": "delivery_1513",
+    "detail": "ad_81 in scope_781: 50 fulfilled orders, spend $479.75, cost per outcome $9.60, substitution 15/205 = 7.32%, passes but costs more per order than ad_82."
+   },
+   {
+    "source_id": "outcome-report_3182",
+    "detail": "Atlanta ad_81: 50 qualifying outcomes (reported 2026-06-22)."
+   },
+   {
+    "source_id": "secondary-report_1582",
+    "detail": "Atlanta ad_81 substitution_rate: 15 of 205 over 3 days."
+   },
+   {
+    "source_id": "scope_782",
+    "detail": "Chicago Android mobile scope, eligible = 0: ad_82 costs $5.85 per order (906.2/155) and ad_81 $11.63, but ineligible, so not funded."
+   }
+  ],
+  "rationale": "Fund ad_82 in the eligible Atlanta desktop scope, using the full $160 budget. It has the best passing cost per fulfilled first grocery order at $4.17, with 115 orders and 7.55% substitution under the 10% limit. The Chicago mobile result at $5.85 is ineligible, so it is not funded."
+ }
+}

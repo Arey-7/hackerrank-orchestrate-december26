@@ -1,0 +1,328 @@
+{
+ "case_id": "case_621",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1371"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2743"
+   },
+   "result_chars": 271,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1302"
+   },
+   "result_chars": 1054,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1372"
+   },
+   "result_chars": 204,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1371"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2743"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1302"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1372"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_648",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_621",
+    "detail": "Request: commit the last $120 today, cost per first paid delivered eligible app order, failure rate at or below 10%, at least 11 confirmed outcomes before funding an unproven option."
+   },
+   {
+    "source_id": "scope_648",
+    "detail": "Eligible Hyderabad Facebook feed iOS scope with a $120 scope cap."
+   },
+   {
+    "source_id": "delivery_1302",
+    "detail": "ad_85 delivery in scope_648: $98.05 spend, 22 qualifying outcomes, $4.46 cost per outcome, 113 first app orders started."
+   },
+   {
+    "source_id": "outcome-report_2743",
+    "detail": "ad_85 qualifying count of 22, reported 2026-11-16, final reconciled count, settles_on null (confirmed)."
+   },
+   {
+    "source_id": "secondary-report_1371",
+    "detail": "ad_85 first-order delivery failure 8/113 = 7.08%, reported 2026-11-09, settles_on null, passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_1303",
+    "detail": "ad_86 delivery in scope_648: $98.05 spend, 13 qualifying outcomes, $7.54 cost per outcome, capped at $60 by ad-limit_128."
+   },
+   {
+    "source_id": "secondary-report_1372",
+    "detail": "ad_86 first-order delivery failure 6/73 = 8.22%, reported 2026-11-12, settles_on null, passes the limit."
+   },
+   {
+    "source_id": "ad-limit_128",
+    "detail": "ad_86 cap of $60 in effect at the 2026-11-17 cutoff."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Apparel first-order offer ad with Shop Now CTA, the best passing candidate."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Pet accessory first-order offer ad, the second passing candidate at $7.54 per outcome."
+   }
+  ],
+  "rationale": "Commit all $120 today to ad_85 in scope_648. It has the lowest cost per confirmed first paid delivered order at $4.46, with 22 confirmed outcomes and a 7.08% delivery failure rate under the 10% limit. Ad_86 at $7.54 per outcome is a higher-cost alternative and fills no remaining room, so no test is needed."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 635,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1807,
+   "stop_reason": "tool_use",
+   "seconds": 3.26,
+   "request_id": "req_011ChxNZBjX8LKohBQ9Q8jes",
+   "cost_usd": 0.000627
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1344,
+   "cache_read_input_tokens": 10120,
+   "cache_creation_input_tokens": 1506,
+   "stop_reason": "end_turn",
+   "seconds": 5.84,
+   "request_id": "req_011ChxNZRhQnXaGEjsJJnYjG",
+   "cost_usd": 0.000962
+  }
+ ],
+ "seconds": 9.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 113
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 73
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_621",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-17."
+   },
+   {
+    "source_id": "scope_648",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1302",
+    "detail": "ad_85 delivery in scope_648: $98.05 spend, 22 qualifying outcomes, $4.46 cost per outcome, 113 first app orders started."
+   },
+   {
+    "source_id": "outcome-report_2743",
+    "detail": "Hyderabad ad_85: 22 qualifying outcomes (reported 2026-11-16)."
+   },
+   {
+    "source_id": "secondary-report_1371",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 8 of 113 over 3 days."
+   },
+   {
+    "source_id": "delivery_1303",
+    "detail": "ad_86 delivery in scope_648: $98.05 spend, 13 qualifying outcomes, $7.54 cost per outcome, capped at $60 by ad-limit_128."
+   },
+   {
+    "source_id": "secondary-report_1372",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 6 of 73 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_128",
+    "detail": "ad_86 in Hyderabad capped at $60. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Apparel first-order offer ad with Shop Now CTA, the best passing candidate."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Pet accessory first-order offer ad, the second passing candidate at $7.54 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2741",
+    "detail": "Hyderabad ad_86: 13 qualifying outcomes (reported 2026-11-11)."
+   }
+  ],
+  "rationale": "Commit all $120 today to ad_85 in scope_648. It has the lowest cost per confirmed first paid delivered order at $4.46, with 22 confirmed outcomes and a 7.08% delivery failure rate under the 10% limit. Ad_86 at $7.54 per outcome is a higher-cost alternative and fills no remaining room, so no test is needed."
+ }
+}

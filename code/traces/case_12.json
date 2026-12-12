@@ -1,0 +1,637 @@
+{
+ "case_id": "case_12",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "question": "Barnes & Noble has $125 to commit before the playset shipping cutoff. Use the stated retained-order value to show net contribution per dollar of observed ad spend for each bookable winner. Give the buyer the order in which to reserve the eligible Northeast and Midwest inventory. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-18",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "playset_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 13
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_216"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_207"
+   },
+   "result_chars": 188,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_388"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_372"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_208"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_217"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(15*26-61)/61"
+   },
+   "result_chars": 48,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "(16*26-73)/73"
+   },
+   "result_chars": 47,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_216"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_207"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_388"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_372"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_208"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_217"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(15*26-61)/61"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "(16*26-73)/73"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope_id": "scope_101",
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope_id": "scope_46",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_12",
+    "detail": "Request: $125 budget, $26 retained-order value, playset return rate must be at or below 13%."
+   },
+   {
+    "source_id": "scope_101",
+    "detail": "Eligible Midwest scope, cap $75; reserve first for ad_53."
+   },
+   {
+    "source_id": "scope_46",
+    "detail": "Eligible Northeast scope, cap $89; reserve second for ad_53 with the remaining $50."
+   },
+   {
+    "source_id": "delivery_194",
+    "detail": "ad_53 in scope_101: 15 retained eligible orders on outcome-report_388, spend $61, net $329 (5.39 per dollar), return rate 1/16 = 6.25% on secondary-report_216, passes."
+   },
+   {
+    "source_id": "delivery_186",
+    "detail": "ad_53 in scope_46: 16 retained eligible orders on outcome-report_372, spend $73, net $343 (4.70 per dollar), return rate 1/17 = 5.88% on secondary-report_207, passes."
+   },
+   {
+    "source_id": "delivery_188",
+    "detail": "ad_50 in scope_46 passes at 1/9 = 11.11% returns with net $150 on $58 (2.59 per dollar); bookable but no budget left after ad_53."
+   },
+   {
+    "source_id": "delivery_196",
+    "detail": "ad_50 in scope_101 passes at 1/9 = 11.11% returns with net $132 on $76 (1.74 per dollar); bookable but ranks below ad_53 and no budget left."
+   },
+   {
+    "source_id": "delivery_187",
+    "detail": "ad_52 in scope_46: return-rate numerator pending on secondary-report_208, settles 2026-12-17; cannot be booked at the 2026-12-16 cutoff. Even if it passes, net 2.9 per dollar ranks below funded ad_53 lines."
+   },
+   {
+    "source_id": "delivery_195",
+    "detail": "ad_52 in scope_101: return-rate numerator pending on secondary-report_217, settles 2026-12-17; cannot be booked at the cutoff. Even if it passes, net 3.69 per dollar ranks below ad_53 in scope_101 and budget is fully committed."
+   },
+   {
+    "source_id": "delivery_185",
+    "detail": "ad_51 in scope_46 fails the 13% limit at 4/23 = 17.39% returns; not bookable."
+   },
+   {
+    "source_id": "delivery_193",
+    "detail": "ad_51 in scope_101 fails the limit at 4/22 = 18.18% returns; not bookable."
+   }
+  ],
+  "rationale": "Reserve ad_53 in scope_101 first ($75, $329 net, 5.39 per dollar) and then in scope_46 ($50 of its $73 line, $343 net on $73, 4.70 per dollar). Both pass the 13% return limit, using the full $125 budget. The pending ad_52 results settle Dec 17 but rank below ad_53, so they cannot change the booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 2067,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 6366,
+   "stop_reason": "tool_use",
+   "seconds": 9.19,
+   "request_id": "req_011ChxMCj1WSLFjNLd4Stbx6",
+   "cost_usd": 0.001913
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 716,
+   "cache_read_input_tokens": 14679,
+   "cache_creation_input_tokens": 2735,
+   "stop_reason": "tool_use",
+   "seconds": 4.09,
+   "request_id": "req_011ChxMDQFfhthXuTL53rDuF",
+   "cost_usd": 0.000847
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1095,
+   "cache_read_input_tokens": 17414,
+   "cache_creation_input_tokens": 816,
+   "stop_reason": "end_turn",
+   "seconds": 4.98,
+   "request_id": "req_011ChxMDhkskTc3JxCLTeKDd",
+   "cost_usd": 0.000824
+  }
+ ],
+ "seconds": 18.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 58,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "net_value",
+     "value": 150,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 9
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 58,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "net_value",
+     "value": 436,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_52",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 80,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 232,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": null,
+     "settles_on": "2026-12-17"
+    }
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "net_value",
+     "value": 343,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 76,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "net_value",
+     "value": 132,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 9
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 76,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "net_value",
+     "value": 392,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 18.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 22
+    }
+   },
+   {
+    "ad_variant_id": "ad_52",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 72,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "net_value",
+     "value": 266,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": null,
+     "settles_on": "2026-12-17"
+    }
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 61,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "net_value",
+     "value": 329,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 16
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_12",
+    "detail": "$125 budget, objective net_value, playset_return_rate <= 13%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_101",
+    "detail": "Eligible placement in Midwest (Facebook facebook_feed, Android). Spend cap $75."
+   },
+   {
+    "source_id": "scope_46",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $89."
+   },
+   {
+    "source_id": "delivery_194",
+    "detail": "ad_53 in scope_101: 15 retained eligible orders on outcome-report_388, spend $61, net $329 (5.39 per dollar), return rate 1/16 = 6.25% on secondary-report_216, passes."
+   },
+   {
+    "source_id": "delivery_186",
+    "detail": "ad_53 in scope_46: 16 retained eligible orders on outcome-report_372, spend $73, net $343 (4.70 per dollar), return rate 1/17 = 5.88% on secondary-report_207, passes."
+   },
+   {
+    "source_id": "delivery_188",
+    "detail": "ad_50 in scope_46 passes at 1/9 = 11.11% returns with net $150 on $58 (2.59 per dollar); bookable but no budget left after ad_53."
+   },
+   {
+    "source_id": "delivery_196",
+    "detail": "ad_50 in scope_101 passes at 1/9 = 11.11% returns with net $132 on $76 (1.74 per dollar); bookable but ranks below ad_53 and no budget left."
+   },
+   {
+    "source_id": "delivery_187",
+    "detail": "ad_52 in scope_46: return-rate numerator pending on secondary-report_208, settles 2026-12-17; cannot be booked at the 2026-12-16 cutoff. Even if it passes, net 2.9 per dollar ranks below funded ad_53 lines."
+   },
+   {
+    "source_id": "delivery_195",
+    "detail": "ad_52 in scope_101: return-rate numerator pending on secondary-report_217, settles 2026-12-17; cannot be booked at the cutoff. Even if it passes, net 3.69 per dollar ranks below ad_53 in scope_101 and budget is fully committed."
+   },
+   {
+    "source_id": "delivery_185",
+    "detail": "ad_51 in scope_46 fails the 13% limit at 4/23 = 17.39% returns; not bookable."
+   },
+   {
+    "source_id": "delivery_193",
+    "detail": "ad_51 in scope_101 fails the limit at 4/22 = 18.18% returns; not bookable."
+   },
+   {
+    "source_id": "outcome-report_376",
+    "detail": "Northeast ad_50: 8 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_210",
+    "detail": "Northeast ad_50 playset_return_rate: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_370",
+    "detail": "Northeast ad_51: 19 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_206",
+    "detail": "Northeast ad_51 playset_return_rate: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_374",
+    "detail": "Northeast ad_52: 12 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_208",
+    "detail": "Northeast ad_52 playset_return_rate: pending until 2026-12-17."
+   },
+   {
+    "source_id": "outcome-report_372",
+    "detail": "Northeast ad_53: 16 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_207",
+    "detail": "Northeast ad_53 playset_return_rate: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_392",
+    "detail": "Midwest ad_50: 8 qualifying outcomes (reported 2026-12-11)."
+   },
+   {
+    "source_id": "secondary-report_219",
+    "detail": "Midwest ad_50 playset_return_rate: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_386",
+    "detail": "Midwest ad_51: 18 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_215",
+    "detail": "Midwest ad_51 playset_return_rate: 4 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_390",
+    "detail": "Midwest ad_52: 13 qualifying outcomes (reported 2026-12-11)."
+   },
+   {
+    "source_id": "secondary-report_217",
+    "detail": "Midwest ad_52 playset_return_rate: pending until 2026-12-17."
+   },
+   {
+    "source_id": "outcome-report_388",
+    "detail": "Midwest ad_53: 15 qualifying outcomes (reported 2026-12-11)."
+   },
+   {
+    "source_id": "secondary-report_216",
+    "detail": "Midwest ad_53 playset_return_rate: 1 of 16 over 3 days."
+   }
+  ],
+  "rationale": "Reserve ad_53 in scope_101 first ($75, $329 net, 5.39 per dollar) and then in scope_46 ($50 of its $73 line, $343 net on $73, 4.70 per dollar). Both pass the 13% return limit, using the full $125 budget. The pending ad_52 results settle Dec 17 but rank below ad_53, so they cannot change the booking."
+ }
+}

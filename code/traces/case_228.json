@@ -1,0 +1,671 @@
+{
+ "case_id": "case_228",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 660,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 2,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_228"
+   },
+   "result_chars": 3898,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2090"
+   },
+   "result_chars": 798,
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2091"
+   },
+   "result_chars": 808,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 3652,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 3652,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2090"
+   },
+   "result_chars": 1190,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2091"
+   },
+   "result_chars": 1190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_813"
+   },
+   "result_chars": 548,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_814"
+   },
+   "result_chars": 548,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1174",
+      "ad_id": "ad_199"
+     }
+    ],
+    "budget_usd": 145,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 411,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_228"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2090"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "input": {
+      "delivery_id": "delivery_2091"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_198"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_199"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2090"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2091"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_813"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_814"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1174",
+        "ad_id": "ad_199"
+       }
+      ],
+      "budget_usd": 145,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope_id": "scope_1174",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Departs from baseline: ad_199 is excluded in scope_1174 because the footage that played in its delivery (0 to 5.2s) shows only the prompt, which the signed handoff ad-limit_813 rules insufficient, so the baseline's $145 moves to ad_198, which passes its limit ad-limit_814.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_198",
+    "element": "workflow-results slot, populated schedule dashboard",
+    "proposed_change": "Keep the delivered cut as the rollout creative: prompt at 00:01.0 to 00:05.7, dashboard with the Damson & Rye Shifts schedule and Priya's time-off change to Approved from 00:06.0, caption 'One schedule the whole team can see' at 00:10.0 to 00:13.0, and the end card at 00:13.0.",
+    "reference": "Dashboard 00:06.0 to 00:10.0 ('This week', 'Shared with 10', 'Time off', 'Approved'); caption 00:10.0 to 00:13.0; end card 00:13.0 to 00:15.0",
+    "reason": "The played window from 6.3s to 11.5s contains the populated weekly schedule that ad-limit_814 requires. Its 39 confirmed outcomes at $20.56 each and 7.35% verification failures pass the limit.",
+    "source_id": "video-segment_549"
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening window that played in this placement",
+    "proposed_change": "Do not run ad_199 in the workflow-results slot as delivered. Re-cut or re-traffic it so the populated shift schedule (from 00:06.0) is inside the window that plays, then re-verify against ad-limit_813.",
+    "reference": "Played window 00:00.0 to 5.2s: group chat and prompt typing only, with no populated schedule. The dashboard starts at 00:06.0.",
+    "reason": "The delivered footage shows only the prompt, which the signed handoff rules insufficient. Its lower $15.13 cost per outcome cannot be booked until that is fixed.",
+    "source_id": "video-segment_552"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered ad and played window: arm_01 is ad_198 (delivery_2091), which played the 6.3 to 11.5s window with the populated dashboard; arm_02 is ad_199 (delivery_2090), which played the 0 to 5.2s prompt-only window"
+    ],
+    "held_fixed": [
+     "Audience scope_1174",
+     "placement",
+     "delivery date 2025-10-07",
+     "spend $801.9 per arm",
+     "offer",
+     "destination",
+     "same master video media file"
+    ],
+    "finding": "The readout does not support crediting the edit. arm_01 (ad_198): $801.90 spend, 39 confirmed outcomes, $20.56 per outcome, 45/612 = 7.35% verification failures, passes the 10% limit. arm_02 (ad_199): $801.90 spend, 53 outcomes, $15.13 per outcome, 36/558 = 6.45% failures, passes the limit, but its played footage is prompt-only, so it fails the signed limit ad-limit_813. Both arms are the same master file, and the arms differ in the portion that played, not in a clean edit. ad_199's lower cost cannot be booked.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_198 current cut",
+     "B: ad_198 with dashboard from 00:03.0"
+    ],
+    "varied": [
+     "Prompt dwell: the prompt at 00:01.0 to 00:05.7 is shortened so the populated dashboard starts at 00:03.0 in arm B"
+    ],
+    "held_fixed": [
+     "Populated weekly schedule and approved caption and end card",
+     "Lovable CTA and destination",
+     "Scope_1174 audience and placement",
+     "Offer",
+     "Copy",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if its cost per verified first published project is lower than A's and its post-publish verification failure rate stays at or below 10% (<=) after both arms settle. Otherwise keep A.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Results cannot settle before the 2026-02-09 deadline, so the test cannot change today's booking of ad_198; run it after rollout."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_228",
+    "detail": "Request: budget $145, cost_per_outcome objective, verified first published project, post-publish verification failure rate <= 10%."
+   },
+   {
+    "source_id": "scope_1174",
+    "detail": "Eligible Northeast iOS Facebook Feed scope, cap $145. scope_1175 (eligible=false) and ad_116 are excluded as ineligible."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Completed comparison: arm_01 ad_198 (delivery_2091) and arm_02 ad_199 (delivery_2090), both $801.90 spend, same master video."
+   },
+   {
+    "source_id": "delivery_2091",
+    "detail": "ad_198 delivery in scope_1174: 39 outcomes (outcome-report_5233, reported 2026-02-06), $20.56 per outcome, 45/612 failures (secondary-report_2141, 7.35%)."
+   },
+   {
+    "source_id": "delivery_2090",
+    "detail": "ad_199 delivery in scope_1174: 53 outcomes (outcome-report_5232, reported 2026-02-06), $15.13 per outcome, 36/558 failures (secondary-report_2140, 6.45%); footage that played is prompt-only."
+   },
+   {
+    "source_id": "video-segment_549",
+    "detail": "ad_198 window 00:06.3 to 00:08.0: 17,299 starts, 67 CTA clicks, shows the populated dashboard."
+   },
+   {
+    "source_id": "video-segment_550",
+    "detail": "ad_198 window 00:08.0 to 00:10.0: 13,666 starts, 112 CTA clicks, populated schedule on screen."
+   },
+   {
+    "source_id": "video-segment_551",
+    "detail": "ad_198 window 00:10.0 to 00:11.5: 10,725 starts, 90 CTA clicks, 'One schedule the whole team can see' caption."
+   },
+   {
+    "source_id": "video-segment_552",
+    "detail": "ad_199 window 00:00.0 to 00:01.7: 13,099 starts, prompt and group chat only, 39 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_553",
+    "detail": "ad_199 window 00:01.7 to 00:03.7: prompt typing only, 66 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_554",
+    "detail": "ad_199 window 00:03.7 to 00:05.2: prompt only, the last reported window, 52 CTA clicks."
+   },
+   {
+    "source_id": "ad-limit_813",
+    "detail": "Signed 2026-02-05 handoff for ad_199 in scope_1174: populated weekly schedule must be visible; prompt-only window insufficient; apply to footage that played."
+   },
+   {
+    "source_id": "ad-limit_814",
+    "detail": "Signed 2026-02-05 handoff for ad_198 in scope_1174: same populated-schedule requirement, $145 max spend."
+   },
+   {
+    "source_id": "ad-limit_809",
+    "detail": "Preliminary 2026-02-03 slot spec for ad_199, superseded by ad-limit_813; not the rule applied."
+   },
+   {
+    "source_id": "ad-limit_811",
+    "detail": "Preliminary 2026-02-03 slot spec for ad_198, superseded by ad-limit_814; not the rule applied."
+   },
+   {
+    "source_id": "ad_198",
+    "detail": "Creative: dashboard with populated Damson & Rye schedule from 00:06.0; end card at 00:13.0 to 00:15.0."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Creative: same master file as ad_198; the delivered window that played covers 0 to 5.2s, prompt only."
+   }
+  ],
+  "rationale": "Book the full $145 on ad_198 in scope_1174 at $20.56 per confirmed verified project and 7.35% failures, which passes the 10% limit. ad_199 is cheaper at $15.13 but its played footage shows only the prompt, so it fails the signed populated-schedule limit. The one-off test is deferred to after rollout."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 430,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 3022,
+   "stop_reason": "tool_use",
+   "seconds": 2.31,
+   "request_id": "req_011ChxMicpXM7o5NVFC57hoi",
+   "cost_usd": 0.000676
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1979,
+   "cache_read_input_tokens": 11335,
+   "cache_creation_input_tokens": 5885,
+   "stop_reason": "tool_use",
+   "seconds": 8.73,
+   "request_id": "req_011ChxMinkZyMDdjf9dTPckV",
+   "cost_usd": 0.001839
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 611,
+   "cache_read_input_tokens": 17220,
+   "cache_creation_input_tokens": 3505,
+   "stop_reason": "tool_use",
+   "seconds": 2.45,
+   "request_id": "req_011ChxMjS4eZi7Loyuz8D4GS",
+   "cost_usd": 0.000916
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5028,
+   "cache_read_input_tokens": 20725,
+   "cache_creation_input_tokens": 823,
+   "stop_reason": "end_turn",
+   "seconds": 20.7,
+   "request_id": "req_011ChxMjcYBczfCBQESJ62vw",
+   "cost_usd": 0.002824
+  }
+ ],
+ "seconds": 34.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 612
+    }
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 558
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_198",
+    "element": "workflow-results slot, populated schedule dashboard",
+    "proposed_change": "Keep the delivered cut as the rollout creative: prompt at 00:01.0 to 00:05.7, dashboard with the Damson & Rye Shifts schedule and Priya's time-off change to Approved from 00:06.0, caption 'One schedule the whole team can see' at 00:10.0 to 00:13.0, and the end card at 00:13.0.",
+    "reference": "Dashboard 00:06.0 to 00:10.0 ('This week', 'Shared with 10', 'Time off', 'Approved'); caption 00:10.0 to 00:13.0; end card 00:13.0 to 00:15.0",
+    "reason": "The played window from 6.3s to 11.5s contains the populated weekly schedule that ad-limit_814 requires. Its 39 confirmed outcomes at $20.56 each and 7.35% verification failures pass the limit.",
+    "source_id": "video-segment_549"
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening window that played in this placement",
+    "proposed_change": "Do not run ad_199 in the workflow-results slot as delivered. Re-cut or re-traffic it so the populated shift schedule (from 00:06.0) is inside the window that plays, then re-verify against ad-limit_813.",
+    "reference": "Played window 00:00.0 to 5.2s: group chat and prompt typing only, with no populated schedule. The dashboard starts at 00:06.0.",
+    "reason": "The delivered footage shows only the prompt, which the signed handoff rules insufficient. Its lower $15.13 cost per outcome cannot be booked until that is fixed.",
+    "source_id": "video-segment_552"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered ad and played window: arm_01 is ad_198 (delivery_2091), which played the 6.3 to 11.5s window with the populated dashboard; arm_02 is ad_199 (delivery_2090), which played the 0 to 5.2s prompt-only window"
+    ],
+    "held_fixed": [
+     "Audience scope_1174",
+     "placement",
+     "delivery date 2025-10-07",
+     "spend $801.9 per arm",
+     "offer",
+     "destination",
+     "same master video media file"
+    ],
+    "finding": "The readout does not support crediting the edit. arm_01 (ad_198): $801.90 spend, 39 confirmed outcomes, $20.56 per outcome, 45/612 = 7.35% verification failures, passes the 10% limit. arm_02 (ad_199): $801.90 spend, 53 outcomes, $15.13 per outcome, 36/558 = 6.45% failures, passes the limit, but its played footage is prompt-only, so it fails the signed limit ad-limit_813. Both arms are the same master file, and the arms differ in the portion that played, not in a clean edit. ad_199's lower cost cannot be booked."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_198 current cut",
+     "B: ad_198 with dashboard from 00:03.0"
+    ],
+    "varied": [
+     "Prompt dwell: the prompt at 00:01.0 to 00:05.7 is shortened so the populated dashboard starts at 00:03.0 in arm B"
+    ],
+    "held_fixed": [
+     "Populated weekly schedule and approved caption and end card",
+     "Lovable CTA and destination",
+     "Scope_1174 audience and placement",
+     "Offer",
+     "Copy",
+     "Spend per arm"
+    ],
+    "decision_rule": "Switch to B if its cost per verified first published project is lower than A's and its post-publish verification failure rate stays at or below 10% (<=) after both arms settle. Otherwise keep A.",
+    "timing_note": "Results cannot settle before the 2026-02-09 deadline, so the test cannot change today's booking of ad_198; run it after rollout."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_228",
+    "detail": "$145 budget, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_1174",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Completed comparison: arm_01 ad_198 (delivery_2091) and arm_02 ad_199 (delivery_2090), both $801.90 spend, same master video."
+   },
+   {
+    "source_id": "delivery_2091",
+    "detail": "ad_198 delivery in scope_1174: 39 outcomes (outcome-report_5233, reported 2026-02-06), $20.56 per outcome, 45/612 failures (secondary-report_2141, 7.35%)."
+   },
+   {
+    "source_id": "delivery_2090",
+    "detail": "ad_199 delivery in scope_1174: 53 outcomes (outcome-report_5232, reported 2026-02-06), $15.13 per outcome, 36/558 failures (secondary-report_2140, 6.45%); footage that played is prompt-only."
+   },
+   {
+    "source_id": "video-segment_549",
+    "detail": "ad_198 window 00:06.3 to 00:08.0: 17,299 starts, 67 CTA clicks, shows the populated dashboard."
+   },
+   {
+    "source_id": "video-segment_550",
+    "detail": "ad_198 window 00:08.0 to 00:10.0: 13,666 starts, 112 CTA clicks, populated schedule on screen."
+   },
+   {
+    "source_id": "video-segment_551",
+    "detail": "ad_198 window 00:10.0 to 00:11.5: 10,725 starts, 90 CTA clicks, 'One schedule the whole team can see' caption."
+   },
+   {
+    "source_id": "video-segment_552",
+    "detail": "ad_199 window 00:00.0 to 00:01.7: 13,099 starts, prompt and group chat only, 39 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_553",
+    "detail": "ad_199 window 00:01.7 to 00:03.7: prompt typing only, 66 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_554",
+    "detail": "ad_199 window 00:03.7 to 00:05.2: prompt only, the last reported window, 52 CTA clicks."
+   },
+   {
+    "source_id": "ad-limit_813",
+    "detail": "ad_199 in Northeast capped at $145. Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_814",
+    "detail": "ad_198 in Northeast capped at $145. Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_809",
+    "detail": "Preliminary 2026-02-03 slot spec for ad_199, superseded by ad-limit_813; not the rule applied."
+   },
+   {
+    "source_id": "ad-limit_811",
+    "detail": "Preliminary 2026-02-03 slot spec for ad_198, superseded by ad-limit_814; not the rule applied."
+   },
+   {
+    "source_id": "ad_198",
+    "detail": "Creative: dashboard with populated Damson & Rye schedule from 00:06.0; end card at 00:13.0 to 00:15.0."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Creative: same master file as ad_198; the delivered window that played covers 0 to 5.2s, prompt only."
+   },
+   {
+    "source_id": "outcome-report_5233",
+    "detail": "Northeast ad_198: 39 qualifying outcomes (reported 2026-02-06)."
+   },
+   {
+    "source_id": "secondary-report_2141",
+    "detail": "Northeast ad_198 post_publish_verification_failure_rate: 45 of 612 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5232",
+    "detail": "Northeast ad_199: 53 qualifying outcomes (reported 2026-02-06)."
+   },
+   {
+    "source_id": "secondary-report_2140",
+    "detail": "Northeast ad_199 post_publish_verification_failure_rate: 36 of 558 over 3 days."
+   }
+  ],
+  "rationale": "Book the full $145 on ad_198 in scope_1174 at $20.56 per confirmed verified project and 7.35% failures, which passes the 10% limit. ad_199 is cheaper at $15.13 but its played footage shows only the prompt, so it fails the signed populated-schedule limit. The one-off test is deferred to after rollout."
+ }
+}

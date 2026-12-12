@@ -1,0 +1,524 @@
+{
+ "case_id": "case_244",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_244"
+   },
+   "result_chars": 3837,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_552"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_553"
+   },
+   "result_chars": 997,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1160"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1162"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2047,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2112,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_244"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_552"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_553"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1160"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1162"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_24"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_150"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope_id": "scope_146",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "opening line and CTA (confounded)",
+    "proposed_change": "Do not credit the lift to one edit. Before repeating the pair, test the new opening line alone on ad_24 with the original Download CTA.",
+    "reference": "ad_150 copy opens 'Find out who owns each API before your next platform review.' and its CTA is Learn More; ad_24 copy has no opening line and its CTA is Download.",
+    "reason": "ab-test_244 changed the opening line and the CTA together, so the 2.2x lower cost per unique confirmed download cannot be attributed to either edit alone.",
+    "source_id": "ab-test_244"
+   },
+   {
+    "ad_variant_id": "ad_150",
+    "element": "CTA label versus on-image button",
+    "proposed_change": "Align the CTA field, ad copy and on-image button before the next flight. The copy says Download, the CTA field says Learn More, and the image button reads Read the guide.",
+    "reference": "ad_150 creative card: visible CTA 'Read the guide'; ad copy 'Download'; cta field 'Learn More'.",
+    "reason": "The three CTA labels disagree, so the tested button label is unclear for the repeat test.",
+    "source_id": "ad_150"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to ad copy",
+     "CTA changed from Download to Learn More"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "LinkedIn feed placement",
+     "delivery dates 2026-01-16",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend $484.32"
+    ],
+    "finding": "arm_01 (ad_24, delivery_552) had 72 unique confirmed downloads at $6.73 each, failed delivery 28/376 = 7.45%, within the 8% limit. arm_02 (ad_150, delivery_553) had 156 at $3.10 each, failed delivery 40/585 = 6.84%, within the limit. Both results are confirmed with no pending settlement. Both arms changed two elements, so the lift is not a single-edit effect.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_24 with original copy and Download CTA",
+     "B: ad_24 with the new opening line 'Find out who owns each API before your next platform review.' and Download CTA"
+    ],
+    "varied": [
+     "opening line only"
+    ],
+    "held_fixed": [
+     "CTA Download",
+     "body copy",
+     "media asset",
+     "scope_146 audience and LinkedIn placement",
+     "offer",
+     "delivery dates",
+     "per-arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Repeat the opening line only if arm B's cost per unique confirmed download is lower than arm A's and failed guide delivery stays at or below 8% in both arms once the outcome and secondary reports settle. Otherwise keep the original copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_244",
+    "detail": "Request: unique confirmed intended guide download, cost per outcome, failed_guide_delivery_rate <= 8%, budget $140, as_of 2026-02-21."
+   },
+   {
+    "source_id": "scope_146",
+    "detail": "Eligible US LinkedIn iOS scope for the platform engineering leads audience; scope cap $140; the only scope where the claim can be repeated."
+   },
+   {
+    "source_id": "scope_147",
+    "detail": "Canada scope, eligible = 0; ad_25 ran here at $2.21 per outcome, but it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ab-test_244",
+    "detail": "Completed comparison of ad_24 (arm_01) and ad_150 (arm_02) in scope_146 on 2026-01-16; both changes are confounded."
+   },
+   {
+    "source_id": "delivery_552",
+    "detail": "ad_24 in scope_146: $484.32 spend, 72 unique confirmed downloads, $6.73 per download, 1,233 clicks."
+   },
+   {
+    "source_id": "delivery_553",
+    "detail": "ad_150 in scope_146: $484.32 spend, 156 unique confirmed downloads, $3.10 per download, 1,560 clicks."
+   },
+   {
+    "source_id": "outcome-report_1160",
+    "detail": "Qualifying count of 72 unique confirmed intended guide downloads for delivery_552 (ad_24), reported 2026-01-19, not pending."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "Qualifying count of 156 unique confirmed intended guide downloads for delivery_553 (ad_150), reported 2026-01-19, not pending."
+   },
+   {
+    "source_id": "secondary-report_642",
+    "detail": "ad_24 failed_guide_delivery_rate 28/376 = 7.45%, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "ad_150 failed_guide_delivery_rate 40/585 = 6.84%, confirmed, passes <= 8%."
+   },
+   {
+    "source_id": "outcome-report_1159",
+    "detail": "ad_24 guide_form_submitted 414, a funnel step only and not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_1161",
+    "detail": "ad_150 guide_form_submitted 690, a funnel step only and not a qualifying count."
+   },
+   {
+    "source_id": "ad_150",
+    "detail": "Creative card: visible button reads Read the guide; ad copy Download; CTA field Learn More."
+   }
+  ],
+  "rationale": "Fund ad_150 in scope_146 at $140. It delivered 156 confirmed unique downloads at $3.10 each, with failed delivery at 6.84%, under the 8% limit. The edit cannot be credited alone: ab-test_244 changed both the opening line and the CTA, so repeat only in eligible scope_146 after a single-edit test."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 562,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2273,
+   "stop_reason": "tool_use",
+   "seconds": 2.58,
+   "request_id": "req_011ChxMkXyd9PBLzQ4jAe3T4",
+   "cost_usd": 0.000649
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4531,
+   "cache_read_input_tokens": 10586,
+   "cache_creation_input_tokens": 4938,
+   "stop_reason": "end_turn",
+   "seconds": 19.35,
+   "request_id": "req_011ChxMkj2Pnge8KeGcn4s61",
+   "cost_usd": 0.002989
+  }
+ ],
+ "seconds": 21.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 585
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 376
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "opening line and CTA (confounded)",
+    "proposed_change": "Do not credit the lift to one edit. Before repeating the pair, test the new opening line alone on ad_24 with the original Download CTA.",
+    "reference": "ad_150 copy opens 'Find out who owns each API before your next platform review.' and its CTA is Learn More; ad_24 copy has no opening line and its CTA is Download.",
+    "reason": "ab-test_244 changed the opening line and the CTA together, so the 2.2x lower cost per unique confirmed download cannot be attributed to either edit alone.",
+    "source_id": "ab-test_244"
+   },
+   {
+    "ad_variant_id": "ad_150",
+    "element": "CTA label versus on-image button",
+    "proposed_change": "Align the CTA field, ad copy and on-image button before the next flight. The copy says Download, the CTA field says Learn More, and the image button reads Read the guide.",
+    "reference": "ad_150 creative card: visible CTA 'Read the guide'; ad copy 'Download'; cta field 'Learn More'.",
+    "reason": "The three CTA labels disagree, so the tested button label is unclear for the repeat test.",
+    "source_id": "ad_150"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to ad copy",
+     "CTA changed from Download to Learn More"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "LinkedIn feed placement",
+     "delivery dates 2026-01-16",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend $484.32"
+    ],
+    "finding": "arm_01 (ad_24, delivery_552) had 72 unique confirmed downloads at $6.73 each, failed delivery 28/376 = 7.45%, within the 8% limit. arm_02 (ad_150, delivery_553) had 156 at $3.10 each, failed delivery 40/585 = 6.84%, within the limit. Both results are confirmed with no pending settlement. Both arms changed two elements, so the lift is not a single-edit effect."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_24 with original copy and Download CTA",
+     "B: ad_24 with the new opening line 'Find out who owns each API before your next platform review.' and Download CTA"
+    ],
+    "varied": [
+     "opening line only"
+    ],
+    "held_fixed": [
+     "CTA Download",
+     "body copy",
+     "media asset",
+     "scope_146 audience and LinkedIn placement",
+     "offer",
+     "delivery dates",
+     "per-arm spend"
+    ],
+    "decision_rule": "Repeat the opening line only if arm B's cost per unique confirmed download is lower than arm A's and failed guide delivery stays at or below 8% in both arms once the outcome and secondary reports settle. Otherwise keep the original copy."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_244",
+    "detail": "$140 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-21."
+   },
+   {
+    "source_id": "scope_146",
+    "detail": "Eligible placement in United States (LinkedIn linkedin_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "scope_147",
+    "detail": "Canada scope, eligible = 0; ad_25 ran here at $2.21 per outcome, but it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ab-test_244",
+    "detail": "Completed comparison of ad_24 (arm_01) and ad_150 (arm_02) in scope_146 on 2026-01-16; both changes are confounded."
+   },
+   {
+    "source_id": "delivery_552",
+    "detail": "ad_24 in scope_146: $484.32 spend, 72 unique confirmed downloads, $6.73 per download, 1,233 clicks."
+   },
+   {
+    "source_id": "delivery_553",
+    "detail": "ad_150 in scope_146: $484.32 spend, 156 unique confirmed downloads, $3.10 per download, 1,560 clicks."
+   },
+   {
+    "source_id": "outcome-report_1160",
+    "detail": "United States ad_24: 72 qualifying outcomes (reported 2026-01-19)."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "United States ad_150: 156 qualifying outcomes (reported 2026-01-19)."
+   },
+   {
+    "source_id": "secondary-report_642",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 28 of 376 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "United States ad_150 failed_guide_delivery_rate: 40 of 585 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1159",
+    "detail": "ad_24 guide_form_submitted 414, a funnel step only and not a qualifying count."
+   },
+   {
+    "source_id": "outcome-report_1161",
+    "detail": "ad_150 guide_form_submitted 690, a funnel step only and not a qualifying count."
+   },
+   {
+    "source_id": "ad_150",
+    "detail": "Creative card: visible button reads Read the guide; ad copy Download; CTA field Learn More."
+   }
+  ],
+  "rationale": "Fund ad_150 in scope_146 at $140. It delivered 156 confirmed unique downloads at $3.10 each, with failed delivery at 6.84%, under the 8% limit. The edit cannot be credited alone: ab-test_244 changed both the opening line and the CTA, so repeat only in eligible scope_146 after a single-edit test."
+ }
+}

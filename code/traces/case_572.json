@@ -1,0 +1,484 @@
+{
+ "case_id": "case_572",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use first sandbox publish walkthrough copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1916,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 2111,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2332"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2333"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4863"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2315"
+   },
+   "result_chars": 1023,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2316"
+   },
+   "result_chars": 1023,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4865"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_1337"
+   },
+   "result_chars": 305,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_131"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_132"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2332"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2333"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4863"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2315"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2316"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4865"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_1337"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1337",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline: ad_131 in scope_1337 gets $120. ad_132 is excluded because its copy lacks the required first-publish walkthrough.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "Ad copy opening line (draft-to-publish walkthrough)",
+    "proposed_change": "Ship the copy as it reads now, with the walkthrough sentence first and the CTA Learn More: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" Keep the image headline \"Cut the bull$pend.\" visible on the image.",
+    "reference": "Ad copy: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"; image text \"Cut the bull$pend.\"",
+    "reason": "This is the only one of the two eligible-scope ads whose copy carries the first sandbox publish walkthrough that placement approval requires. ad_132's copy is \"3M+ views and no conversions?\" with no walkthrough. The creative card's 'supplied copy' differs from the ad record, so confirm the shipped copy matches before approval.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: walkthrough sentence first, then benefit line",
+     "B: benefit line first, then walkthrough sentence"
+    ],
+    "varied": [
+     "Order of the draft-to-publish walkthrough sentence and the high-level benefit line in the ad copy"
+    ],
+    "held_fixed": [
+     "Image and headline \"Cut the bull$pend.\"",
+     "CTA Learn More",
+     "Scope_1337 audience, placement and spend",
+     "Delivery dates",
+     "Walkthrough wording"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to arm B only if cost per verified first sandbox campaign published is lower than arm A and first sandbox publish failure rate stays at or below 10% after both arms settle. Otherwise keep arm A as shipped.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_572",
+    "detail": "Request: verified first sandbox campaign published, cost per outcome, failure rate limit <=10%, budget $120, decision deadline 2026-08-30."
+   },
+   {
+    "source_id": "scope_1337",
+    "detail": "Texas, marketing leads yet to publish first sandbox ad, eligible=1, scope cap $120."
+   },
+   {
+    "source_id": "scope_1338",
+    "detail": "New York scope is ineligible (eligible=0), so it is evidence only and not funded."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Copy opens with the first-publish walkthrough sentence; CTA Learn More; image headline 'Cut the bull$pend.'. Creative card's supplied copy differs from the ad record, so confirm the shipped copy."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Copy is '3M+ views and no conversions?...'; no first-publish walkthrough, so it is not funded under the placement review."
+   },
+   {
+    "source_id": "delivery_2315",
+    "detail": "ad_131 in scope_1337: spend $457.80, 54 qualifying outcomes, cost per outcome $8.48, 306 draft-created denominator."
+   },
+   {
+    "source_id": "delivery_2316",
+    "detail": "ad_132 in scope_1337: spend $457.80, 54 qualifying outcomes, cost per outcome $8.48, 378 draft-created denominator."
+   },
+   {
+    "source_id": "outcome-report_4863",
+    "detail": "ad_131 verified_first_sandbox_campaign_published count 54, confirmed, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_4865",
+    "detail": "ad_132 verified_first_sandbox_campaign_published count 54, confirmed, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_2332",
+    "detail": "ad_131 first_sandbox_publish_failure_rate 24/306 = 7.84%, confirmed, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_2333",
+    "detail": "ad_132 first_sandbox_publish_failure_rate 24/378 = 6.35%, confirmed, passes <=10%."
+   }
+  ],
+  "rationale": "Fund ad_131 at $120, the full scope room. It has $8.48 cost per verified first publish and a 7.84% failure rate, which passes the 10% limit. It is the only tied ad whose copy carries the required walkthrough. Its copy already puts the draft-to-publish step first, and a test will settle the order."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 641,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2167,
+   "stop_reason": "tool_use",
+   "seconds": 3.06,
+   "request_id": "req_011ChxNSkHQyGStQUPdXJPYW",
+   "cost_usd": 0.000675
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 445,
+   "cache_read_input_tokens": 10480,
+   "cache_creation_input_tokens": 2588,
+   "stop_reason": "tool_use",
+   "seconds": 2.53,
+   "request_id": "req_011ChxNSyNhuEZsSCAZ9k39B",
+   "cost_usd": 0.000651
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4003,
+   "cache_read_input_tokens": 13068,
+   "cache_creation_input_tokens": 1709,
+   "stop_reason": "end_turn",
+   "seconds": 16.86,
+   "request_id": "req_011ChxNTABqcXsfJrDd6AUJg",
+   "cost_usd": 0.002346
+  }
+ ],
+ "seconds": 22.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "spend_usd": 457.8,
+    "qualifying_outcomes": 54,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 306
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "spend_usd": 457.8,
+    "qualifying_outcomes": 54,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 378
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "Ad copy opening line (draft-to-publish walkthrough)",
+    "proposed_change": "Ship the copy as it reads now, with the walkthrough sentence first and the CTA Learn More: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" Keep the image headline \"Cut the bull$pend.\" visible on the image.",
+    "reference": "Ad copy: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"; image text \"Cut the bull$pend.\"",
+    "reason": "This is the only one of the two eligible-scope ads whose copy carries the first sandbox publish walkthrough that placement approval requires. ad_132's copy is \"3M+ views and no conversions?\" with no walkthrough. The creative card's 'supplied copy' differs from the ad record, so confirm the shipped copy matches before approval.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: walkthrough sentence first, then benefit line",
+     "B: benefit line first, then walkthrough sentence"
+    ],
+    "varied": [
+     "Order of the draft-to-publish walkthrough sentence and the high-level benefit line in the ad copy"
+    ],
+    "held_fixed": [
+     "Image and headline \"Cut the bull$pend.\"",
+     "CTA Learn More",
+     "Scope_1337 audience, placement and spend",
+     "Delivery dates",
+     "Walkthrough wording"
+    ],
+    "decision_rule": "Switch to arm B only if cost per verified first sandbox campaign published is lower than arm A and first sandbox publish failure rate stays at or below 10% after both arms settle. Otherwise keep arm A as shipped."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_572",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-27."
+   },
+   {
+    "source_id": "scope_1337",
+    "detail": "Eligible placement in Texas (LinkedIn linkedin_feed, macOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1338",
+    "detail": "New York scope is ineligible (eligible=0), so it is evidence only and not funded."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Copy opens with the first-publish walkthrough sentence; CTA Learn More; image headline 'Cut the bull$pend.'. Creative card's supplied copy differs from the ad record, so confirm the shipped copy."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Copy is '3M+ views and no conversions?...'; no first-publish walkthrough, so it is not funded under the placement review."
+   },
+   {
+    "source_id": "delivery_2315",
+    "detail": "ad_131 in scope_1337: spend $457.80, 54 qualifying outcomes, cost per outcome $8.48, 306 draft-created denominator."
+   },
+   {
+    "source_id": "delivery_2316",
+    "detail": "ad_132 in scope_1337: spend $457.80, 54 qualifying outcomes, cost per outcome $8.48, 378 draft-created denominator."
+   },
+   {
+    "source_id": "outcome-report_4863",
+    "detail": "Texas ad_131: 54 qualifying outcomes (reported 2025-11-02)."
+   },
+   {
+    "source_id": "outcome-report_4865",
+    "detail": "Texas ad_132: 54 qualifying outcomes (reported 2025-11-02)."
+   },
+   {
+    "source_id": "secondary-report_2332",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 24 of 306 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2333",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 24 of 378 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_131 at $120, the full scope room. It has $8.48 cost per verified first publish and a 7.84% failure rate, which passes the 10% limit. It is the only tied ad whose copy carries the required walkthrough. Its copy already puts the draft-to-publish step first, and a test will settle the order."
+ }
+}

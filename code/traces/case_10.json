@@ -1,0 +1,615 @@
+{
+ "case_id": "case_10",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_10",
+  "campaign_id": "campaign_09",
+  "question": "A regional buyer can keep the Fold8 creative the same across both bookings if the local evidence supports it. Commit the current budget by market and tell me exactly which placement would still have room if finance released another dollar. Use the approved return cohorts in both markets. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-21",
+  "decision_deadline": "2026-03-24",
+  "budget_usd": 177,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "fold8_switcher_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 16,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "allocation_usd": 103
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_180"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_171"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_324"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_308"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_36"
+   },
+   "result_chars": 274,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_42"
+   },
+   "result_chars": 276,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "77 - (177 - 103)"
+   },
+   "result_chars": 44,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_180"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_171"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_324"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_308"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_36"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_42"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "77 - (177 - 103)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_42",
+    "allocation_usd": 103
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_36",
+    "allocation_usd": 74
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_10",
+    "detail": "Request: retained eligible Fold8 switcher order, cost per outcome, return rate must be at or below 8%, budget $177."
+   },
+   {
+    "source_id": "scope_42",
+    "detail": "California eligible scope, cap $103; ad_41 funded at the full cap."
+   },
+   {
+    "source_id": "scope_36",
+    "detail": "Texas eligible scope, cap $77; ad_41 funded at $74, leaving $3 of room."
+   },
+   {
+    "source_id": "delivery_154",
+    "detail": "ad_41 in California: $64 spend, 14 retained orders, $4.57 per order."
+   },
+   {
+    "source_id": "outcome-report_308",
+    "detail": "ad_41 California qualifying count 14, reported 2026-03-17, no measurement definition, not settling."
+   },
+   {
+    "source_id": "secondary-report_171",
+    "detail": "ad_41 California return rate 1/15 = 6.67%, passes the 8% limit, reported 2026-03-17."
+   },
+   {
+    "source_id": "delivery_162",
+    "detail": "ad_41 in Texas: $64 spend, 13 retained orders, $4.92 per order."
+   },
+   {
+    "source_id": "outcome-report_324",
+    "detail": "ad_41 Texas qualifying count 13, reported 2026-03-17, no measurement definition, not settling."
+   },
+   {
+    "source_id": "secondary-report_180",
+    "detail": "ad_41 Texas return rate 1/14 = 7.14%, passes the 8% limit, reported 2026-03-17."
+   },
+   {
+    "source_id": "secondary-report_183",
+    "detail": "ad_42 Texas return rate 1/8 = 12.5%, fails the limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_179",
+    "detail": "ad_43 Texas return rate 4/21 = 19.05%, fails the limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_181",
+    "detail": "ad_45 Texas return result pending, settles 2026-03-22; not funded today."
+   },
+   {
+    "source_id": "secondary-report_170",
+    "detail": "ad_42 California return rate 4/21 = 19.05%, fails the limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_174",
+    "detail": "ad_45 California return rate 1/7 = 14.29%, fails the limit; not funded."
+   },
+   {
+    "source_id": "secondary-report_172",
+    "detail": "ad_43 California return result pending, settles 2026-03-22; not funded today."
+   }
+  ],
+  "rationale": "Fund ad_41 at $103 in California and $74 in Texas, the only candidates passing the 8% return limit in both markets. Cost per retained order is $4.57 in California and $4.92 in Texas. Texas has $3 of room under its $77 cap and would take the extra dollar; California is full."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1215,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 5992,
+   "stop_reason": "tool_use",
+   "seconds": 6.65,
+   "request_id": "req_011ChxMCf7MHL4n2DG2dcP7q",
+   "cost_usd": 0.00144
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 675,
+   "cache_read_input_tokens": 14305,
+   "cache_creation_input_tokens": 1956,
+   "stop_reason": "tool_use",
+   "seconds": 4.23,
+   "request_id": "req_011ChxMD9eqa5Vu76PmCNiSx",
+   "cost_usd": 0.000725
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1483,
+   "cache_read_input_tokens": 16261,
+   "cache_creation_input_tokens": 701,
+   "stop_reason": "end_turn",
+   "seconds": 6.15,
+   "request_id": "req_011ChxMDTgYdHbGLg7pXf9ZY",
+   "cost_usd": 0.000992
+  }
+ ],
+ "seconds": 17.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "allocation_usd": 103
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 59,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": 12.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_43",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "settles_on": "2026-03-22"
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 15
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 52,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 4,
+     "denominator": 21
+    }
+   },
+   {
+    "ad_variant_id": "ad_43",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 66,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "settles_on": "2026-03-22"
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 7
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_10",
+    "detail": "$177 budget, objective cost_per_outcome, fold8_switcher_return_rate <= 8%, evidence cutoff 2026-03-21."
+   },
+   {
+    "source_id": "scope_42",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $103."
+   },
+   {
+    "source_id": "scope_36",
+    "detail": "Eligible placement in Texas (Facebook facebook_feed, Android). Spend cap $77."
+   },
+   {
+    "source_id": "delivery_154",
+    "detail": "ad_41 in California: $64 spend, 14 retained orders, $4.57 per order."
+   },
+   {
+    "source_id": "outcome-report_308",
+    "detail": "California ad_41: 14 qualifying outcomes (reported 2026-03-17)."
+   },
+   {
+    "source_id": "secondary-report_171",
+    "detail": "California ad_41 fold8_switcher_return_rate: 1 of 15 over 7 days."
+   },
+   {
+    "source_id": "delivery_162",
+    "detail": "ad_41 in Texas: $64 spend, 13 retained orders, $4.92 per order."
+   },
+   {
+    "source_id": "outcome-report_324",
+    "detail": "Texas ad_41: 13 qualifying outcomes (reported 2026-03-17)."
+   },
+   {
+    "source_id": "secondary-report_180",
+    "detail": "Texas ad_41 fold8_switcher_return_rate: 1 of 14 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_183",
+    "detail": "Texas ad_42 fold8_switcher_return_rate: 1 of 8 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_179",
+    "detail": "Texas ad_43 fold8_switcher_return_rate: 4 of 21 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_181",
+    "detail": "Texas ad_45 fold8_switcher_return_rate: pending until 2026-03-22."
+   },
+   {
+    "source_id": "secondary-report_170",
+    "detail": "California ad_42 fold8_switcher_return_rate: 4 of 21 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_174",
+    "detail": "California ad_45 fold8_switcher_return_rate: 1 of 7 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_172",
+    "detail": "California ad_43 fold8_switcher_return_rate: pending until 2026-03-22."
+   },
+   {
+    "source_id": "outcome-report_328",
+    "detail": "Texas ad_42: 7 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "outcome-report_322",
+    "detail": "Texas ad_43: 17 qualifying outcomes (reported 2026-03-17)."
+   },
+   {
+    "source_id": "outcome-report_326",
+    "detail": "Texas ad_45: 9 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "outcome-report_306",
+    "detail": "California ad_42: 17 qualifying outcomes (reported 2026-03-16)."
+   },
+   {
+    "source_id": "outcome-report_310",
+    "detail": "California ad_43: 9 qualifying outcomes (reported 2026-03-17)."
+   },
+   {
+    "source_id": "outcome-report_312",
+    "detail": "California ad_45: 6 qualifying outcomes (reported 2026-03-16)."
+   }
+  ],
+  "rationale": "Fund ad_41 at $103 in California and $74 in Texas, the only candidates passing the 8% return limit in both markets. Cost per retained order is $4.57 in California and $4.92 in Texas. Texas has $3 of room under its $77 cap and would take the extra dollar; California is full."
+ }
+}

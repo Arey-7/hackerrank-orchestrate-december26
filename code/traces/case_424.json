@@ -1,0 +1,420 @@
+{
+ "case_id": "case_424",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_424"
+   },
+   "result_chars": 3753,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1866,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1806,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_424"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_157"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_46"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope_id": "scope_165",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_157",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep 'Start here if you are planning AI factory infrastructure.' as the first line of ad_157 in scope_165. Do not copy it to scope_166, which is ineligible for this case.",
+    "reference": "Opening line: 'Start here if you are planning AI factory infrastructure.' (ad_157 copy; the image and CTA are unchanged from ad_46)",
+    "reason": "In the completed Northeast test, this opener was the only changed element. It produced 108 qualifying downloads against 52 at the same spend, with cost per outcome of $5.04 against $10.47, and both arms met the 8% failed-delivery limit.",
+    "source_id": "ab-test_424"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_424",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the existing ad copy (arm_01 control: 'Planning an AI factory?...'; arm_02 treatment: 'Start here if you are planning AI factory infrastructure.')"
+    ],
+    "held_fixed": [
+     "Audience (Northeast, infrastructure leads planning their first AI factory build)",
+     "Facebook feed placement",
+     "Delivery date 2026-03-28",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Learn more'",
+     "Arm spend $544.24"
+    ],
+    "finding": "Control arm_01 (delivery_581, ad_46): 52 qualifying downloads, $10.47 per download, failed-delivery rate 24/336 = 7.14%, meets the 8% limit. Treatment arm_02 (delivery_582, ad_157): 108 qualifying downloads, $5.04 per download, failed-delivery rate 28/396 = 7.07%, meets the limit. Neither arm had pending results. The opener is the only isolated change. The claim holds for this one Northeast delivery per arm. Guide_form_submitted funnel counts barely moved (435 vs 470), so the qualifying-count gain is larger than the funnel gain and should be verified before scaling.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_424",
+    "detail": "Completed test in Northeast scope_165. arm_01 control is ad_46 and arm_02 treatment is ad_157. Only the opening line of the copy changed."
+   },
+   {
+    "source_id": "delivery_581",
+    "detail": "ad_46 in scope_165, spend $544.24, 52 qualifying outcomes, cost per outcome $10.47."
+   },
+   {
+    "source_id": "delivery_582",
+    "detail": "ad_157 in scope_165, spend $544.24, 108 qualifying outcomes, cost per outcome $5.04."
+   },
+   {
+    "source_id": "outcome-report_1218",
+    "detail": "Qualifying count of 52 for ad_46 / delivery_581, reported 2026-03-31. The measurement definition is null, so the record does not confirm the uniqueness or confirmation rule."
+   },
+   {
+    "source_id": "outcome-report_1220",
+    "detail": "Qualifying count of 108 for ad_157 / delivery_582, reported 2026-03-31. The measurement definition is null, so the record does not confirm the uniqueness or confirmation rule."
+   },
+   {
+    "source_id": "secondary-report_672",
+    "detail": "ad_46 failed guide delivery 24/336 = 7.14%, reported 2026-04-07, settled, meets the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_673",
+    "detail": "ad_157 failed guide delivery 28/396 = 7.07%, reported 2026-04-07, settled, meets the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1217",
+    "detail": "Funnel guide_form_submitted count of 435 for the ad_46 control, not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1219",
+    "detail": "Funnel guide_form_submitted count of 470 for the ad_157 treatment, not a qualifying outcome."
+   },
+   {
+    "source_id": "scope_165",
+    "detail": "Northeast, Facebook feed, eligible, scope cap $120. Only eligible scope for this case, and the basis of the $120 allocation to ad_157."
+   },
+   {
+    "source_id": "scope_166",
+    "detail": "West Coast, ineligible for this case. The ad_47 result there is evidence only and cannot be funded, so the edit cannot be repeated there under this request."
+   },
+   {
+    "source_id": "ad_157",
+    "detail": "Treatment ad with the opening line. Image and CTA match ad_46. Passes the limit at 7.07% and is funded at $120."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Control ad without the opening line. Passes the limit at 7.14% but costs $10.47 per download, so it is not funded."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Different image and copy in ineligible scope_166. Evidence only."
+   },
+   {
+    "source_id": "case_424",
+    "detail": "Request as_of 2026-08-22, budget $120, cost per outcome objective, secondary failed_guide_delivery_rate <= 8%."
+   }
+  ],
+  "rationale": "Fund ad_157 in Northeast at $120, the full budget and scope cap. The completed test credits only the opening line, which raised qualifying downloads from 52 to 108 at equal spend, cutting cost per download from $10.47 to $5.04. Both arms pass the 8% failed-delivery limit, and the West Coast scope is ineligible, so the edit cannot be repeated there."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 405,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2230,
+   "stop_reason": "tool_use",
+   "seconds": 2.41,
+   "request_id": "req_011ChxN9SA2TMtT452UABBvo",
+   "cost_usd": 0.000565
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4255,
+   "cache_read_input_tokens": 10543,
+   "cache_creation_input_tokens": 3481,
+   "stop_reason": "end_turn",
+   "seconds": 17.79,
+   "request_id": "req_011ChxN9cTPoGHomFdVev1UH",
+   "cost_usd": 0.002668
+  }
+ ],
+ "seconds": 20.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "spend_usd": 544.24,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 396
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "spend_usd": 544.24,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 336
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_157",
+    "element": "opening line of ad copy",
+    "proposed_change": "Keep 'Start here if you are planning AI factory infrastructure.' as the first line of ad_157 in scope_165. Do not copy it to scope_166, which is ineligible for this case.",
+    "reference": "Opening line: 'Start here if you are planning AI factory infrastructure.' (ad_157 copy; the image and CTA are unchanged from ad_46)",
+    "reason": "In the completed Northeast test, this opener was the only changed element. It produced 108 qualifying downloads against 52 at the same spend, with cost per outcome of $5.04 against $10.47, and both arms met the 8% failed-delivery limit.",
+    "source_id": "ab-test_424"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_424",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the existing ad copy (arm_01 control: 'Planning an AI factory?...'; arm_02 treatment: 'Start here if you are planning AI factory infrastructure.')"
+    ],
+    "held_fixed": [
+     "Audience (Northeast, infrastructure leads planning their first AI factory build)",
+     "Facebook feed placement",
+     "Delivery date 2026-03-28",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Learn more'",
+     "Arm spend $544.24"
+    ],
+    "finding": "Control arm_01 (delivery_581, ad_46): 52 qualifying downloads, $10.47 per download, failed-delivery rate 24/336 = 7.14%, meets the 8% limit. Treatment arm_02 (delivery_582, ad_157): 108 qualifying downloads, $5.04 per download, failed-delivery rate 28/396 = 7.07%, meets the limit. Neither arm had pending results. The opener is the only isolated change. The claim holds for this one Northeast delivery per arm. Guide_form_submitted funnel counts barely moved (435 vs 470), so the qualifying-count gain is larger than the funnel gain and should be verified before scaling."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_424",
+    "detail": "Completed test in Northeast scope_165. arm_01 control is ad_46 and arm_02 treatment is ad_157. Only the opening line of the copy changed."
+   },
+   {
+    "source_id": "delivery_581",
+    "detail": "ad_46 in scope_165, spend $544.24, 52 qualifying outcomes, cost per outcome $10.47."
+   },
+   {
+    "source_id": "delivery_582",
+    "detail": "ad_157 in scope_165, spend $544.24, 108 qualifying outcomes, cost per outcome $5.04."
+   },
+   {
+    "source_id": "outcome-report_1218",
+    "detail": "Northeast ad_46: 52 qualifying outcomes (reported 2026-03-31)."
+   },
+   {
+    "source_id": "outcome-report_1220",
+    "detail": "Northeast ad_157: 108 qualifying outcomes (reported 2026-03-31)."
+   },
+   {
+    "source_id": "secondary-report_672",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 24 of 336 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_673",
+    "detail": "Northeast ad_157 failed_guide_delivery_rate: 28 of 396 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1217",
+    "detail": "Funnel guide_form_submitted count of 435 for the ad_46 control, not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1219",
+    "detail": "Funnel guide_form_submitted count of 470 for the ad_157 treatment, not a qualifying outcome."
+   },
+   {
+    "source_id": "scope_165",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_166",
+    "detail": "West Coast, ineligible for this case. The ad_47 result there is evidence only and cannot be funded, so the edit cannot be repeated there under this request."
+   },
+   {
+    "source_id": "ad_157",
+    "detail": "Treatment ad with the opening line. Image and CTA match ad_46. Passes the limit at 7.07% and is funded at $120."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Control ad without the opening line. Passes the limit at 7.14% but costs $10.47 per download, so it is not funded."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Different image and copy in ineligible scope_166. Evidence only."
+   },
+   {
+    "source_id": "case_424",
+    "detail": "$120 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-22."
+   }
+  ],
+  "rationale": "Fund ad_157 in Northeast at $120, the full budget and scope cap. The completed test credits only the opening line, which raised qualifying downloads from 52 to 108 at equal spend, cutting cost per download from $10.47 to $5.04. Both arms pass the 8% failed-delivery limit, and the West Coast scope is ineligible, so the edit cannot be repeated there."
+ }
+}

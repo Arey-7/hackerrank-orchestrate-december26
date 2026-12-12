@@ -1,0 +1,364 @@
+{
+ "case_id": "case_607",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_607",
+  "campaign_id": "campaign_08",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2356 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-08",
+  "decision_deadline": "2026-11-12",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 701,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1367"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2356"
+   },
+   "result_chars": 767,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2365"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4941"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2353"
+   },
+   "result_chars": 1121,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result_chars": 1710,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2356"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2365"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4941"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2353"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_37"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_1367",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "image and copy alignment",
+    "proposed_change": "Before scaling beyond the current $155, make a matched version of ad_37 whose still shows an Android phone (or whose copy names the iPhone being traded in) so the visual and the 'trading in your Android phone' line agree for the iOS iPhone-shopper audience in scope_1367.",
+    "reference": "Creative card: the still shows two black iPhone models on a white background, while the supplied copy reads 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+    "reason": "The image and copy describe different devices. The current version has confirmed results, so keep it funded now and test the fix separately before changing the live ad.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2356",
+    "detail": "Reference extract is ad_37 in scope_1366, which is ineligible. It has spend $852.94, 99,495 impressions and 2,189 clicks, but qualifying_outcome is null and secondary is null. Its funnel stops at landing sessions (outcome-report_4948: 11,583) and engaged sessions (outcome-report_4947: 308). It cannot serve as a cost-per-estimate benchmark."
+   },
+   {
+    "source_id": "scope_1366",
+    "detail": "Ineligible California iOS scope containing delivery_2356. It is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_2353",
+    "detail": "ad_37 in eligible scope_1367: spend $903.21, qualifying outcomes 165 (outcome-report_4941, confirmed), cost per outcome $5.47, trade_in_estimate_started 407 (outcome-report_4940)."
+   },
+   {
+    "source_id": "outcome-report_4941",
+    "detail": "first_completed_eligible_trade_in_estimate count 165 for delivery_2353, reported 2026-10-31, settles_on null, measurement_definition null."
+   },
+   {
+    "source_id": "secondary-report_2365",
+    "detail": "invalid_estimate_rate for delivery_2353 (ad_37): 22/407 = 5.41%, 3-day window, reported 2026-11-01, settles_on null. Passes the <=8% limit."
+   },
+   {
+    "source_id": "delivery_2354",
+    "detail": "ad_38 in eligible scope_1367: spend $903.21, qualifying outcomes 121 (outcome-report_4943, confirmed), cost per outcome $7.46, invalid_estimate_rate 33/561 = 5.88% (secondary-report_2366), which passes the limit."
+   },
+   {
+    "source_id": "scope_1367",
+    "detail": "Eligible California iOS scope with max_spend_usd $155, which is the scope cap used for the allocation."
+   },
+   {
+    "source_id": "delivery_2355",
+    "detail": "ad_38 in ineligible scope_1368 (New York, Android). Confirmed 275 outcomes at $3.87 each, but evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "Creative card: iPhone product still on white background, with copy about trading in an Android phone. The image and the copy describe different devices."
+   },
+   {
+    "source_id": "case_607",
+    "detail": "Request: $155 budget, cost_per_outcome objective, invalid_estimate_rate <= 8%, as_of 2026-11-08."
+   }
+  ],
+  "rationale": "delivery_2356 is not a usable benchmark: it sits in ineligible scope_1366 and has no confirmed completed-estimate count. Fund ad_37 in scope_1367 for the full $155, the cheapest passing estimate at $5.47 each (vs $7.46 for ad_38) with a 5.41% invalid rate under the 8% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 808,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2364,
+   "stop_reason": "tool_use",
+   "seconds": 3.86,
+   "request_id": "req_011ChxNXNdZDe6xfQNdYJkmv",
+   "cost_usd": 0.000783
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2896,
+   "cache_read_input_tokens": 10677,
+   "cache_creation_input_tokens": 2579,
+   "stop_reason": "end_turn",
+   "seconds": 13.44,
+   "request_id": "req_011ChxNXf8EqkuozqMXnj4oo",
+   "cost_usd": 0.001877
+  }
+ ],
+ "seconds": 17.3,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1367"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1367"
+    },
+    "spend_usd": 903.21,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 407
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1367"
+    },
+    "spend_usd": 903.21,
+    "qualifying_outcomes": 121,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 561
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "image and copy alignment",
+    "proposed_change": "Before scaling beyond the current $155, make a matched version of ad_37 whose still shows an Android phone (or whose copy names the iPhone being traded in) so the visual and the 'trading in your Android phone' line agree for the iOS iPhone-shopper audience in scope_1367.",
+    "reference": "Creative card: the still shows two black iPhone models on a white background, while the supplied copy reads 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+    "reason": "The image and copy describe different devices. The current version has confirmed results, so keep it funded now and test the fix separately before changing the live ad.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2356",
+    "detail": "Reference extract is ad_37 in scope_1366, which is ineligible. It has spend $852.94, 99,495 impressions and 2,189 clicks, but qualifying_outcome is null and secondary is null. Its funnel stops at landing sessions (outcome-report_4948: 11,583) and engaged sessions (outcome-report_4947: 308). It cannot serve as a cost-per-estimate benchmark."
+   },
+   {
+    "source_id": "scope_1366",
+    "detail": "Ineligible California iOS scope containing delivery_2356. It is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "delivery_2353",
+    "detail": "ad_37 in eligible scope_1367: spend $903.21, qualifying outcomes 165 (outcome-report_4941, confirmed), cost per outcome $5.47, trade_in_estimate_started 407 (outcome-report_4940)."
+   },
+   {
+    "source_id": "outcome-report_4941",
+    "detail": "California ad_37: 165 qualifying outcomes (reported 2026-10-31)."
+   },
+   {
+    "source_id": "secondary-report_2365",
+    "detail": "California ad_37 invalid_estimate_rate: 22 of 407 over 3 days."
+   },
+   {
+    "source_id": "delivery_2354",
+    "detail": "ad_38 in eligible scope_1367: spend $903.21, qualifying outcomes 121 (outcome-report_4943, confirmed), cost per outcome $7.46, invalid_estimate_rate 33/561 = 5.88% (secondary-report_2366), which passes the limit."
+   },
+   {
+    "source_id": "scope_1367",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2355",
+    "detail": "ad_38 in ineligible scope_1368 (New York, Android). Confirmed 275 outcomes at $3.87 each, but evidence only and cannot be funded."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "Creative card: iPhone product still on white background, with copy about trading in an Android phone. The image and the copy describe different devices."
+   },
+   {
+    "source_id": "case_607",
+    "detail": "$155 budget, objective cost_per_outcome, invalid_estimate_rate <= 8%, evidence cutoff 2026-11-08."
+   },
+   {
+    "source_id": "outcome-report_4943",
+    "detail": "California ad_38: 121 qualifying outcomes (reported 2026-10-31)."
+   },
+   {
+    "source_id": "secondary-report_2366",
+    "detail": "California ad_38 invalid_estimate_rate: 33 of 561 over 3 days."
+   }
+  ],
+  "rationale": "delivery_2356 is not a usable benchmark: it sits in ineligible scope_1366 and has no confirmed completed-estimate count. Fund ad_37 in scope_1367 for the full $155, the cheapest passing estimate at $5.47 each (vs $7.46 for ad_38) with a 5.41% invalid rate under the 8% limit."
+ }
+}

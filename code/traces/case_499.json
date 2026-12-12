@@ -1,0 +1,412 @@
+{
+ "case_id": "case_499",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 749,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_970"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1861"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3765"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1862"
+   },
+   "result_chars": 199,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3767"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1792"
+   },
+   "result_chars": 1026,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1793"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 5833,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 5294,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1861"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3765"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1862"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3767"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1792"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1793"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_42"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_970",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_499",
+    "detail": "Request: retained eligible Fold8 switcher orders, budget $160, cost_per_outcome objective, eligible_fold8_return_rate <= 10%, decision deadline 2026-03-28."
+   },
+   {
+    "source_id": "ad-limit_393",
+    "detail": "ad_41 in scope_970: $160 limit, effective 2026-03-24, in effect at as_of. Its availability is local and cannot be transferred. This is the cap used for the allocation."
+   },
+   {
+    "source_id": "ad-limit_392",
+    "detail": "ad_41 in scope_970: superseded $160 provisional limit, effective 2026-03-19. Not the binding cap."
+   },
+   {
+    "source_id": "ad-limit_394",
+    "detail": "ad_41 in scope_970: $160 limit reported 2026-03-25 and effective 2026-03-29, not in effect at as_of and after the 2026-03-28 deadline. It cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_395",
+    "detail": "ad_42 in scope_971: $80 backup limit in effect at as_of. Not used because the $160 budget is fully covered by ad_41."
+   },
+   {
+    "source_id": "scope_970",
+    "detail": "California Instagram feed, iOS, eligible, scope cap $160."
+   },
+   {
+    "source_id": "scope_971",
+    "detail": "Texas Instagram feed, Android, eligible, no scope cap listed, ad_42 cap $80. Ranked second."
+   },
+   {
+    "source_id": "delivery_1792",
+    "detail": "ad_41 in scope_970: spend $1,212.64, 273 qualifying outcomes, cost per outcome $4.44, featured Fold8 orders placed 819."
+   },
+   {
+    "source_id": "outcome-report_3765",
+    "detail": "ad_41 in scope_970: retained eligible Fold8 switcher order count 273, reported 2026-02-20, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1861",
+    "detail": "ad_41 in scope_970: eligible Fold8 return rate 65/819 = 7.94%, 7-day window, reported 2026-02-23, passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_1793",
+    "detail": "ad_42 in scope_971: spend $1,212.64, 195 qualifying outcomes, cost per outcome $6.22, featured Fold8 orders placed 533. Passes the limit but costs more per outcome."
+   },
+   {
+    "source_id": "outcome-report_3767",
+    "detail": "ad_42 in scope_971: retained eligible Fold8 switcher order count 195, reported 2026-02-20, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1862",
+    "detail": "ad_42 in scope_971: eligible Fold8 return rate 26/533 = 4.88%, reported 2026-02-20, passes the limit."
+   },
+   {
+    "source_id": "outcome-report_3764",
+    "detail": "Funnel count of 819 featured Fold8 orders placed for delivery_1792, used as the return-rate denominator."
+   }
+  ],
+  "rationale": "Fund ad_41 at $160 in scope_970, the baseline. It has the lowest cost per retained order at $4.44 (273 outcomes on $1,212.64), versus $6.22 for ad_42, and its 7.94% return rate (65/819) passes the 10% limit. Ad-limit_394 takes effect Mar 29, after the Mar 28 deadline, so it cannot change this booking; the full $160 is allocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1054,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2321,
+   "stop_reason": "tool_use",
+   "seconds": 5.45,
+   "request_id": "req_011ChxNK1rZRiJ5mET5da28m",
+   "cost_usd": 0.000901
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2970,
+   "cache_read_input_tokens": 10634,
+   "cache_creation_input_tokens": 7035,
+   "stop_reason": "end_turn",
+   "seconds": 12.07,
+   "request_id": "req_011ChxNKR7nmPu4s3ZvF9UvK",
+   "cost_usd": 0.002471
+  }
+ ],
+ "seconds": 17.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_970"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_970"
+    },
+    "spend_usd": 1212.64,
+    "qualifying_outcomes": 273,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 819
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_971"
+    },
+    "spend_usd": 1212.64,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 533
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_499",
+    "detail": "$160 budget, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-25."
+   },
+   {
+    "source_id": "ad-limit_393",
+    "detail": "ad_41 in California capped at $160. Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_392",
+    "detail": "ad_41 in scope_970: superseded $160 provisional limit, effective 2026-03-19. Not the binding cap."
+   },
+   {
+    "source_id": "ad-limit_394",
+    "detail": "ad_41 in scope_970: $160 limit reported 2026-03-25 and effective 2026-03-29, not in effect at as_of and after the 2026-03-28 deadline. It cannot change today's booking."
+   },
+   {
+    "source_id": "ad-limit_395",
+    "detail": "ad_42 in Texas capped at $80. Approved local backup capacity."
+   },
+   {
+    "source_id": "scope_970",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_971",
+    "detail": "Eligible placement in Texas (Instagram instagram_feed, Android)."
+   },
+   {
+    "source_id": "delivery_1792",
+    "detail": "ad_41 in scope_970: spend $1,212.64, 273 qualifying outcomes, cost per outcome $4.44, featured Fold8 orders placed 819."
+   },
+   {
+    "source_id": "outcome-report_3765",
+    "detail": "California ad_41: 273 qualifying outcomes (reported 2026-02-20)."
+   },
+   {
+    "source_id": "secondary-report_1861",
+    "detail": "California ad_41 eligible_fold8_return_rate: 65 of 819 over 7 days."
+   },
+   {
+    "source_id": "delivery_1793",
+    "detail": "ad_42 in scope_971: spend $1,212.64, 195 qualifying outcomes, cost per outcome $6.22, featured Fold8 orders placed 533. Passes the limit but costs more per outcome."
+   },
+   {
+    "source_id": "outcome-report_3767",
+    "detail": "Texas ad_42: 195 qualifying outcomes (reported 2026-02-20)."
+   },
+   {
+    "source_id": "secondary-report_1862",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 26 of 533 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3764",
+    "detail": "Funnel count of 819 featured Fold8 orders placed for delivery_1792, used as the return-rate denominator."
+   }
+  ],
+  "rationale": "Fund ad_41 at $160 in scope_970, the baseline. It has the lowest cost per retained order at $4.44 (273 outcomes on $1,212.64), versus $6.22 for ad_42, and its 7.94% return rate (65/819) passes the 10% limit. Ad-limit_394 takes effect Mar 29, after the Mar 28 deadline, so it cannot change this booking; the full $160 is allocated."
+ }
+}

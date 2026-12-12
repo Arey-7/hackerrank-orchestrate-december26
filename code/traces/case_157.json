@@ -1,0 +1,467 @@
+{
+ "case_id": "case_157",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-16",
+  "decision_deadline": "2026-10-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 2109,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1478,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result_chars": 1457,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1142"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1141",
+      "ad_id": "ad_97"
+     }
+    ],
+    "budget_usd": 130,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 283,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_97"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_98"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_99"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1142"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1141",
+        "ad_id": "ad_97"
+       }
+      ],
+      "budget_usd": 130,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_1141",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides the baseline: ad_97 is excluded because its shipped image has no app or phone browsing visual, so ad_98 takes the full $130 in scope_1141.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "ad copy and visual for placement approval",
+    "proposed_change": "Ship ad_98 unchanged: keep the copy 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' and the image of the woman holding a smartphone.",
+    "reference": "ad_98 copy: 'Open the app to browse what's available and place your first app order.' Image: woman in black-and-white PUMA track jacket holding a black smartphone.",
+    "reason": "It is the only eligible ad whose wording names browsing and the first app order and whose visual shows a phone. ad_97's image shows two models in a room with no phone or app screen.",
+    "source_id": "delivery_2045"
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "visual",
+    "proposed_change": "Do not ship ad_97 for placement review unless its image is replaced with a phone or app-browsing shot.",
+    "reference": "ad_97 image: two models in a beige room with a boombox and fan; no phone or app screen visible.",
+    "reason": "The placement requires first-order browsing wording and visual together. ad_97 has the wording in its copy but not the visual.",
+    "source_id": "delivery_2044"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_98 with current copy and phone image",
+     "B: ad_98 with the first-order cue moved into the opening line of the copy"
+    ],
+    "varied": [
+     "position of the first-order cue in the copy"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA 'Install Now'",
+     "scope_1141 audience, placement and device",
+     "offer",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per fulfilled first app order is lower and seven-day uninstall rate stays at or below 10% once both arms settle. Keep A if the result is unclear or the uninstall limit fails.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "No test prices or settlement dates were given. The deadline is 2026-10-20, and a test cannot be read before then, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_157",
+    "detail": "Request: budget $130, cost per fulfilled first app order, seven-day uninstall rate at or below 10%, decision deadline 2026-10-20."
+   },
+   {
+    "source_id": "scope_1141",
+    "detail": "Colorado Instagram feed iOS scope, eligible, cap $130; the only eligible scope with a passing candidate."
+   },
+   {
+    "source_id": "scope_1142",
+    "detail": "Texas Android scope, ineligible; ad_99 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2045",
+    "detail": "ad_98 in scope_1141: spend $513.18, 114 confirmed fulfilled first orders at $4.50 each, 24/342 uninstalls (7.02%), passes the limit."
+   },
+   {
+    "source_id": "outcome-report_4297",
+    "detail": "Confirmed qualifying count of 114 for ad_98 in scope_1141."
+   },
+   {
+    "source_id": "secondary-report_2102",
+    "detail": "Confirmed 7-day uninstall count 24/342 (7.02%) for ad_98 in scope_1141."
+   },
+   {
+    "source_id": "delivery_2044",
+    "detail": "ad_97 in scope_1141: spend $513.18, 114 confirmed outcomes at $4.50 each, 24/324 uninstalls (7.41%), passes the limit, but the image lacks a browsing visual."
+   },
+   {
+    "source_id": "outcome-report_4295",
+    "detail": "Confirmed qualifying count of 114 for ad_97 in scope_1141."
+   },
+   {
+    "source_id": "secondary-report_2101",
+    "detail": "Confirmed 7-day uninstall count 24/324 (7.41%) for ad_97 in scope_1141."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy names browsing and the first app order; the image shows a phone in hand."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Copy names the first order, but the image shows two models in a room with no app or phone visual."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Copy lacks first-order wording and sits in the ineligible scope, so it is excluded."
+   }
+  ],
+  "rationale": "Fund ad_98 at $130 in Colorado. It ties ad_97 at $4.50 per fulfilled first order and passes the 10% uninstall limit at 7.02%. Only ad_98 meets the placement wording and phone visual requirement. Moving the cue earlier is untested and cannot change today's booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 684,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2124,
+   "stop_reason": "tool_use",
+   "seconds": 2.98,
+   "request_id": "req_011ChxMa9ie7KpxJznXetL2F",
+   "cost_usd": 0.000691
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 959,
+   "cache_read_input_tokens": 10437,
+   "cache_creation_input_tokens": 2693,
+   "stop_reason": "tool_use",
+   "seconds": 4.49,
+   "request_id": "req_011ChxMaNU6Y7p5BvWrgZUHv",
+   "cost_usd": 0.000921
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2241,
+   "cache_read_input_tokens": 13130,
+   "cache_creation_input_tokens": 1110,
+   "stop_reason": "end_turn",
+   "seconds": 9.62,
+   "request_id": "req_011ChxMaheWgP1TzRJMmaDue",
+   "cost_usd": 0.001391
+  }
+ ],
+ "seconds": 17.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 324
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 342
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "ad copy and visual for placement approval",
+    "proposed_change": "Ship ad_98 unchanged: keep the copy 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' and the image of the woman holding a smartphone.",
+    "reference": "ad_98 copy: 'Open the app to browse what's available and place your first app order.' Image: woman in black-and-white PUMA track jacket holding a black smartphone.",
+    "reason": "It is the only eligible ad whose wording names browsing and the first app order and whose visual shows a phone. ad_97's image shows two models in a room with no phone or app screen.",
+    "source_id": "delivery_2045"
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "visual",
+    "proposed_change": "Do not ship ad_97 for placement review unless its image is replaced with a phone or app-browsing shot.",
+    "reference": "ad_97 image: two models in a beige room with a boombox and fan; no phone or app screen visible.",
+    "reason": "The placement requires first-order browsing wording and visual together. ad_97 has the wording in its copy but not the visual.",
+    "source_id": "delivery_2044"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_98 with current copy and phone image",
+     "B: ad_98 with the first-order cue moved into the opening line of the copy"
+    ],
+    "varied": [
+     "position of the first-order cue in the copy"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA 'Install Now'",
+     "scope_1141 audience, placement and device",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per fulfilled first app order is lower and seven-day uninstall rate stays at or below 10% once both arms settle. Keep A if the result is unclear or the uninstall limit fails.",
+    "timing_note": "No test prices or settlement dates were given. The deadline is 2026-10-20, and a test cannot be read before then, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_157",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-16."
+   },
+   {
+    "source_id": "scope_1141",
+    "detail": "Eligible placement in Colorado (Instagram instagram_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "scope_1142",
+    "detail": "Texas Android scope, ineligible; ad_99 there is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2045",
+    "detail": "ad_98 in scope_1141: spend $513.18, 114 confirmed fulfilled first orders at $4.50 each, 24/342 uninstalls (7.02%), passes the limit."
+   },
+   {
+    "source_id": "outcome-report_4297",
+    "detail": "Colorado ad_98: 114 qualifying outcomes (reported 2026-10-07)."
+   },
+   {
+    "source_id": "secondary-report_2102",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 24 of 342 over 7 days."
+   },
+   {
+    "source_id": "delivery_2044",
+    "detail": "ad_97 in scope_1141: spend $513.18, 114 confirmed outcomes at $4.50 each, 24/324 uninstalls (7.41%), passes the limit, but the image lacks a browsing visual."
+   },
+   {
+    "source_id": "outcome-report_4295",
+    "detail": "Colorado ad_97: 114 qualifying outcomes (reported 2026-10-07)."
+   },
+   {
+    "source_id": "secondary-report_2101",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 24 of 324 over 7 days."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy names browsing and the first app order; the image shows a phone in hand."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Copy names the first order, but the image shows two models in a room with no app or phone visual."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Copy lacks first-order wording and sits in the ineligible scope, so it is excluded."
+   }
+  ],
+  "rationale": "Fund ad_98 at $130 in Colorado. It ties ad_97 at $4.50 per fulfilled first order and passes the 10% uninstall limit at 7.02%. Only ad_98 meets the placement wording and phone visual requirement. Moving the cue earlier is untested and cannot change today's booking."
+ }
+}

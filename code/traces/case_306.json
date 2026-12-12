@@ -1,0 +1,306 @@
+{
+ "case_id": "case_306",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_306",
+  "campaign_id": "campaign_14",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2172 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-19",
+  "decision_deadline": "2026-09-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 667,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2172"
+   },
+   "result_chars": 640,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2172"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1232",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2172",
+    "detail": "Reference extract for ad_63 in ineligible scope_1231: spend $1220.52, 4900 outbound clicks, no qualifying outcome (null) and no secondary result. Its only report is an outbound-click funnel count, so it cannot benchmark eligible first app opens."
+   },
+   {
+    "source_id": "outcome-report_4562",
+    "detail": "Funnel report for delivery_2172 showing outbound_click count 4900; a funnel step, not the qualifying first app open."
+   },
+   {
+    "source_id": "scope_1231",
+    "detail": "Ineligible scope (eligible = 0, no scope cap). Its results are evidence only."
+   },
+   {
+    "source_id": "scope_1232",
+    "detail": "Eligible scope, scope cap $140, the only funded scope in this case."
+   },
+   {
+    "source_id": "delivery_2169",
+    "detail": "ad_63 in scope_1232: spend $1292.20, 266 confirmed qualifying outcomes, primary value $4.86 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4556",
+    "detail": "Confirmed qualifying outcome count of 266 for ad_63 in scope_1232."
+   },
+   {
+    "source_id": "secondary-report_2209",
+    "detail": "ad_63 in scope_1232: 14/546 install eligibility rejections = 2.56%, confirmed and within the <= 5% limit."
+   },
+   {
+    "source_id": "delivery_2170",
+    "detail": "ad_64 in scope_1232: spend $1292.20, 210 confirmed qualifying outcomes, primary value $6.15 per outcome, passes the limit at 14/672 = 2.08%."
+   },
+   {
+    "source_id": "outcome-report_4558",
+    "detail": "Confirmed qualifying outcome count of 210 for ad_64 in scope_1232."
+   },
+   {
+    "source_id": "secondary-report_2210",
+    "detail": "ad_64 in scope_1232: 14/672 rejections = 2.08%, confirmed, within limit."
+   },
+   {
+    "source_id": "delivery_2171",
+    "detail": "ad_64 in ineligible scope_1233: 406 confirmed outcomes at $3.75, rejection 56/1946 = 2.88%. Not fundable because the scope is ineligible."
+   },
+   {
+    "source_id": "scope_1233",
+    "detail": "Ineligible scope (eligible = 0). Evidence only."
+   },
+   {
+    "source_id": "case_306",
+    "detail": "Request: budget $140, cost per eligible attributed first app open, install eligibility rejection rate <= 5%."
+   }
+  ],
+  "rationale": "The delivery_2172 extract is not a usable benchmark: it sits in ineligible scope_1231 and has no qualifying outcome, only 4900 outbound clicks. Fund ad_63 in eligible scope_1232 with the full $140 scope cap: $4.86 per outcome from 266 outcomes, versus $6.15 for ad_64, and 2.56% rejections within the 5% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 439,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2334,
+   "stop_reason": "tool_use",
+   "seconds": 2.55,
+   "request_id": "req_011ChxMsjjkCUtjiWySdctGG",
+   "cost_usd": 0.000595
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1478,
+   "cache_read_input_tokens": 10647,
+   "cache_creation_input_tokens": 727,
+   "stop_reason": "end_turn",
+   "seconds": 6.29,
+   "request_id": "req_011ChxMsvm2WP6ZER2xWkY1d",
+   "cost_usd": 0.000937
+  }
+ ],
+ "seconds": 8.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "spend_usd": 1292.2,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 546
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "spend_usd": 1292.2,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 672
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2172",
+    "detail": "Reference extract for ad_63 in ineligible scope_1231: spend $1220.52, 4900 outbound clicks, no qualifying outcome (null) and no secondary result. Its only report is an outbound-click funnel count, so it cannot benchmark eligible first app opens."
+   },
+   {
+    "source_id": "outcome-report_4562",
+    "detail": "Funnel report for delivery_2172 showing outbound_click count 4900; a funnel step, not the qualifying first app open."
+   },
+   {
+    "source_id": "scope_1231",
+    "detail": "Ineligible scope (eligible = 0, no scope cap). Its results are evidence only."
+   },
+   {
+    "source_id": "scope_1232",
+    "detail": "Eligible placement in designated area A (Facebook facebook_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2169",
+    "detail": "ad_63 in scope_1232: spend $1292.20, 266 confirmed qualifying outcomes, primary value $4.86 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4556",
+    "detail": "designated area A ad_63: 266 qualifying outcomes (reported 2026-09-11)."
+   },
+   {
+    "source_id": "secondary-report_2209",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 14 of 546 over 3 days."
+   },
+   {
+    "source_id": "delivery_2170",
+    "detail": "ad_64 in scope_1232: spend $1292.20, 210 confirmed qualifying outcomes, primary value $6.15 per outcome, passes the limit at 14/672 = 2.08%."
+   },
+   {
+    "source_id": "outcome-report_4558",
+    "detail": "designated area A ad_64: 210 qualifying outcomes (reported 2026-09-11)."
+   },
+   {
+    "source_id": "secondary-report_2210",
+    "detail": "designated area A ad_64 install_eligibility_rejection_rate: 14 of 672 over 3 days."
+   },
+   {
+    "source_id": "delivery_2171",
+    "detail": "ad_64 in ineligible scope_1233: 406 confirmed outcomes at $3.75, rejection 56/1946 = 2.88%. Not fundable because the scope is ineligible."
+   },
+   {
+    "source_id": "scope_1233",
+    "detail": "Ineligible scope (eligible = 0). Evidence only."
+   },
+   {
+    "source_id": "case_306",
+    "detail": "$140 budget, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-19."
+   }
+  ],
+  "rationale": "The delivery_2172 extract is not a usable benchmark: it sits in ineligible scope_1231 and has no qualifying outcome, only 4900 outbound clicks. Fund ad_63 in eligible scope_1232 with the full $140 scope cap: $4.86 per outcome from 266 outcomes, versus $6.15 for ad_64, and 2.56% rejections within the 5% limit."
+ }
+}

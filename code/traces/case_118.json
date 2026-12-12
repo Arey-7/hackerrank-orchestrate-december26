@@ -1,0 +1,316 @@
+{
+ "case_id": "case_118",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-04",
+  "decision_deadline": "2026-11-08",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 701,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_955"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1792"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1793"
+   },
+   "result_chars": 277,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_81"
+   },
+   "result_chars": 227,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_955"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1792"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1793"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_81"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_376",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_118",
+    "detail": "Request: commit the last $155 today, 8-outcome minimum for unproven options, invalid_estimate_rate <= 8%, decision deadline 2026-11-08."
+   },
+   {
+    "source_id": "scope_376",
+    "detail": "Eligible California Google Display scope for this case; no scope cap is set."
+   },
+   {
+    "source_id": "delivery_886",
+    "detail": "Delivery for ad_38 in scope_376 with $103.95 spend."
+   },
+   {
+    "source_id": "outcome-report_1792",
+    "detail": "ad_38 in delivery_886: 10 first completed eligible trade-in estimates, reported 2026-10-27, final (no settlement pending)."
+   },
+   {
+    "source_id": "secondary-report_955",
+    "detail": "ad_38 in delivery_886: invalid_estimate_rate 5/91 = 5.49%, reported 2026-10-27, confirmed, passes the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_81",
+    "detail": "ad_38 in scope_376 capped at $77.00, effective 2026-11-03 and in effect at the 2026-11-04 cutoff."
+   },
+   {
+    "source_id": "delivery_885",
+    "detail": "Delivery for ad_37 in scope_376 with $103.95 spend."
+   },
+   {
+    "source_id": "outcome-report_1793",
+    "detail": "ad_37 in delivery_885: qualifying count is null, qualification review still open, settles 2026-11-09, one day after the 2026-11-08 deadline."
+   },
+   {
+    "source_id": "secondary-report_954",
+    "detail": "ad_37 in delivery_885: invalid_estimate_rate 6/97 = 6.19%, confirmed, passes the limit, but the primary outcome is unconfirmed."
+   }
+  ],
+  "rationale": "Fund ad_38 in scope_376 at its $77 cap: it has 10 confirmed trade-in estimates at $10.39 each and a 5.49% invalid rate, within the 8% limit. The ad_37 outcome settles on 2026-11-09, after the 2026-11-08 deadline, so it cannot be funded today. The remaining $78 stays unallocated because no other passing, proven option exists."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 716,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1750,
+   "stop_reason": "tool_use",
+   "seconds": 3.55,
+   "request_id": "req_011ChxMVdYKawrLtQsttEBnn",
+   "cost_usd": 0.00066
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1084,
+   "cache_read_input_tokens": 10063,
+   "cache_creation_input_tokens": 1220,
+   "stop_reason": "end_turn",
+   "seconds": 4.83,
+   "request_id": "req_011ChxMVth9DCaM6LR7vxngN",
+   "cost_usd": 0.000795
+  }
+ ],
+ "seconds": 8.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "spend_usd": 103.95,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 97
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "spend_usd": 103.95,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 91
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_118",
+    "detail": "$155 budget, objective cost_per_outcome, invalid_estimate_rate <= 8%, evidence cutoff 2026-11-04."
+   },
+   {
+    "source_id": "scope_376",
+    "detail": "Eligible placement in California (Google Ads google_display, iOS)."
+   },
+   {
+    "source_id": "delivery_886",
+    "detail": "Delivery for ad_38 in scope_376 with $103.95 spend."
+   },
+   {
+    "source_id": "outcome-report_1792",
+    "detail": "California ad_38: 10 qualifying outcomes (reported 2026-10-27)."
+   },
+   {
+    "source_id": "secondary-report_955",
+    "detail": "California ad_38 invalid_estimate_rate: 5 of 91 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_81",
+    "detail": "ad_38 in California capped at $77. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_885",
+    "detail": "Delivery for ad_37 in scope_376 with $103.95 spend."
+   },
+   {
+    "source_id": "outcome-report_1793",
+    "detail": "California ad_37: qualifying outcomes pending until 2026-11-09 (reported 2026-11-01)."
+   },
+   {
+    "source_id": "secondary-report_954",
+    "detail": "California ad_37 invalid_estimate_rate: 6 of 97 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_38 in scope_376 at its $77 cap: it has 10 confirmed trade-in estimates at $10.39 each and a 5.49% invalid rate, within the 8% limit. The ad_37 outcome settles on 2026-11-09, after the 2026-11-08 deadline, so it cannot be funded today. The remaining $78 stays unallocated because no other passing, proven option exists."
+ }
+}

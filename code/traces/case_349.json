@@ -1,0 +1,434 @@
+{
+ "case_id": "case_349",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "question": "Postman’s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "intended_audience_share_of_delivered_guides",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 80
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2502"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2501"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1087"
+   },
+   "result_chars": 1022,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2258"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 1885,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1086"
+   },
+   "result_chars": 1025,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2257"
+   },
+   "result_chars": 200,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2256"
+   },
+   "result_chars": 221,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 140,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2502"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2501"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1087"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2258"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_25"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1086"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2257"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2256"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_507",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_25",
+    "element": "call-to-action label",
+    "proposed_change": "Make the visible button read 'Download' to match the approved ad copy, or update the copy to 'Read the guide'.",
+    "reference": "Creative card: the visible button reads 'Read the guide', while the supplied ad copy says the button reads 'Download'.",
+    "reason": "The copy and the visible button disagree, so the claimed action does not match the ad the audience sees. Align them before the next buy.",
+    "source_id": "ad_25"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_349",
+    "detail": "Request: minimize cost per unique confirmed intended-guide download; audited intended-audience share must be at least 80%; budget USD 140."
+   },
+   {
+    "source_id": "scope_507",
+    "detail": "Eligible US LinkedIn mobile iOS scope with a $140 scope cap; the only fundable scope in this case."
+   },
+   {
+    "source_id": "scope_508",
+    "detail": "Ineligible Berlin scope; evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1087",
+    "detail": "ad_25 delivery in scope_507, $631.08 spend, 90 qualifying outcomes, $7.01 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2258",
+    "detail": "ad_25 confirmed unique intended-guide downloads: count 90, reported 2026-02-12, no pending settlement, no measurement definition change."
+   },
+   {
+    "source_id": "secondary-report_2502",
+    "detail": "ad_25 audited intended-audience share: 104 of 130 = 80.0%, reported 2026-02-19, confirmed; passes the inclusive >= 80% limit."
+   },
+   {
+    "source_id": "delivery_1086",
+    "detail": "ad_24 delivery in scope_507, $631.08 spend, 126 qualifying outcomes; not funded."
+   },
+   {
+    "source_id": "secondary-report_2501",
+    "detail": "ad_24 audited intended-audience share: 93 of 120 = 77.5%, fails the 80% limit; not funded."
+   },
+   {
+    "source_id": "outcome-report_2256",
+    "detail": "ad_24 confirmed downloads: count 126; excluded because its audit fails."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ guide ad; ad copy says the button reads 'Download' but the visible button reads 'Read the guide' (creative card)."
+   },
+   {
+    "source_id": "outcome-report_2257",
+    "detail": "Funnel only (guide_form_submitted, 261 for delivery_1087); not a qualifying count and not used."
+   }
+  ],
+  "rationale": "Fund ad_25 in scope_507 at $140, the full budget and scope cap. Its audited share is 104/130 = 80.0%, which passes the inclusive 80% limit, and it costs $7.01 per confirmed download (90 downloads on $631.08). ad_24 fails the audit at 77.5% (93/120) and is excluded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 661,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2188,
+   "stop_reason": "tool_use",
+   "seconds": 2.54,
+   "request_id": "req_011ChxMxv3kYVtC9uusAKHLf",
+   "cost_usd": 0.000688
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 585,
+   "cache_read_input_tokens": 10501,
+   "cache_creation_input_tokens": 2236,
+   "stop_reason": "tool_use",
+   "seconds": 3.2,
+   "request_id": "req_011ChxMy6tcgMhhxMWpWDAFo",
+   "cost_usd": 0.000677
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2417,
+   "cache_read_input_tokens": 12737,
+   "cache_creation_input_tokens": 1387,
+   "stop_reason": "end_turn",
+   "seconds": 10.41,
+   "request_id": "req_011ChxMyLaPLoxT2Z751bCVF",
+   "cost_usd": 0.001509
+  }
+ ],
+ "seconds": 16.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false,
+     "numerator": 93,
+     "denominator": 120
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true,
+     "numerator": 104,
+     "denominator": 130
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_25",
+    "element": "call-to-action label",
+    "proposed_change": "Make the visible button read 'Download' to match the approved ad copy, or update the copy to 'Read the guide'.",
+    "reference": "Creative card: the visible button reads 'Read the guide', while the supplied ad copy says the button reads 'Download'.",
+    "reason": "The copy and the visible button disagree, so the claimed action does not match the ad the audience sees. Align them before the next buy.",
+    "source_id": "ad_25"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_349",
+    "detail": "$140 budget, objective cost_per_outcome, intended_audience_share_of_delivered_guides >= 80%, evidence cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_507",
+    "detail": "Eligible placement in United States (LinkedIn linkedin_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "scope_508",
+    "detail": "Ineligible Berlin scope; evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_1087",
+    "detail": "ad_25 delivery in scope_507, $631.08 spend, 90 qualifying outcomes, $7.01 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2258",
+    "detail": "United States ad_25: 90 qualifying outcomes (reported 2026-02-12)."
+   },
+   {
+    "source_id": "secondary-report_2502",
+    "detail": "United States ad_25 intended_audience_share_of_delivered_guides: 104 of 130 over 7 days."
+   },
+   {
+    "source_id": "delivery_1086",
+    "detail": "ad_24 delivery in scope_507, $631.08 spend, 126 qualifying outcomes; not funded."
+   },
+   {
+    "source_id": "secondary-report_2501",
+    "detail": "United States ad_24 intended_audience_share_of_delivered_guides: 93 of 120 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2256",
+    "detail": "United States ad_24: 126 qualifying outcomes (reported 2026-02-12)."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ guide ad; ad copy says the button reads 'Download' but the visible button reads 'Read the guide' (creative card)."
+   },
+   {
+    "source_id": "outcome-report_2257",
+    "detail": "Funnel only (guide_form_submitted, 261 for delivery_1087); not a qualifying count and not used."
+   }
+  ],
+  "rationale": "Fund ad_25 in scope_507 at $140, the full budget and scope cap. Its audited share is 104/130 = 80.0%, which passes the inclusive 80% limit, and it costs $7.01 per confirmed download (90 downloads on $631.08). ad_24 fails the audit at 77.5% (93/120) and is excluded."
+ }
+}

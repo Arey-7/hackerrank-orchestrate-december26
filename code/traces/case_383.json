@@ -1,0 +1,436 @@
+{
+ "case_id": "case_383",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $120. The draft creative question is ‘would stating PIN-code eligibility reduce mismatched clicks?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 653,
+  "scopes": 2,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2433"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2434"
+   },
+   "result_chars": 206,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5080"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5082"
+   },
+   "result_chars": 220,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2433"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2434"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5080"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5082"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1417",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_1418",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_85 current copy",
+     "B: ad_85 copy with an explicit PIN-code eligibility sentence"
+    ],
+    "varied": [
+     "Wording of the PIN-code eligibility statement in the ad copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "facebook_feed placement",
+     "iOS mobile targeting",
+     "image",
+     "Shop Now CTA",
+     "first-order offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per first paid delivered eligible app order is lower than A and first_order_delivery_failure_rate stays at or below 10% after both arms settle. Track mismatched clicks as a diagnostic only, since they are not the qualifying outcome. Keep A if the result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Test is awaiting approval and no test prices were given, so cost and deadline fit are not assessed. The decision deadline is 2026-11-20, so the test cannot read out before the rollout decision and should not change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_383",
+    "detail": "Request: $120 remaining, first_paid_delivered_eligible_app_order outcome, failure rate limit <=10%, decision deadline 2026-11-20."
+   },
+   {
+    "source_id": "ad-limit_558",
+    "detail": "ad_85 in scope_1417 capped at $70, effective 2026-11-16, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_559",
+    "detail": "ad_86 in scope_1418 capped at $50, effective 2026-11-16, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_557",
+    "detail": "Superseded $82 ad_85 limit effective 2026-11-10, not used because the 2026-11-16 limit is the current one."
+   },
+   {
+    "source_id": "ad-limit_560",
+    "detail": "ad_85 $120 limit effective 2026-11-21, not in effect at the 2026-11-17 cutoff and not used."
+   },
+   {
+    "source_id": "scope_1417",
+    "detail": "Hyderabad eligible scope, scope cap $120, ad_85 candidate."
+   },
+   {
+    "source_id": "scope_1418",
+    "detail": "Pune eligible scope, scope cap $120, ad_86 candidate."
+   },
+   {
+    "source_id": "delivery_2422",
+    "detail": "ad_85 delivery in scope_1417: $456.88 spend, 216 qualifying orders ($2.12 each)."
+   },
+   {
+    "source_id": "delivery_2423",
+    "detail": "ad_86 delivery in scope_1418: $456.88 spend, 168 qualifying orders ($2.72 each)."
+   },
+   {
+    "source_id": "outcome-report_5080",
+    "detail": "ad_85 (delivery_2422) confirmed count 216 first paid delivered eligible app orders, reported 2026-03-25, no pending settlement."
+   },
+   {
+    "source_id": "outcome-report_5082",
+    "detail": "ad_86 (delivery_2423) confirmed count 168 first paid delivered eligible app orders, reported 2026-03-25, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2433",
+    "detail": "ad_85 (delivery_2422) failure rate 80/1004 = 7.97%, within the 10% limit, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2434",
+    "detail": "ad_86 (delivery_2423) failure rate 48/616 = 7.79%, within the 10% limit, no pending settlement."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Copy already mentions PIN-code delivery in the app; the proposed test makes the eligibility statement explicit."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Copy says to check delivery to the PIN code; it is the second funded ad under the shared cap."
+   }
+  ],
+  "rationale": "Fund ad_85 at $70 in Hyderabad and ad_86 at $50 in Pune, using all $120 under the shared cap effective 2026-11-16. Ad_85 has the better cost per first delivered order at $2.12 versus $2.72 for ad_86, and both pass the 10% failure limit at 7.97% and 7.79%. The PIN-code copy test is awaiting approval and cannot change this week's booking."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1348,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2477,
+   "stop_reason": "tool_use",
+   "seconds": 6.43,
+   "request_id": "req_011ChxN3KoNK7tjfTkXB8jh8",
+   "cost_usd": 0.001067
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2529,
+   "cache_read_input_tokens": 10790,
+   "cache_creation_input_tokens": 1821,
+   "stop_reason": "end_turn",
+   "seconds": 10.61,
+   "request_id": "req_011ChxN3oRHYNeoj9TzNqXGi",
+   "cost_usd": 0.0016
+  }
+ ],
+ "seconds": 17.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 216,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 1004
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 616
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_85 current copy",
+     "B: ad_85 copy with an explicit PIN-code eligibility sentence"
+    ],
+    "varied": [
+     "Wording of the PIN-code eligibility statement in the ad copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "facebook_feed placement",
+     "iOS mobile targeting",
+     "image",
+     "Shop Now CTA",
+     "first-order offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per first paid delivered eligible app order is lower than A and first_order_delivery_failure_rate stays at or below 10% after both arms settle. Track mismatched clicks as a diagnostic only, since they are not the qualifying outcome. Keep A if the result is unclear.",
+    "timing_note": "Test is awaiting approval and no test prices were given, so cost and deadline fit are not assessed. The decision deadline is 2026-11-20, so the test cannot read out before the rollout decision and should not change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_383",
+    "detail": "$120 budget, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-17."
+   },
+   {
+    "source_id": "ad-limit_558",
+    "detail": "ad_85 in Hyderabad capped at $70. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_559",
+    "detail": "ad_86 in Pune capped at $50. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_557",
+    "detail": "Superseded $82 ad_85 limit effective 2026-11-10, not used because the 2026-11-16 limit is the current one."
+   },
+   {
+    "source_id": "ad-limit_560",
+    "detail": "ad_85 $120 limit effective 2026-11-21, not in effect at the 2026-11-17 cutoff and not used."
+   },
+   {
+    "source_id": "scope_1417",
+    "detail": "Eligible placement in Hyderabad (Facebook facebook_feed, iOS). Spend cap $120."
+   },
+   {
+    "source_id": "scope_1418",
+    "detail": "Eligible placement in Pune (Facebook facebook_feed, Android). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2422",
+    "detail": "ad_85 delivery in scope_1417: $456.88 spend, 216 qualifying orders ($2.12 each)."
+   },
+   {
+    "source_id": "delivery_2423",
+    "detail": "ad_86 delivery in scope_1418: $456.88 spend, 168 qualifying orders ($2.72 each)."
+   },
+   {
+    "source_id": "outcome-report_5080",
+    "detail": "Hyderabad ad_85: 216 qualifying outcomes (reported 2026-03-25)."
+   },
+   {
+    "source_id": "outcome-report_5082",
+    "detail": "Pune ad_86: 168 qualifying outcomes (reported 2026-03-25)."
+   },
+   {
+    "source_id": "secondary-report_2433",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 80 of 1004 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2434",
+    "detail": "Pune ad_86 first_order_delivery_failure_rate: 48 of 616 over 3 days."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Copy already mentions PIN-code delivery in the app; the proposed test makes the eligibility statement explicit."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Copy says to check delivery to the PIN code; it is the second funded ad under the shared cap."
+   }
+  ],
+  "rationale": "Fund ad_85 at $70 in Hyderabad and ad_86 at $50 in Pune, using all $120 under the shared cap effective 2026-11-16. Ad_85 has the better cost per first delivered order at $2.12 versus $2.72 for ad_86, and both pass the 10% failure limit at 7.97% and 7.79%. The PIN-code copy test is awaiting approval and cannot change this week's booking."
+ }
+}

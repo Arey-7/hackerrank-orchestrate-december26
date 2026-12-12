@@ -1,0 +1,360 @@
+{
+ "case_id": "case_570",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "question": "Can we fill Seattle’s pickup placement without commissioning a new asset? Confirm which current version meets the signed placement note, even if the other version has more creative evidence. Suggest one wording change if we test this placement later. Count one first fulfilled paid app order per attributed new install.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1080,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 1,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 3980,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result_chars": 236,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_632"
+   },
+   "result_chars": 318,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_12"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_632"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_1335",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "ad copy opening line",
+    "proposed_change": "Lead the caption with the pickup-time promise, for example “Choose a pickup time in the Starbucks app before you leave.” Keep “Install Now” as the CTA and attach no image or video.",
+    "reference": "ad-limit_632: caption-only placement with the pickup-time promise in copy and Install Now; no attached image or video. ad_12 copy is text only (media empty).",
+    "reason": "The signed placement note requires the pickup-time promise in copy. Leading with it makes the promise the first line. The same line appears in ad_146 copy, which is a Boston peer used only as evidence, not as a funded scope.",
+    "source_id": "ad-limit_632"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_570",
+    "detail": "Request: Seattle pickup placement, primary cost per first fulfilled attributed app order, secondary seven-day uninstall rate <= 10%, budget $130, decision deadline 2026-06-06."
+   },
+   {
+    "source_id": "scope_1335",
+    "detail": "Seattle iPhone 25-34 Facebook feed scope, eligible, scope cap $130."
+   },
+   {
+    "source_id": "ad-limit_632",
+    "detail": "Signed placement note effective 2026-06-03 for ad_12 in scope_1335: caption-only, pickup-time promise in copy, Install Now, no attached image or video. Max $130."
+   },
+   {
+    "source_id": "ad-limit_635",
+    "detail": "Limit for ad_13 in scope_1335 cites the same caption-only placement sign-off with no attached image or video, so ad_13's video cannot run in this placement as-is. Max $130."
+   },
+   {
+    "source_id": "ad-limit_631",
+    "detail": "Superseded preliminary quote for ad_12 (motion placement with app selector), effective 2026-05-31; replaced by ad-limit_632 on 2026-06-03."
+   },
+   {
+    "source_id": "ad-limit_634",
+    "detail": "Superseded preliminary quote for ad_13 (motion placement with app selector), effective 2026-05-31; replaced by ad-limit_635 on 2026-06-03."
+   },
+   {
+    "source_id": "delivery_2313",
+    "detail": "ad_12 delivery in scope_1335: spend $732.08, 104 qualifying outcomes, primary $7.04 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_4859",
+    "detail": "ad_12 qualifying outcome report in scope_1335: 104 orders, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2330",
+    "detail": "ad_12 seven-day uninstall report in scope_1335: 21/322 = 6.52%, confirmed, meets <= 10%."
+   },
+   {
+    "source_id": "delivery_2312",
+    "detail": "ad_13 delivery in scope_1335: spend $732.08, 104 qualifying outcomes, primary $7.04 per outcome, confirmed, video ad; 7.84% uninstall (24/306) passes but fails the caption-only note."
+   },
+   {
+    "source_id": "outcome-report_4857",
+    "detail": "ad_13 qualifying outcome report in scope_1335: 104 orders, confirmed."
+   },
+   {
+    "source_id": "secondary-report_2329",
+    "detail": "ad_13 seven-day uninstall report in scope_1335: 24/306 = 7.84%, confirmed."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Boston peer copy with the pickup-time line first, used as wording evidence only; Boston scope_1336 is ineligible."
+   },
+   {
+    "source_id": "scope_1336",
+    "detail": "Boston scope, ineligible for this case; excluded from funding."
+   }
+  ],
+  "rationale": "Fund ad_12 at $130 in Seattle. It is the only version that meets the caption-only placement note, and it matches ad_13's $7.04 per first fulfilled order and passes the uninstall limit at 6.52%. Ad_13 has the same cost and outcomes but its video breaks the note, so it stays unfunded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 825,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2855,
+   "stop_reason": "tool_use",
+   "seconds": 4.66,
+   "request_id": "req_011ChxNSSKvAAJbDjWHiK5EC",
+   "cost_usd": 0.000853
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1835,
+   "cache_read_input_tokens": 11168,
+   "cache_creation_input_tokens": 2803,
+   "stop_reason": "end_turn",
+   "seconds": 8.48,
+   "request_id": "req_011ChxNSnGULByiYqp5iexEv",
+   "cost_usd": 0.00138
+  }
+ ],
+ "seconds": 13.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 322
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 306
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "ad copy opening line",
+    "proposed_change": "Lead the caption with the pickup-time promise, for example “Choose a pickup time in the Starbucks app before you leave.” Keep “Install Now” as the CTA and attach no image or video.",
+    "reference": "ad-limit_632: caption-only placement with the pickup-time promise in copy and Install Now; no attached image or video. ad_12 copy is text only (media empty).",
+    "reason": "The signed placement note requires the pickup-time promise in copy. Leading with it makes the promise the first line. The same line appears in ad_146 copy, which is a Boston peer used only as evidence, not as a funded scope.",
+    "source_id": "ad-limit_632"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_570",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_1335",
+    "detail": "Eligible placement in Seattle (Facebook facebook_feed, iOS). Spend cap $130."
+   },
+   {
+    "source_id": "ad-limit_632",
+    "detail": "ad_12 in Seattle capped at $130. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+   },
+   {
+    "source_id": "ad-limit_635",
+    "detail": "ad_13 in Seattle capped at $130. Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+   },
+   {
+    "source_id": "ad-limit_631",
+    "detail": "Superseded preliminary quote for ad_12 (motion placement with app selector), effective 2026-05-31; replaced by ad-limit_632 on 2026-06-03."
+   },
+   {
+    "source_id": "ad-limit_634",
+    "detail": "Superseded preliminary quote for ad_13 (motion placement with app selector), effective 2026-05-31; replaced by ad-limit_635 on 2026-06-03."
+   },
+   {
+    "source_id": "delivery_2313",
+    "detail": "ad_12 delivery in scope_1335: spend $732.08, 104 qualifying outcomes, primary $7.04 per outcome, confirmed."
+   },
+   {
+    "source_id": "outcome-report_4859",
+    "detail": "Seattle ad_12: 104 qualifying outcomes (reported 2026-04-23)."
+   },
+   {
+    "source_id": "secondary-report_2330",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 21 of 322 over 7 days."
+   },
+   {
+    "source_id": "delivery_2312",
+    "detail": "ad_13 delivery in scope_1335: spend $732.08, 104 qualifying outcomes, primary $7.04 per outcome, confirmed, video ad; 7.84% uninstall (24/306) passes but fails the caption-only note."
+   },
+   {
+    "source_id": "outcome-report_4857",
+    "detail": "Seattle ad_13: 104 qualifying outcomes (reported 2026-04-23)."
+   },
+   {
+    "source_id": "secondary-report_2329",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 24 of 306 over 7 days."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Boston peer copy with the pickup-time line first, used as wording evidence only; Boston scope_1336 is ineligible."
+   },
+   {
+    "source_id": "scope_1336",
+    "detail": "Boston scope, ineligible for this case; excluded from funding."
+   }
+  ],
+  "rationale": "Fund ad_12 at $130 in Seattle. It is the only version that meets the caption-only placement note, and it matches ad_13's $7.04 per first fulfilled order and passes the uninstall limit at 6.52%. Ad_13 has the same cost and outcomes but its video breaks the note, so it stays unfunded."
+ }
+}

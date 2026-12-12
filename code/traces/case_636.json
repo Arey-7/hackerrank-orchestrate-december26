@@ -1,0 +1,431 @@
+{
+ "case_id": "case_636",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_636",
+  "campaign_id": "campaign_30",
+  "question": "The release-notes team can reserve an experiment at $25 of media for each arm. First book the current Copilot ad with mature results up to the Northeast rollout cap. Draft a controlled test of the sentence about verification and tell the buyer how much room remains above the experiment's minimum. A rollout success is an attributed new install followed by a first assigned workflow whose output is verified.",
+  "as_of": "2026-11-22",
+  "decision_deadline": "2026-11-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 752,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_69"
+   },
+   "result_chars": 239,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_879"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1620"
+   },
+   "result_chars": 332,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_810"
+   },
+   "result_chars": 1077,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result_chars": 7171,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "150 - 90 - 2*25"
+   },
+   "result_chars": 44,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_69"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_879"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1620"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_810"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_139"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "150 - 90 - 2*25"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_327",
+    "allocation_usd": 90
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "second sentence of the copy",
+    "proposed_change": "Replace the second sentence with \"In your practice organization, compare the generated release notes with the expected output.\"",
+    "reference": "Copy line: \"Run the assigned steps and check the result in your practice organization.\" The video's release-notes draft appears at 00:10.8-00:12.0, but the copy never names the expected-output check.",
+    "reason": "The verification failure limit depends on users completing the check correctly. Naming the exact comparison targets the verified-workflow outcome the client measures.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_139 current verification sentence",
+     "B: ad_139 with expected-output check sentence"
+    ],
+    "varied": [
+     "Wording of the verification sentence in the second line of copy"
+    ],
+    "held_fixed": [
+     "Opening line",
+     "Release-notes video",
+     "Download CTA",
+     "Assigned workflow",
+     "Northeast Facebook Feed iOS audience (scope_327)",
+     "Dates",
+     "Media budget per arm ($25)"
+    ],
+    "finding": null,
+    "decision_rule": "Split the eligible audience at random. Switch to B if cost per first verified assigned workflow is lower and workflow_verification_failure_rate stays at or below 6% once both arms settle. Keep A if the result is unclear or either arm fails the limit.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 60,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "Decision deadline is 2026-11-25, three days after the 2026-11-22 cutoff. The baseline delivery ran 2026-11-13 and its verification report was not reported until 2026-11-19 with a 6-day window, so a new test cannot produce settled results by the deadline. The test can be scheduled as follow-up after the deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_69",
+    "detail": "Signed Northeast rollout clearance capping ad_139 in scope_327 at $90, effective 2026-11-22; this is the binding cap for the booking."
+   },
+   {
+    "source_id": "scope_327",
+    "detail": "Eligible Northeast Facebook Feed iOS scope with a $150 scope cap; $60 of scope room remains after the $90 ad_139 booking."
+   },
+   {
+    "source_id": "delivery_810",
+    "detail": "ad_139 delivery in scope_327: $80 spend, 19 confirmed first verified assigned workflows, $4.21 cost per outcome, 41 installs reported on outcome-report_1619."
+   },
+   {
+    "source_id": "outcome-report_1620",
+    "detail": "Confirmed count of 19 first verified assigned workflows after attributed new install for delivery_810, reported 2026-11-19, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_879",
+    "detail": "workflow_verification_failure_rate for delivery_810: 1 failure of 20 verified workflows = 5.0%, passes the 6% limit, reported 2026-11-19, confirmed."
+   },
+   {
+    "source_id": "delivery_811",
+    "detail": "ad_142 delivery in scope_327: $80 spend, 22 confirmed outcomes, $3.64 cost per outcome, but not funded."
+   },
+   {
+    "source_id": "secondary-report_880",
+    "detail": "ad_142 verification failure rate of 2/24 = 8.33% fails the 6% limit, so ad_142 cannot be funded despite the lower cost per outcome."
+   },
+   {
+    "source_id": "case_636",
+    "detail": "Request: $150 budget, $25 per test arm, verification failure limit of 6%, decision deadline 2026-11-25."
+   }
+  ],
+  "rationale": "Book ad_139 at $90 in Northeast, the signed rollout cap, at $4.21 per verified workflow and 5.0% verification failures. Ad_142 is cheaper at $3.64 but fails the 6% limit at 8.33%. The two $25 test arms cost $50, leaving $10 above the minimum from the $60 unallocated budget."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1063,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1821,
+   "stop_reason": "tool_use",
+   "seconds": 4.79,
+   "request_id": "req_011ChxMGirCBEp9wZdre65V5",
+   "cost_usd": 0.000843
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1065,
+   "cache_read_input_tokens": 10134,
+   "cache_creation_input_tokens": 4624,
+   "stop_reason": "tool_use",
+   "seconds": 5.3,
+   "request_id": "req_011ChxMH5JWJkxUSRdsmLWLA",
+   "cost_usd": 0.001212
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1420,
+   "cache_read_input_tokens": 14758,
+   "cache_creation_input_tokens": 1092,
+   "stop_reason": "end_turn",
+   "seconds": 5.97,
+   "request_id": "req_011ChxMHTymXDAnNkQp5hFVK",
+   "cost_usd": 0.000994
+  }
+ ],
+ "seconds": 16.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "spend_usd": 80,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 20
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "spend_usd": 80,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": false,
+     "numerator": 2,
+     "denominator": 24
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "second sentence of the copy",
+    "proposed_change": "Replace the second sentence with \"In your practice organization, compare the generated release notes with the expected output.\"",
+    "reference": "Copy line: \"Run the assigned steps and check the result in your practice organization.\" The video's release-notes draft appears at 00:10.8-00:12.0, but the copy never names the expected-output check.",
+    "reason": "The verification failure limit depends on users completing the check correctly. Naming the exact comparison targets the verified-workflow outcome the client measures.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_139 current verification sentence",
+     "B: ad_139 with expected-output check sentence"
+    ],
+    "varied": [
+     "Wording of the verification sentence in the second line of copy"
+    ],
+    "held_fixed": [
+     "Opening line",
+     "Release-notes video",
+     "Download CTA",
+     "Assigned workflow",
+     "Northeast Facebook Feed iOS audience (scope_327)",
+     "Dates",
+     "Media budget per arm ($25)"
+    ],
+    "decision_rule": "Split the eligible audience at random. Switch to B if cost per first verified assigned workflow is lower and workflow_verification_failure_rate stays at or below 6% once both arms settle. Keep A if the result is unclear or either arm fails the limit.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 60,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "timing_note": "Decision deadline is 2026-11-25, three days after the 2026-11-22 cutoff. The baseline delivery ran 2026-11-13 and its verification report was not reported until 2026-11-19 with a 6-day window, so a new test cannot produce settled results by the deadline. The test can be scheduled as follow-up after the deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_69",
+    "detail": "ad_139 in Northeast capped at $90. Signed Northeast rollout clearance for the workflow-led ad."
+   },
+   {
+    "source_id": "scope_327",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "delivery_810",
+    "detail": "ad_139 delivery in scope_327: $80 spend, 19 confirmed first verified assigned workflows, $4.21 cost per outcome, 41 installs reported on outcome-report_1619."
+   },
+   {
+    "source_id": "outcome-report_1620",
+    "detail": "Northeast ad_139: 19 qualifying outcomes (reported 2026-11-19)."
+   },
+   {
+    "source_id": "secondary-report_879",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 1 of 20 over 6 days."
+   },
+   {
+    "source_id": "delivery_811",
+    "detail": "ad_142 delivery in scope_327: $80 spend, 22 confirmed outcomes, $3.64 cost per outcome, but not funded."
+   },
+   {
+    "source_id": "secondary-report_880",
+    "detail": "Northeast ad_142 workflow_verification_failure_rate: 2 of 24 over 6 days."
+   },
+   {
+    "source_id": "case_636",
+    "detail": "$150 budget, objective cost_per_outcome, workflow_verification_failure_rate <= 6%, evidence cutoff 2026-11-22."
+   },
+   {
+    "source_id": "outcome-report_1622",
+    "detail": "Northeast ad_142: 22 qualifying outcomes (reported 2026-11-19)."
+   }
+  ],
+  "rationale": "Book ad_139 at $90 in Northeast, the signed rollout cap, at $4.21 per verified workflow and 5.0% verification failures. Ad_142 is cheaper at $3.64 but fails the 6% limit at 8.33%. The two $25 test arms cost $50, leaving $10 above the minimum from the $60 unallocated budget."
+ }
+}

@@ -1,0 +1,488 @@
+{
+ "case_id": "case_353",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-22",
+  "decision_deadline": "2026-10-25",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 692,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 2,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1714"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1715"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1716"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3460"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3462"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_3464"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1645"
+   },
+   "result_chars": 1023,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1646"
+   },
+   "result_chars": 1157,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1647"
+   },
+   "result_chars": 1023,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1714"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1715"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1716"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3460"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3462"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_3464"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1645"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1646"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1647"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_867",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope_id": "scope_868",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_353",
+    "detail": "Request: first completed assigned test-mode checkout, cost per outcome, live-mode misrouting <= 2%, budget $140."
+   },
+   {
+    "source_id": "scope_867",
+    "detail": "US Eastern, eligible, scope cap $70; filled by ad_107 at $70, leaving no room for ad_108 there."
+   },
+   {
+    "source_id": "scope_868",
+    "detail": "US Pacific, eligible, scope cap $35; only passing candidate is ad_108 at $35."
+   },
+   {
+    "source_id": "delivery_1645",
+    "detail": "ad_107 in scope_867: $305.07 spend, 48 confirmed qualifying outcomes ($6.36 each), 0/216 live-mode misroutes (0.0%)."
+   },
+   {
+    "source_id": "outcome-report_3460",
+    "detail": "Qualifying count of 48 for delivery_1645 (ad_107), reported 2026-08-28, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_1714",
+    "detail": "Misrouting 0/216 for ad_107 in scope_867, reported 2026-08-28, settled, passes <= 2%."
+   },
+   {
+    "source_id": "ad-limit_290",
+    "detail": "ad_107 in scope_867 limit $70, in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_1646",
+    "detail": "ad_108 in scope_867: $305.07 spend, 30 qualifying outcomes ($10.17 each), 0/198 misroutes. Funnel row outcome-report_3465 (48 'planning_deck_credited_outcomes') is a deck credit, not a qualifying count, so it is excluded."
+   },
+   {
+    "source_id": "outcome-report_3462",
+    "detail": "Qualifying count of 30 for delivery_1646 (ad_108 in scope_867), reported 2026-08-28, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1715",
+    "detail": "Misrouting 0/198 for ad_108 in scope_867, reported 2026-08-29, settled, passes."
+   },
+   {
+    "source_id": "ad-limit_291",
+    "detail": "ad_108 in scope_867 limit $70, in effect at cutoff; not binding because scope_867 room is used by ad_107."
+   },
+   {
+    "source_id": "delivery_1647",
+    "detail": "ad_108 in scope_868: $324.12 spend, 21 qualifying outcomes ($15.43 each), 0/198 misroutes, no ad limit record (scope cap $35 binds)."
+   },
+   {
+    "source_id": "outcome-report_3464",
+    "detail": "Qualifying count of 21 for delivery_1647 (ad_108 in scope_868), reported 2026-08-28, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1716",
+    "detail": "Misrouting 0/198 for ad_108 in scope_868, reported 2026-08-28, settled, passes."
+   }
+  ],
+  "rationale": "Fund ad_107 in US Eastern at $70, the best cost per completed test checkout ($6.36) among passing candidates. Fund ad_108 in US Pacific at $35, the only passing ad there ($15.43). Both pass the 2% misrouting limit at 0%. The $35 remaining cannot be placed: no other passing candidate has room in either approved market."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1033,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2375,
+   "stop_reason": "tool_use",
+   "seconds": 4.64,
+   "request_id": "req_011ChxMyT8XgNLyvveh92nje",
+   "cost_usd": 0.000897
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 273,
+   "cache_read_input_tokens": 10688,
+   "cache_creation_input_tokens": 1737,
+   "stop_reason": "tool_use",
+   "seconds": 1.8,
+   "request_id": "req_011ChxMynx9Qd2T37bPGfFym",
+   "cost_usd": 0.000461
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1615,
+   "cache_read_input_tokens": 12425,
+   "cache_creation_input_tokens": 1790,
+   "stop_reason": "end_turn",
+   "seconds": 6.64,
+   "request_id": "req_011ChxMyvhUecgKoPaR6BKBT",
+   "cost_usd": 0.001156
+  }
+ ],
+ "seconds": 13.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "spend_usd": 305.07,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 216
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "spend_usd": 305.07,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 198
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "spend_usd": 324.12,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 198
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_353",
+    "detail": "$140 budget, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-22."
+   },
+   {
+    "source_id": "scope_867",
+    "detail": "Eligible placement in US Eastern (YouTube youtube_in_feed, Linux). Spend cap $70."
+   },
+   {
+    "source_id": "scope_868",
+    "detail": "Eligible placement in US Pacific (YouTube youtube_in_feed, Linux). Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1645",
+    "detail": "ad_107 in scope_867: $305.07 spend, 48 confirmed qualifying outcomes ($6.36 each), 0/216 live-mode misroutes (0.0%)."
+   },
+   {
+    "source_id": "outcome-report_3460",
+    "detail": "US Eastern ad_107: 48 qualifying outcomes (reported 2026-08-28)."
+   },
+   {
+    "source_id": "secondary-report_1714",
+    "detail": "US Eastern ad_107 live_mode_misrouting_rate: 0 of 216 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_290",
+    "detail": "ad_107 in US Eastern capped at $70. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1646",
+    "detail": "ad_108 in scope_867: $305.07 spend, 30 qualifying outcomes ($10.17 each), 0/198 misroutes. Funnel row outcome-report_3465 (48 'planning_deck_credited_outcomes') is a deck credit, not a qualifying count, so it is excluded."
+   },
+   {
+    "source_id": "outcome-report_3462",
+    "detail": "US Eastern ad_108: 30 qualifying outcomes (reported 2026-08-28)."
+   },
+   {
+    "source_id": "secondary-report_1715",
+    "detail": "US Eastern ad_108 live_mode_misrouting_rate: 0 of 198 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_291",
+    "detail": "ad_108 in US Eastern capped at $70. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1647",
+    "detail": "ad_108 in scope_868: $324.12 spend, 21 qualifying outcomes ($15.43 each), 0/198 misroutes, no ad limit record (scope cap $35 binds)."
+   },
+   {
+    "source_id": "outcome-report_3464",
+    "detail": "US Pacific ad_108: 21 qualifying outcomes (reported 2026-08-28)."
+   },
+   {
+    "source_id": "secondary-report_1716",
+    "detail": "US Pacific ad_108 live_mode_misrouting_rate: 0 of 198 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_107 in US Eastern at $70, the best cost per completed test checkout ($6.36) among passing candidates. Fund ad_108 in US Pacific at $35, the only passing ad there ($15.43). Both pass the 2% misrouting limit at 0%. The $35 remaining cannot be placed: no other passing candidate has room in either approved market."
+ }
+}

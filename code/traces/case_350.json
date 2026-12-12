@@ -1,0 +1,354 @@
+{
+ "case_id": "case_350",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2195 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 637,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2195"
+   },
+   "result_chars": 630,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2192"
+   },
+   "result_chars": 1115,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2193"
+   },
+   "result_chars": 996,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2227"
+   },
+   "result_chars": 190,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2228"
+   },
+   "result_chars": 190,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2195"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2192"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2193"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2227"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2228"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_1249",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2195",
+    "detail": "Reference extract for ad_81 in ineligible scope_1248 (Atlanta, iOS). It has 3,770 outbound clicks on $907.14 spend, but no qualifying outcome (null) and no secondary result, so it cannot give a cost per fulfilled first order or a substitution rate."
+   },
+   {
+    "source_id": "outcome-report_4612",
+    "detail": "Funnel-only outbound_click count of 3,770 for delivery_2195; not a qualifying outcome."
+   },
+   {
+    "source_id": "scope_1248",
+    "detail": "eligible = 0; evidence only, not fundable."
+   },
+   {
+    "source_id": "delivery_2192",
+    "detail": "ad_81 in scope_1249 (eligible, Atlanta iOS): $960.57 spend, 273 qualifying outcomes, $3.52 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "Qualifying count of 273 for delivery_2192; confirmed, no measurement definition or revision attached."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "ad_81 in scope_1249 substitution rate 26/416 = 6.25%, window 3 days, confirmed, passes the <=10% limit."
+   },
+   {
+    "source_id": "delivery_2193",
+    "detail": "ad_82 in scope_1249 (eligible): $960.57 spend, 221 qualifying outcomes, $4.35 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4608",
+    "detail": "Qualifying count of 221 for delivery_2193; confirmed."
+   },
+   {
+    "source_id": "secondary-report_2228",
+    "detail": "ad_82 in scope_1249 substitution rate 65/819 = 7.94%, window 3 days, confirmed, passes the limit but costs more per outcome than ad_81."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Eligible scope with max_spend_usd 160, the only fundable scope; $160 cap equals the request budget."
+   },
+   {
+    "source_id": "scope_1250",
+    "detail": "eligible = 0 (Chicago, Android). ad_82 there has $2.81 cost per outcome and 7.56% substitution, but it cannot be funded."
+   },
+   {
+    "source_id": "case_350",
+    "detail": "Request: $160 budget, cost_per_outcome objective, substitution_rate <= 10%, reference extract delivery_2195."
+   }
+  ],
+  "rationale": "delivery_2195 is not a usable benchmark: it sits in ineligible scope_1248 and has no qualifying outcome or substitution result. Fund ad_81 in eligible scope_1249 with the full $160: $3.52 per fulfilled first order, which beats ad_82's $4.35, and 6.25% substitution passes the 10% limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 639,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2370,
+   "stop_reason": "tool_use",
+   "seconds": 3.16,
+   "request_id": "req_011ChxMy8BWN2LArkHLHfvRp",
+   "cost_usd": 0.000699
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1652,
+   "cache_read_input_tokens": 10683,
+   "cache_creation_input_tokens": 2180,
+   "stop_reason": "end_turn",
+   "seconds": 7.01,
+   "request_id": "req_011ChxMyMhMcCg6EC8sZgJ24",
+   "cost_usd": 0.001206
+  }
+ ],
+ "seconds": 10.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 273,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 416
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 819
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2195",
+    "detail": "Reference extract for ad_81 in ineligible scope_1248 (Atlanta, iOS). It has 3,770 outbound clicks on $907.14 spend, but no qualifying outcome (null) and no secondary result, so it cannot give a cost per fulfilled first order or a substitution rate."
+   },
+   {
+    "source_id": "outcome-report_4612",
+    "detail": "Funnel-only outbound_click count of 3,770 for delivery_2195; not a qualifying outcome."
+   },
+   {
+    "source_id": "scope_1248",
+    "detail": "eligible = 0; evidence only, not fundable."
+   },
+   {
+    "source_id": "delivery_2192",
+    "detail": "ad_81 in scope_1249 (eligible, Atlanta iOS): $960.57 spend, 273 qualifying outcomes, $3.52 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "Atlanta ad_81: 273 qualifying outcomes (reported 2026-06-28)."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "Atlanta ad_81 substitution_rate: 26 of 416 over 3 days."
+   },
+   {
+    "source_id": "delivery_2193",
+    "detail": "ad_82 in scope_1249 (eligible): $960.57 spend, 221 qualifying outcomes, $4.35 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4608",
+    "detail": "Atlanta ad_82: 221 qualifying outcomes (reported 2026-06-28)."
+   },
+   {
+    "source_id": "secondary-report_2228",
+    "detail": "Atlanta ad_82 substitution_rate: 65 of 819 over 3 days."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Eligible placement in Atlanta (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1250",
+    "detail": "eligible = 0 (Chicago, Android). ad_82 there has $2.81 cost per outcome and 7.56% substitution, but it cannot be funded."
+   },
+   {
+    "source_id": "case_350",
+    "detail": "$160 budget, objective cost_per_outcome, substitution_rate <= 10%, evidence cutoff 2026-07-05."
+   }
+  ],
+  "rationale": "delivery_2195 is not a usable benchmark: it sits in ineligible scope_1248 and has no qualifying outcome or substitution result. Fund ad_81 in eligible scope_1249 with the full $160: $3.52 per fulfilled first order, which beats ad_82's $4.35, and 6.25% substitution passes the 10% limit."
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "case_id": "case_479",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_479"
+   },
+   "result_chars": 3731,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1406"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1408"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_770"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_771"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 8753,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_479"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1406"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1408"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_770"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_771"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_181"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope_id": "scope_227",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: arm_01 uses the existing copy, arm_02 opens with 'See how the clip sits around your ear before choosing a pair.'"
+    ],
+    "held_fixed": [
+     "California audience",
+     "Instagram feed placement",
+     "delivery dates (2026-05-10)",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Shop now'",
+     "arm spend $1,109.88"
+    ],
+    "finding": "arm_01 (ad_117, delivery_675): 108 retained eligible orders at $10.28 each, return rate 44/472 = 9.32%, passes the 10% limit. arm_02 (ad_181, delivery_676): 189 retained eligible orders at $5.87 each, return rate 54/618 = 8.74%, passes the limit. Both results are confirmed with no pending reports, so the opening-line edit is the cheaper passing option in California.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "All outcome and return-rate reports were available by 2026-05-20, before the 2026-07-17 cutoff and the 2026-07-20 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_479",
+    "detail": "Request: retained eligible Soundgear Clips order as the outcome, 10% return-rate limit, $150 budget, cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "California Instagram feed scope, eligible, scope cap $150."
+   },
+   {
+    "source_id": "scope_228",
+    "detail": "Florida scope, ineligible; its ad_118 result is evidence only and was not funded."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Completed California test: arm_01 ad_117 at $10.28 per retained order and arm_02 ad_181 at $5.87, both within the return limit."
+   },
+   {
+    "source_id": "delivery_675",
+    "detail": "ad_117 in scope_227: $1,109.88 spend, 108 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_676",
+    "detail": "ad_181 in scope_227: $1,109.88 spend, 189 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "ad_117 retained eligible Soundgear Clips orders: count 108, reported 2026-05-17, settles_on null, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "ad_181 retained eligible Soundgear Clips orders: count 189, reported 2026-05-17, settles_on null, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_770",
+    "detail": "ad_117 return rate 44/472 = 9.32% over 7 days, reported 2026-05-20, confirmed, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "ad_181 return rate 54/618 = 8.74% over 7 days, reported 2026-05-20, confirmed, within the 10% limit."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Funded ad. Copy opens with the tested line 'See how the clip sits around your ear before choosing a pair.' followed by the original copy; no ad limit applies."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Control ad from arm_01 with the original copy opening; not funded because its cost per retained order is higher."
+   }
+  ],
+  "rationale": "Fund ad_181 at $150 in the California scope. It delivered 189 retained orders at $5.87 each, versus $10.28 for ad_117, and its 8.74% return rate passes the 10% limit. The opening-line edit is already in ad_181, so it can run in California before the next flight."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 475,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2198,
+   "stop_reason": "tool_use",
+   "seconds": 2.39,
+   "request_id": "req_011ChxNGkCB9jKYyVmWbtzky",
+   "cost_usd": 0.000596
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 833,
+   "cache_read_input_tokens": 10511,
+   "cache_creation_input_tokens": 2562,
+   "stop_reason": "tool_use",
+   "seconds": 4.46,
+   "request_id": "req_011ChxNGvQqSumdw5pa2M1r5",
+   "cost_usd": 0.000842
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2270,
+   "cache_read_input_tokens": 13073,
+   "cache_creation_input_tokens": 4423,
+   "stop_reason": "end_turn",
+   "seconds": 8.91,
+   "request_id": "req_011ChxNHFW3KoaA3Q98ifnF2",
+   "cost_usd": 0.001819
+  }
+ ],
+ "seconds": 15.8,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 9.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 472
+    }
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 618
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to the ad copy: arm_01 uses the existing copy, arm_02 opens with 'See how the clip sits around your ear before choosing a pair.'"
+    ],
+    "held_fixed": [
+     "California audience",
+     "Instagram feed placement",
+     "delivery dates (2026-05-10)",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Shop now'",
+     "arm spend $1,109.88"
+    ],
+    "finding": "arm_01 (ad_117, delivery_675): 108 retained eligible orders at $10.28 each, return rate 44/472 = 9.32%, passes the 10% limit. arm_02 (ad_181, delivery_676): 189 retained eligible orders at $5.87 each, return rate 54/618 = 8.74%, passes the limit. Both results are confirmed with no pending reports, so the opening-line edit is the cheaper passing option in California.",
+    "timing_note": "All outcome and return-rate reports were available by 2026-05-20, before the 2026-07-17 cutoff and the 2026-07-20 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_479",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_228",
+    "detail": "Florida scope, ineligible; its ad_118 result is evidence only and was not funded."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Completed California test: arm_01 ad_117 at $10.28 per retained order and arm_02 ad_181 at $5.87, both within the return limit."
+   },
+   {
+    "source_id": "delivery_675",
+    "detail": "ad_117 in scope_227: $1,109.88 spend, 108 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_676",
+    "detail": "ad_181 in scope_227: $1,109.88 spend, 189 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "California ad_117: 108 qualifying outcomes (reported 2026-05-17)."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "California ad_181: 189 qualifying outcomes (reported 2026-05-17)."
+   },
+   {
+    "source_id": "secondary-report_770",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 44 of 472 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "California ad_181 eligible_soundgear_clips_return_rate: 54 of 618 over 7 days."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Funded ad. Copy opens with the tested line 'See how the clip sits around your ear before choosing a pair.' followed by the original copy; no ad limit applies."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Control ad from arm_01 with the original copy opening; not funded because its cost per retained order is higher."
+   }
+  ],
+  "rationale": "Fund ad_181 at $150 in the California scope. It delivered 189 retained orders at $5.87 each, versus $10.28 for ad_117, and its 8.74% return rate passes the 10% limit. The opening-line edit is already in ad_181, so it can run in California before the next flight."
+ }
+}

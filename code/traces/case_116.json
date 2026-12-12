@@ -1,0 +1,306 @@
+{
+ "case_id": "case_116",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 3,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_951"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1785"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1787"
+   },
+   "result_chars": 214,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_951"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1785"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1787"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_373",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_116",
+    "detail": "Request: optimize cost per verified eligible in-store purchase, invalid campaign-code rate <= 10%, $150 to allocate."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible Parbhani scope, no scope cap; ad_72 delivery_882 spend $586.98, 90 confirmed verified purchases, $6.52 per outcome."
+   },
+   {
+    "source_id": "scope_374",
+    "detail": "Eligible Nashik scope with $150 scope cap; ad_71 delivery_883 spend $586.98, 60 confirmed outcomes, $9.78 per outcome, 8% invalid codes. Passing but costlier per outcome than ad_72."
+   },
+   {
+    "source_id": "scope_375",
+    "detail": "Ineligible Nashik scope; ad_72 delivery_884 ($733.68, 126 outcomes, 9% invalid codes) is evidence only and not funded."
+   },
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "delivery_882 (ad_72, scope_373) outcome count 90 reported 2026-04-05, no settlement pending, no revision."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "delivery_882 (ad_72, scope_373) invalid campaign-code rate 60/600 = 10.0%, reported 2026-04-08, settled; passes <= 10% inclusive."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "delivery_883 (ad_71, scope_374) outcome count 60 reported 2026-04-05, settled."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Copy: Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Copy: In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani (scope_373) with the full $150. It has the lowest confirmed cost per verified purchase at $6.52, versus $9.78 for ad_71 in Nashik. Its invalid campaign-code rate is 10.0% (60/600), which meets the limit inclusively."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 662,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2090,
+   "stop_reason": "tool_use",
+   "seconds": 3.45,
+   "request_id": "req_011ChxMVBRCSHhokgJBjDXDq",
+   "cost_usd": 0.000676
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1083,
+   "cache_read_input_tokens": 10403,
+   "cache_creation_input_tokens": 1011,
+   "stop_reason": "end_turn",
+   "seconds": 4.8,
+   "request_id": "req_011ChxMVS8USUXHiroiWWLw4",
+   "cost_usd": 0.000772
+  }
+ ],
+ "seconds": 8.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 600
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 600
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_116",
+    "detail": "$150 budget, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-23."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible placement in Parbhani (Facebook facebook_feed, iPadOS)."
+   },
+   {
+    "source_id": "scope_374",
+    "detail": "Eligible placement in Nashik (Facebook facebook_feed, Android). Spend cap $150."
+   },
+   {
+    "source_id": "scope_375",
+    "detail": "Ineligible Nashik scope; ad_72 delivery_884 ($733.68, 126 outcomes, 9% invalid codes) is evidence only and not funded."
+   },
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "Parbhani ad_72: 90 qualifying outcomes (reported 2026-04-05)."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 60 of 600 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "Nashik ad_71: 60 qualifying outcomes (reported 2026-04-05)."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Copy: Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Copy: In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter."
+   },
+   {
+    "source_id": "secondary-report_952",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 48 of 600 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani (scope_373) with the full $150. It has the lowest confirmed cost per verified purchase at $6.52, versus $9.78 for ad_71 in Nashik. Its invalid campaign-code rate is 10.0% (60/600), which meets the limit inclusively."
+ }
+}

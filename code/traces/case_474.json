@@ -1,0 +1,416 @@
+{
+ "case_id": "case_474",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 707,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_778"
+   },
+   "result_chars": 201,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1420"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_474"
+   },
+   "result_chars": 3715,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_682"
+   },
+   "result_chars": 999,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 2320,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_778"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1420"
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_474"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_682"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_182"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope_id": "scope_231",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "opening line of ad copy",
+    "proposed_change": "Apply the tested opening line 'Check availability for the Coastal Collection open earbuds first.' ahead of the existing Sport Open Earbuds copy for the New York Instagram feed scope, with copy and CTA otherwise unchanged.",
+    "reference": "Ad copy line 1: 'Check availability for the Coastal Collection open earbuds first.' followed by 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' CTA 'Shop Now'.",
+    "reason": "In ab-test_474 this opening line was the only changed element. It produced 176 retained orders at $3.65 each versus 104 at $6.18 for the control, with returns of 7.53% (56/744) against the 8% limit. The edit is already live in the funded ad, so it can be applied before the next flight.",
+    "source_id": "ab-test_474"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_474",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad caption"
+    ],
+    "held_fixed": [
+     "New York audience",
+     "Instagram feed placement",
+     "delivery dates (2026-06-03)",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Shop Now'",
+     "arm spend $642.32"
+    ],
+    "finding": "Arm_01 (ad_123, delivery_681): $642.32 spend, 104 retained eligible orders, $6.18 per order, net value $3,725.68 (5.80 per dollar), returns 40/605 = 6.61%, meets limit. Arm_02 (ad_182, delivery_682): $642.32 spend, 176 retained eligible orders, $3.65 per order, net value $6,749.68 (10.51 per dollar), returns 56/744 = 7.53%, meets limit. Both arms passed; arm_02 has the higher net value and is the best passing candidate. Outcome reports carry no measurement definition, so counts are used as reported.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_474",
+    "detail": "Request: net value at $42 per retained eligible order, return rate limit 8%, budget $155, decision deadline 2026-06-23."
+   },
+   {
+    "source_id": "scope_231",
+    "detail": "New York Instagram feed scope, eligible, scope cap $155. Funded at $155."
+   },
+   {
+    "source_id": "scope_232",
+    "detail": "Massachusetts scope, ineligible; ad_124 there (546.00 spend, 216 outcomes, 7.23% returns) is evidence only and is not funded."
+   },
+   {
+    "source_id": "ab-test_474",
+    "detail": "Completed A/B test; arm_02 (ad_182) added the opening line and passed both primary and limit against arm_01 (ad_123)."
+   },
+   {
+    "source_id": "delivery_682",
+    "detail": "ad_182 in scope_231: 642.32 spend, 176 qualifying outcomes, cost per outcome 3.65."
+   },
+   {
+    "source_id": "delivery_681",
+    "detail": "ad_123 in scope_231: 642.32 spend, 104 qualifying outcomes, cost per outcome 6.18."
+   },
+   {
+    "source_id": "outcome-report_1420",
+    "detail": "ad_182 (delivery_682) retained eligible Coastal Collection order count 176, reported 2026-06-11, no settlement pending, no measurement definition recorded."
+   },
+   {
+    "source_id": "outcome-report_1418",
+    "detail": "ad_123 (delivery_681) retained eligible Coastal Collection order count 104, reported 2026-06-11, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_778",
+    "detail": "ad_182 (delivery_682) coastal_collection_return_rate 56/744 = 7.53%, 7-day window, reported 2026-06-14, confirmed; passes <=8%."
+   },
+   {
+    "source_id": "secondary-report_777",
+    "detail": "ad_123 (delivery_681) coastal_collection_return_rate 40/605 = 6.61%, 7-day window, reported 2026-06-14, confirmed; passes <=8%."
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "Ad copy with the opening line and creative card (image 'Flex a cool hue', Sport Open Earbuds). The opening line is not visible in the image."
+   }
+  ],
+  "rationale": "Fund ad_182 in New York for $155, the full scope cap and budget. It earned 176 retained orders at $3.65 each, net value $6,749.68 (10.51 per dollar), with returns at 7.53% against the 8% limit. The opening-line edit is already the tested arm, so it can be applied before the 2026-06-23 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 732,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2295,
+   "stop_reason": "tool_use",
+   "seconds": 3.98,
+   "request_id": "req_011ChxNGTyrZpdXeecQdUdAz",
+   "cost_usd": 0.000736
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3916,
+   "cache_read_input_tokens": 10608,
+   "cache_creation_input_tokens": 3985,
+   "stop_reason": "end_turn",
+   "seconds": 16.37,
+   "request_id": "req_011ChxNGm41poAwKK7SZShMx",
+   "cost_usd": 0.002562
+  }
+ ],
+ "seconds": 20.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "value": 3725.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 605
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6749.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 744
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "opening line of ad copy",
+    "proposed_change": "Apply the tested opening line 'Check availability for the Coastal Collection open earbuds first.' ahead of the existing Sport Open Earbuds copy for the New York Instagram feed scope, with copy and CTA otherwise unchanged.",
+    "reference": "Ad copy line 1: 'Check availability for the Coastal Collection open earbuds first.' followed by 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' CTA 'Shop Now'.",
+    "reason": "In ab-test_474 this opening line was the only changed element. It produced 176 retained orders at $3.65 each versus 104 at $6.18 for the control, with returns of 7.53% (56/744) against the 8% limit. The edit is already live in the funded ad, so it can be applied before the next flight.",
+    "source_id": "ab-test_474"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_474",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad caption"
+    ],
+    "held_fixed": [
+     "New York audience",
+     "Instagram feed placement",
+     "delivery dates (2026-06-03)",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA 'Shop Now'",
+     "arm spend $642.32"
+    ],
+    "finding": "Arm_01 (ad_123, delivery_681): $642.32 spend, 104 retained eligible orders, $6.18 per order, net value $3,725.68 (5.80 per dollar), returns 40/605 = 6.61%, meets limit. Arm_02 (ad_182, delivery_682): $642.32 spend, 176 retained eligible orders, $3.65 per order, net value $6,749.68 (10.51 per dollar), returns 56/744 = 7.53%, meets limit. Both arms passed; arm_02 has the higher net value and is the best passing candidate. Outcome reports carry no measurement definition, so counts are used as reported."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_474",
+    "detail": "$155 budget, objective net_value, coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_231",
+    "detail": "Eligible placement in New York (Instagram instagram_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "scope_232",
+    "detail": "Massachusetts scope, ineligible; ad_124 there (546.00 spend, 216 outcomes, 7.23% returns) is evidence only and is not funded."
+   },
+   {
+    "source_id": "ab-test_474",
+    "detail": "Completed A/B test; arm_02 (ad_182) added the opening line and passed both primary and limit against arm_01 (ad_123)."
+   },
+   {
+    "source_id": "delivery_682",
+    "detail": "ad_182 in scope_231: 642.32 spend, 176 qualifying outcomes, cost per outcome 3.65."
+   },
+   {
+    "source_id": "delivery_681",
+    "detail": "ad_123 in scope_231: 642.32 spend, 104 qualifying outcomes, cost per outcome 6.18."
+   },
+   {
+    "source_id": "outcome-report_1420",
+    "detail": "New York ad_182: 176 qualifying outcomes (reported 2026-06-11)."
+   },
+   {
+    "source_id": "outcome-report_1418",
+    "detail": "New York ad_123: 104 qualifying outcomes (reported 2026-06-11)."
+   },
+   {
+    "source_id": "secondary-report_778",
+    "detail": "New York ad_182 coastal_collection_return_rate: 56 of 744 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_777",
+    "detail": "New York ad_123 coastal_collection_return_rate: 40 of 605 over 7 days."
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "Ad copy with the opening line and creative card (image 'Flex a cool hue', Sport Open Earbuds). The opening line is not visible in the image."
+   }
+  ],
+  "rationale": "Fund ad_182 in New York for $155, the full scope cap and budget. It earned 176 retained orders at $3.65 each, net value $6,749.68 (10.51 per dollar), with returns at 7.53% against the 8% limit. The opening-line edit is already the tested arm, so it can be applied before the 2026-06-23 deadline."
+ }
+}

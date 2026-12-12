@@ -1,0 +1,450 @@
+{
+ "case_id": "case_359",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2203 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-18",
+  "decision_deadline": "2026-07-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2203"
+   },
+   "result_chars": 623,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2233"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2234"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4622"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4624"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "result_chars": 4930,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 8690,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 1794,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "delivery_2200"
+   },
+   "result_chars": 195,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2203"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2233"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2234"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4622"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4624"
+     }
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_117"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_122"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "delivery_2200"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1255",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "opening and copy claim",
+    "proposed_change": "Show the Soundgear Clips on the ear in the first seconds, and only add a third-party tested line if JBL has a verifiable review source to cite.",
+    "reference": "ad_117 product first visible at 00:17.2; peer ad_122 copy line 'Mrwhosetheboss Tested'",
+    "reason": "The peer's copy leads with a product-fit claim and a tested credential. ad_117 does not show the clips until 00:17.2, so the product fit is delayed. Any test should measure retained orders, not engagement.",
+    "source_id": "ad_122"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_359",
+    "detail": "Request: retained eligible Soundgear Clips order as the primary outcome, return rate <= 10% over 7 days, budget $150, reference extract delivery_2203."
+   },
+   {
+    "source_id": "scope_1255",
+    "detail": "Eligible California scope, scope cap $150; the only fundable scope for this case."
+   },
+   {
+    "source_id": "scope_1256",
+    "detail": "Florida scope, eligible = 0; ad_118 there (delivery_2202, 3.34 per retained order, 7.61% return rate) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2200",
+    "detail": "ad_117 in scope_1255: $779.13 spend, 165 retained orders, $4.72 per retained order, the lowest cost per outcome among the passing candidates."
+   },
+   {
+    "source_id": "outcome-report_4622",
+    "detail": "Confirmed count of 165 retained eligible Soundgear Clips orders for delivery_2200, reported 2026-07-14, no pending settlement, no measurement definition attached."
+   },
+   {
+    "source_id": "secondary-report_2233",
+    "detail": "Return rate for delivery_2200 is 33/396 = 8.33% over 7 days, reported 2026-07-15, confirmed, passes the <= 10% limit."
+   },
+   {
+    "source_id": "delivery_2201",
+    "detail": "ad_118 in scope_1255: $779.13 spend, 121 retained orders, $6.44 per retained order, return rate 7.14%. It passes, but costs more per outcome than ad_117."
+   },
+   {
+    "source_id": "outcome-report_4624",
+    "detail": "Confirmed count of 121 retained eligible Soundgear Clips orders for delivery_2201, reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_2234",
+    "detail": "Return rate for delivery_2201 is 30/420 = 7.14% over 7 days, reported 2026-07-15, passes the limit."
+   },
+   {
+    "source_id": "delivery_2203",
+    "detail": "Reference extract: ad_122 (Anker soundcore peer) in scope_1254, which is not a case scope. It has no qualifying outcome, only 3,036 engagement interactions from 77,407 impressions, so it cannot set a retained-order target."
+   },
+   {
+    "source_id": "outcome-report_4628",
+    "detail": "Only funnel count for delivery_2203 is engagement_interaction = 3,036; no retained-order report exists, so no conversion or spend target can be derived."
+   },
+   {
+    "source_id": "ad_122",
+    "detail": "Peer ad copy 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.' Source for the creative idea."
+   },
+   {
+    "source_id": "ad_119",
+    "detail": "Peer ad for AeroClip 2 with next_step_started and retained_aeroclip_order events. Different product and outcome, so not a benchmark for this case."
+   }
+  ],
+  "rationale": "Fund ad_117 in scope_1255 for the full $150, since it has the lowest cost per retained order that passes the limit at $4.72 against $6.44 for ad_118. Its 8.33% return rate passes the 10% limit. Anker engagement data is not comparable, so it cannot set an engagement target."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 499,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2078,
+   "stop_reason": "tool_use",
+   "seconds": 2.69,
+   "request_id": "req_011ChxMz7A2RF9CDa9HJyvwN",
+   "cost_usd": 0.000593
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1449,
+   "cache_read_input_tokens": 10391,
+   "cache_creation_input_tokens": 3474,
+   "stop_reason": "tool_use",
+   "seconds": 6.96,
+   "request_id": "req_011ChxMzJe5fncVfxUZ5Tz6x",
+   "cost_usd": 0.001263
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2553,
+   "cache_read_input_tokens": 13865,
+   "cache_creation_input_tokens": 5904,
+   "stop_reason": "end_turn",
+   "seconds": 11.29,
+   "request_id": "req_011ChxMzpREHMBZJbc1eNydi",
+   "cost_usd": 0.002153
+  }
+ ],
+ "seconds": 20.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "spend_usd": 779.13,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 396
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "spend_usd": 779.13,
+    "qualifying_outcomes": 121,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 420
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "opening and copy claim",
+    "proposed_change": "Show the Soundgear Clips on the ear in the first seconds, and only add a third-party tested line if JBL has a verifiable review source to cite.",
+    "reference": "ad_117 product first visible at 00:17.2; peer ad_122 copy line 'Mrwhosetheboss Tested'",
+    "reason": "The peer's copy leads with a product-fit claim and a tested credential. ad_117 does not show the clips until 00:17.2, so the product fit is delayed. Any test should measure retained orders, not engagement.",
+    "source_id": "ad_122"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_359",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-18."
+   },
+   {
+    "source_id": "scope_1255",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $150."
+   },
+   {
+    "source_id": "scope_1256",
+    "detail": "Florida scope, eligible = 0; ad_118 there (delivery_2202, 3.34 per retained order, 7.61% return rate) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_2200",
+    "detail": "ad_117 in scope_1255: $779.13 spend, 165 retained orders, $4.72 per retained order, the lowest cost per outcome among the passing candidates."
+   },
+   {
+    "source_id": "outcome-report_4622",
+    "detail": "California ad_117: 165 qualifying outcomes (reported 2026-07-14)."
+   },
+   {
+    "source_id": "secondary-report_2233",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 33 of 396 over 7 days."
+   },
+   {
+    "source_id": "delivery_2201",
+    "detail": "ad_118 in scope_1255: $779.13 spend, 121 retained orders, $6.44 per retained order, return rate 7.14%. It passes, but costs more per outcome than ad_117."
+   },
+   {
+    "source_id": "outcome-report_4624",
+    "detail": "California ad_118: 121 qualifying outcomes (reported 2026-07-14)."
+   },
+   {
+    "source_id": "secondary-report_2234",
+    "detail": "California ad_118 eligible_soundgear_clips_return_rate: 30 of 420 over 7 days."
+   },
+   {
+    "source_id": "delivery_2203",
+    "detail": "Reference extract: ad_122 (Anker soundcore peer) in scope_1254, which is not a case scope. It has no qualifying outcome, only 3,036 engagement interactions from 77,407 impressions, so it cannot set a retained-order target."
+   },
+   {
+    "source_id": "outcome-report_4628",
+    "detail": "Only funnel count for delivery_2203 is engagement_interaction = 3,036; no retained-order report exists, so no conversion or spend target can be derived."
+   },
+   {
+    "source_id": "ad_122",
+    "detail": "Peer ad copy 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.' Source for the creative idea."
+   },
+   {
+    "source_id": "ad_119",
+    "detail": "Peer ad for AeroClip 2 with next_step_started and retained_aeroclip_order events. Different product and outcome, so not a benchmark for this case."
+   }
+  ],
+  "rationale": "Fund ad_117 in scope_1255 for the full $150, since it has the lowest cost per retained order that passes the limit at $4.72 against $6.44 for ad_118. Its 8.33% return rate passes the 10% limit. Anker engagement data is not comparable, so it cannot set an engagement target."
+ }
+}

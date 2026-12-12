@@ -1,0 +1,316 @@
+{
+ "case_id": "case_421",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_421",
+  "campaign_id": "campaign_05",
+  "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-18",
+  "decision_deadline": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2388"
+   },
+   "result_chars": 272,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2386"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1213"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1214"
+   },
+   "result_chars": 198,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2388"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2386"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1213"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1214"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_546",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_421",
+    "detail": "Request: $140 remaining budget, cost_per_outcome objective, unique confirmed intended guide download, failed_guide_delivery_rate <= 8%, minimum 9 confirmed outcomes before funding an unproven option."
+   },
+   {
+    "source_id": "scope_546",
+    "detail": "Only eligible scope (US, Instagram feed, platform leads), scope cap $140."
+   },
+   {
+    "source_id": "delivery_1144",
+    "detail": "ad_24 delivery in scope_546: $107.67 spend, 9,596 impressions, 181 clicks."
+   },
+   {
+    "source_id": "outcome-report_2388",
+    "detail": "ad_24 (delivery_1144): 20 unique confirmed downloads, final reconciliation, no pending settlement. Cost $5.38 per download."
+   },
+   {
+    "source_id": "secondary-report_1213",
+    "detail": "ad_24 (delivery_1144): failed guide delivery 7/120 = 5.83%, confirmed, 3-day window, within the 8% limit."
+   },
+   {
+    "source_id": "delivery_1145",
+    "detail": "ad_25 delivery in scope_546: $107.67 spend, 9,183 impressions, 310 clicks."
+   },
+   {
+    "source_id": "outcome-report_2386",
+    "detail": "ad_25 (delivery_1145): 11 unique confirmed downloads, confirmed; clears the 9-outcome proof threshold. Cost $9.79 per download, so not the cheapest option."
+   },
+   {
+    "source_id": "secondary-report_1214",
+    "detail": "ad_25 (delivery_1145): failed guide delivery 6/103 = 5.83%, confirmed, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_110",
+    "detail": "ad_25 cap $70 in scope_546, in effect at cutoff. Not binding because ad_24 is the cheaper passing option."
+   }
+  ],
+  "rationale": "Fund ad_24 with the full $140 in scope_546. It delivers 20 confirmed downloads at $5.38 each, versus $9.79 for ad_25 with 11. Both pass the 8% failed-delivery limit at 5.83%, so the plan stays within the limit."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 746,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1888,
+   "stop_reason": "tool_use",
+   "seconds": 3.65,
+   "request_id": "req_011ChxN9D11Gt89o6xBdJwQ9",
+   "cost_usd": 0.000693
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1282,
+   "cache_read_input_tokens": 10201,
+   "cache_creation_input_tokens": 1233,
+   "stop_reason": "end_turn",
+   "seconds": 5.82,
+   "request_id": "req_011ChxN9Uc7cBgkLBZs6jytY",
+   "cost_usd": 0.000897
+  }
+ ],
+ "seconds": 9.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "spend_usd": 107.67,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 120
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "spend_usd": 107.67,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 103
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_421",
+    "detail": "$140 budget, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-18."
+   },
+   {
+    "source_id": "scope_546",
+    "detail": "Eligible placement in United States (Instagram instagram_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1144",
+    "detail": "ad_24 delivery in scope_546: $107.67 spend, 9,596 impressions, 181 clicks."
+   },
+   {
+    "source_id": "outcome-report_2388",
+    "detail": "United States ad_24: 20 qualifying outcomes (reported 2026-02-17)."
+   },
+   {
+    "source_id": "secondary-report_1213",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 7 of 120 over 3 days."
+   },
+   {
+    "source_id": "delivery_1145",
+    "detail": "ad_25 delivery in scope_546: $107.67 spend, 9,183 impressions, 310 clicks."
+   },
+   {
+    "source_id": "outcome-report_2386",
+    "detail": "United States ad_25: 11 qualifying outcomes (reported 2026-02-10)."
+   },
+   {
+    "source_id": "secondary-report_1214",
+    "detail": "United States ad_25 failed_guide_delivery_rate: 6 of 103 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_110",
+    "detail": "ad_25 in United States capped at $70. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_24 with the full $140 in scope_546. It delivers 20 confirmed downloads at $5.38 each, versus $9.79 for ad_25 with 11. Both pass the 8% failed-delivery limit at 5.83%, so the plan stays within the limit."
+ }
+}

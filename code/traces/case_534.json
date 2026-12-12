@@ -1,0 +1,356 @@
+{
+ "case_id": "case_534",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2308 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 3,
+  "candidates": 4,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2308"
+   },
+   "result_chars": 761,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2305"
+   },
+   "result_chars": 1130,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2323"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4842"
+   },
+   "result_chars": 221,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2308"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2305"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2323"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4842"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1331",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_534",
+    "detail": "Request: $120 budget, cost_per_outcome objective, verified first sandbox campaign published, first_sandbox_publish_failure_rate <= 10%."
+   },
+   {
+    "source_id": "delivery_2308",
+    "detail": "Reference extract is ad_131 in scope_1330 (Texas, eligible=0). It has $641.2 spend, no qualifying outcome (null), no secondary result, and only funnel counts (landing_engaged_session 185, landing_page_session 5315). It cannot serve as a booking benchmark."
+   },
+   {
+    "source_id": "scope_1330",
+    "detail": "Texas scope with eligible=0, so it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4848",
+    "detail": "Funnel count for delivery_2308 (landing_engaged_session 185), not a qualifying outcome; settles_on null."
+   },
+   {
+    "source_id": "outcome-report_4849",
+    "detail": "Funnel count for delivery_2308 (landing_page_session 5315), not a qualifying outcome; settles_on null."
+   },
+   {
+    "source_id": "scope_1331",
+    "detail": "Eligible Texas scope for ad_131 and ad_132, max_spend_usd 120 (scope cap binds the allocation)."
+   },
+   {
+    "source_id": "delivery_2305",
+    "detail": "ad_131 in scope_1331: spend $678.9, qualifying outcome 90, cost per outcome $7.54, secondary 20/240 = 8.33%, meets the <=10% limit."
+   },
+   {
+    "source_id": "outcome-report_4842",
+    "detail": "Confirmed qualifying count of 90 for verified_first_sandbox_campaign_published on delivery_2305, reported 2026-08-22, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2323",
+    "detail": "first_sandbox_publish_failure_rate for delivery_2305: numerator 20, denominator 240, 3-day window, rate 8.33%, reported 2026-08-22, settled."
+   },
+   {
+    "source_id": "delivery_2306",
+    "detail": "ad_132 in scope_1331: spend $678.9, 70 qualifying outcomes, cost per outcome $9.70, secondary 20/260 = 7.69%, passes. Higher cost per outcome than ad_131, so it takes no allocation."
+   },
+   {
+    "source_id": "outcome-report_4844",
+    "detail": "Confirmed qualifying count of 70 for ad_132 in scope_1331."
+   },
+   {
+    "source_id": "secondary-report_2324",
+    "detail": "ad_132 secondary report in scope_1331: 20/260, 7.69%, passes the limit."
+   },
+   {
+    "source_id": "delivery_2307",
+    "detail": "ad_132 in scope_1332 (New York, eligible=0): 140 outcomes, cost per outcome $5.71, secondary 38/475 = 8.0%. Ineligible, so evidence only and not fundable."
+   },
+   {
+    "source_id": "scope_1332",
+    "detail": "New York scope with eligible=0; not fundable in this case."
+   }
+  ],
+  "rationale": "The reference extract (delivery_2308) is an ineligible Texas scope with no confirmed outcome or failure-rate result, so it is not a usable benchmark. Fund ad_131 in eligible scope_1331 at $120, the cap: it has 90 confirmed verified publishes at $7.54 each and an 8.33% failure rate, within the 10% limit. The remaining $0 of budget is unallocated."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 639,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2375,
+   "stop_reason": "tool_use",
+   "seconds": 2.68,
+   "request_id": "req_011ChxNNTSHGbp2LSd1uDiKS",
+   "cost_usd": 0.0007
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2053,
+   "cache_read_input_tokens": 10688,
+   "cache_creation_input_tokens": 1774,
+   "stop_reason": "end_turn",
+   "seconds": 8.29,
+   "request_id": "req_011ChxNNeuLvhnTzEvdb4sYJ",
+   "cost_usd": 0.001355
+  }
+ ],
+ "seconds": 11.0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "spend_usd": 678.9,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 240
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "spend_usd": 678.9,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 260
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_534",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-29."
+   },
+   {
+    "source_id": "delivery_2308",
+    "detail": "Reference extract is ad_131 in scope_1330 (Texas, eligible=0). It has $641.2 spend, no qualifying outcome (null), no secondary result, and only funnel counts (landing_engaged_session 185, landing_page_session 5315). It cannot serve as a booking benchmark."
+   },
+   {
+    "source_id": "scope_1330",
+    "detail": "Texas scope with eligible=0, so it is evidence only and cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4848",
+    "detail": "Funnel count for delivery_2308 (landing_engaged_session 185), not a qualifying outcome; settles_on null."
+   },
+   {
+    "source_id": "outcome-report_4849",
+    "detail": "Funnel count for delivery_2308 (landing_page_session 5315), not a qualifying outcome; settles_on null."
+   },
+   {
+    "source_id": "scope_1331",
+    "detail": "Eligible placement in Texas (Facebook facebook_feed, web). Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2305",
+    "detail": "ad_131 in scope_1331: spend $678.9, qualifying outcome 90, cost per outcome $7.54, secondary 20/240 = 8.33%, meets the <=10% limit."
+   },
+   {
+    "source_id": "outcome-report_4842",
+    "detail": "Texas ad_131: 90 qualifying outcomes (reported 2026-08-22)."
+   },
+   {
+    "source_id": "secondary-report_2323",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 20 of 240 over 3 days."
+   },
+   {
+    "source_id": "delivery_2306",
+    "detail": "ad_132 in scope_1331: spend $678.9, 70 qualifying outcomes, cost per outcome $9.70, secondary 20/260 = 7.69%, passes. Higher cost per outcome than ad_131, so it takes no allocation."
+   },
+   {
+    "source_id": "outcome-report_4844",
+    "detail": "Texas ad_132: 70 qualifying outcomes (reported 2026-08-22)."
+   },
+   {
+    "source_id": "secondary-report_2324",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 20 of 260 over 3 days."
+   },
+   {
+    "source_id": "delivery_2307",
+    "detail": "ad_132 in scope_1332 (New York, eligible=0): 140 outcomes, cost per outcome $5.71, secondary 38/475 = 8.0%. Ineligible, so evidence only and not fundable."
+   },
+   {
+    "source_id": "scope_1332",
+    "detail": "New York scope with eligible=0; not fundable in this case."
+   }
+  ],
+  "rationale": "The reference extract (delivery_2308) is an ineligible Texas scope with no confirmed outcome or failure-rate result, so it is not a usable benchmark. Fund ad_131 in eligible scope_1331 at $120, the cap: it has 90 confirmed verified publishes at $7.54 each and an 8.33% failure rate, within the 10% limit. The remaining $0 of budget is unallocated."
+ }
+}

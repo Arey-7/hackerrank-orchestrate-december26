@@ -1,0 +1,444 @@
+{
+ "case_id": "case_503",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-09",
+  "decision_deadline": "2026-10-12",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 699,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_186",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_503"
+   },
+   "result_chars": 3889,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 3715,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 3657,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_503"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_186"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_135"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_186",
+    "scope_id": "scope_246",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_186",
+    "element": "CTA button",
+    "proposed_change": "Keep the opening line from ad_186 but restore the original CTA 'Open the starter exercise' in a separate test arm, so the opening line is the only change.",
+    "reference": "ab-test_503 arm_02 changed the copy opening and the CTA together ('Learn More' replaced 'Open the starter exercise').",
+    "reason": "The completed test changed two things at once, so the 3.12 vs 6.76 gap cannot be assigned to the copy line alone.",
+    "source_id": "ab-test_503"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_503",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the copy (run the starter tests before submitting your first agent-change review)",
+     "CTA changed from 'Open the starter exercise' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "Northeast audience (scope_246)",
+     "LinkedIn feed placement",
+     "Delivery date 2026-08-03",
+     "Media asset",
+     "Original body copy",
+     "Total arm spend $324.68"
+    ],
+    "finding": "Arm_01 (ad_135, delivery_704): 48 qualifying reviews at $6.76 each, 33/309 first exercise test failures (10.68%, passes). Arm_02 (ad_186, delivery_705): 104 reviews at $3.12 each, 44/384 failures (11.46%, passes). Both arms passed the 12% limit. The edit bundled a new opening line with a CTA change, so the test does not isolate the opening line. Result applies to the Northeast scope only; West Coast scope_247 is ineligible and was not tested.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_135 copy with 'Open the starter exercise' CTA",
+     "B: ad_186 opening line with 'Open the starter exercise' CTA"
+    ],
+    "varied": [
+     "Opening line 'Run the starter tests before submitting your first agent-change review.'"
+    ],
+    "held_fixed": [
+     "CTA 'Open the starter exercise'",
+     "Northeast audience (scope_246)",
+     "LinkedIn feed placement",
+     "Video asset",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Adopt the opening line if cost per first submitted review is lower in arm B and the first exercise test failure rate stays at or below 12% in both arms once results settle. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The Northeast test's outcome reports came 4 days after delivery and the secondary report 10 days after delivery (ab-test_503). A test started after the 2026-10-09 cutoff would not have a settled secondary result by the 2026-10-12 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_503",
+    "detail": "Request: budget $125, cost_per_outcome objective, secondary limit first_exercise_test_failure_rate <= 12%."
+   },
+   {
+    "source_id": "ab-test_503",
+    "detail": "Completed Northeast test; arm_01 (ad_135) and arm_02 (ad_186) differ in opening line and CTA together."
+   },
+   {
+    "source_id": "delivery_705",
+    "detail": "ad_186 in scope_246: $324.68 spend, 104 qualifying reviews, $3.12 per review."
+   },
+   {
+    "source_id": "delivery_704",
+    "detail": "ad_135 in scope_246: $324.68 spend, 48 qualifying reviews, $6.76 per review."
+   },
+   {
+    "source_id": "outcome-report_1466",
+    "detail": "ad_186 qualifying count 104, reported 2026-08-07, no measurement definition or settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1464",
+    "detail": "ad_135 qualifying count 48, reported 2026-08-07, no measurement definition or settlement pending."
+   },
+   {
+    "source_id": "secondary-report_803",
+    "detail": "ad_186 failure rate 44/384 = 11.46%, reported 2026-08-13, confirmed, passes <= 12%."
+   },
+   {
+    "source_id": "secondary-report_802",
+    "detail": "ad_135 failure rate 33/309 = 10.68%, reported 2026-08-13, confirmed, passes <= 12%."
+   },
+   {
+    "source_id": "scope_246",
+    "detail": "Eligible Northeast LinkedIn scope, cap $125; the only eligible scope with a passing result."
+   },
+   {
+    "source_id": "scope_247",
+    "detail": "West Coast scope is ineligible (eligible = 0); ad_136 there is evidence only and cannot be funded or used as repeat proof."
+   },
+   {
+    "source_id": "ad_186",
+    "detail": "Copy opens with 'Run the starter tests before submitting your first agent-change review.' CTA 'Learn More'. Video opening 00:00.0-00:03.0 shows a man at a table, with no on-screen text."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Copy without the opening line; CTA 'Open the starter exercise'."
+   }
+  ],
+  "rationale": "Fund ad_186 in the Northeast scope at $125, the full budget. It has the lowest passing cost per review at $3.12 versus $6.76 for ad_135, and its 11.46% failure rate passes the 12% limit. The test changed both the opening line and the CTA, so the claim is limited to the Northeast scope and needs a single-change test before repeating elsewhere."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 584,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2193,
+   "stop_reason": "tool_use",
+   "seconds": 3.1,
+   "request_id": "req_011ChxNKGFVXqr9B9uv2T6VK",
+   "cost_usd": 0.00065
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4313,
+   "cache_read_input_tokens": 10506,
+   "cache_creation_input_tokens": 5124,
+   "stop_reason": "end_turn",
+   "seconds": 18.02,
+   "request_id": "req_011ChxNKVWi5H95dnCEYpH4F",
+   "cost_usd": 0.002902
+  }
+ ],
+ "seconds": 21.1,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_186",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "spend_usd": 324.68,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 309
+    }
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "spend_usd": 324.68,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 11.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 384
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_186",
+    "element": "CTA button",
+    "proposed_change": "Keep the opening line from ad_186 but restore the original CTA 'Open the starter exercise' in a separate test arm, so the opening line is the only change.",
+    "reference": "ab-test_503 arm_02 changed the copy opening and the CTA together ('Learn More' replaced 'Open the starter exercise').",
+    "reason": "The completed test changed two things at once, so the 3.12 vs 6.76 gap cannot be assigned to the copy line alone.",
+    "source_id": "ab-test_503"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_503",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the copy (run the starter tests before submitting your first agent-change review)",
+     "CTA changed from 'Open the starter exercise' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "Northeast audience (scope_246)",
+     "LinkedIn feed placement",
+     "Delivery date 2026-08-03",
+     "Media asset",
+     "Original body copy",
+     "Total arm spend $324.68"
+    ],
+    "finding": "Arm_01 (ad_135, delivery_704): 48 qualifying reviews at $6.76 each, 33/309 first exercise test failures (10.68%, passes). Arm_02 (ad_186, delivery_705): 104 reviews at $3.12 each, 44/384 failures (11.46%, passes). Both arms passed the 12% limit. The edit bundled a new opening line with a CTA change, so the test does not isolate the opening line. Result applies to the Northeast scope only; West Coast scope_247 is ineligible and was not tested."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_135 copy with 'Open the starter exercise' CTA",
+     "B: ad_186 opening line with 'Open the starter exercise' CTA"
+    ],
+    "varied": [
+     "Opening line 'Run the starter tests before submitting your first agent-change review.'"
+    ],
+    "held_fixed": [
+     "CTA 'Open the starter exercise'",
+     "Northeast audience (scope_246)",
+     "LinkedIn feed placement",
+     "Video asset",
+     "Offer",
+     "Delivery dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Adopt the opening line if cost per first submitted review is lower in arm B and the first exercise test failure rate stays at or below 12% in both arms once results settle. Otherwise keep the current copy.",
+    "fits_deadline": false,
+    "timing_note": "The Northeast test's outcome reports came 4 days after delivery and the secondary report 10 days after delivery (ab-test_503). A test started after the 2026-10-09 cutoff would not have a settled secondary result by the 2026-10-12 decision deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_503",
+    "detail": "$125 budget, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-09."
+   },
+   {
+    "source_id": "ab-test_503",
+    "detail": "Completed Northeast test; arm_01 (ad_135) and arm_02 (ad_186) differ in opening line and CTA together."
+   },
+   {
+    "source_id": "delivery_705",
+    "detail": "ad_186 in scope_246: $324.68 spend, 104 qualifying reviews, $3.12 per review."
+   },
+   {
+    "source_id": "delivery_704",
+    "detail": "ad_135 in scope_246: $324.68 spend, 48 qualifying reviews, $6.76 per review."
+   },
+   {
+    "source_id": "outcome-report_1466",
+    "detail": "Northeast ad_186: 104 qualifying outcomes (reported 2026-08-07)."
+   },
+   {
+    "source_id": "outcome-report_1464",
+    "detail": "Northeast ad_135: 48 qualifying outcomes (reported 2026-08-07)."
+   },
+   {
+    "source_id": "secondary-report_803",
+    "detail": "Northeast ad_186 first_exercise_test_failure_rate: 44 of 384 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_802",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 33 of 309 over 3 days."
+   },
+   {
+    "source_id": "scope_246",
+    "detail": "Eligible placement in Northeast (LinkedIn linkedin_feed, web). Spend cap $125."
+   },
+   {
+    "source_id": "scope_247",
+    "detail": "West Coast scope is ineligible (eligible = 0); ad_136 there is evidence only and cannot be funded or used as repeat proof."
+   },
+   {
+    "source_id": "ad_186",
+    "detail": "Copy opens with 'Run the starter tests before submitting your first agent-change review.' CTA 'Learn More'. Video opening 00:00.0-00:03.0 shows a man at a table, with no on-screen text."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Copy without the opening line; CTA 'Open the starter exercise'."
+   }
+  ],
+  "rationale": "Fund ad_186 in the Northeast scope at $125, the full budget. It has the lowest passing cost per review at $3.12 versus $6.76 for ad_135, and its 11.46% failure rate passes the 12% limit. The test changed both the opening line and the CTA, so the claim is limited to the Northeast scope and needs a single-change test before repeating elsewhere."
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "case_id": "case_431",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost per confirmed intended-guide download. The general and finance guides each count only when the advertised PDF is delivered once to an eligible person. The audited rate must be at least 84%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "intended_audience_share_of_delivered_guides",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 84
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1005,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2503"
+   },
+   "result_chars": 217,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2504"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2405"
+   },
+   "result_chars": 341,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2404"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1151"
+   },
+   "result_chars": 1146,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1152"
+   },
+   "result_chars": 1024,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2503"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2504"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2405"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2404"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1151"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1152"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_550",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_431",
+    "detail": "Request as_of 2026-02-20, budget USD 140, floor of 84% on intended-audience share, rank by cost per confirmed intended-guide download."
+   },
+   {
+    "source_id": "scope_550",
+    "detail": "Eligible US LinkedIn iOS API-architect scope with a USD 140 scope cap; the only eligible scope in the pack."
+   },
+   {
+    "source_id": "scope_551",
+    "detail": "Berlin scope, ineligible; its ad_24 delivery (delivery_1153, outcome-report_2407) is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_1151",
+    "detail": "ad_24 in scope_550: USD 518.95 spend, 55 confirmed unique downloads, cost per outcome 9.44."
+   },
+   {
+    "source_id": "outcome-report_2405",
+    "detail": "ad_24 signed review, 55 confirmed unique intended-guide downloads, reported 2026-01-18, excludes wrong edition, failed delivery and repeat downloads; no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_2503",
+    "detail": "ad_24 intended-audience share 108/126 = 85.71%, reported 2026-02-19, settles_on null; meets the 84% floor."
+   },
+   {
+    "source_id": "delivery_1152",
+    "detail": "ad_25 in scope_550: USD 518.95 spend, 75 outcomes, cost per outcome 6.92; cheaper but fails the floor."
+   },
+   {
+    "source_id": "secondary-report_2504",
+    "detail": "ad_25 intended-audience share 96/122 = 78.69%, reported 2026-02-19; below the 84% floor, so ad_25 is not funded."
+   },
+   {
+    "source_id": "outcome-report_2404",
+    "detail": "ad_25 outcome count 75 with no measurement definition; it is not used for the decision because ad_25 already fails the audit floor."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Postman platform engineering guide ad, CTA Download."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Postman FinServ guide ad, CTA Download."
+   }
+  ],
+  "rationale": "Reserve the full USD 140 on ad_24 in scope_550. It is the only ad that passes the 84% audit floor, at 85.71% (108/126), and it costs 9.44 per confirmed download across 55 downloads. Ad_25 is cheaper at 6.92 but fails the floor at 78.69%, so it cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 628,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2188,
+   "stop_reason": "tool_use",
+   "seconds": 3.04,
+   "request_id": "req_011ChxNA39T7ShquRJvftHC1",
+   "cost_usd": 0.000671
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2356,
+   "cache_read_input_tokens": 10501,
+   "cache_creation_input_tokens": 2153,
+   "stop_reason": "end_turn",
+   "seconds": 10.44,
+   "request_id": "req_011ChxNAGBH8mQGzTVtDhxKD",
+   "cost_usd": 0.001552
+  }
+ ],
+ "seconds": 13.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 85.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84,
+     "meets_limit": true,
+     "numerator": 108,
+     "denominator": 126
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 78.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84,
+     "meets_limit": false,
+     "numerator": 96,
+     "denominator": 122
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_431",
+    "detail": "$140 budget, objective cost_per_outcome, intended_audience_share_of_delivered_guides >= 84%, evidence cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_550",
+    "detail": "Eligible placement in United States (LinkedIn linkedin_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "scope_551",
+    "detail": "Berlin scope, ineligible; its ad_24 delivery (delivery_1153, outcome-report_2407) is evidence only and was not funded."
+   },
+   {
+    "source_id": "delivery_1151",
+    "detail": "ad_24 in scope_550: USD 518.95 spend, 55 confirmed unique downloads, cost per outcome 9.44."
+   },
+   {
+    "source_id": "outcome-report_2405",
+    "detail": "United States ad_24: 55 qualifying outcomes (reported 2026-01-18)."
+   },
+   {
+    "source_id": "secondary-report_2503",
+    "detail": "United States ad_24 intended_audience_share_of_delivered_guides: 108 of 126 over 7 days."
+   },
+   {
+    "source_id": "delivery_1152",
+    "detail": "ad_25 in scope_550: USD 518.95 spend, 75 outcomes, cost per outcome 6.92; cheaper but fails the floor."
+   },
+   {
+    "source_id": "secondary-report_2504",
+    "detail": "United States ad_25 intended_audience_share_of_delivered_guides: 96 of 122 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2404",
+    "detail": "United States ad_25: 75 qualifying outcomes (reported 2026-01-11)."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Postman platform engineering guide ad, CTA Download."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Postman FinServ guide ad, CTA Download."
+   }
+  ],
+  "rationale": "Reserve the full USD 140 on ad_24 in scope_550. It is the only ad that passes the 84% audit floor, at 85.71% (108/126), and it costs 9.44 per confirmed download across 55 downloads. Ad_25 is cheaper at 6.92 but fails the floor at 78.69%, so it cannot be funded."
+ }
+}

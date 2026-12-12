@@ -1,0 +1,471 @@
+{
+ "case_id": "case_600",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 667,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "allocation_usd": 50
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result_chars": 1880,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result_chars": 2484,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_63"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_64"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1445",
+    "allocation_usd": 50
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1446",
+    "allocation_usd": 80
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "opening headline and copy",
+    "proposed_change": "Keep the Battle Royale image and CTA, and replace the copy with a plain first-session line, for example: \"New to DraftKings? Open the app and see exactly what your first session looks like.\"",
+    "reference": "Ad copy: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\" The image shows only the 'INTRODUCING BATTLE ROYALE' logo, with no app screen or product demo.",
+    "reason": "The current ad never explains what happens in the first session, and its image shows no app screen. This is the variable the draft question asks about. Test it as a proposal only; it should not change today's $50 booking.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_63 current copy",
+     "B: ad_63 with plain first-session explanation in copy"
+    ],
+    "varied": [
+     "Copy explaining the first session (wording only)"
+    ],
+    "held_fixed": [
+     "Battle Royale image",
+     "CTA Install Now",
+     "scope_1445 audience and placement (Facebook Feed, iOS, en-US, 18+)",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to B if cost per eligible first app open is lower than A and install eligibility rejection rate stays at or below 5% after both arms settle. Keep A if the result is unclear or the rejection limit fails.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The test is still awaiting approval and must run and settle its outcome and secondary reports before a switch can be judged. It cannot settle by the 2026-09-17 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_600",
+    "detail": "Request: split $140 across the two approved markets; eligible_attributed_first_app_open; install_eligibility_rejection_rate <= 5%; decision deadline 2026-09-17."
+   },
+   {
+    "source_id": "ad-limit_610",
+    "detail": "ad_63 in scope_1445 capped at $50, effective 2026-09-14 and in effect at the as_of date. Current signed clearance; it governs over the earlier provisional limit."
+   },
+   {
+    "source_id": "ad-limit_609",
+    "detail": "Earlier provisional ad_63 limit of $65 for scope_1445, superseded by ad-limit_610 and not used as the cap."
+   },
+   {
+    "source_id": "ad-limit_612",
+    "detail": "ad_63 limit of $140 in scope_1445 is not in effect at as_of (effective 2026-09-18), so it is not used."
+   },
+   {
+    "source_id": "ad-limit_611",
+    "detail": "ad_64 in scope_1446 capped at $80, effective 2026-09-14 and in effect at as_of."
+   },
+   {
+    "source_id": "scope_1445",
+    "detail": "Eligible, US designated area A, scope cap $140."
+   },
+   {
+    "source_id": "scope_1446",
+    "detail": "Eligible, US designated area B, no scope cap listed; binding limit is ad_64's $80 ad limit."
+   },
+   {
+    "source_id": "delivery_2456",
+    "detail": "ad_63 in scope_1445: $983.58 spend, 325 qualifying outcomes, $3.03 per outcome, confirmed; secondary 21/749 = 2.8% passes the 5% limit (secondary-report_2467, outcome-report_5148)."
+   },
+   {
+    "source_id": "delivery_2457",
+    "detail": "ad_64 in scope_1446: $983.58 spend, 234 qualifying outcomes, $4.20 per outcome, confirmed; secondary 18/678 = 2.65% passes (secondary-report_2468, outcome-report_5150)."
+   },
+   {
+    "source_id": "delivery_2458",
+    "detail": "ad_164 in scope_1445: 429 confirmed outcomes at $2.29 each (lowest cost per outcome), but secondary 45/470 = 9.57% fails the 5% limit (secondary-report_2469), so it is not funded."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Creative card: Battle Royale logo image with no app screen or product demo; copy does not explain the first session."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Creative card: contest-winning leaderboard image; copy says 'see what the first session looks like', but the image does not show the first session."
+   }
+  ],
+  "rationale": "Fund ad_63 at $50 in scope_1445 and ad_64 at $80 in scope_1446, the only passing ads under their current caps. Ad_63 costs $3.03 per eligible open at 2.8% rejections, and ad_64 costs $4.20 at 2.65%. The best cost per open in scope_1445, ad_164, fails the limit at 9.57%, so $10 stays unallocated. The plain-language copy test is awaiting approval and cannot settle by 9/17."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[ab-test_none]: unknown comparison ab-test_none"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1248,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2740,
+   "stop_reason": "tool_use",
+   "seconds": 6.18,
+   "request_id": "req_011ChxNWDU7h75BAkb8QcgbS",
+   "cost_usd": 0.00105
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2345,
+   "cache_read_input_tokens": 11053,
+   "cache_creation_input_tokens": 3099,
+   "stop_reason": "end_turn",
+   "seconds": 9.63,
+   "request_id": "req_011ChxNWfv61hXyN4MjDGftK",
+   "cost_usd": 0.001671
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1899,
+   "cache_read_input_tokens": 14152,
+   "cache_creation_input_tokens": 2416,
+   "stop_reason": "end_turn",
+   "seconds": 5.69,
+   "request_id": "req_011ChxNXP5LuJ7PuLLNwZ8we",
+   "cost_usd": 0.001393
+  }
+ ],
+ "seconds": 21.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "allocation_usd": 50
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 429,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 9.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false,
+     "numerator": 45,
+     "denominator": 470
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 325,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 749
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 234,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 678
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "opening headline and copy",
+    "proposed_change": "Keep the Battle Royale image and CTA, and replace the copy with a plain first-session line, for example: \"New to DraftKings? Open the app and see exactly what your first session looks like.\"",
+    "reference": "Ad copy: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\" The image shows only the 'INTRODUCING BATTLE ROYALE' logo, with no app screen or product demo.",
+    "reason": "The current ad never explains what happens in the first session, and its image shows no app screen. This is the variable the draft question asks about. Test it as a proposal only; it should not change today's $50 booking.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_63 current copy",
+     "B: ad_63 with plain first-session explanation in copy"
+    ],
+    "varied": [
+     "Copy explaining the first session (wording only)"
+    ],
+    "held_fixed": [
+     "Battle Royale image",
+     "CTA Install Now",
+     "scope_1445 audience and placement (Facebook Feed, iOS, en-US, 18+)",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to B if cost per eligible first app open is lower than A and install eligibility rejection rate stays at or below 5% after both arms settle. Keep A if the result is unclear or the rejection limit fails.",
+    "fits_deadline": false,
+    "timing_note": "The test is still awaiting approval and must run and settle its outcome and secondary reports before a switch can be judged. It cannot settle by the 2026-09-17 decision deadline, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_600",
+    "detail": "$140 budget, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-15."
+   },
+   {
+    "source_id": "ad-limit_610",
+    "detail": "ad_63 in designated area A capped at $50. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_609",
+    "detail": "Earlier provisional ad_63 limit of $65 for scope_1445, superseded by ad-limit_610 and not used as the cap."
+   },
+   {
+    "source_id": "ad-limit_612",
+    "detail": "ad_63 limit of $140 in scope_1445 is not in effect at as_of (effective 2026-09-18), so it is not used."
+   },
+   {
+    "source_id": "ad-limit_611",
+    "detail": "ad_64 in designated area B capped at $80. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "scope_1445",
+    "detail": "Eligible placement in designated area A (Facebook facebook_feed, iOS). Spend cap $140."
+   },
+   {
+    "source_id": "scope_1446",
+    "detail": "Eligible placement in designated area B (Facebook facebook_feed, Android)."
+   },
+   {
+    "source_id": "delivery_2456",
+    "detail": "ad_63 in scope_1445: $983.58 spend, 325 qualifying outcomes, $3.03 per outcome, confirmed; secondary 21/749 = 2.8% passes the 5% limit (secondary-report_2467, outcome-report_5148)."
+   },
+   {
+    "source_id": "delivery_2457",
+    "detail": "ad_64 in scope_1446: $983.58 spend, 234 qualifying outcomes, $4.20 per outcome, confirmed; secondary 18/678 = 2.65% passes (secondary-report_2468, outcome-report_5150)."
+   },
+   {
+    "source_id": "delivery_2458",
+    "detail": "ad_164 in scope_1445: 429 confirmed outcomes at $2.29 each (lowest cost per outcome), but secondary 45/470 = 9.57% fails the 5% limit (secondary-report_2469), so it is not funded."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Creative card: Battle Royale logo image with no app screen or product demo; copy does not explain the first session."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Creative card: contest-winning leaderboard image; copy says 'see what the first session looks like', but the image does not show the first session."
+   },
+   {
+    "source_id": "outcome-report_5152",
+    "detail": "designated area A ad_164: 429 qualifying outcomes (reported 2026-09-07)."
+   },
+   {
+    "source_id": "secondary-report_2469",
+    "detail": "designated area A ad_164 install_eligibility_rejection_rate: 45 of 470 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5148",
+    "detail": "designated area A ad_63: 325 qualifying outcomes (reported 2026-09-07)."
+   },
+   {
+    "source_id": "secondary-report_2467",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 21 of 749 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5150",
+    "detail": "designated area B ad_64: 234 qualifying outcomes (reported 2026-09-07)."
+   },
+   {
+    "source_id": "secondary-report_2468",
+    "detail": "designated area B ad_64 install_eligibility_rejection_rate: 18 of 678 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_63 at $50 in scope_1445 and ad_64 at $80 in scope_1446, the only passing ads under their current caps. Ad_63 costs $3.03 per eligible open at 2.8% rejections, and ad_64 costs $4.20 at 2.65%. The best cost per open in scope_1445, ad_164, fails the limit at 9.57%, so $10 stays unallocated. The plain-language copy test is awaiting approval and cannot settle by 9/17."
+ }
+}

@@ -1,0 +1,649 @@
+{
+ "case_id": "case_14",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_14",
+  "campaign_id": "campaign_13",
+  "question": "Fanout's onboarding team sees a high number of scheduled announcements and wants to boost the prompts. Find the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies. Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-01",
+  "decision_deadline": "2026-04-04",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publish_success_rate",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 89
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 4,
+  "candidates": 20,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 5,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_budget_usd": 3
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_254"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_243"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_456"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_436"
+   },
+   "result_chars": 216,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_228"
+   },
+   "result_chars": 975,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_218"
+   },
+   "result_chars": 975,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_254"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_243"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_456"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_436"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_228"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_218"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_60",
+    "scope_id": "scope_14",
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope_id": "scope_57",
+    "allocation_usd": 69
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_14",
+    "detail": "Request: cost per first confirmed two-channel cross-post, secondary two_channel_publish_success_rate >= 89, budget $160, decision deadline 2026-04-04."
+   },
+   {
+    "source_id": "scope_57",
+    "detail": "US Pacific, eligible small marketing workspaces, cap $69. Holds ad_59 at $69, the only Pacific eligible ad that passes the limit and is cheapest among passing ads (ad_58 has 20 outcomes but 80.0% fails the limit)."
+   },
+   {
+    "source_id": "delivery_228",
+    "detail": "ad_59 in scope_57: spend $73, 17 confirmed outcomes, cost per outcome $4.29, rate 17/18 = 94.44%, meets limit."
+   },
+   {
+    "source_id": "outcome-report_456",
+    "detail": "Confirmed count of 17 for delivery_228, reported 2026-03-22, no measurement definition or revision."
+   },
+   {
+    "source_id": "secondary-report_254",
+    "detail": "Two-channel publish success 17/18 = 94.44% for delivery_228, reported 2026-03-27, settled."
+   },
+   {
+    "source_id": "scope_14",
+    "detail": "US Eastern, eligible small marketing workspaces, cap $88. Holds ad_60 at $88 (room fully used)."
+   },
+   {
+    "source_id": "delivery_218",
+    "detail": "ad_60 in scope_14: spend $69, 16 confirmed outcomes, cost per outcome $4.31, rate 16/17 = 94.12%, meets limit."
+   },
+   {
+    "source_id": "outcome-report_436",
+    "detail": "Confirmed count of 16 for delivery_218, reported 2026-03-24, no measurement definition or revision."
+   },
+   {
+    "source_id": "secondary-report_243",
+    "detail": "Two-channel publish success 16/17 = 94.12% for delivery_218, reported 2026-03-29, settled."
+   },
+   {
+    "source_id": "secondary-report_244",
+    "detail": "Pending: ad_59 in scope_14 (delivery_219) secondary result settles 2026-04-02. Its cost per outcome is $4.25 (12 outcomes on $51), so it could displace ad_60 if it passes, but it cannot be funded before it settles."
+   },
+   {
+    "source_id": "secondary-report_255",
+    "detail": "Pending: ad_62 in scope_57 (delivery_229) secondary result settles 2026-04-02. Its cost per outcome is $5.64, above ad_59's $4.29, so it cannot displace ad_59 in Pacific even if it passes."
+   },
+   {
+    "source_id": "scope_108",
+    "detail": "US Pacific, ineligible (one connected channel). Ad_59 has 21 confirmed outcomes here but is evidence only and is not funded."
+   },
+   {
+    "source_id": "scope_37",
+    "detail": "US Eastern, ineligible (experienced workspaces). Evidence only and not funded."
+   }
+  ],
+  "rationale": "Fund ad_60 at $88 in Eastern ($4.31 per confirmed cross-post, 94.12% against the 89% floor) and ad_59 at $69 in Pacific ($4.29, 94.44%). Total $157 of $160, leaving $3. Pending ad_59 (Eastern) and ad_62 (Pacific) settle Apr 2, before the Apr 4 deadline, so the Eastern booking should be rechecked then."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1109,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 6786,
+   "stop_reason": "tool_use",
+   "seconds": 4.93,
+   "request_id": "req_011ChxMCzFnP7HV565L9QRxr",
+   "cost_usd": 0.001486
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3115,
+   "cache_read_input_tokens": 15099,
+   "cache_creation_input_tokens": 2499,
+   "stop_reason": "end_turn",
+   "seconds": 12.59,
+   "request_id": "req_011ChxMDMMYYhjmCeCih5LDd",
+   "cost_usd": 0.002021
+  }
+ ],
+ "seconds": 17.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "allocation_usd": 69
+   }
+  ],
+  "unallocated_budget_usd": 3,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 55,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 82.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": false,
+     "numerator": 19,
+     "denominator": 23
+    }
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 51,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": null,
+     "settles_on": "2026-04-02"
+    }
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 69,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 94.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 54,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 87.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": false,
+     "numerator": 7,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_62",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 55,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 90.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 10
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": false,
+     "numerator": 20,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 94.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": true,
+     "numerator": 17,
+     "denominator": 18
+    }
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 91.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 12
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 87.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": false,
+     "numerator": 7,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_62",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 79,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 89,
+     "meets_limit": null,
+     "settles_on": "2026-04-02"
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_14",
+    "detail": "$160 budget, objective cost_per_outcome, two_channel_publish_success_rate >= 89%, evidence cutoff 2026-04-01."
+   },
+   {
+    "source_id": "scope_57",
+    "detail": "Eligible placement in US Pacific (Fanout workspace_prompt, web). Spend cap $69."
+   },
+   {
+    "source_id": "delivery_228",
+    "detail": "ad_59 in scope_57: spend $73, 17 confirmed outcomes, cost per outcome $4.29, rate 17/18 = 94.44%, meets limit."
+   },
+   {
+    "source_id": "outcome-report_456",
+    "detail": "US Pacific ad_59: 17 qualifying outcomes (reported 2026-03-22)."
+   },
+   {
+    "source_id": "secondary-report_254",
+    "detail": "US Pacific ad_59 two_channel_publish_success_rate: 17 of 18 over 3 days."
+   },
+   {
+    "source_id": "scope_14",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_prompt, web). Spend cap $88."
+   },
+   {
+    "source_id": "delivery_218",
+    "detail": "ad_60 in scope_14: spend $69, 16 confirmed outcomes, cost per outcome $4.31, rate 16/17 = 94.12%, meets limit."
+   },
+   {
+    "source_id": "outcome-report_436",
+    "detail": "US Eastern ad_60: 16 qualifying outcomes (reported 2026-03-24)."
+   },
+   {
+    "source_id": "secondary-report_243",
+    "detail": "US Eastern ad_60 two_channel_publish_success_rate: 16 of 17 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_244",
+    "detail": "US Eastern ad_59 two_channel_publish_success_rate: pending until 2026-04-02."
+   },
+   {
+    "source_id": "secondary-report_255",
+    "detail": "US Pacific ad_62 two_channel_publish_success_rate: pending until 2026-04-02."
+   },
+   {
+    "source_id": "scope_108",
+    "detail": "US Pacific, ineligible (one connected channel). Ad_59 has 21 confirmed outcomes here but is evidence only and is not funded."
+   },
+   {
+    "source_id": "scope_37",
+    "detail": "US Eastern, ineligible (experienced workspaces). Evidence only and not funded."
+   },
+   {
+    "source_id": "outcome-report_434",
+    "detail": "US Eastern ad_58: 19 qualifying outcomes (reported 2026-03-24)."
+   },
+   {
+    "source_id": "secondary-report_242",
+    "detail": "US Eastern ad_58 two_channel_publish_success_rate: 19 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_438",
+    "detail": "US Eastern ad_59: 12 qualifying outcomes (reported 2026-03-23)."
+   },
+   {
+    "source_id": "outcome-report_442",
+    "detail": "US Eastern ad_61: 7 qualifying outcomes (reported 2026-03-23)."
+   },
+   {
+    "source_id": "secondary-report_247",
+    "detail": "US Eastern ad_61 two_channel_publish_success_rate: 7 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_440",
+    "detail": "US Eastern ad_62: 9 qualifying outcomes (reported 2026-03-22)."
+   },
+   {
+    "source_id": "secondary-report_246",
+    "detail": "US Eastern ad_62 two_channel_publish_success_rate: 9 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_454",
+    "detail": "US Pacific ad_58: 20 qualifying outcomes (reported 2026-03-23)."
+   },
+   {
+    "source_id": "secondary-report_253",
+    "detail": "US Pacific ad_58 two_channel_publish_success_rate: 20 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_460",
+    "detail": "US Pacific ad_60: 11 qualifying outcomes (reported 2026-03-22)."
+   },
+   {
+    "source_id": "secondary-report_257",
+    "detail": "US Pacific ad_60 two_channel_publish_success_rate: 11 of 12 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_462",
+    "detail": "US Pacific ad_61: 7 qualifying outcomes (reported 2026-03-24)."
+   },
+   {
+    "source_id": "secondary-report_258",
+    "detail": "US Pacific ad_61 two_channel_publish_success_rate: 7 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_458",
+    "detail": "US Pacific ad_62: 14 qualifying outcomes (reported 2026-03-23)."
+   }
+  ],
+  "rationale": "Fund ad_60 at $88 in Eastern ($4.31 per confirmed cross-post, 94.12% against the 89% floor) and ad_59 at $69 in Pacific ($4.29, 94.44%). Total $157 of $160, leaving $3. Pending ad_59 (Eastern) and ad_62 (Pacific) settle Apr 2, before the Apr 4 deadline, so the Eastern booking should be rechecked then."
+ }
+}

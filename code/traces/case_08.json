@@ -1,0 +1,628 @@
+{
+ "case_id": "case_08",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_08",
+  "campaign_id": "campaign_07",
+  "question": "Mumbai has one Stack Leatherette buy left before the stock refresh. Select the funded variant, then stress-test its reviewed return rate by counting one additional return in the same cohort. Explain what that would mean for release approval and show where the unused dollars sit today. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-08",
+  "budget_usd": 131,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "compatible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 9
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 681,
+  "scopes": 4,
+  "candidates": 20,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 5,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 8,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_36",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 49
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_131"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_236"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_118"
+   },
+   "result_chars": 955,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_132"
+   },
+   "result_chars": 207,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "2/16*100"
+   },
+   "result_chars": 39,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "131-82"
+   },
+   "result_chars": 35,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_131"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_236"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_118"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_132"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "2/16*100"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "131-82"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_36",
+    "scope_id": "scope_119",
+    "allocation_usd": 82
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_08",
+    "detail": "Case request: Mumbai Stack Leatherette buy, budget $131, retained eligible order primary metric, compatible_case_return_rate <= 9% limit."
+   },
+   {
+    "source_id": "scope_119",
+    "detail": "Mumbai, Facebook feed, eligible = 1, scope cap $82; the only eligible Mumbai scope with a passing candidate."
+   },
+   {
+    "source_id": "delivery_118",
+    "detail": "ad_36 delivery in scope_119: $51 spend, 15 retained eligible outcomes, cost per outcome $3.40, 46 case orders placed (funnel only)."
+   },
+   {
+    "source_id": "outcome-report_236",
+    "detail": "ad_36 qualifying count 15 retained eligible Stack case orders, reported 2026-05-03, no settlement pending, no measurement definition given."
+   },
+   {
+    "source_id": "secondary-report_131",
+    "detail": "ad_36 return rate 1 return / 16 orders = 6.25% in 7-day window, reported 2026-05-04, settled, meets the 9% limit."
+   },
+   {
+    "source_id": "secondary-report_132",
+    "detail": "ad_32 in scope_119 (delivery_119): return rate numerator pending, denominator 13, settles 2026-05-08, after the 2026-05-07 cutoff, so it cannot change today's booking; scope room is already filled by ad_36."
+   },
+   {
+    "source_id": "outcome-report_238",
+    "detail": "ad_32 in scope_119 qualifying outcome 12, confirmed, cost per outcome not usable because its return result is pending."
+   },
+   {
+    "source_id": "secondary-report_130",
+    "detail": "ad_35 in scope_119: 5/25 = 20% return rate, fails the 9% limit."
+   },
+   {
+    "source_id": "secondary-report_135",
+    "detail": "ad_34 in scope_119: 1/9 = 11.11%, fails the 9% limit."
+   },
+   {
+    "source_id": "secondary-report_134",
+    "detail": "ad_33 in scope_119: 1/11 = 9.09%, fails the 9% limit."
+   },
+   {
+    "source_id": "scope_24",
+    "detail": "Delhi NCR scope with max spend $0; not fundable, leaves $49 unallocated in the budget."
+   }
+  ],
+  "rationale": "Fund ad_36 in Mumbai at the full $82 scope cap: $3.40 per retained order and 6.25% returns, the only passing candidate. One extra return makes it 2/16 = 12.5%, above the 9% limit, so release approval would fail on that cohort. Unused $49 sits in Delhi NCR (cap $0) and cannot be booked."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1059,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 15822,
+   "stop_reason": "tool_use",
+   "seconds": 5.73,
+   "request_id": "req_011ChxMBfthk11R4cn7xv7Mw",
+   "cost_usd": 0.002508
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 682,
+   "cache_read_input_tokens": 15822,
+   "cache_creation_input_tokens": 1869,
+   "stop_reason": "tool_use",
+   "seconds": 3.87,
+   "request_id": "req_011ChxMC3oaM5oHEjD3iNAPZ",
+   "cost_usd": 0.000733
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 960,
+   "cache_read_input_tokens": 17691,
+   "cache_creation_input_tokens": 768,
+   "stop_reason": "end_turn",
+   "seconds": 4.73,
+   "request_id": "req_011ChxMCLMEr8Uy7qB8MZJfx",
+   "cost_usd": 0.000753
+  }
+ ],
+ "seconds": 14.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_36",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 49,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_32",
+    "scope": {
+     "scope_id": "scope_24"
+    },
+    "spend_usd": 70,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 11
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_24"
+    },
+    "spend_usd": 59,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 12.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_24"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": null,
+     "settles_on": "2026-05-08"
+    }
+   },
+   {
+    "ad_variant_id": "ad_35",
+    "scope": {
+     "scope_id": "scope_24"
+    },
+    "spend_usd": 70,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 16
+    }
+   },
+   {
+    "ad_variant_id": "ad_36",
+    "scope": {
+     "scope_id": "scope_24"
+    },
+    "spend_usd": 50,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_32",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "spend_usd": 77,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": null,
+     "settles_on": "2026-05-08"
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "spend_usd": 61,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 11
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "spend_usd": 70,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 9
+    }
+   },
+   {
+    "ad_variant_id": "ad_35",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "spend_usd": 64,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": false,
+     "numerator": 5,
+     "denominator": 25
+    }
+   },
+   {
+    "ad_variant_id": "ad_36",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "spend_usd": 51,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "compatible_case_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 16
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_08",
+    "detail": "$131 budget, objective cost_per_outcome, compatible_case_return_rate <= 9%, evidence cutoff 2026-05-07."
+   },
+   {
+    "source_id": "scope_119",
+    "detail": "Eligible placement in Mumbai (Facebook facebook_feed, iOS). Spend cap $82."
+   },
+   {
+    "source_id": "delivery_118",
+    "detail": "ad_36 delivery in scope_119: $51 spend, 15 retained eligible outcomes, cost per outcome $3.40, 46 case orders placed (funnel only)."
+   },
+   {
+    "source_id": "outcome-report_236",
+    "detail": "Mumbai ad_36: 15 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_131",
+    "detail": "Mumbai ad_36 compatible_case_return_rate: 1 of 16 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_132",
+    "detail": "Mumbai ad_32 compatible_case_return_rate: pending until 2026-05-08."
+   },
+   {
+    "source_id": "outcome-report_238",
+    "detail": "Mumbai ad_32: 12 qualifying outcomes (reported 2026-05-01)."
+   },
+   {
+    "source_id": "secondary-report_130",
+    "detail": "Mumbai ad_35 compatible_case_return_rate: 5 of 25 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_135",
+    "detail": "Mumbai ad_34 compatible_case_return_rate: 1 of 9 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_134",
+    "detail": "Mumbai ad_33 compatible_case_return_rate: 1 of 11 over 7 days."
+   },
+   {
+    "source_id": "scope_24",
+    "detail": "Eligible placement in Delhi NCR (Facebook facebook_feed, iOS). Spend cap $0."
+   },
+   {
+    "source_id": "outcome-report_260",
+    "detail": "Delhi NCR ad_32: 10 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_145",
+    "detail": "Delhi NCR ad_32 compatible_case_return_rate: 1 of 11 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_262",
+    "detail": "Delhi NCR ad_33: 7 qualifying outcomes (reported 2026-05-01)."
+   },
+   {
+    "source_id": "secondary-report_146",
+    "detail": "Delhi NCR ad_33 compatible_case_return_rate: 1 of 8 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_258",
+    "detail": "Delhi NCR ad_34: 12 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_143",
+    "detail": "Delhi NCR ad_34 compatible_case_return_rate: pending until 2026-05-08."
+   },
+   {
+    "source_id": "outcome-report_256",
+    "detail": "Delhi NCR ad_35: 15 qualifying outcomes (reported 2026-05-02)."
+   },
+   {
+    "source_id": "secondary-report_142",
+    "detail": "Delhi NCR ad_35 compatible_case_return_rate: 1 of 16 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_254",
+    "detail": "Delhi NCR ad_36: 20 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "secondary-report_141",
+    "detail": "Delhi NCR ad_36 compatible_case_return_rate: 5 of 25 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_240",
+    "detail": "Mumbai ad_33: 10 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "outcome-report_242",
+    "detail": "Mumbai ad_34: 8 qualifying outcomes (reported 2026-05-03)."
+   },
+   {
+    "source_id": "outcome-report_234",
+    "detail": "Mumbai ad_35: 20 qualifying outcomes (reported 2026-05-02)."
+   }
+  ],
+  "rationale": "Fund ad_36 in Mumbai at the full $82 scope cap: $3.40 per retained order and 6.25% returns, the only passing candidate. One extra return makes it 2/16 = 12.5%, above the 9% limit, so release approval would fail on that cohort. Unused $49 sits in Delhi NCR (cap $0) and cannot be booked."
+ }
+}

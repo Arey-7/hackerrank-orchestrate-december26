@@ -1,0 +1,316 @@
+{
+ "case_id": "case_253",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_253",
+  "campaign_id": "campaign_15",
+  "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 638,
+  "scopes": 1,
+  "candidates": 2,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2066"
+   },
+   "result_chars": 266,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1072"
+   },
+   "result_chars": 202,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2064"
+   },
+   "result_chars": 214,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1073"
+   },
+   "result_chars": 202,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2066"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1072"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2064"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1073"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_453",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_253",
+    "detail": "Request: commit $145 of fulfilled featured multipack orders, cost per outcome, stock-related cancellation rate <= 8%."
+   },
+   {
+    "source_id": "scope_453",
+    "detail": "Only eligible scope in this case; scope cap $145."
+   },
+   {
+    "source_id": "delivery_1003",
+    "detail": "ad_67 delivery in scope_453: $104.45 spend, 22 confirmed fulfilled featured multipack orders, $4.75 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2066",
+    "detail": "ad_67 / delivery_1003: final unique qualifying outcomes after reconciliation, count 22, reported 2026-12-16, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1072",
+    "detail": "ad_67 / delivery_1003: stock-related cancellations 6 of 96 = 6.25%, within the 8% limit, reported 2026-12-10, confirmed."
+   },
+   {
+    "source_id": "delivery_1004",
+    "detail": "ad_68 delivery in scope_453: $104.45 spend, 13 confirmed outcomes, $8.03 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2064",
+    "detail": "ad_68 / delivery_1004: count 13, reported 2026-12-10, confirmed; no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1073",
+    "detail": "ad_68 / delivery_1004: stock-related cancellations 4 of 74 = 5.41%, within the 8% limit, confirmed."
+   },
+   {
+    "source_id": "ad-limit_96",
+    "detail": "ad_68 in scope_453 capped at $72, effective 2026-12-15, in effect at cutoff."
+   }
+  ],
+  "rationale": "Fund ad_67 with the full $145 in scope_453. It has 22 confirmed fulfilled featured multipack orders at $4.75 each and 6.25% stock-related cancellations, under the 8% limit. ad_68 also passes at $8.03 per order on 13 outcomes, but it costs more per order, so it gets no funds."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 710,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1772,
+   "stop_reason": "tool_use",
+   "seconds": 3.17,
+   "request_id": "req_011ChxMn6HMQJdTmjQBmzPFp",
+   "cost_usd": 0.00066
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1123,
+   "cache_read_input_tokens": 10085,
+   "cache_creation_input_tokens": 1195,
+   "stop_reason": "end_turn",
+   "seconds": 5.01,
+   "request_id": "req_011ChxMnKrBFasfrEgVbDE41",
+   "cost_usd": 0.000812
+  }
+ ],
+ "seconds": 8.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "spend_usd": 104.45,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 96
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "spend_usd": 104.45,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 74
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_253",
+    "detail": "$145 budget, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_453",
+    "detail": "Eligible placement in Greater London (Facebook facebook_stories, iOS). Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1003",
+    "detail": "ad_67 delivery in scope_453: $104.45 spend, 22 confirmed fulfilled featured multipack orders, $4.75 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2066",
+    "detail": "Greater London ad_67: 22 qualifying outcomes (reported 2026-12-16)."
+   },
+   {
+    "source_id": "secondary-report_1072",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 6 of 96 over 3 days."
+   },
+   {
+    "source_id": "delivery_1004",
+    "detail": "ad_68 delivery in scope_453: $104.45 spend, 13 confirmed outcomes, $8.03 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2064",
+    "detail": "Greater London ad_68: 13 qualifying outcomes (reported 2026-12-10)."
+   },
+   {
+    "source_id": "secondary-report_1073",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 4 of 74 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_96",
+    "detail": "ad_68 in Greater London capped at $72. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_67 with the full $145 in scope_453. It has 22 confirmed fulfilled featured multipack orders at $4.75 each and 6.25% stock-related cancellations, under the 8% limit. ad_68 also passes at $8.03 per order on 13 outcomes, but it costs more per order, so it gets no funds."
+ }
+}

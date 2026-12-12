@@ -1,0 +1,667 @@
+{
+ "case_id": "case_07",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_07",
+  "campaign_id": "campaign_06",
+  "question": "The AT&T deck counts individual phone activity. Billing will credit a household after all four lines are active and the required ports are complete. Approve the Dallas–Fort Worth and Houston bookings from the $200 available. Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-10",
+  "decision_deadline": "2026-03-14",
+  "budget_usd": 200,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "port_completion_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 14
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 4,
+  "candidates": 16,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 4,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 8,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_204"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_208"
+   },
+   "result_chars": 222,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_220"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_113"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_116"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_122"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_102"
+   },
+   "result_chars": 969,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_110"
+   },
+   "result_chars": 964,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round((1+1)/(14+14)*100, 2)"
+   },
+   "result_chars": 58,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "13+13"
+   },
+   "result_chars": 34,
+   "error": null
+  },
+  {
+   "tool": "calc",
+   "args": {
+    "expression": "round((66+73)/(13+13), 2)"
+   },
+   "result_chars": 56,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_204"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_208"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_220"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_113"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_116"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_122"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_102"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_110"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round((1+1)/(14+14)*100, 2)"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "13+13"
+     }
+    },
+    {
+     "name": "calc",
+     "input": {
+      "expression": "round((66+73)/(13+13), 2)"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope_id": "scope_92",
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_48",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_07",
+    "detail": "Request: $200 available, cost_per_outcome objective, port completion failure rate limit <= 14%, four-line household success event."
+   },
+   {
+    "source_id": "scope_92",
+    "detail": "Dallas–Fort Worth eligible scope, scope cap $65; ad_31 booked at $65 (room fully used)."
+   },
+   {
+    "source_id": "scope_48",
+    "detail": "Houston eligible scope, scope cap $78; ad_28 booked at $78 (room fully used)."
+   },
+   {
+    "source_id": "delivery_102",
+    "detail": "ad_31 in scope_92: spend $66, qualifying count 13 (cost per outcome $5.08), delivered 2026-02-26, cohort window closed."
+   },
+   {
+    "source_id": "outcome-report_204",
+    "detail": "ad_31 / scope_92 household count 13, reported 2026-03-06, confirmed, no pending settlement."
+   },
+   {
+    "source_id": "secondary-report_113",
+    "detail": "ad_31 / scope_92 port failure 1 of 14 = 7.14%, reported 2026-03-06, meets <=14% limit."
+   },
+   {
+    "source_id": "delivery_110",
+    "detail": "ad_28 in scope_48: spend $73, qualifying count 13 (cost per outcome $5.62), delivered 2026-02-26, cohort window closed."
+   },
+   {
+    "source_id": "outcome-report_220",
+    "detail": "ad_28 / scope_48 household count 13, reported 2026-03-06, confirmed."
+   },
+   {
+    "source_id": "secondary-report_122",
+    "detail": "ad_28 / scope_48 port failure 1 of 14 = 7.14%, reported 2026-03-06, meets limit."
+   },
+   {
+    "source_id": "outcome-report_222",
+    "detail": "ad_31 / scope_48 household count 10 confirmed, but its port-failure result is pending until 2026-03-11, so it cannot be funded today; scope_48 room is already full, and its $7.00 cost per outcome is above ad_28's $5.62."
+   },
+   {
+    "source_id": "secondary-report_123",
+    "detail": "ad_31 / scope_48 port-failure result pending, settles 2026-03-11; cannot change today's booking because scope_48 is full."
+   },
+   {
+    "source_id": "secondary-report_114",
+    "detail": "ad_29 / scope_92 port-failure result pending, settles 2026-03-11; its $9.12 cost per outcome is above ad_31's $5.08 and scope_92 is full."
+   },
+   {
+    "source_id": "secondary-report_117",
+    "detail": "ad_31 in scope_31 (ineligible) failed at 6/31 = 19.35%; evidence only, not funded."
+   }
+  ],
+  "rationale": "Book ad_31 in Dallas–Fort Worth at $65 and ad_28 in Houston at $78, $143 total with $57 unallocated because both scope caps are full. Combined historical count is 26 households (13 + 13), and port failure is 2 of 28 = 7.14%, within the 14% limit. Pending results settle 2026-03-11 but cannot displace these ads."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1736,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 14322,
+   "stop_reason": "tool_use",
+   "seconds": 7.08,
+   "request_id": "req_011ChxMBeReh61bnaBGw7Ksu",
+   "cost_usd": 0.002659
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1723,
+   "cache_read_input_tokens": 14322,
+   "cache_creation_input_tokens": 3342,
+   "stop_reason": "tool_use",
+   "seconds": 7.83,
+   "request_id": "req_011ChxMC9Xcfb95NR6r3GCwA",
+   "cost_usd": 0.001423
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1137,
+   "cache_read_input_tokens": 17664,
+   "cache_creation_input_tokens": 1874,
+   "stop_reason": "end_turn",
+   "seconds": 4.77,
+   "request_id": "req_011ChxMCj2Fhk63tKqm2MbE9",
+   "cost_usd": 0.00098
+  }
+ ],
+ "seconds": 19.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": false,
+     "numerator": 3,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_30",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 62,
+    "qualifying_outcomes": 5,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": false,
+     "numerator": 1,
+     "denominator": 6
+    }
+   },
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 70,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": null,
+     "settles_on": "2026-03-11"
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 66,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": false,
+     "numerator": 3,
+     "denominator": 17
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 73,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": null,
+     "settles_on": "2026-03-11"
+    }
+   },
+   {
+    "ad_variant_id": "ad_30",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 69,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 12.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 8
+    }
+   },
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 66,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 14
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_07",
+    "detail": "$200 budget, objective cost_per_outcome, port_completion_failure_rate <= 14%, evidence cutoff 2026-03-10."
+   },
+   {
+    "source_id": "scope_92",
+    "detail": "Eligible placement in Dallas–Fort Worth (Facebook facebook_feed, iOS). Spend cap $65."
+   },
+   {
+    "source_id": "scope_48",
+    "detail": "Eligible placement in Houston (Facebook facebook_feed, Android). Spend cap $78."
+   },
+   {
+    "source_id": "delivery_102",
+    "detail": "ad_31 in scope_92: spend $66, qualifying count 13 (cost per outcome $5.08), delivered 2026-02-26, cohort window closed."
+   },
+   {
+    "source_id": "outcome-report_204",
+    "detail": "Dallas–Fort Worth ad_31: 13 qualifying outcomes (reported 2026-03-06)."
+   },
+   {
+    "source_id": "secondary-report_113",
+    "detail": "Dallas–Fort Worth ad_31 port_completion_failure_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "delivery_110",
+    "detail": "ad_28 in scope_48: spend $73, qualifying count 13 (cost per outcome $5.62), delivered 2026-02-26, cohort window closed."
+   },
+   {
+    "source_id": "outcome-report_220",
+    "detail": "Houston ad_28: 13 qualifying outcomes (reported 2026-03-06)."
+   },
+   {
+    "source_id": "secondary-report_122",
+    "detail": "Houston ad_28 port_completion_failure_rate: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_222",
+    "detail": "Houston ad_31: 10 qualifying outcomes (reported 2026-03-06)."
+   },
+   {
+    "source_id": "secondary-report_123",
+    "detail": "Houston ad_31 port_completion_failure_rate: pending until 2026-03-11."
+   },
+   {
+    "source_id": "secondary-report_114",
+    "detail": "Dallas–Fort Worth ad_29 port_completion_failure_rate: pending until 2026-03-11."
+   },
+   {
+    "source_id": "secondary-report_117",
+    "detail": "ad_31 in scope_31 (ineligible) failed at 6/31 = 19.35%; evidence only, not funded."
+   },
+   {
+    "source_id": "outcome-report_218",
+    "detail": "Houston ad_29: 14 qualifying outcomes (reported 2026-03-04)."
+   },
+   {
+    "source_id": "secondary-report_121",
+    "detail": "Houston ad_29 port_completion_failure_rate: 3 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_224",
+    "detail": "Houston ad_30: 5 qualifying outcomes (reported 2026-03-05)."
+   },
+   {
+    "source_id": "secondary-report_125",
+    "detail": "Houston ad_30 port_completion_failure_rate: 1 of 6 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_202",
+    "detail": "Dallas–Fort Worth ad_28: 14 qualifying outcomes (reported 2026-03-05)."
+   },
+   {
+    "source_id": "secondary-report_112",
+    "detail": "Dallas–Fort Worth ad_28 port_completion_failure_rate: 3 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_206",
+    "detail": "Dallas–Fort Worth ad_29: 8 qualifying outcomes (reported 2026-03-06)."
+   },
+   {
+    "source_id": "outcome-report_208",
+    "detail": "Dallas–Fort Worth ad_30: 7 qualifying outcomes (reported 2026-03-04)."
+   },
+   {
+    "source_id": "secondary-report_116",
+    "detail": "Dallas–Fort Worth ad_30 port_completion_failure_rate: 1 of 8 over 3 days."
+   }
+  ],
+  "rationale": "Book ad_31 in Dallas–Fort Worth at $65 and ad_28 in Houston at $78, $143 total with $57 unallocated because both scope caps are full. Combined historical count is 26 households (13 + 13), and port failure is 2 of 28 = 7.14%, within the 14% limit. Pending results settle 2026-03-11 but cannot displace these ads."
+ }
+}

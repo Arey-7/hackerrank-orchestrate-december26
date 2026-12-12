@@ -1,0 +1,515 @@
+{
+ "case_id": "case_565",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 678,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 1,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_565"
+   },
+   "result_chars": 4727,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1444"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1446"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1442"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_792"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_793"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_791"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1987,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_695"
+   },
+   "result_chars": 1011,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_694"
+   },
+   "result_chars": 1015,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_ab_test",
+     "input": {
+      "comparison_id": "ab-test_565"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1444"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1446"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1442"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_792"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_793"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_791"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_184"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_695"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_694"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope_id": "scope_239",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_565",
+    "arms": [
+     "arm_01 (ad_131, delivery_693, incumbent original first sentence)",
+     "arm_02 (ad_184, delivery_694 + delivery_695, caption adds 'Create a draft in the sandbox, then publish your first test campaign.')"
+    ],
+    "varied": [
+     "Added first-sentence caption line on ad_184 versus original first sentence on ad_131"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Media and original body copy",
+     "Texas market, LinkedIn feed, desktop, en-US, age 35-44",
+     "Delivery date 2026-05-23",
+     "Mutually exclusive assignment roster",
+     "Spend per arm about $615.90"
+    ],
+    "finding": "Both arms are confirmed with no pending results. arm_01 (ad_131): $615.90 spend, 55 verified first campaigns, $11.20 per outcome, publish failures 28/315 = 8.89% (passes 10%). arm_02 (ad_184, two deliveries pooled): $615.90 spend, 110 outcomes, $5.60 per outcome, failures 50/570 = 8.77% (passes). Delivery_694 alone was $14.78 per outcome (25 outcomes, 30/355 failures at 8.45%), and delivery_695 alone was $2.90 (85 outcomes, 20/215 failures at 9.30%), so the pooled advantage depends on the second batch. Counts are unrevised, with null measurement definitions and no signed review. Scope_240 (New York) is ineligible and excluded.",
+    "decision_rule": null,
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "All outcome and publish-failure reports settled on or before 2026-06-02 (settles_on null). No waiting is needed before the 2026-08-31 decision."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_565",
+    "detail": "Request: 120 budget, cost per outcome objective, publish failure rate at most 10%, as of 2026-08-28."
+   },
+   {
+    "source_id": "scope_239",
+    "detail": "Texas LinkedIn feed scope, eligible, scope cap $120; the only fundable scope."
+   },
+   {
+    "source_id": "scope_240",
+    "detail": "New York scope, ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "ab-test_565",
+    "detail": "Completed test: arm_01 ad_131 in delivery_693 versus arm_02 ad_184 in delivery_694 and delivery_695, all in scope_239."
+   },
+   {
+    "source_id": "delivery_693",
+    "detail": "ad_131, scope_239, $615.90 spend, 55 outcomes, $11.20 per outcome."
+   },
+   {
+    "source_id": "delivery_694",
+    "detail": "ad_184, scope_239, $369.55 spend, 25 outcomes, $14.78 per outcome, 30/355 failures (8.45%)."
+   },
+   {
+    "source_id": "delivery_695",
+    "detail": "ad_184, scope_239, $246.35 spend, 85 outcomes, $2.90 per outcome, 20/215 failures (9.30%)."
+   },
+   {
+    "source_id": "outcome-report_1442",
+    "detail": "ad_131 (delivery_693) verified first campaigns count 55, confirmed, no settlement date, no measurement definition."
+   },
+   {
+    "source_id": "outcome-report_1444",
+    "detail": "ad_184 (delivery_694) verified first campaigns count 25, confirmed, no settlement date."
+   },
+   {
+    "source_id": "outcome-report_1446",
+    "detail": "ad_184 (delivery_695) verified first campaigns count 85, confirmed, no settlement date."
+   },
+   {
+    "source_id": "secondary-report_791",
+    "detail": "ad_131 (delivery_693) publish failure 28/315 = 8.89%, reported 2026-06-02, settled, passes limit."
+   },
+   {
+    "source_id": "secondary-report_792",
+    "detail": "ad_184 (delivery_694) publish failure 30/355 = 8.45%, reported 2026-06-02, settled, passes limit."
+   },
+   {
+    "source_id": "secondary-report_793",
+    "detail": "ad_184 (delivery_695) publish failure 20/215 = 9.30%, reported 2026-06-02, settled, passes limit."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "Creative card: copy adds the sandbox draft-then-publish line before the original first sentence; the image is a static still with a 'Cut the bull$pend' headline, and the outcome is unchanged."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Incumbent ad in scope_239, original copy, $11.20 per outcome."
+   }
+  ],
+  "rationale": "Fund ad_184 at $120 in Texas, which uses the full budget and scope cap. Its pooled cost per verified first campaign is $5.60, against $11.20 for ad_131, and its publish failure rate is 8.77%, within the 10% limit. The delivery_694 arm alone was $14.78, so the gain depends on delivery_695."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 539,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2278,
+   "stop_reason": "tool_use",
+   "seconds": 2.75,
+   "request_id": "req_011ChxNRkzJEjtV3rLZFnFYX",
+   "cost_usd": 0.000638
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1969,
+   "cache_read_input_tokens": 10591,
+   "cache_creation_input_tokens": 4015,
+   "stop_reason": "tool_use",
+   "seconds": 9.24,
+   "request_id": "req_011ChxNRxkirsajJ5RmQRmrU",
+   "cost_usd": 0.001592
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2605,
+   "cache_read_input_tokens": 14606,
+   "cache_creation_input_tokens": 2940,
+   "stop_reason": "end_turn",
+   "seconds": 9.93,
+   "request_id": "req_011ChxNSeEXaYzDGwCvNst5f",
+   "cost_usd": 0.001816
+  }
+ ],
+ "seconds": 21.9,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 315
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 570
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_565",
+    "arms": [
+     "arm_01 (ad_131, delivery_693, incumbent original first sentence)",
+     "arm_02 (ad_184, delivery_694 + delivery_695, caption adds 'Create a draft in the sandbox, then publish your first test campaign.')"
+    ],
+    "varied": [
+     "Added first-sentence caption line on ad_184 versus original first sentence on ad_131"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Media and original body copy",
+     "Texas market, LinkedIn feed, desktop, en-US, age 35-44",
+     "Delivery date 2026-05-23",
+     "Mutually exclusive assignment roster",
+     "Spend per arm about $615.90"
+    ],
+    "finding": "Both arms are confirmed with no pending results. arm_01 (ad_131): $615.90 spend, 55 verified first campaigns, $11.20 per outcome, publish failures 28/315 = 8.89% (passes 10%). arm_02 (ad_184, two deliveries pooled): $615.90 spend, 110 outcomes, $5.60 per outcome, failures 50/570 = 8.77% (passes). Delivery_694 alone was $14.78 per outcome (25 outcomes, 30/355 failures at 8.45%), and delivery_695 alone was $2.90 (85 outcomes, 20/215 failures at 9.30%), so the pooled advantage depends on the second batch. Counts are unrevised, with null measurement definitions and no signed review. Scope_240 (New York) is ineligible and excluded.",
+    "timing_note": "All outcome and publish-failure reports settled on or before 2026-06-02 (settles_on null). No waiting is needed before the 2026-08-31 decision."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_565",
+    "detail": "$120 budget, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_239",
+    "detail": "Eligible placement in Texas (LinkedIn linkedin_feed, web). Spend cap $120."
+   },
+   {
+    "source_id": "scope_240",
+    "detail": "New York scope, ineligible; evidence only, not funded."
+   },
+   {
+    "source_id": "ab-test_565",
+    "detail": "Completed test: arm_01 ad_131 in delivery_693 versus arm_02 ad_184 in delivery_694 and delivery_695, all in scope_239."
+   },
+   {
+    "source_id": "delivery_693",
+    "detail": "ad_131, scope_239, $615.90 spend, 55 outcomes, $11.20 per outcome."
+   },
+   {
+    "source_id": "delivery_694",
+    "detail": "ad_184, scope_239, $369.55 spend, 25 outcomes, $14.78 per outcome, 30/355 failures (8.45%)."
+   },
+   {
+    "source_id": "delivery_695",
+    "detail": "ad_184, scope_239, $246.35 spend, 85 outcomes, $2.90 per outcome, 20/215 failures (9.30%)."
+   },
+   {
+    "source_id": "outcome-report_1442",
+    "detail": "Texas ad_131: 55 qualifying outcomes (reported 2026-05-27)."
+   },
+   {
+    "source_id": "outcome-report_1444",
+    "detail": "Texas ad_184: 25 qualifying outcomes (reported 2026-05-27)."
+   },
+   {
+    "source_id": "outcome-report_1446",
+    "detail": "Texas ad_184: 85 qualifying outcomes (reported 2026-05-27)."
+   },
+   {
+    "source_id": "secondary-report_791",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 28 of 315 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_792",
+    "detail": "Texas ad_184 first_sandbox_publish_failure_rate: 30 of 355 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_793",
+    "detail": "Texas ad_184 first_sandbox_publish_failure_rate: 20 of 215 over 3 days."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "Creative card: copy adds the sandbox draft-then-publish line before the original first sentence; the image is a static still with a 'Cut the bull$pend' headline, and the outcome is unchanged."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Incumbent ad in scope_239, original copy, $11.20 per outcome."
+   }
+  ],
+  "rationale": "Fund ad_184 at $120 in Texas, which uses the full budget and scope cap. Its pooled cost per verified first campaign is $5.60, against $11.20 for ad_131, and its publish failure rate is 8.77%, within the 10% limit. The delivery_694 arm alone was $14.78, so the gain depends on delivery_695."
+ }
+}

@@ -1,0 +1,442 @@
+{
+ "case_id": "case_507",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_507",
+  "campaign_id": "campaign_08",
+  "question": "Which creative earns the next $155 when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at 8%? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-08",
+  "decision_deadline": "2026-11-12",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 701,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1275"
+   },
+   "result_chars": 195,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2523"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1276"
+   },
+   "result_chars": 194,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2525"
+   },
+   "result_chars": 223,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result_chars": 1710,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result_chars": 1710,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1206"
+   },
+   "result_chars": 1003,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1207"
+   },
+   "result_chars": 1002,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1275"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2523"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1276"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2525"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_37"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_38"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1206"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_1207"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_586",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "image and copy alignment",
+    "proposed_change": "Replace the two iPhone product stills with an image of an Android phone being traded in, keeping the white background and the 'Check trade-in value' CTA, so the picture matches the copy about trading in an Android phone.",
+    "reference": "Image card: two black iPhone units, rear and front views, on a plain white background, with no on-image text. Copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+    "reason": "The funded scope targets iOS users, and the image shows iPhones while the copy refers to an Android trade-in. Matching the picture to the claim is a fix to test, not a change to the funded plan, since it has no qualifying result yet.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_507",
+    "detail": "Request: fund the next $155 for first completed eligible trade-in estimates with invalid estimate rate at or below 8%, as of 2026-11-08."
+   },
+   {
+    "source_id": "scope_586",
+    "detail": "California, Facebook feed, iOS, eligible, scope cap $155, which equals the budget."
+   },
+   {
+    "source_id": "delivery_1206",
+    "detail": "ad_37 in scope_586: spend $1142.24, 209 qualifying estimates, cost per outcome $5.47."
+   },
+   {
+    "source_id": "outcome-report_2523",
+    "detail": "ad_37 qualifying count 209, reported 2026-10-21, confirmed, no settlement pending, no measurement definition."
+   },
+   {
+    "source_id": "secondary-report_1275",
+    "detail": "ad_37 invalid estimate rate 88/1100 = 8.0%, reported 2026-10-25, confirmed; equals the 8% limit, which passes under the inclusive operator."
+   },
+   {
+    "source_id": "delivery_1207",
+    "detail": "ad_38 in scope_586: spend $1142.24, 154 qualifying estimates, cost per outcome $7.42, the higher cost of the two."
+   },
+   {
+    "source_id": "outcome-report_2525",
+    "detail": "ad_38 qualifying count 154, reported 2026-10-21, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1276",
+    "detail": "ad_38 invalid estimate rate 57/950 = 6.0%, reported 2026-10-24, confirmed, passes the limit with headroom."
+   },
+   {
+    "source_id": "scope_587",
+    "detail": "New York Android scope marked ineligible; its ad_37 result (cost $5.19 per outcome, 7.0% invalid) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "ad_37 creative card: two iPhone product images paired with copy about trading in an Android phone."
+   }
+  ],
+  "rationale": "Fund ad_37 in California for the full $155. It has the lowest cost per completed eligible estimate at $5.47, against $7.42 for ad_38. Its invalid estimate rate is 8.0% (88/1100), exactly at the limit, which passes the inclusive operator with no headroom."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/apple/android-trade-in-1059952120380116.jpg]: unknown source_id media/apple/android-trade-in-1059952120380116.jpg",
+    "creative_source[media/apple/android-trade-in-1059952120380116.jpg]: unknown source_id media/apple/android-trade-in-1059952120380116.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 865,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1992,
+   "stop_reason": "tool_use",
+   "seconds": 4.01,
+   "request_id": "req_011ChxNKwm2XQYhJc223aBui",
+   "cost_usd": 0.000765
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 678,
+   "cache_read_input_tokens": 10305,
+   "cache_creation_input_tokens": 2627,
+   "stop_reason": "tool_use",
+   "seconds": 3.58,
+   "request_id": "req_011ChxNLEuf7REJjdSWVKqA7",
+   "cost_usd": 0.000771
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1677,
+   "cache_read_input_tokens": 12932,
+   "cache_creation_input_tokens": 1640,
+   "stop_reason": "end_turn",
+   "seconds": 7.68,
+   "request_id": "req_011ChxNLWBftFm4cdshGHVCR",
+   "cost_usd": 0.001173
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1204,
+   "cache_read_input_tokens": 14572,
+   "cache_creation_input_tokens": 1839,
+   "stop_reason": "end_turn",
+   "seconds": 4.38,
+   "request_id": "req_011ChxNM537TH6HN7W5oHQvj",
+   "cost_usd": 0.000978
+  }
+ ],
+ "seconds": 19.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "spend_usd": 1142.24,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1100
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "spend_usd": 1142.24,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 57,
+     "denominator": 950
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "image and copy alignment",
+    "proposed_change": "Replace the two iPhone product stills with an image of an Android phone being traded in, keeping the white background and the 'Check trade-in value' CTA, so the picture matches the copy about trading in an Android phone.",
+    "reference": "Image card: two black iPhone units, rear and front views, on a plain white background, with no on-image text. Copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+    "reason": "The funded scope targets iOS users, and the image shows iPhones while the copy refers to an Android trade-in. Matching the picture to the claim is a fix to test, not a change to the funded plan, since it has no qualifying result yet.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_507",
+    "detail": "$155 budget, objective cost_per_outcome, invalid_estimate_rate <= 8%, evidence cutoff 2026-11-08."
+   },
+   {
+    "source_id": "scope_586",
+    "detail": "Eligible placement in California (Facebook facebook_feed, iOS). Spend cap $155."
+   },
+   {
+    "source_id": "delivery_1206",
+    "detail": "ad_37 in scope_586: spend $1142.24, 209 qualifying estimates, cost per outcome $5.47."
+   },
+   {
+    "source_id": "outcome-report_2523",
+    "detail": "California ad_37: 209 qualifying outcomes (reported 2026-10-21)."
+   },
+   {
+    "source_id": "secondary-report_1275",
+    "detail": "California ad_37 invalid_estimate_rate: 88 of 1100 over 3 days."
+   },
+   {
+    "source_id": "delivery_1207",
+    "detail": "ad_38 in scope_586: spend $1142.24, 154 qualifying estimates, cost per outcome $7.42, the higher cost of the two."
+   },
+   {
+    "source_id": "outcome-report_2525",
+    "detail": "California ad_38: 154 qualifying outcomes (reported 2026-10-21)."
+   },
+   {
+    "source_id": "secondary-report_1276",
+    "detail": "California ad_38 invalid_estimate_rate: 57 of 950 over 3 days."
+   },
+   {
+    "source_id": "scope_587",
+    "detail": "New York Android scope marked ineligible; its ad_37 result (cost $5.19 per outcome, 7.0% invalid) is evidence only and was not funded."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "ad_37 creative card: two iPhone product images paired with copy about trading in an Android phone."
+   }
+  ],
+  "rationale": "Fund ad_37 in California for the full $155. It has the lowest cost per completed eligible estimate at $5.47, against $7.42 for ad_38. Its invalid estimate rate is 8.0% (88/1100), exactly at the limit, which passes the inclusive operator with no headroom."
+ }
+}

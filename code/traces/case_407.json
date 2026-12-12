@@ -1,0 +1,512 @@
+{
+ "case_id": "case_407",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 810,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4302,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 4483,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4699"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2264"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4697"
+   },
+   "result_chars": 211,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2263"
+   },
+   "result_chars": 196,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1279",
+      "ad_id": "ad_50"
+     }
+    ],
+    "budget_usd": 125,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 417,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_51"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_50"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4699"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2264"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4697"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2263"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1279",
+        "ad_id": "ad_50"
+       }
+      ],
+      "budget_usd": 125,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 3,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_1279",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Overrides baseline: ad_50 is excluded in scope_1279 because its Cozy Cottage creative fails the Country Home placement requirement, so the full $125 goes to ad_51.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "play-focused scene and product box",
+    "proposed_change": "Keep the Country Home playset in use: a girl interacting with the Red Roof Country Home dollhouse, and the closing Red Roof Country Home Gift Set box shot with its bilingual title. Keep the 'Each set sold separately' and 'Batteries not included' disclosures.",
+    "reference": "Play scene 00:03.0–00:07.0 (girl interacts with and sets up the dollhouse); product box 00:28.0–00:30.0",
+    "reason": "These frames show the Country Home product being played with, which meets the placement approval requirement. Ad_50's Cozy Cottage creative does not meet it.",
+    "source_id": "ad_51"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_51 current copy (no delivery line)",
+     "B: ad_51 with a delivery promise line added to the copy"
+    ],
+    "varied": [
+     "Delivery promise callout in the ad copy"
+    ],
+    "held_fixed": [
+     "Country Home video creative",
+     "Northeast and Midwest 55+ Instagram feed audience (scope_1279)",
+     "CTA",
+     "offer",
+     "placement",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Adopt the callout if retained eligible playset orders per dollar (net value) rise and late_gift_delivery_rate stays at or below 8% for both arms after reports settle. Otherwise keep the current copy.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "No test budget is left in this $125 request after the rollout allocation, and the delivery-rate window is 3 days, so the test cannot be run and read before the 2026-12-21 decision deadline unless funded separately."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_407",
+    "detail": "Request: placement review requires Country Home play-focused creative; $125 budget; net value at $26 per retained eligible playset order; late_gift_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "scope_1279",
+    "detail": "Eligible Northeast 55+ Instagram feed tablet scope, cap $125. Recomputing the allocation with ad_50 excluded here gives ad_51 $125 and $0 unallocated."
+   },
+   {
+    "source_id": "delivery_2236",
+    "detail": "ad_51 delivery: spend $686.49, 77 retained eligible playset orders (outcome-report_4699, reported 2026-12-12, confirmed), net value $1315.51, $1.92 per dollar."
+   },
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "ad_51 retained_eligible_playset_order count 77, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "ad_51 late_gift_delivery_rate 21/427 = 4.92%, passes the <=8% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_2235",
+    "detail": "ad_50 delivery: spend $686.49, 77 retained orders, net value $1315.51. Excluded from funding by the placement review."
+   },
+   {
+    "source_id": "secondary-report_2263",
+    "detail": "ad_50 late_gift_delivery_rate 21/364 = 5.77%, passes the limit but is higher than ad_51's 4.92%."
+   },
+   {
+    "source_id": "outcome-report_4697",
+    "detail": "ad_50 retained_eligible_playset_order count 77, confirmed."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Copy 'check delivery before you order' is the existing delivery callout; creative is Red Roof Cozy Cottage, not Country Home, so it fails placement approval."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Creative: Red Roof Country Home dollhouse played with by a girl at 00:03.0–00:07.0; product box at 00:28.0–00:30.0."
+   },
+   {
+    "source_id": "scope_1280",
+    "detail": "Midwest scope is ineligible; ad_53 (Red Roof Country Home copy, net value $2335.69 and late rate 6.09%) is evidence only and cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_51 with the full $125 in the eligible Northeast scope. It is the only passing Country Home play-focused ad there, with 77 retained orders, $1315.51 net value, and a 4.92% late-delivery rate under the 8% limit. The delivery callout in ad_50 had a higher late rate (5.77%), so it gives no evidence for adding one."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[what_if]: unknown source_id what_if"
+   ],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 844,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2337,
+   "stop_reason": "tool_use",
+   "seconds": 4.07,
+   "request_id": "req_011ChxN7BmnCsohg3f4rY6Dy",
+   "cost_usd": 0.000798
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1591,
+   "cache_read_input_tokens": 10650,
+   "cache_creation_input_tokens": 4738,
+   "stop_reason": "tool_use",
+   "seconds": 7.84,
+   "request_id": "req_011ChxN7VEkrwHNFKqqr8dQ9",
+   "cost_usd": 0.001494
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2231,
+   "cache_read_input_tokens": 15388,
+   "cache_creation_input_tokens": 1811,
+   "stop_reason": "end_turn",
+   "seconds": 9.45,
+   "request_id": "req_011ChxN84gujFjiaNBwwncs5",
+   "cost_usd": 0.001496
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1779,
+   "cache_read_input_tokens": 17199,
+   "cache_creation_input_tokens": 2296,
+   "stop_reason": "end_turn",
+   "seconds": 6.06,
+   "request_id": "req_011ChxN8m62cuT4LY7HnB7S9",
+   "cost_usd": 0.001349
+  }
+ ],
+ "seconds": 27.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1315.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 364
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1315.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 427
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "play-focused scene and product box",
+    "proposed_change": "Keep the Country Home playset in use: a girl interacting with the Red Roof Country Home dollhouse, and the closing Red Roof Country Home Gift Set box shot with its bilingual title. Keep the 'Each set sold separately' and 'Batteries not included' disclosures.",
+    "reference": "Play scene 00:03.0–00:07.0 (girl interacts with and sets up the dollhouse); product box 00:28.0–00:30.0",
+    "reason": "These frames show the Country Home product being played with, which meets the placement approval requirement. Ad_50's Cozy Cottage creative does not meet it.",
+    "source_id": "ad_51"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_51 current copy (no delivery line)",
+     "B: ad_51 with a delivery promise line added to the copy"
+    ],
+    "varied": [
+     "Delivery promise callout in the ad copy"
+    ],
+    "held_fixed": [
+     "Country Home video creative",
+     "Northeast and Midwest 55+ Instagram feed audience (scope_1279)",
+     "CTA",
+     "offer",
+     "placement",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Adopt the callout if retained eligible playset orders per dollar (net value) rise and late_gift_delivery_rate stays at or below 8% for both arms after reports settle. Otherwise keep the current copy.",
+    "timing_note": "No test budget is left in this $125 request after the rollout allocation, and the delivery-rate window is 3 days, so the test cannot be run and read before the 2026-12-21 decision deadline unless funded separately."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_407",
+    "detail": "$125 budget, objective net_value, late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1279",
+    "detail": "Eligible placement in Northeast (Instagram instagram_feed, iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2236",
+    "detail": "ad_51 delivery: spend $686.49, 77 retained eligible playset orders (outcome-report_4699, reported 2026-12-12, confirmed), net value $1315.51, $1.92 per dollar."
+   },
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "Northeast ad_51: 77 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 21 of 427 over 3 days."
+   },
+   {
+    "source_id": "delivery_2235",
+    "detail": "ad_50 delivery: spend $686.49, 77 retained orders, net value $1315.51. Excluded from funding by the placement review."
+   },
+   {
+    "source_id": "secondary-report_2263",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 21 of 364 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4697",
+    "detail": "Northeast ad_50: 77 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Copy 'check delivery before you order' is the existing delivery callout; creative is Red Roof Cozy Cottage, not Country Home, so it fails placement approval."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Creative: Red Roof Country Home dollhouse played with by a girl at 00:03.0–00:07.0; product box at 00:28.0–00:30.0."
+   },
+   {
+    "source_id": "scope_1280",
+    "detail": "Midwest scope is ineligible; ad_53 (Red Roof Country Home copy, net value $2335.69 and late rate 6.09%) is evidence only and cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_51 with the full $125 in the eligible Northeast scope. It is the only passing Country Home play-focused ad there, with 77 retained orders, $1315.51 net value, and a 4.92% late-delivery rate under the 8% limit. The delivery callout in ad_50 had a higher late rate (5.77%), so it gives no evidence for adding one."
+ }
+}

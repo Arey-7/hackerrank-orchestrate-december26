@@ -1,0 +1,542 @@
+{
+ "case_id": "case_328",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 622,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 2,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2424"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2425"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5062"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5064"
+   },
+   "result_chars": 220,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_542"
+   },
+   "result_chars": 232,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_543"
+   },
+   "result_chars": 232,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 8690,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 6207,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2424"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2425"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5062"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5064"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_542"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_543"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_117"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_118"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1409",
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_1410",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "opening shot",
+    "proposed_change": "Open the proposed test version with a close-up of the Soundgear Clips on the ear in the first two seconds, using the same airport getaway footage and sister use case, and keep the caption about the fit.",
+    "reference": "Current opening 00:00.0–00:01.1 shows a woman jogging through an airport; the product first appears at 00:17.2, and the fit shots run 00:17.2–00:18.3 and 00:35.5–00:36.6.",
+    "reason": "The copy promises a closer look at the fit, but the ear-fit view arrives 17 seconds in. Testing it up front isolates the draft question without changing the use case. This is a test, not a funded change.",
+    "source_id": "ad_117"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "ear-fit opening"
+    ],
+    "varied": [
+     "first-shot content: ear-fit close-up versus airport jog"
+    ],
+    "held_fixed": [
+     "airport sister getaway use case",
+     "ad copy",
+     "CTA",
+     "scope_1409 audience and placement",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the ear-fit opening only if cost per retained eligible Soundgear Clips order is below the current $3.80 and the eligible return rate stays at or below 10% once both arms settle; otherwise keep the current opening.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": null
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_328",
+    "detail": "Request: split $150 across eligible scopes for retained Soundgear Clips orders; cost per outcome; return rate <= 10%."
+   },
+   {
+    "source_id": "scope_1409",
+    "detail": "California Instagram feed, eligible; ad_117 funded here, ad_121 fails the return-rate limit."
+   },
+   {
+    "source_id": "scope_1410",
+    "detail": "Florida Instagram feed, eligible, scope cap $130; ad_118 funded here."
+   },
+   {
+    "source_id": "delivery_2413",
+    "detail": "ad_117 in scope_1409: 198 retained outcomes, $751.77 spend, $3.80 per outcome."
+   },
+   {
+    "source_id": "delivery_2414",
+    "detail": "ad_118 in scope_1410: 135 retained outcomes, $751.77 spend, $5.57 per outcome."
+   },
+   {
+    "source_id": "outcome-report_5062",
+    "detail": "ad_117 (delivery_2413) retained outcome count 198, reported 2026-07-10, not pending."
+   },
+   {
+    "source_id": "outcome-report_5064",
+    "detail": "ad_118 (delivery_2414) retained outcome count 135, reported 2026-07-10, not pending."
+   },
+   {
+    "source_id": "secondary-report_2424",
+    "detail": "ad_117 (delivery_2413) return rate 18/279 = 6.45%, reported 2026-07-11, settled, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_2425",
+    "detail": "ad_118 (delivery_2414) return rate 27/405 = 6.67%, reported 2026-07-13, settled, passes <=10%."
+   },
+   {
+    "source_id": "secondary-report_2426",
+    "detail": "ad_121 (delivery_2415) return rate 91/609 = 14.94%, fails the 10% limit, so it is not funded."
+   },
+   {
+    "source_id": "ad-limit_542",
+    "detail": "Signed spend clearance of $90 for ad_117 in scope_1409, effective 2026-07-13; caps the allocation."
+   },
+   {
+    "source_id": "ad-limit_543",
+    "detail": "Signed spend clearance of $85 for ad_118 in scope_1410, effective 2026-07-13."
+   },
+   {
+    "source_id": "ad-limit_544",
+    "detail": "$150 limit for ad_117 effective 2026-07-18, not in effect at the 2026-07-14 cutoff; not used."
+   },
+   {
+    "source_id": "ad-limit_541",
+    "detail": "Superseded provisional $70 limit for ad_117; not used."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Sister getaway vlog; the product first appears at 00:17.2 after the airport opening, so the ear-fit view is late."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Training-camp vlog; the product is visible on the ears from 00:04.4, so it is the earlier fit view but has a higher cost per outcome."
+   }
+  ],
+  "rationale": "Keep the baseline: $90 to ad_117 in California at $3.80 per retained order and 6.45% returns, and $60 to ad_118 in Florida at $5.57 and 6.67%, using all $150. ad_121 is cheaper at $2.78 but its 14.94% return rate fails the 10% limit. The ear-fit test awaits approval, so it does not change today's spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1307,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2772,
+   "stop_reason": "tool_use",
+   "seconds": 6.16,
+   "request_id": "req_011ChxMvPoGtYPQVgmsw36y4",
+   "cost_usd": 0.001084
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3644,
+   "cache_read_input_tokens": 11085,
+   "cache_creation_input_tokens": 8136,
+   "stop_reason": "end_turn",
+   "seconds": 18.36,
+   "request_id": "req_011ChxMvr8oPRfrdyihP69ur",
+   "cost_usd": 0.00295
+  }
+ ],
+ "seconds": 24.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 279
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 14.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 91,
+     "denominator": 609
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 405
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "opening shot",
+    "proposed_change": "Open the proposed test version with a close-up of the Soundgear Clips on the ear in the first two seconds, using the same airport getaway footage and sister use case, and keep the caption about the fit.",
+    "reference": "Current opening 00:00.0–00:01.1 shows a woman jogging through an airport; the product first appears at 00:17.2, and the fit shots run 00:17.2–00:18.3 and 00:35.5–00:36.6.",
+    "reason": "The copy promises a closer look at the fit, but the ear-fit view arrives 17 seconds in. Testing it up front isolates the draft question without changing the use case. This is a test, not a funded change.",
+    "source_id": "ad_117"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "ear-fit opening"
+    ],
+    "varied": [
+     "first-shot content: ear-fit close-up versus airport jog"
+    ],
+    "held_fixed": [
+     "airport sister getaway use case",
+     "ad copy",
+     "CTA",
+     "scope_1409 audience and placement",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch to the ear-fit opening only if cost per retained eligible Soundgear Clips order is below the current $3.80 and the eligible return rate stays at or below 10% once both arms settle; otherwise keep the current opening."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_328",
+    "detail": "$150 budget, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-14."
+   },
+   {
+    "source_id": "scope_1409",
+    "detail": "Eligible placement in California (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "scope_1410",
+    "detail": "Eligible placement in Florida (Instagram instagram_feed, Android). Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2413",
+    "detail": "ad_117 in scope_1409: 198 retained outcomes, $751.77 spend, $3.80 per outcome."
+   },
+   {
+    "source_id": "delivery_2414",
+    "detail": "ad_118 in scope_1410: 135 retained outcomes, $751.77 spend, $5.57 per outcome."
+   },
+   {
+    "source_id": "outcome-report_5062",
+    "detail": "California ad_117: 198 qualifying outcomes (reported 2026-07-10)."
+   },
+   {
+    "source_id": "outcome-report_5064",
+    "detail": "Florida ad_118: 135 qualifying outcomes (reported 2026-07-10)."
+   },
+   {
+    "source_id": "secondary-report_2424",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 18 of 279 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2425",
+    "detail": "Florida ad_118 eligible_soundgear_clips_return_rate: 27 of 405 over 7 days."
+   },
+   {
+    "source_id": "secondary-report_2426",
+    "detail": "California ad_121 eligible_soundgear_clips_return_rate: 91 of 609 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_542",
+    "detail": "ad_117 in California capped at $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_543",
+    "detail": "ad_118 in Florida capped at $85. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_544",
+    "detail": "$150 limit for ad_117 effective 2026-07-18, not in effect at the 2026-07-14 cutoff; not used."
+   },
+   {
+    "source_id": "ad-limit_541",
+    "detail": "Superseded provisional $70 limit for ad_117; not used."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Sister getaway vlog; the product first appears at 00:17.2 after the airport opening, so the ear-fit view is late."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Training-camp vlog; the product is visible on the ears from 00:04.4, so it is the earlier fit view but has a higher cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_5066",
+    "detail": "California ad_121: 270 qualifying outcomes (reported 2026-07-10)."
+   }
+  ],
+  "rationale": "Keep the baseline: $90 to ad_117 in California at $3.80 per retained order and 6.45% returns, and $60 to ad_118 in Florida at $5.57 and 6.67%, using all $150. ad_121 is cheaper at $2.78 but its 14.94% return rate fails the 10% limit. The ear-fit test awaits approval, so it does not change today's spend."
+ }
+}

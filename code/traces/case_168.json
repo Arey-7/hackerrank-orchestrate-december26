@@ -1,0 +1,471 @@
+{
+ "case_id": "case_168",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 1081,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1893"
+   },
+   "result_chars": 224,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1895"
+   },
+   "result_chars": 275,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_87"
+   },
+   "result_chars": 227,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_929"
+   },
+   "result_chars": 1143,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_930"
+   },
+   "result_chars": 993,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 1889,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4083,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1893"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1895"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_87"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_929"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_930"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_28"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_29"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_404",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "on-image eligibility and port-in message",
+    "proposed_change": "Revise the still so the image itself states the household condition: four compatible, unlocked phones, keep your existing numbers, and transfers must finish. Keep the blue background, phone row, price line and CTA.",
+    "reference": "Current still text reads 'AT&T unlimited starting at $25 mo per line for 4 lines' with the fine print. The eligibility and port-in conditions appear only in the supplied copy, not on the image.",
+    "reason": "The settled count for ad_28 is zero after the signed reconciliation, so the current still is not producing four-line households. The follow-up tests whether the condition-first message changes that.",
+    "source_id": "outcome-report_1895"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current still (ad_28)",
+     "Revised still with condition line"
+    ],
+    "varied": [
+     "On-image eligibility and port-in line"
+    ],
+    "held_fixed": [
+     "Households that priced four lines on the plan calculator audience",
+     "Instagram feed placement",
+     "iOS mobile targeting in scope_404",
+     "Offer",
+     "Shop Now CTA",
+     "Copy",
+     "Delivery dates",
+     "Arm spend"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the revised still only if it has at least one settled qualifying household with cost per household at or below $9.32 (ad_29's rate) and transfer failure stays at or below 10%. Otherwise keep the current ad_28 still out of funding and keep ad_29.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Settled outcomes need the seven-day activation window to close, so results cannot arrive before the 2026-03-15 decision deadline. Today's booking does not depend on this test."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_168",
+    "detail": "Request: $145 budget, cost_per_outcome objective, transfer failure limit 10%, as_of 2026-03-11."
+   },
+   {
+    "source_id": "scope_404",
+    "detail": "Eligible Dallas–Fort Worth Instagram iOS scope; the only scope funded."
+   },
+   {
+    "source_id": "scope_405",
+    "detail": "Houston scope is ineligible (eligible=0); ad_28 there (10 outcomes, 8.22%) is evidence only and not funded."
+   },
+   {
+    "source_id": "outcome-report_1895",
+    "detail": "Signed final reconciliation for delivery_929 (ad_28, scope_404): 0 qualifying outcomes, reported 2026-03-10, settles_on null. This settled zero triggers the follow-up test."
+   },
+   {
+    "source_id": "delivery_929",
+    "detail": "ad_28 in scope_404, spend $470.7, 254 household_switch_started, 0 qualifying outcomes; secondary 20/254 = 7.87%."
+   },
+   {
+    "source_id": "secondary-report_998",
+    "detail": "ad_28 transfer failures 20/254 = 7.87%, meets the 10% limit, confirmed."
+   },
+   {
+    "source_id": "outcome-report_1893",
+    "detail": "ad_29 (delivery_930, scope_404): 60 qualifying households, reported 2026-03-08, confirmed, no measurement definition. Delivery date 2026-02-25 so the seven-day window has closed."
+   },
+   {
+    "source_id": "delivery_930",
+    "detail": "ad_29 in scope_404, spend $558.95, 60 outcomes, cost per outcome $9.32."
+   },
+   {
+    "source_id": "secondary-report_999",
+    "detail": "ad_29 transfer failures 24/318 = 7.55%, meets the 10% limit, confirmed."
+   },
+   {
+    "source_id": "ad-limit_87",
+    "detail": "ad_29 in scope_404 capped at $72.00, effective 2026-03-10, in effect at cutoff. Limits the allocation to $72."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Static still: 'AT&T unlimited starting at $25 mo per line for 4 lines'; no legible eligibility or port-in condition on image; CTA not shown on image."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "12-second video; product first visible at 00:04.0; offer text at 00:08.0–00:12.0 states 'for 4 lines'."
+   }
+  ],
+  "rationale": "Fund ad_29 in scope_404 at its $72 approved ceiling: 60 households at $9.32 each, with 7.55% transfer failures under the 10% limit. ad_28 has a signed zero count (outcome-report_1895), so it gets no money and $73 stays unallocated. Test a condition-first still for ad_28 in the same scope; no result arrives before the March 15 deadline."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 754,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2277,
+   "stop_reason": "tool_use",
+   "seconds": 3.57,
+   "request_id": "req_011ChxMbWxMfFTuGVHY7KLiX",
+   "cost_usd": 0.000745
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 705,
+   "cache_read_input_tokens": 10590,
+   "cache_creation_input_tokens": 2139,
+   "stop_reason": "tool_use",
+   "seconds": 3.1,
+   "request_id": "req_011ChxMbnDsdPrswfQn99ECm",
+   "cost_usd": 0.000726
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3121,
+   "cache_read_input_tokens": 12729,
+   "cache_creation_input_tokens": 3114,
+   "stop_reason": "end_turn",
+   "seconds": 13.85,
+   "request_id": "req_011ChxMc1V6R6dbh2G7CYRMs",
+   "cost_usd": 0.002077
+  }
+ ],
+ "seconds": 20.5,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 470.7,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 254
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 558.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 318
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "on-image eligibility and port-in message",
+    "proposed_change": "Revise the still so the image itself states the household condition: four compatible, unlocked phones, keep your existing numbers, and transfers must finish. Keep the blue background, phone row, price line and CTA.",
+    "reference": "Current still text reads 'AT&T unlimited starting at $25 mo per line for 4 lines' with the fine print. The eligibility and port-in conditions appear only in the supplied copy, not on the image.",
+    "reason": "The settled count for ad_28 is zero after the signed reconciliation, so the current still is not producing four-line households. The follow-up tests whether the condition-first message changes that.",
+    "source_id": "outcome-report_1895"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current still (ad_28)",
+     "Revised still with condition line"
+    ],
+    "varied": [
+     "On-image eligibility and port-in line"
+    ],
+    "held_fixed": [
+     "Households that priced four lines on the plan calculator audience",
+     "Instagram feed placement",
+     "iOS mobile targeting in scope_404",
+     "Offer",
+     "Shop Now CTA",
+     "Copy",
+     "Delivery dates",
+     "Arm spend"
+    ],
+    "decision_rule": "Switch to the revised still only if it has at least one settled qualifying household with cost per household at or below $9.32 (ad_29's rate) and transfer failure stays at or below 10%. Otherwise keep the current ad_28 still out of funding and keep ad_29.",
+    "timing_note": "Settled outcomes need the seven-day activation window to close, so results cannot arrive before the 2026-03-15 decision deadline. Today's booking does not depend on this test."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_168",
+    "detail": "$145 budget, objective cost_per_outcome, number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_404",
+    "detail": "Eligible placement in Dallas–Fort Worth (Instagram instagram_feed, iOS)."
+   },
+   {
+    "source_id": "scope_405",
+    "detail": "Houston scope is ineligible (eligible=0); ad_28 there (10 outcomes, 8.22%) is evidence only and not funded."
+   },
+   {
+    "source_id": "outcome-report_1895",
+    "detail": "Dallas–Fort Worth ad_28: 0 qualifying outcomes (reported 2026-03-10)."
+   },
+   {
+    "source_id": "delivery_929",
+    "detail": "ad_28 in scope_404, spend $470.7, 254 household_switch_started, 0 qualifying outcomes; secondary 20/254 = 7.87%."
+   },
+   {
+    "source_id": "secondary-report_998",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 20 of 254 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1893",
+    "detail": "Dallas–Fort Worth ad_29: 60 qualifying outcomes (reported 2026-03-08)."
+   },
+   {
+    "source_id": "delivery_930",
+    "detail": "ad_29 in scope_404, spend $558.95, 60 outcomes, cost per outcome $9.32."
+   },
+   {
+    "source_id": "secondary-report_999",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 24 of 318 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_87",
+    "detail": "ad_29 in Dallas–Fort Worth capped at $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Static still: 'AT&T unlimited starting at $25 mo per line for 4 lines'; no legible eligibility or port-in condition on image; CTA not shown on image."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "12-second video; product first visible at 00:04.0; offer text at 00:08.0–00:12.0 states 'for 4 lines'."
+   }
+  ],
+  "rationale": "Fund ad_29 in scope_404 at its $72 approved ceiling: 60 households at $9.32 each, with 7.55% transfer failures under the 10% limit. ad_28 has a signed zero count (outcome-report_1895), so it gets no money and $73 stays unallocated. Test a condition-first still for ad_28 in the same scope; no result arrives before the March 15 deadline."
+ }
+}

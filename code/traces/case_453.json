@@ -1,0 +1,300 @@
+{
+ "case_id": "case_453",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 682,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1233"
+   },
+   "result_chars": 197,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_2433"
+   },
+   "result_chars": 223,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1233"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_2433"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_558",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_453",
+    "detail": "Request: fulfilled first app order from new install, cost per outcome, seven-day uninstall rate <= 10%, budget $130."
+   },
+   {
+    "source_id": "scope_558",
+    "detail": "Colorado, Google Ads mobile display, eligible; no scope cap, so room is the full $130 budget."
+   },
+   {
+    "source_id": "scope_559",
+    "detail": "Texas scope is ineligible for this case, so it is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_1164",
+    "detail": "ad_98 delivery in scope_558: $652.8 spend, 128 qualifying outcomes, $5.10 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2433",
+    "detail": "ad_98 delivery_1164 fulfilled first app order from new install count 128, reported 2026-06-19, confirmed, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_1233",
+    "detail": "ad_98 delivery_1164 seven-day uninstall rate 46/575 = 8.0%, reported 2026-06-24, confirmed, passes the 10% limit."
+   },
+   {
+    "source_id": "delivery_1163",
+    "detail": "ad_97 delivery in scope_558: $652.8 spend, 168 outcomes at $3.89 per outcome, but uninstall 66/600 = 11.0%, fails the limit."
+   },
+   {
+    "source_id": "secondary-report_1232",
+    "detail": "ad_97 scope_558 seven-day uninstall rate 66/600 = 11.0%, which fails the 10% limit."
+   },
+   {
+    "source_id": "delivery_1165",
+    "detail": "ad_97 in scope_559 is ineligible and is evidence only."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy: Shopping PUMA on your phone? Open the app to browse what's available and place your first app order. CTA Install Now."
+   }
+  ],
+  "rationale": "Fund ad_98 in Colorado for the full $130. It is the best passing candidate: $5.10 per fulfilled first app order and 8.0% seven-day uninstalls, which meets the 10% limit. ad_97 has a lower cost per outcome at $3.89 but fails the limit at 11.0%, so it cannot be funded."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 498,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 1964,
+   "stop_reason": "tool_use",
+   "seconds": 2.9,
+   "request_id": "req_011ChxNDBQNefikVGKWjxe2V",
+   "cost_usd": 0.000578
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1143,
+   "cache_read_input_tokens": 10277,
+   "cache_creation_input_tokens": 738,
+   "stop_reason": "end_turn",
+   "seconds": 4.32,
+   "request_id": "req_011ChxNDPoViUJ3e5FYedj92",
+   "cost_usd": 0.000767
+  }
+ ],
+ "seconds": 7.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 66,
+     "denominator": 600
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 575
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_453",
+    "detail": "$130 budget, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-18."
+   },
+   {
+    "source_id": "scope_558",
+    "detail": "Eligible placement in Colorado (Google Ads google_display, iOS)."
+   },
+   {
+    "source_id": "scope_559",
+    "detail": "Texas scope is ineligible for this case, so it is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_1164",
+    "detail": "ad_98 delivery in scope_558: $652.8 spend, 128 qualifying outcomes, $5.10 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2433",
+    "detail": "Colorado ad_98: 128 qualifying outcomes (reported 2026-06-19)."
+   },
+   {
+    "source_id": "secondary-report_1233",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 46 of 575 over 7 days."
+   },
+   {
+    "source_id": "delivery_1163",
+    "detail": "ad_97 delivery in scope_558: $652.8 spend, 168 outcomes at $3.89 per outcome, but uninstall 66/600 = 11.0%, fails the limit."
+   },
+   {
+    "source_id": "secondary-report_1232",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 66 of 600 over 7 days."
+   },
+   {
+    "source_id": "delivery_1165",
+    "detail": "ad_97 in scope_559 is ineligible and is evidence only."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy: Shopping PUMA on your phone? Open the app to browse what's available and place your first app order. CTA Install Now."
+   },
+   {
+    "source_id": "outcome-report_2431",
+    "detail": "Colorado ad_97: 168 qualifying outcomes (reported 2026-06-19)."
+   }
+  ],
+  "rationale": "Fund ad_98 in Colorado for the full $130. It is the best passing candidate: $5.10 per fulfilled first app order and 8.0% seven-day uninstalls, which meets the 10% limit. ad_97 has a lower cost per outcome at $3.89 but fails the limit at 11.0%, so it cannot be funded."
+ }
+}

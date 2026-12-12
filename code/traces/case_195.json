@@ -1,0 +1,521 @@
+{
+ "case_id": "case_195",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5010"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_5012"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2398"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2399"
+   },
+   "result_chars": 205,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4995,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 3840,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5010"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_5012"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2398"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2399"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_128"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1390",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_1391",
+    "allocation_usd": 90
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_128",
+    "element": "opening shot (first flavor)",
+    "proposed_change": "Build the proposed test as a Salted Caramel-only close-up opener versus the current opener. Keep the rest of the edit fixed. This is a proposal only and does not change today's spend.",
+    "reference": "00:00.0-00:01.0: close-up of a manicured hand holding the Salted Caramel Creme bar, with the on-screen text 'HERSHEY'S Salted Caramel Creme'.",
+    "reason": "The question asks whether an isolated first-flavor shot improves qualified orders. ad_128 already opens on the Salted Caramel bar, but the opener is not isolated against a comparison. The test is awaiting approval and cannot be funded.",
+    "source_id": "ad_128"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opener (ad_128)",
+     "Isolated Salted Caramel first-flavor opener"
+    ],
+    "varied": [
+     "Opening shot: isolated first-flavor close-up versus current opener"
+    ],
+    "held_fixed": [
+     "Copy",
+     "CTA",
+     "Northeast scope_1390 and Midwest scope_1391 audiences",
+     "placement",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the isolated opener only if cost per retained order containing a featured Creme Bar falls and featured_bar_substitution_rate stays at or below 10% after both arms settle. Otherwise keep the current opener.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "Awaiting approval. Results would not arrive before the 2026-05-09 decision deadline, so the test cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_195",
+    "detail": "Request: split $160 across eligible scopes, objective cost per retained order with a featured Creme Bar, substitution rate <= 10%, decision deadline 2026-05-09."
+   },
+   {
+    "source_id": "scope_1390",
+    "detail": "Eligible Northeast scope; scope cap $160."
+   },
+   {
+    "source_id": "scope_1391",
+    "detail": "Eligible Midwest scope; scope cap $160."
+   },
+   {
+    "source_id": "ad-limit_506",
+    "detail": "ad_127 in scope_1390 capped at $60, signed 2026-05-04, in effect at cutoff. This is the binding cap."
+   },
+   {
+    "source_id": "ad-limit_505",
+    "detail": "Earlier provisional ad_127 limit of $75 in scope_1390, in effect at cutoff but above the signed $60 clearance, so not binding."
+   },
+   {
+    "source_id": "ad-limit_508",
+    "detail": "ad_127 limit of $160 in scope_1390 effective 2026-05-10, not in effect at cutoff. Not used."
+   },
+   {
+    "source_id": "ad-limit_507",
+    "detail": "ad_128 in scope_1391 capped at $90, signed 2026-05-04, in effect at cutoff."
+   },
+   {
+    "source_id": "delivery_2387",
+    "detail": "ad_127 delivery in scope_1390: spend $1593.44."
+   },
+   {
+    "source_id": "outcome-report_5010",
+    "detail": "ad_127 in scope_1390: 320 retained orders with a featured Creme Bar, reported 2026-04-29, confirmed, no measurement definition change."
+   },
+   {
+    "source_id": "secondary-report_2398",
+    "detail": "ad_127 in scope_1390: 143/1793 substitution (7.98%), reported 2026-04-27, confirmed, passes <= 10%."
+   },
+   {
+    "source_id": "delivery_2388",
+    "detail": "ad_128 delivery in scope_1391: spend $1593.44."
+   },
+   {
+    "source_id": "outcome-report_5012",
+    "detail": "ad_128 in scope_1391: 208 retained orders with a featured Creme Bar, reported 2026-04-29, confirmed."
+   },
+   {
+    "source_id": "secondary-report_2399",
+    "detail": "ad_128 in scope_1391: 136/1785 substitution (7.62%), reported 2026-04-28, confirmed, passes <= 10%."
+   },
+   {
+    "source_id": "delivery_2389",
+    "detail": "ad_129 in scope_1390: 448 retained orders at $3.56 each, but 194/1261 substitution (15.38%) fails the 10% limit (secondary-report_2400). Not funded."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Creative card: Affogato copy; 15s video; product first visible at 00:00.0."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Creative card: 6s video; opens with a Salted Caramel bar close-up at 00:00.0-00:01.0."
+   }
+  ],
+  "rationale": "Keep the baseline: ad_127 in the Northeast ($60, $4.98 per retained order, 7.98% substitution) and ad_128 in the Midwest ($90, $7.66 per order, 7.62% substitution), with $10 unallocated. ad_129 is cheapest at $3.56 but fails the 10% substitution limit at 15.38%. The isolated-opener test is only proposed and cannot change today's spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 666,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2832,
+   "stop_reason": "tool_use",
+   "seconds": 3.2,
+   "request_id": "req_011ChxMeeCG9eXHkuHBGrMhc",
+   "cost_usd": 0.000771
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3548,
+   "cache_read_input_tokens": 11145,
+   "cache_creation_input_tokens": 4847,
+   "stop_reason": "end_turn",
+   "seconds": 14.97,
+   "request_id": "req_011ChxMessXkQJKzTjv4Tzko",
+   "cost_usd": 0.002492
+  }
+ ],
+ "seconds": 18.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 143,
+     "denominator": 1793
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 448,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 15.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 194,
+     "denominator": 1261
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 136,
+     "denominator": 1785
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_128",
+    "element": "opening shot (first flavor)",
+    "proposed_change": "Build the proposed test as a Salted Caramel-only close-up opener versus the current opener. Keep the rest of the edit fixed. This is a proposal only and does not change today's spend.",
+    "reference": "00:00.0-00:01.0: close-up of a manicured hand holding the Salted Caramel Creme bar, with the on-screen text 'HERSHEY'S Salted Caramel Creme'.",
+    "reason": "The question asks whether an isolated first-flavor shot improves qualified orders. ad_128 already opens on the Salted Caramel bar, but the opener is not isolated against a comparison. The test is awaiting approval and cannot be funded.",
+    "source_id": "ad_128"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opener (ad_128)",
+     "Isolated Salted Caramel first-flavor opener"
+    ],
+    "varied": [
+     "Opening shot: isolated first-flavor close-up versus current opener"
+    ],
+    "held_fixed": [
+     "Copy",
+     "CTA",
+     "Northeast scope_1390 and Midwest scope_1391 audiences",
+     "placement",
+     "offer",
+     "delivery dates",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the isolated opener only if cost per retained order containing a featured Creme Bar falls and featured_bar_substitution_rate stays at or below 10% after both arms settle. Otherwise keep the current opener.",
+    "timing_note": "Awaiting approval. Results would not arrive before the 2026-05-09 decision deadline, so the test cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_195",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-05."
+   },
+   {
+    "source_id": "scope_1390",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1391",
+    "detail": "Eligible placement in Midwest (Facebook facebook_feed, Android). Spend cap $160."
+   },
+   {
+    "source_id": "ad-limit_506",
+    "detail": "ad_127 in Northeast capped at $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_505",
+    "detail": "Earlier provisional ad_127 limit of $75 in scope_1390, in effect at cutoff but above the signed $60 clearance, so not binding."
+   },
+   {
+    "source_id": "ad-limit_508",
+    "detail": "ad_127 limit of $160 in scope_1390 effective 2026-05-10, not in effect at cutoff. Not used."
+   },
+   {
+    "source_id": "ad-limit_507",
+    "detail": "ad_128 in Midwest capped at $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2387",
+    "detail": "ad_127 delivery in scope_1390: spend $1593.44."
+   },
+   {
+    "source_id": "outcome-report_5010",
+    "detail": "Northeast ad_127: 320 qualifying outcomes (reported 2026-04-29)."
+   },
+   {
+    "source_id": "secondary-report_2398",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 143 of 1793 over 3 days."
+   },
+   {
+    "source_id": "delivery_2388",
+    "detail": "ad_128 delivery in scope_1391: spend $1593.44."
+   },
+   {
+    "source_id": "outcome-report_5012",
+    "detail": "Midwest ad_128: 208 qualifying outcomes (reported 2026-04-29)."
+   },
+   {
+    "source_id": "secondary-report_2399",
+    "detail": "Midwest ad_128 featured_bar_substitution_rate: 136 of 1785 over 3 days."
+   },
+   {
+    "source_id": "delivery_2389",
+    "detail": "ad_129 in scope_1390: 448 retained orders at $3.56 each, but 194/1261 substitution (15.38%) fails the 10% limit (secondary-report_2400). Not funded."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Creative card: Affogato copy; 15s video; product first visible at 00:00.0."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Creative card: 6s video; opens with a Salted Caramel bar close-up at 00:00.0-00:01.0."
+   },
+   {
+    "source_id": "outcome-report_5014",
+    "detail": "Northeast ad_129: 448 qualifying outcomes (reported 2026-04-29)."
+   },
+   {
+    "source_id": "secondary-report_2400",
+    "detail": "Northeast ad_129 featured_bar_substitution_rate: 194 of 1261 over 3 days."
+   }
+  ],
+  "rationale": "Keep the baseline: ad_127 in the Northeast ($60, $4.98 per retained order, 7.98% substitution) and ad_128 in the Midwest ($90, $7.66 per order, 7.62% substitution), with $10 unallocated. ad_129 is cheapest at $3.56 but fails the 10% substitution limit at 15.38%. The isolated-opener test is only proposed and cannot change today's spend."
+ }
+}

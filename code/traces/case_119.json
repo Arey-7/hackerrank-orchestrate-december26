@@ -1,0 +1,408 @@
+{
+ "case_id": "case_119",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 733,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 1,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1799"
+   },
+   "result_chars": 265,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 1815,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_887"
+   },
+   "result_chars": 1114,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1799"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_54"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_887"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_377",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "call to action and demo ask",
+    "proposed_change": "Keep the same dashboard image and show the CTA 'Request a demo' on the ad; end the copy with an explicit demo invitation such as 'Explore it in a demo.'",
+    "reference": "Creative card: no CTA button is visible on the image, and the 'Learn More' CTA is not shown on the media. Copy: 'See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'",
+    "reason": "ad_54 has a settled count of 0 attended qualified demos from 153 demos booked in delivery_887, and its CTA is a soft 'Learn More' that the image does not show. ad_55 uses 'Request a demo' and produced 30 attended demos in the same scope, though the two ads also differ in image and copy, so this is a pattern to test, not proof.",
+    "source_id": "outcome-report_1799"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_54 with 'Learn More' CTA",
+     "ad_54 image with 'Request a demo' CTA and demo invitation"
+    ],
+    "varied": [
+     "CTA and demo-ask line"
+    ],
+    "held_fixed": [
+     "Dashboard image",
+     "Audience in scope_377 (US Northeast finance teams, Facebook feed, desktop, en-US, 35-44)",
+     "Placement",
+     "Budget per arm",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Run this test only because the ad_54 cohort has a settled count of zero. Switch to the revised arm if cost per attended qualified demo is lower and the qualified demo no-show rate stays at or below 20%. Keep the current arm if neither arm produces a qualifying demo or the result is unclear.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": null,
+    "timing_note": "No test prices were given. The decision deadline is 2026-01-17, and a new test cannot settle by then, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_119",
+    "detail": "Request: attended qualified Token Spend Management demo, cost per outcome, no-show rate limit of 20% (<=), budget $130, deadline 2026-01-17."
+   },
+   {
+    "source_id": "scope_377",
+    "detail": "US Northeast finance scope, eligible = 1, no scope cap; the only fundable scope."
+   },
+   {
+    "source_id": "scope_378",
+    "detail": "West Coast scope, eligible = 0; ad_54 there (delivery_889, 6 outcomes) is evidence only and not fundable."
+   },
+   {
+    "source_id": "delivery_887",
+    "detail": "ad_54 in scope_377: $268.44 spend, 153 demos booked, 0 qualifying outcomes; no primary value, so it cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_1799",
+    "detail": "ad_54 qualifying count 0, reported 2026-01-12, final reconciled count, settles_on null, so the settled count is zero."
+   },
+   {
+    "source_id": "secondary-report_956",
+    "detail": "ad_54 no-show rate 27/153 = 17.65%, confirmed and within the 20% limit (not sufficient for funding with zero outcomes)."
+   },
+   {
+    "source_id": "delivery_888",
+    "detail": "ad_55 in scope_377: $318.78 spend, 30 qualifying outcomes, cost per outcome $10.63."
+   },
+   {
+    "source_id": "outcome-report_1797",
+    "detail": "ad_55 confirmed qualifying count 30 for delivery_888."
+   },
+   {
+    "source_id": "secondary-report_957",
+    "detail": "ad_55 no-show rate 39/216 = 18.06%, confirmed and within the 20% limit."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "ad_55 in scope_377 capped at $65.00, effective 2026-01-12 and in effect at the cutoff; it limits the allocation to $65."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "ad_54 creative card: dashboard mockup image with no visible CTA button; the 'Learn More' CTA is not shown on the media."
+   }
+  ],
+  "rationale": "Fund ad_55 in the US Northeast for $65, the best passing candidate at $10.63 per attended demo with an 18.06% no-show rate. ad_54 has a settled count of zero attended demos, so it cannot be funded. The remaining $65 stays unallocated because no other eligible, confirmed candidate exists."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [
+    "evidence[media/ramp/ai-cost-ownership-2699190287187759.jpg]: unknown source_id media/ramp/ai-cost-ownership-2699190287187759.jpg"
+   ],
+   "warnings": [],
+   "ok": false
+  },
+  {
+   "attempt": 1,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 1,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 974,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2166,
+   "stop_reason": "tool_use",
+   "seconds": 4.81,
+   "request_id": "req_011ChxMVnf1LNQdaf4pH9Kzp",
+   "cost_usd": 0.000841
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2872,
+   "cache_read_input_tokens": 10479,
+   "cache_creation_input_tokens": 2382,
+   "stop_reason": "end_turn",
+   "seconds": 12.17,
+   "request_id": "req_011ChxMW9FW1BUpPtVSp2zRp",
+   "cost_usd": 0.001839
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1777,
+   "cache_read_input_tokens": 12861,
+   "cache_creation_input_tokens": 2983,
+   "stop_reason": "end_turn",
+   "seconds": 5.71,
+   "request_id": "req_011ChxMX3G7g4HVV7DaptTAo",
+   "cost_usd": 0.00139
+  }
+ ],
+ "seconds": 22.7,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 268.44,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 153
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 318.78,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 216
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "call to action and demo ask",
+    "proposed_change": "Keep the same dashboard image and show the CTA 'Request a demo' on the ad; end the copy with an explicit demo invitation such as 'Explore it in a demo.'",
+    "reference": "Creative card: no CTA button is visible on the image, and the 'Learn More' CTA is not shown on the media. Copy: 'See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'",
+    "reason": "ad_54 has a settled count of 0 attended qualified demos from 153 demos booked in delivery_887, and its CTA is a soft 'Learn More' that the image does not show. ad_55 uses 'Request a demo' and produced 30 attended demos in the same scope, though the two ads also differ in image and copy, so this is a pattern to test, not proof.",
+    "source_id": "outcome-report_1799"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_54 with 'Learn More' CTA",
+     "ad_54 image with 'Request a demo' CTA and demo invitation"
+    ],
+    "varied": [
+     "CTA and demo-ask line"
+    ],
+    "held_fixed": [
+     "Dashboard image",
+     "Audience in scope_377 (US Northeast finance teams, Facebook feed, desktop, en-US, 35-44)",
+     "Placement",
+     "Budget per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Run this test only because the ad_54 cohort has a settled count of zero. Switch to the revised arm if cost per attended qualified demo is lower and the qualified demo no-show rate stays at or below 20%. Keep the current arm if neither arm produces a qualifying demo or the result is unclear.",
+    "timing_note": "No test prices were given. The decision deadline is 2026-01-17, and a new test cannot settle by then, so it cannot change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_119",
+    "detail": "$130 budget, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_377",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, web)."
+   },
+   {
+    "source_id": "scope_378",
+    "detail": "West Coast scope, eligible = 0; ad_54 there (delivery_889, 6 outcomes) is evidence only and not fundable."
+   },
+   {
+    "source_id": "delivery_887",
+    "detail": "ad_54 in scope_377: $268.44 spend, 153 demos booked, 0 qualifying outcomes; no primary value, so it cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_1799",
+    "detail": "Northeast ad_54: 0 qualifying outcomes (reported 2026-01-12)."
+   },
+   {
+    "source_id": "secondary-report_956",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 27 of 153 over 3 days."
+   },
+   {
+    "source_id": "delivery_888",
+    "detail": "ad_55 in scope_377: $318.78 spend, 30 qualifying outcomes, cost per outcome $10.63."
+   },
+   {
+    "source_id": "outcome-report_1797",
+    "detail": "Northeast ad_55: 30 qualifying outcomes (reported 2026-01-07)."
+   },
+   {
+    "source_id": "secondary-report_957",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 39 of 216 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "ad_55 in Northeast capped at $65. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "ad_54 creative card: dashboard mockup image with no visible CTA button; the 'Learn More' CTA is not shown on the media."
+   }
+  ],
+  "rationale": "Fund ad_55 in the US Northeast for $65, the best passing candidate at $10.63 per attended demo with an 18.06% no-show rate. ad_54 has a settled count of zero attended demos, so it cannot be funded. The remaining $65 stays unallocated because no other eligible, confirmed candidate exists."
+ }
+}

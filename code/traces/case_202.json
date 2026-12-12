@@ -1,0 +1,374 @@
+{
+ "case_id": "case_202",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_202",
+  "campaign_id": "campaign_02",
+  "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 904,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 2,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 1,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1952"
+   },
+   "result_chars": 213,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_1954"
+   },
+   "result_chars": 212,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1024"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_1025"
+   },
+   "result_chars": 198,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_955"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_956"
+   },
+   "result_chars": 1006,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "scope_421"
+   },
+   "result_chars": 306,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1952"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_1954"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1024"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_1025"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_955"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_956"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "scope_421"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_421",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_202",
+    "detail": "Request: max confirmed outcomes on net fulfilled featured Apple units, $125 next spend, late gift fulfillment rate must be at or below 6%."
+   },
+   {
+    "source_id": "scope_421",
+    "detail": "Eligible US Twin Cities Instagram feed scope, scope cap $125."
+   },
+   {
+    "source_id": "scope_422",
+    "detail": "Monterrey MX scope is ineligible, so its ad_09 result (130 outcomes) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_955",
+    "detail": "ad_09 in scope_421: $590.05 spend, 520 featured units ordered, cost per outcome $5.62."
+   },
+   {
+    "source_id": "outcome-report_1952",
+    "detail": "ad_09 in scope_421: 105 net fulfilled featured Apple units, confirmed, reported 2026-12-12, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_1951",
+    "detail": "ad_09 featured_units_ordered funnel step of 520. This is an order count, not the qualifying count, and explains why gross orders exceed net fulfilled units."
+   },
+   {
+    "source_id": "secondary-report_1024",
+    "detail": "ad_09 in scope_421: late gift fulfillment 20/520 = 3.85%, passes the 6% limit, confirmed."
+   },
+   {
+    "source_id": "delivery_956",
+    "detail": "ad_11 in scope_421: $590.05 spend, 360 featured units ordered, cost per outcome $7.87."
+   },
+   {
+    "source_id": "outcome-report_1954",
+    "detail": "ad_11 in scope_421: 75 net fulfilled featured Apple units, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1025",
+    "detail": "ad_11 in scope_421: late gift fulfillment 15/360 = 4.17%, passes the limit, confirmed."
+   },
+   {
+    "source_id": "outcome-report_1953",
+    "detail": "ad_11 featured_units_ordered funnel step of 360, not a qualifying count."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities for the full $125. It has 105 confirmed net fulfilled featured units at $5.62 each, versus 75 units at $7.87 for ad_11, with the same spend. Its 3.85% late fulfillment passes the 6% limit. Gross orders (520) overstate results because cancellations and returns are deducted only in the net count."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 545,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2115,
+   "stop_reason": "tool_use",
+   "seconds": 2.62,
+   "request_id": "req_011ChxMfn4oxpgKuPbTda1rX",
+   "cost_usd": 0.00062
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1778,
+   "cache_read_input_tokens": 10428,
+   "cache_creation_input_tokens": 2142,
+   "stop_reason": "end_turn",
+   "seconds": 7.78,
+   "request_id": "req_011ChxMfyEmjMpVvY5KuWNRa",
+   "cost_usd": 0.001261
+  }
+ ],
+ "seconds": 10.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "spend_usd": 590.05,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 105,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 520
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "spend_usd": 590.05,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 75,
+     "unit": "outcomes",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 360
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_202",
+    "detail": "$125 budget, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_421",
+    "detail": "Eligible placement in Twin Cities (Instagram instagram_feed, iPadOS). Spend cap $125."
+   },
+   {
+    "source_id": "scope_422",
+    "detail": "Monterrey MX scope is ineligible, so its ad_09 result (130 outcomes) is evidence only and is not funded."
+   },
+   {
+    "source_id": "delivery_955",
+    "detail": "ad_09 in scope_421: $590.05 spend, 520 featured units ordered, cost per outcome $5.62."
+   },
+   {
+    "source_id": "outcome-report_1952",
+    "detail": "Twin Cities ad_09: 105 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "outcome-report_1951",
+    "detail": "ad_09 featured_units_ordered funnel step of 520. This is an order count, not the qualifying count, and explains why gross orders exceed net fulfilled units."
+   },
+   {
+    "source_id": "secondary-report_1024",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 20 of 520 over 3 days."
+   },
+   {
+    "source_id": "delivery_956",
+    "detail": "ad_11 in scope_421: $590.05 spend, 360 featured units ordered, cost per outcome $7.87."
+   },
+   {
+    "source_id": "outcome-report_1954",
+    "detail": "Twin Cities ad_11: 75 qualifying outcomes (reported 2026-12-12)."
+   },
+   {
+    "source_id": "secondary-report_1025",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 15 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1953",
+    "detail": "ad_11 featured_units_ordered funnel step of 360, not a qualifying count."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities for the full $125. It has 105 confirmed net fulfilled featured units at $5.62 each, versus 75 units at $7.87 for ad_11, with the same spend. Its 3.85% late fulfillment passes the 6% limit. Gross orders (520) overstate results because cancellations and returns are deducted only in the net count."
+ }
+}

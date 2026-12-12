@@ -1,0 +1,582 @@
+{
+ "case_id": "case_100",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 688,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 4,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2389"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2390"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4992"
+   },
+   "result_chars": 219,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4994"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2391"
+   },
+   "result_chars": 203,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "ad-limit_496"
+   },
+   "result_chars": 239,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2378"
+   },
+   "result_chars": 1007,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2379"
+   },
+   "result_chars": 1008,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4995,
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 3840,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2389"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2390"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4992"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4994"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2391"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "ad-limit_496"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2378"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2379"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_128"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1383",
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_1384",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Matches baseline.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "opening shot",
+    "proposed_change": "Test an opening where the first two seconds show one featured Creme Bar alone in close-up, with the Affogato wrapper readable, before the subway scene. Keep the copy, Shop Now CTA, Northeast audience and spend fixed.",
+    "reference": "Creative card for ad_127: scene 00:00.0-00:01.0 shows a subway pole scene with the bar wrapper only partly visible; the Affogato bar is not shown alone until the end card at 00:12.0-00:15.0.",
+    "reason": "The question asks whether an isolated first-flavor shot improves qualified orders. The current opening does not isolate a flavor. This change is only a proposal and does not change today's booking.",
+    "source_id": "ad_127"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_127 opening (subway scene)",
+     "ad_127 with isolated first-flavor opening shot"
+    ],
+    "varied": [
+     "Opening shot: isolated single-flavor close-up versus current subway scene"
+    ],
+    "held_fixed": [
+     "Copy",
+     "Shop Now CTA",
+     "Northeast audience",
+     "Facebook feed placement",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "finding": null,
+    "decision_rule": "Switch to the isolated opening if cost per retained order with a featured Creme Bar is lower and featured-bar substitution rate stays at or below 10% after both arms settle. Otherwise keep the current opening.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": null,
+    "fits_budget": null,
+    "fits_deadline": false,
+    "timing_note": "The test is awaiting approval and would not settle before the 2026-05-09 decision deadline. Outcome reports for deliveries dated 2026-04-24 were reported on 2026-04-29, about five days later, so no result can change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_100",
+    "detail": "Request: split $160 for retained orders with a featured Creme Bar, cost per outcome, substitution rate <= 10%, as of 2026-05-05."
+   },
+   {
+    "source_id": "scope_1383",
+    "detail": "Northeast Facebook feed, eligible, scope cap $160; funds ad_127 up to $95."
+   },
+   {
+    "source_id": "scope_1384",
+    "detail": "Midwest Facebook feed, eligible, scope cap $160; funds ad_128 up to $65 after the $95 booking in scope_1383 leaves $65 of the $160 budget."
+   },
+   {
+    "source_id": "ad-limit_494",
+    "detail": "ad_127 in scope_1383, $95 cap, effective 2026-05-04, in effect at cutoff; it supersedes ad-limit_493 ($75, reported 2026-04-28)."
+   },
+   {
+    "source_id": "ad-limit_495",
+    "detail": "ad_128 in scope_1384, $90 cap, effective 2026-05-04, in effect at cutoff."
+   },
+   {
+    "source_id": "ad-limit_496",
+    "detail": "ad_127 in scope_1383, $160 cap, effective 2026-05-10, not in effect at cutoff, so it is not used."
+   },
+   {
+    "source_id": "delivery_2378",
+    "detail": "ad_127 in scope_1383: $661.71 spend, 140 retained featured-bar orders, cost per outcome $4.73, substitution 65/815 = 7.98%."
+   },
+   {
+    "source_id": "delivery_2379",
+    "detail": "ad_128 in scope_1384: $661.71 spend, 91 retained featured-bar orders, cost per outcome $7.27, substitution 64/840 = 7.62%."
+   },
+   {
+    "source_id": "outcome-report_4992",
+    "detail": "Confirmed retained featured-bar order count of 140 for delivery_2378 (ad_127), reported 2026-04-29, no settlement pending."
+   },
+   {
+    "source_id": "outcome-report_4994",
+    "detail": "Confirmed retained featured-bar order count of 91 for delivery_2379 (ad_128), reported 2026-04-29, no settlement pending."
+   },
+   {
+    "source_id": "secondary-report_2389",
+    "detail": "ad_127 substitution rate 65/815 = 7.98%, reported 2026-04-29, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2390",
+    "detail": "ad_128 substitution rate 64/840 = 7.62%, reported 2026-04-27, passes the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2391",
+    "detail": "ad_129 in scope_1383 substitution rate 78/507 = 15.38%, fails the limit, so it is not funded despite the lowest cost per outcome of $3.38."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Creative card: subway scene; product wrapper partly visible at 00:00.0-00:01.0; Affogato bar shown alone at the end card, 00:12.0-00:15.0."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Creative card: opens on a Salted Caramel Creme bar held upright at 00:00.0-00:01.0; Affogato shown at 00:02.0-00:02.8."
+   }
+  ],
+  "rationale": "Keep the baseline: $95 to ad_127 in Northeast at $4.73 per retained featured-bar order, and $65 to ad_128 in Midwest at $7.27, both within the 10% substitution limit. The full $160 is booked. The first-flavor opening test is awaiting approval and cannot settle before the 2026-05-09 decision, so it does not change today's spend."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 678,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2826,
+   "stop_reason": "tool_use",
+   "seconds": 2.63,
+   "request_id": "req_011ChxMT3EWrdNzaxVbKnDpN",
+   "cost_usd": 0.000776
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 374,
+   "cache_read_input_tokens": 11139,
+   "cache_creation_input_tokens": 1392,
+   "stop_reason": "tool_use",
+   "seconds": 2.13,
+   "request_id": "req_011ChxMTEUC5Smver5aSCHH1",
+   "cost_usd": 0.000473
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4709,
+   "cache_read_input_tokens": 12531,
+   "cache_creation_input_tokens": 5060,
+   "stop_reason": "end_turn",
+   "seconds": 19.6,
+   "request_id": "req_011ChxMTPZt8SfsPZEaLTwv3",
+   "cost_usd": 0.003113
+  }
+ ],
+ "seconds": 24.4,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 815
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 15.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 78,
+     "denominator": 507
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 840
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "opening shot",
+    "proposed_change": "Test an opening where the first two seconds show one featured Creme Bar alone in close-up, with the Affogato wrapper readable, before the subway scene. Keep the copy, Shop Now CTA, Northeast audience and spend fixed.",
+    "reference": "Creative card for ad_127: scene 00:00.0-00:01.0 shows a subway pole scene with the bar wrapper only partly visible; the Affogato bar is not shown alone until the end card at 00:12.0-00:15.0.",
+    "reason": "The question asks whether an isolated first-flavor shot improves qualified orders. The current opening does not isolate a flavor. This change is only a proposal and does not change today's booking.",
+    "source_id": "ad_127"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_127 opening (subway scene)",
+     "ad_127 with isolated first-flavor opening shot"
+    ],
+    "varied": [
+     "Opening shot: isolated single-flavor close-up versus current subway scene"
+    ],
+    "held_fixed": [
+     "Copy",
+     "Shop Now CTA",
+     "Northeast audience",
+     "Facebook feed placement",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to the isolated opening if cost per retained order with a featured Creme Bar is lower and featured-bar substitution rate stays at or below 10% after both arms settle. Otherwise keep the current opening.",
+    "fits_deadline": false,
+    "timing_note": "The test is awaiting approval and would not settle before the 2026-05-09 decision deadline. Outcome reports for deliveries dated 2026-04-24 were reported on 2026-04-29, about five days later, so no result can change today's booking."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_100",
+    "detail": "$160 budget, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-05."
+   },
+   {
+    "source_id": "scope_1383",
+    "detail": "Eligible placement in Northeast (Facebook facebook_feed, iOS). Spend cap $160."
+   },
+   {
+    "source_id": "scope_1384",
+    "detail": "Eligible placement in Midwest (Facebook facebook_feed, Android). Spend cap $160."
+   },
+   {
+    "source_id": "ad-limit_494",
+    "detail": "ad_127 in Northeast capped at $95. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_495",
+    "detail": "ad_128 in Midwest capped at $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_496",
+    "detail": "ad_127 in scope_1383, $160 cap, effective 2026-05-10, not in effect at cutoff, so it is not used."
+   },
+   {
+    "source_id": "delivery_2378",
+    "detail": "ad_127 in scope_1383: $661.71 spend, 140 retained featured-bar orders, cost per outcome $4.73, substitution 65/815 = 7.98%."
+   },
+   {
+    "source_id": "delivery_2379",
+    "detail": "ad_128 in scope_1384: $661.71 spend, 91 retained featured-bar orders, cost per outcome $7.27, substitution 64/840 = 7.62%."
+   },
+   {
+    "source_id": "outcome-report_4992",
+    "detail": "Northeast ad_127: 140 qualifying outcomes (reported 2026-04-29)."
+   },
+   {
+    "source_id": "outcome-report_4994",
+    "detail": "Midwest ad_128: 91 qualifying outcomes (reported 2026-04-29)."
+   },
+   {
+    "source_id": "secondary-report_2389",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 65 of 815 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2390",
+    "detail": "Midwest ad_128 featured_bar_substitution_rate: 64 of 840 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2391",
+    "detail": "Northeast ad_129 featured_bar_substitution_rate: 78 of 507 over 3 days."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Creative card: subway scene; product wrapper partly visible at 00:00.0-00:01.0; Affogato bar shown alone at the end card, 00:12.0-00:15.0."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Creative card: opens on a Salted Caramel Creme bar held upright at 00:00.0-00:01.0; Affogato shown at 00:02.0-00:02.8."
+   },
+   {
+    "source_id": "outcome-report_4996",
+    "detail": "Northeast ad_129: 196 qualifying outcomes (reported 2026-04-29)."
+   }
+  ],
+  "rationale": "Keep the baseline: $95 to ad_127 in Northeast at $4.73 per retained featured-bar order, and $65 to ad_128 in Midwest at $7.27, both within the 10% substitution limit. The full $160 is booked. The first-flavor opening test is awaiting approval and cannot settle before the 2026-05-09 decision, so it does not change today's spend."
+ }
+}

@@ -1,0 +1,402 @@
+{
+ "case_id": "case_326",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "request": {
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "evidence_pack_keys": {
+  "request": 1,
+  "campaign_brief": 703,
+  "scopes": 2,
+  "candidates": 3,
+  "ad_limits_known_at_cutoff": 0,
+  "ads": 3,
+  "ab_tests_touching_this_case": 0,
+  "deliveries_with_video_segments": 0,
+  "peer_ad_ids": 0,
+  "baseline_allocation": 1
+ },
+ "baseline_allocation": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result_chars": 225,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "secondary-report_2219"
+   },
+   "result_chars": 209,
+   "error": null
+  },
+  {
+   "tool": "get_report",
+   "args": {
+    "source_id": "outcome-report_4584"
+   },
+   "result_chars": 218,
+   "error": null
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2182"
+   },
+   "result_chars": 1021,
+   "error": null
+  },
+  {
+   "tool": "what_if",
+   "args": {
+    "unit_value_by_ad": [],
+    "exclude_scope_ids": [
+     "scope_1241"
+    ],
+    "exclude_pairs": [
+     {
+      "scope_id": "scope_1240",
+      "ad_id": "ad_58"
+     },
+     {
+      "scope_id": "scope_1240",
+      "ad_id": "ad_59"
+     }
+    ],
+    "budget_usd": 135,
+    "scope_cap_overrides": [],
+    "ad_cap_overrides": []
+   },
+   "result_chars": 284,
+   "error": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 0,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_creative",
+     "input": {
+      "ad_id": "ad_61"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "secondary-report_2219"
+     }
+    },
+    {
+     "name": "get_report",
+     "input": {
+      "source_id": "outcome-report_4584"
+     }
+    },
+    {
+     "name": "get_delivery",
+     "input": {
+      "delivery_id": "delivery_2182"
+     }
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "what_if",
+     "input": {
+      "unit_value_by_ad": [],
+      "exclude_scope_ids": [
+       "scope_1241"
+      ],
+      "exclude_pairs": [
+       {
+        "scope_id": "scope_1240",
+        "ad_id": "ad_58"
+       },
+       {
+        "scope_id": "scope_1240",
+        "ad_id": "ad_59"
+       }
+      ],
+      "budget_usd": 135,
+      "scope_cap_overrides": [],
+      "ad_cap_overrides": []
+     }
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "stop_reason": "end_turn",
+   "tool_calls": []
+  }
+ ],
+ "draft": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_1240",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_value_by_ad": [],
+  "allocation_note": "Override: placement review excludes ad_58 and ad_59 in scope_1240 because their shipped copy lacks the scheduled-post preview wording; ad_61 is the only passing ad, so the baseline allocation of ad_58 is replaced.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "instruction line and checklist",
+    "proposed_change": "Keep the line \"Open on the scheduled post preview\" and the \"Scheduling checklist\" line visible in the shipped copy. Do not add a publishing-status line, since no status wording is in the approved copy; the placement requirement is preview wording plus checklist.",
+    "reference": "Ad copy: \"Schedule a test post / Open on the scheduled post preview / Scheduling checklist\"",
+    "reason": "Only ad_61 carries the preview wording and checklist that placement approval requires. ad_58 and ad_59 do not, and ad_59 sits in the ineligible Pacific scope.",
+    "source_id": "ad_61"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_326",
+    "detail": "Request: placement approval requires preview wording with checklist; secondary limit 12% at or below; budget 135."
+   },
+   {
+    "source_id": "scope_1240",
+    "detail": "US Eastern workspace_prompt scope, eligible, scope cap 135; the only eligible scope in this case."
+   },
+   {
+    "source_id": "scope_1241",
+    "detail": "US Pacific scope, eligible = 0; ad_59 there is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_2182",
+    "detail": "ad_61 delivery in scope_1240: spend 216.54, 45 confirmed cross-posts, cost per outcome 4.81, 183 announcements scheduled."
+   },
+   {
+    "source_id": "outcome-report_4584",
+    "detail": "Confirmed count 45 for ad_61, reported 2026-02-14, settled, no pending result."
+   },
+   {
+    "source_id": "secondary-report_2219",
+    "detail": "Two-channel publication failure 15/183 = 8.2%, reported 2026-02-15, settled; denominator matches the 183 scheduled announcements; passes the 12% limit."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ad copy includes 'Open on the scheduled post preview' and 'Scheduling checklist'."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Ad copy lacks preview wording and checklist; 45 outcomes at 4.81 per outcome, 9.68% failure, but fails placement approval and is not funded."
+   }
+  ],
+  "rationale": "Fund ad_61 in the US Eastern scope at $135, the full budget. It has $4.81 per confirmed cross-post, the same as ad_58, and an 8.2% publication failure rate under the 12% limit. It is the only passing ad with the required preview and checklist wording."
+ },
+ "verifier_attempts": [
+  {
+   "attempt": 0,
+   "errors": [],
+   "warnings": [
+    "allocation differs from the rule-based baseline; rationale must explain why"
+   ],
+   "ok": true
+  }
+ ],
+ "repairs": 0,
+ "post_processing": [],
+ "fallback_used": false,
+ "final_check": {
+  "errors": [],
+  "warnings": [
+   "allocation differs from the rule-based baseline; rationale must explain why"
+  ],
+  "ok": true
+ },
+ "error": null,
+ "usage": [
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 656,
+   "cache_read_input_tokens": 8313,
+   "cache_creation_input_tokens": 2042,
+   "stop_reason": "tool_use",
+   "seconds": 3.17,
+   "request_id": "req_011ChxMv8XkyzHo3nasUfD8s",
+   "cost_usd": 0.000667
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 417,
+   "cache_read_input_tokens": 10355,
+   "cache_creation_input_tokens": 1505,
+   "stop_reason": "tool_use",
+   "seconds": 2.46,
+   "request_id": "req_011ChxMvN3McUNbJAvk6pZYk",
+   "cost_usd": 0.0005
+  },
+  {
+   "purpose": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1010,
+   "cache_read_input_tokens": 11860,
+   "cache_creation_input_tokens": 570,
+   "stop_reason": "end_turn",
+   "seconds": 4.61,
+   "request_id": "req_011ChxMvYasGJe16qw7qeakA",
+   "cost_usd": 0.000695
+  }
+ ],
+ "seconds": 10.2,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 186
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 183
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "instruction line and checklist",
+    "proposed_change": "Keep the line \"Open on the scheduled post preview\" and the \"Scheduling checklist\" line visible in the shipped copy. Do not add a publishing-status line, since no status wording is in the approved copy; the placement requirement is preview wording plus checklist.",
+    "reference": "Ad copy: \"Schedule a test post / Open on the scheduled post preview / Scheduling checklist\"",
+    "reason": "Only ad_61 carries the preview wording and checklist that placement approval requires. ad_58 and ad_59 do not, and ad_59 sits in the ineligible Pacific scope.",
+    "source_id": "ad_61"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_326",
+    "detail": "$135 budget, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_1240",
+    "detail": "Eligible placement in US Eastern (Fanout workspace_prompt, macOS). Spend cap $135."
+   },
+   {
+    "source_id": "scope_1241",
+    "detail": "US Pacific scope, eligible = 0; ad_59 there is evidence only and not funded."
+   },
+   {
+    "source_id": "delivery_2182",
+    "detail": "ad_61 delivery in scope_1240: spend 216.54, 45 confirmed cross-posts, cost per outcome 4.81, 183 announcements scheduled."
+   },
+   {
+    "source_id": "outcome-report_4584",
+    "detail": "US Eastern ad_61: 45 qualifying outcomes (reported 2026-02-14)."
+   },
+   {
+    "source_id": "secondary-report_2219",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 15 of 183 over 3 days."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ad copy includes 'Open on the scheduled post preview' and 'Scheduling checklist'."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Ad copy lacks preview wording and checklist; 45 outcomes at 4.81 per outcome, 9.68% failure, but fails placement approval and is not funded."
+   },
+   {
+    "source_id": "outcome-report_4582",
+    "detail": "US Eastern ad_58: 45 qualifying outcomes (reported 2026-02-14)."
+   },
+   {
+    "source_id": "secondary-report_2218",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 18 of 186 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_61 in the US Eastern scope at $135, the full budget. It has $4.81 per confirmed cross-post, the same as ad_58, and an 8.2% publication failure rate under the 12% limit. It is the only passing ad with the required preview and checklist wording."
+ }
+}
